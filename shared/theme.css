@@ -718,3 +718,92 @@ html[data-subject="english-word"]:not(.dark) body {
   background-color: #F8FAFC !important;
 }
 
+/* Notification Bell & Update Feed */
+.sp-notif-btn {
+  position: relative;
+}
+
+.sp-notif-badge {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: #EF4444;
+  color: #FFFFFF;
+  font-size: 10.5px;
+  font-weight: 800;
+  line-height: 18px;
+  text-align: center;
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 2px 6px rgba(239, 68, 68, 0.35);
+}
+
+.sp-notif-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sp-notif-item {
+  padding: 13px 15px;
+  border-radius: 14px;
+  border: 1px solid #E2E8F0;
+  background: #FFFFFF;
+}
+
+.sp-notif-item.sp-notif-unread {
+  border-color: #93C5FD;
+  background: #EFF6FF;
+}
+
+.sp-notif-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 5px;
+  font-size: 11.5px;
+  color: #64748B;
+}
+
+.sp-notif-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 800;
+}
+
+.sp-notif-tag-new {
+  background: #DBEAFE;
+  color: #1D4ED8;
+}
+
+.sp-notif-tag-fix {
+  background: #DCFCE7;
+  color: #047857;
+}
+
+.sp-notif-tag-design {
+  background: #F3E8FF;
+  color: #6D28D9;
+}
+
+.sp-notif-title {
+  margin: 0 0 4px;
+  font-size: 14px;
+  font-weight: 800;
+  color: #0F172A;
+}
+
+.sp-notif-desc {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: #475569;
+}
+
+

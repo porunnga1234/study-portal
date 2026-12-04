@@ -454,6 +454,161 @@
       .kpi-value {
         font-size: 24px;
       }
+      .chat-form-row {
+        flex-direction: column;
+      }
+      .chat-nick-input {
+        width: 100% !important;
+      }
+    }
+
+    /* Portal Chat Card */
+    .chat-card {
+      background: var(--portal-surface);
+      border: 1px solid var(--portal-border);
+      border-radius: 20px;
+      padding: 20px 22px;
+      box-shadow: var(--portal-shadow-card);
+    }
+
+    .chat-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .chat-sub {
+      font-size: 12px;
+      color: var(--portal-muted);
+      margin-left: 6px;
+      font-weight: 500;
+    }
+
+    .chat-messages {
+      height: 280px;
+      overflow-y: auto;
+      background: var(--portal-bg);
+      border: 1px solid var(--portal-border);
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .chat-empty {
+      margin: auto;
+      text-align: center;
+      font-size: 13px;
+      color: var(--portal-muted);
+    }
+
+    .chat-msg {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+    }
+
+    .chat-msg-avatar {
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      background: #FFFFFF;
+      border: 1px solid var(--portal-border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .chat-msg-bubble {
+      background: #FFFFFF;
+      border: 1px solid var(--portal-border);
+      border-radius: 14px;
+      border-top-left-radius: 4px;
+      padding: 8px 12px;
+      max-width: 85%;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+
+    .chat-msg.is-mine {
+      flex-direction: row-reverse;
+    }
+
+    .chat-msg.is-mine .chat-msg-bubble {
+      background: #EFF6FF;
+      border-color: #BFDBFE;
+      border-top-left-radius: 14px;
+      border-top-right-radius: 4px;
+    }
+
+    .chat-msg-meta {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 11px;
+      color: var(--portal-muted);
+      margin-bottom: 3px;
+    }
+
+    .chat-msg-author {
+      font-weight: 800;
+      color: var(--portal-text);
+    }
+
+    .chat-msg-text {
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: var(--portal-text);
+      word-break: break-word;
+      white-space: pre-wrap;
+    }
+
+    .chat-quick-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .chat-quick-btn {
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--portal-border);
+      background: var(--portal-bg);
+      color: var(--portal-text);
+      font-family: var(--portal-font);
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .chat-quick-btn:hover {
+      background: #EFF6FF;
+      border-color: #93C5FD;
+      color: #1D4ED8;
+    }
+
+    .chat-form-row {
+      display: flex;
+      gap: 8px;
+      align-items: stretch;
+    }
+
+    .chat-nick-input {
+      width: 140px;
+      flex-shrink: 0;
+    }
+
+    .chat-text-input {
+      flex: 1;
+      min-width: 0;
     }
   </style>
 </head>
@@ -468,6 +623,11 @@
         </div>
       </a>
       <div class="portal-actions">
+        <button type="button" class="sp-bar-btn sp-notif-btn" id="home-notif-btn" title="新機能・お知らせ">
+          <span>🔔</span>
+          <span class="sp-btn-label-sm">お知らせ</span>
+          <span class="sp-notif-badge" id="home-notif-badge" style="display:none;">0</span>
+        </button>
         <button type="button" class="sp-bar-btn" id="home-ranking-btn">
           <span>🏆</span>
           <span>ランキング</span>
@@ -553,12 +713,63 @@
         <div class="sp-alert sp-alert-info" style="margin:0;">ランキングを読み込み中...</div>
       </div>
     </section>
+
+    <!-- Portal-wide Chat -->
+    <section class="chat-card" aria-label="学習チャット">
+      <div class="chat-head">
+        <h2 class="section-title">
+          <span>💬 学習チャット</span>
+          <span class="chat-sub">学習報告や質問にどうぞ</span>
+        </h2>
+        <button type="button" class="sp-btn sp-btn-secondary" id="chat-refresh-btn" style="padding:6px 11px;font-size:12px;">
+          ↻ 更新
+        </button>
+      </div>
+
+      <div class="chat-messages" id="chat-messages">
+        <div class="chat-empty">チャットを読み込み中...</div>
+      </div>
+
+      <div class="chat-quick-row">
+        <button type="button" class="chat-quick-btn" data-chat-quick="今日も頑張ろう！💪">今日も頑張ろう！💪</button>
+        <button type="button" class="chat-quick-btn" data-chat-quick="10問クリア🔥">10問クリア🔥</button>
+        <button type="button" class="chat-quick-btn" data-chat-quick="お疲れさま！✨">お疲れさま！✨</button>
+        <button type="button" class="chat-quick-btn" data-chat-quick="テスト勉強ファイト！📚">テスト勉強ファイト！📚</button>
+      </div>
+
+      <form class="chat-form-row" id="chat-form">
+        <input
+          type="text"
+          class="sp-input chat-nick-input"
+          id="chat-nick-input"
+          placeholder="名前（任意）"
+          maxlength="20"
+        />
+        <input
+          type="text"
+          class="sp-input chat-text-input"
+          id="chat-text-input"
+          placeholder="メッセージを入力（200文字まで）"
+          maxlength="200"
+          required
+        />
+        <button type="submit" class="sp-btn sp-btn-primary" id="chat-submit-btn">送信</button>
+      </form>
+    </section>
   </main>
 
   <script src="./shared/tracker.js"></script>
   <script>
     (function () {
       const T = window.StudyPortalTracker;
+
+      function updateNotifBadge() {
+        const unread = T.getUnreadUpdatesCount();
+        const badge = document.getElementById('home-notif-badge');
+        if (!badge) return;
+        badge.textContent = unread > 9 ? '9+' : String(unread);
+        badge.style.display = unread > 0 ? 'inline-block' : 'none';
+      }
 
       function renderDashboard() {
         const summary = T.getSummary();
@@ -583,16 +794,27 @@
         const avatarEl = document.getElementById('home-account-avatar');
         const nameEl = document.getElementById('home-account-name');
         const syncPill = document.getElementById('home-sync-status');
+        const nickInput = document.getElementById('chat-nick-input');
         if (acc) {
           avatarEl.innerHTML = T.animalSvg(acc.animal, 18);
           nameEl.textContent = acc.username;
           syncPill.className = 'sync-pill is-online';
           syncPill.innerHTML = `<span>☁️ ${acc.username} でクラウド同期中</span>`;
+          if (nickInput) {
+            nickInput.value = acc.username;
+            nickInput.disabled = true;
+            nickInput.title = '同期アカウント名で投稿されます';
+          }
         } else {
           avatarEl.textContent = '👤';
           nameEl.textContent = 'アカウント同期';
           syncPill.className = 'sync-pill';
           syncPill.innerHTML = '<span>📱 ローカル保存中・タップで同期＆ランキング参加</span>';
+          if (nickInput) {
+            nickInput.disabled = false;
+            nickInput.title = '';
+            if (!nickInput.value) nickInput.value = T.getChatNickname();
+          }
         }
 
         // Checklist tag
@@ -651,6 +873,8 @@
             </a>
           `;
         }).join('');
+
+        updateNotifBadge();
       }
 
       async function renderRankingPreview() {
@@ -706,19 +930,122 @@
         }
       }
 
+      function esc(str) {
+        return String(str ?? '').replace(/[&<>"']/g, (c) => ({
+          '&': '&amp;',
+          '<': '&lt;',
+          '>': '&gt;',
+          '"': '&quot;',
+          "'": '&#39;',
+        })[c]);
+      }
+
+      function formatChatTime(ts) {
+        if (!ts) return '';
+        const d = new Date(Number(ts));
+        if (Number.isNaN(d.getTime())) return '';
+        return d.toLocaleTimeString('ja-JP', { hour: '2-digit', minute: '2-digit' });
+      }
+
+      async function renderChat(scrollToBottom) {
+        const box = document.getElementById('chat-messages');
+        if (!box) return;
+        try {
+          const messages = await T.fetchChatMessages(40);
+          const acc = T.loadAccount();
+          const myNick = T.getChatNickname();
+
+          if (messages.length === 0) {
+            box.innerHTML = `<div class="chat-empty">まだメッセージがありません。最初のひとことを送ってみよう！</div>`;
+            return;
+          }
+
+          const nearBottom =
+            scrollToBottom || box.scrollHeight - box.scrollTop - box.clientHeight < 60;
+
+          box.innerHTML = messages
+            .map((m) => {
+              const isMine =
+                (acc && m.userKey && m.userKey === acc.userKey) ||
+                (!acc && myNick && m.username === myNick);
+              return `
+                <div class="chat-msg ${isMine ? 'is-mine' : ''}">
+                  <div class="chat-msg-avatar">${T.animalSvg(m.animal || 'penguin', 20)}</div>
+                  <div class="chat-msg-bubble">
+                    <div class="chat-msg-meta">
+                      <span class="chat-msg-author">${esc(m.username || 'ゲスト')}</span>
+                      <span>${esc(formatChatTime(m.createdAt))}</span>
+                    </div>
+                    <div class="chat-msg-text">${esc(m.text)}</div>
+                  </div>
+                </div>
+              `;
+            })
+            .join('');
+
+          if (nearBottom) {
+            box.scrollTop = box.scrollHeight;
+          }
+        } catch {
+          box.innerHTML = `<div class="chat-empty">チャットの読み込みに失敗しました（オンライン時に再試行してください）</div>`;
+        }
+      }
+
+      document.getElementById('home-notif-btn').addEventListener('click', () => {
+        T.openNotificationsModal();
+        updateNotifBadge();
+      });
       document.getElementById('home-ranking-btn').addEventListener('click', () => T.openRankingModal('all'));
       document.getElementById('home-ranking-more').addEventListener('click', () => T.openRankingModal('all'));
       document.getElementById('home-account-btn').addEventListener('click', () => T.openAccountModal());
       document.getElementById('home-sync-status').addEventListener('click', () => T.openAccountModal());
+      document.getElementById('chat-refresh-btn').addEventListener('click', () => renderChat(true));
+
+      document.querySelectorAll('[data-chat-quick]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const input = document.getElementById('chat-text-input');
+          if (!input) return;
+          input.value = btn.getAttribute('data-chat-quick') || '';
+          input.focus();
+        });
+      });
+
+      document.getElementById('chat-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const textInput = document.getElementById('chat-text-input');
+        const nickInput = document.getElementById('chat-nick-input');
+        const submitBtn = document.getElementById('chat-submit-btn');
+        const text = textInput.value.trim();
+        if (!text) return;
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = '送信中...';
+        try {
+          await T.postChatMessage({ text, nickname: nickInput.value });
+          textInput.value = '';
+          await renderChat(true);
+        } catch (err) {
+          T.showToast(err.message || '送信に失敗しました');
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.textContent = '送信';
+        }
+      });
 
       window.addEventListener('studyportal:updated', renderDashboard);
+      window.addEventListener('studyportal:notifs', updateNotifBadge);
       window.addEventListener('studyportal:account', () => {
         renderDashboard();
         renderRankingPreview();
+        renderChat(false);
       });
 
       renderDashboard();
       renderRankingPreview();
+      renderChat(true);
+
+      // Auto-refresh chat every 12 seconds
+      setInterval(() => renderChat(false), 12000);
 
       // Background sync on home load if signed in
       if (T.loadAccount()) {

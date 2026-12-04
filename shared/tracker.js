@@ -9,6 +9,38 @@
     'https://chirimaster-8170e-default-rtdb.asia-southeast1.firebasedatabase.app';
   const FIREBASE_NAMESPACE = 'rooms/_study_portal_v1';
   const CUSTOM_DB_KEY = 'study_portal_custom_db_v1';
+  const READ_NOTIFS_KEY = 'study_portal_read_notifs_v1';
+  const CHAT_NICK_KEY = 'study_portal_chat_nick_v1';
+
+  const PORTAL_UPDATES = [
+    {
+      id: '2026-12-04-chat-notif',
+      date: '2026-12-04',
+      tag: 'new',
+      tagLabel: '新機能',
+      title: 'ホーム画面チャット＆お知らせ通知を追加',
+      description:
+        'ホーム画面でリアルタイムに学習報告・質問ができる「学習チャット」と、右上の🔔お知らせ通知ボタンを追加しました。',
+    },
+    {
+      id: '2026-12-04-theme-sync',
+      date: '2026-12-04',
+      tag: 'design',
+      tagLabel: 'デザイン・修正',
+      title: '全6教科の見た目統一＆公共オンライン対戦修正',
+      description:
+        'Vision Quest の初期ライトモード化・全教科の背景とカードデザインの統一・公共 Realtime Database 接続の修正を行いました。',
+    },
+    {
+      id: '2026-12-04-portal-launch',
+      date: '2026-12-04',
+      tag: 'new',
+      tagLabel: 'リリース',
+      title: 'Study Portal（6教科＋チェックリスト統合）公開',
+      description:
+        '英単語・英文法・数学・公共・地理・保健・試験チェックリストを1つのポータルに統合し、全体アカウント同期と総合／教科別ランキングに対応しました。',
+    },
+  ];
 
   const SUBJECTS = [
     {
@@ -772,8 +804,27 @@
       }
     });
 
+    const notifBackdrop = document.createElement('div');
+    notifBackdrop.id = 'sp-notif-modal';
+    notifBackdrop.className = 'sp-modal-backdrop';
+    notifBackdrop.innerHTML = `
+      <div class="sp-modal" role="dialog" aria-modal="true" aria-labelledby="sp-notif-modal-title">
+        <div class="sp-modal-header">
+          <h3 class="sp-modal-title" id="sp-notif-modal-title">🔔 新機能・お知らせ</h3>
+          <button type="button" class="sp-modal-close" data-sp-close="notif" aria-label="閉じる">×</button>
+        </div>
+        <div class="sp-modal-body" id="sp-notif-modal-body"></div>
+      </div>
+    `;
+    notifBackdrop.addEventListener('click', (e) => {
+      if (e.target === notifBackdrop || e.target.closest('[data-sp-close="notif"]')) {
+        notifBackdrop.classList.remove('sp-open');
+      }
+    });
+
     document.body.appendChild(accountBackdrop);
     document.body.appendChild(rankingBackdrop);
+    document.body.appendChild(notifBackdrop);
   }
 
   let accountTab = 'register';
@@ -1108,6 +1159,122 @@
     }
   }
 
+  // Notifications & Release Updates
+  function getReadUpdateIds() {
+    try {
+      const arr = JSON.parse(localStorage.getItem(READ_NOTIFS_KEY) || '[]');
+      return Array.isArray(arr) ? arr : [];
+    } catch {
+      return [];
+    }
+  }
+
+  function getUnreadUpdatesCount() {
+    const read = new Set(getReadUpdateIds());
+    return PORTAL_UPDATES.filter((u) => !read.has(u.id)).length;
+  }
+
+  function markAllUpdatesRead() {
+    try {
+      localStorage.setItem(
+        READ_NOTIFS_KEY,
+        JSON.stringify(PORTAL_UPDATES.map((u) => u.id))
+      );
+    } catch {
+      // ignore
+    }
+    updateTopbarDisplays();
+    dispatchUpdate('studyportal:notifs', { unread: 0 });
+  }
+
+  function openNotificationsModal() {
+    ensureModals();
+    const readBefore = new Set(getReadUpdateIds());
+    const body = document.getElementById('sp-notif-modal-body');
+    if (body) {
+      body.innerHTML = `
+        <div class="sp-notif-list">
+          ${PORTAL_UPDATES.map((u) => {
+            const isUnread = !readBefore.has(u.id);
+            const tagClass =
+              u.tag === 'design'
+                ? 'sp-notif-tag-design'
+                : u.tag === 'fix'
+                  ? 'sp-notif-tag-fix'
+                  : 'sp-notif-tag-new';
+            return `
+              <article class="sp-notif-item ${isUnread ? 'sp-notif-unread' : ''}">
+                <div class="sp-notif-meta">
+                  <span class="sp-notif-tag ${tagClass}">${escapeHtml(u.tagLabel)}</span>
+                  <span>${escapeHtml(u.date)}</span>
+                  ${isUnread ? '<span style="color:#2563EB;font-weight:800;">● NEW</span>' : ''}
+                </div>
+                <h4 class="sp-notif-title">${escapeHtml(u.title)}</h4>
+                <p class="sp-notif-desc">${escapeHtml(u.description)}</p>
+              </article>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+    document.getElementById('sp-notif-modal').classList.add('sp-open');
+    markAllUpdatesRead();
+  }
+
+  // Portal-wide Chat API (Firebase RTDB)
+  function getChatNickname() {
+    const acc = loadAccount();
+    if (acc?.username) return acc.username;
+    try {
+      return localStorage.getItem(CHAT_NICK_KEY) || '';
+    } catch {
+      return '';
+    }
+  }
+
+  function setChatNickname(nick) {
+    try {
+      localStorage.setItem(CHAT_NICK_KEY, String(nick || '').trim().slice(0, 20));
+    } catch {
+      // ignore
+    }
+  }
+
+  async function fetchChatMessages(limit) {
+    const maxItems = limit || 40;
+    const data = await fbFetch('chat');
+    if (!data || typeof data !== 'object') return [];
+    const list = Object.entries(data)
+      .map(([id, msg]) => ({ id, ...(msg || {}) }))
+      .filter((m) => m && typeof m.text === 'string' && m.text.trim());
+    list.sort((a, b) => (Number(a.createdAt) || 0) - (Number(b.createdAt) || 0));
+    return list.slice(-maxItems);
+  }
+
+  async function postChatMessage({ text, nickname }) {
+    const cleanText = String(text || '').trim().slice(0, 200);
+    if (!cleanText) {
+      throw new Error('メッセージを入力してください。');
+    }
+    const acc = loadAccount();
+    const authorName = acc?.username || String(nickname || '').trim().slice(0, 20) || 'ゲスト';
+    if (!acc && nickname) setChatNickname(authorName);
+
+    const payload = {
+      userKey: acc?.userKey || null,
+      username: authorName,
+      animal: acc?.animal || 'penguin',
+      text: cleanText,
+      createdAt: Date.now(),
+    };
+
+    const res = await fbFetch('chat', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    });
+    return { id: res?.name || String(Date.now()), ...payload };
+  }
+
   let mountedSubjectId = null;
 
   function updateTopbarDisplays() {
@@ -1123,6 +1290,13 @@
     const subjEl = document.getElementById('sp-topbar-subj-count');
     if (subjEl && mountedSubjectId && summary.subjects[mountedSubjectId]) {
       subjEl.textContent = `${summary.subjects[mountedSubjectId].answered}問`;
+    }
+
+    const unread = getUnreadUpdatesCount();
+    const notifBadge = document.getElementById('sp-topbar-notif-badge');
+    if (notifBadge) {
+      notifBadge.textContent = unread > 9 ? '9+' : String(unread);
+      notifBadge.style.display = unread > 0 ? 'inline-block' : 'none';
     }
 
     const accAvatar = document.getElementById('sp-topbar-avatar');
@@ -1178,6 +1352,10 @@
                 : ''
             }
             <span class="sp-bar-stat" id="sp-topbar-streak">🔥 0日</span>
+            <button type="button" class="sp-bar-btn sp-notif-btn" id="sp-topbar-notif-btn" title="新機能・お知らせ">
+              <span>🔔</span>
+              <span class="sp-notif-badge" id="sp-topbar-notif-badge" style="display:none;">0</span>
+            </button>
             <button type="button" class="sp-bar-btn" id="sp-topbar-ranking-btn" title="全体ランキング">
               <span>🏆</span>
               <span class="sp-btn-label-sm">ランキング</span>
@@ -1192,6 +1370,9 @@
 
       document.body.insertBefore(bar, document.body.firstChild);
 
+      bar.querySelector('#sp-topbar-notif-btn').addEventListener('click', () => {
+        openNotificationsModal();
+      });
       bar.querySelector('#sp-topbar-ranking-btn').addEventListener('click', () => {
         openRankingModal(subjectId === 'checklist' ? 'all' : subjectId);
       });
@@ -1211,7 +1392,7 @@
 
   // Listen to storage changes across tabs
   global.addEventListener('storage', (e) => {
-    if (e.key === STATS_KEY || e.key === ACCOUNT_KEY) {
+    if (e.key === STATS_KEY || e.key === ACCOUNT_KEY || e.key === READ_NOTIFS_KEY) {
       dispatchUpdate('studyportal:updated', getSummary());
       updateTopbarDisplays();
     }
@@ -1230,6 +1411,7 @@
     SUBJECTS,
     CHECKLIST_META,
     ANIMALS,
+    PORTAL_UPDATES,
     record,
     getSummary,
     getChecklistSummary,
@@ -1241,6 +1423,12 @@
     syncNow,
     updateAnimal,
     fetchRanking,
+    fetchChatMessages,
+    postChatMessage,
+    getChatNickname,
+    getUnreadUpdatesCount,
+    markAllUpdatesRead,
+    openNotificationsModal,
     exportBackupJson,
     importBackupJson,
     openAccountModal,
