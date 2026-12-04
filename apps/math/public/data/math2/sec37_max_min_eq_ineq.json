@@ -1,0 +1,1015 @@
+{
+  "unitId": "math2-sec37",
+  "subjectId": "math2",
+  "chapterNumber": 6,
+  "chapterTitle": "微分法",
+  "sectionNumber": 37,
+  "sectionTitle": "最大値・最小値, 方程式・不等式",
+  "questions": [
+    {
+      "id": "math2-ex219",
+      "exampleNumber": 219,
+      "category": "basic",
+      "title": "区間における関数の最大・最小 (1)",
+      "difficulty": 2,
+      "sourcePages": { "bookPages": [350], "pdfPages": [17] },
+      "problemStatement": "次の関数の最大値と最小値を求めよ。また、そのときの $x$ の値を求めよ。\n(1) $y=x^3-6x^2+10\\ (-2\\leqq x\\leqq 3)$　　(2) $y=3x^4-4x^3-12x^2\\ (-1\\leqq x\\leqq 3)$",
+      "focusPrompt": "閉区間における3次・4次関数の最大値・最小値を確実に求めるための基本方針はどれか？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "導関数 $y'=0$ の解をすべて求め、極大値をそのまま最大値、極小値をそのまま最小値とする。",
+          "isCorrect": false,
+          "trapType": "common_mistake",
+          "feedback": "極大値・極小値が必ずしも最大値・最小値とは限りません！たとえば (1) の最小値は極小値ではなく左端 $x=-2$ の値 $-22$、(2) の最大値は極大値 $0$ ではなく右端 $x=3$ の値 $27$ です。"
+        },
+        {
+          "id": "b",
+          "text": "導関数 $y'$ の符号変化から指定された区間における増減表を作り、区間内の極値と区間の両端の値をすべて比較して最大値・最小値を決定する。",
+          "isCorrect": true,
+          "feedback": "正解です！「極値と端の値をチェック」が区間における最大・最小の鉄則です。区間外の極値（例：(1) の $x=4$）は増減表に含めない点にも注意します。"
+        },
+        {
+          "id": "c",
+          "text": "微分せずに区間の両端の $x$ の値だけを代入し、大きい方を最大値、小さい方を最小値とする。",
+          "isCorrect": false,
+          "trapType": "missing_condition",
+          "feedback": "区間内でグラフが上下にうねるため、端点だけでは最大値・最小値を見落とします。(1) の最大値 $x=0$ や (2) の最小値 $x=2$ は区間内部の極値でとります。"
+        },
+        {
+          "id": "d",
+          "text": "まず $y=0$ の実数解を因数定理で求め、$x$ 軸との交点の位置関係から最大値・最小値を推定する。",
+          "isCorrect": false,
+          "trapType": "calculation_swamp",
+          "feedback": "$x$ 軸との交点を求めても山の頂上や谷底の高さはわかりません。増減を調べるには必ず微分して $y'$ の符号を見ます。"
+        }
+      ],
+      "approachCore": {
+        "originalChart": "最大・最小　極値と端の値をチェック",
+        "chartSummary": "閉区間の最大・最小 ➔ 指定区間の増減表を作り、区間内の極値と両端の値をすべて比較する",
+        "triggerSignals": [
+          "閉区間 $a\\leqq x\\leqq b$ における3次・4次関数の最大値・最小値",
+          "$y'=0$ の解の一部が区間外に出るケース"
+        ],
+        "pointerDetail": "3次以上の関数でも基本要領は2次関数と同じで、増減表（グラフの概形）をかいて「区間内の極値」と「区間の両端の値」を比較します。極大値・極小値が必ずしも最大値・最小値ではない点と、区間外の $y'=0$ の解を増減表に混ぜない点に注意します。"
+      },
+      "practiceSolution": {
+        "finalAnswer": "(1) $x=0$ で最大値 $10$、$x=-2$ で最小値 $-22$　　(2) $x=3$ で最大値 $27$、$x=2$ で最小値 $-32$",
+        "solutionSteps": [
+          "(1) $y'=3x^2-12x=3x(x-4)$。$y'=0$ とすると $x=0, 4$。",
+          "区間 $-2\\leqq x\\leqq 3$ に含まれるのは $x=0$ のみ。増減表より $y(-2)=-22$、極大値 $y(0)=10$、$y(3)=-17$。",
+          "端の値 $-22$ と $-17$ を比較し、$x=0$ で最大値 $10$、$x=-2$ で最小値 $-22$。",
+          "(2) $y'=12x^3-12x^2-24x=12x(x+1)(x-2)$。$y'=0$ とすると $x=-1, 0, 2$。",
+          "区間 $-1\\leqq x\\leqq 3$ の増減表より $y(-1)=-5$、極大値 $y(0)=0$、極小値 $y(2)=-32$、$y(3)=27$。",
+          "極値と端の値を比較し、$x=3$ で最大値 $27$、$x=2$ で最小値 $-32$。"
+        ],
+        "scoringCheckpoints": [
+          "(1) で区間外の $x=4$ を除いた増減表を作り、両端の値 $-22$ と $-17$ を比較したか",
+          "(2) で極大値 $0$ と右端の値 $27$、極小値 $-32$ と左端の値 $-5$ をそれぞれ比較したか"
+        ],
+        "reviewNotes": "最大値・最小値をとるときの $x$ の値も必ず併記します。特に (2) の $x=-1$ は区間の左端かつ $y'=0$ となる点ですが、区間内では増加のスタート地点であり極値ではありません。"
+      },
+      "alternativeApproaches": [],
+      "tags": ["微分法", "最大値・最小値", "増減表", "端点の比較"],
+      "interactiveVisual": {
+        "type": "function_graph",
+        "title": "区間の右端を動かして「極値と端点の比較」を観察",
+        "description": "(1) の $y=x^3-6x^2+10$ で区間 $[-2, b]$ の右端 $b$ を動かしてみよう。$b=3$（初期値）では左端 $x=-2$ が最小だが、$b$ を $4$ 付近まで伸ばすと最小値が極小値 $y(4)=-22$ と並び、さらに伸ばすと最大値も右端に切り替わる。",
+        "params": [
+          { "name": "b", "label": "右端 $b$", "min": 0.5, "max": 6.5, "step": 0.1, "value": 3 }
+        ],
+        "vars": [
+          { "name": "yb", "expr": "b^3 - 6*b^2 + 10" }
+        ],
+        "xRange": [-3, 7],
+        "yRange": [-30, 25],
+        "curves": [
+          { "expr": "x^3 - 6*x^2 + 10", "label": "$y=x^3-6x^2+10$（全体）", "color": "muted", "dashed": true },
+          { "expr": "x^3 - 6*x^2 + 10", "label": "区間 $[-2, b]$", "color": "primary", "domain": ["-2", "b"] }
+        ],
+        "points": [
+          { "x": "-2", "y": "-22", "label": "左端 (-2, -22)", "color": "secondary" },
+          { "x": "0", "y": "10", "label": "極大 (0, 10)", "color": "danger" },
+          { "x": "b", "y": "yb", "label": "右端", "color": "accent" }
+        ],
+        "verticalLines": [
+          { "x": "-2", "label": "$x=-2$", "color": "muted" },
+          { "x": "b", "label": "$x=b$", "color": "accent" }
+        ],
+        "readouts": [
+          { "label": "左端 $y(-2)$", "expr": "-22", "digits": 1 },
+          { "label": "右端 $y(b)$", "expr": "yb", "digits": 2 }
+        ]
+      }
+    },
+    {
+      "id": "math2-ex220",
+      "exampleNumber": 220,
+      "category": "important",
+      "title": "区間における関数の最大・最小 (2)",
+      "difficulty": 3,
+      "sourcePages": { "bookPages": [351], "pdfPages": [18] },
+      "problemStatement": "関数 $y=x^3-6x^2+3x+2\\ (-1\\leqq x\\leqq 6)$ の最大値と最小値を求めよ。また、そのときの $x$ の値を求めよ。",
+      "focusPrompt": "$y'=0$ の解が $x=2\\pm\\sqrt{3}$ のように根号を含む複雑な値になるとき、極値をミスなく手早く計算する方針はどれか？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "元の式 $y$ を $y'=0$ の左辺（$x^2-4x+1$）で割って $y=(x^2-4x+1)Q(x)+R(x)$ の形に表し、$x^2-4x+1=0$ を用いて1次式 $R(x)$ に代入する（次数下げ）。",
+          "isCorrect": true,
+          "feedback": "正解です！多項式の割り算で $y=(x^2-4x+1)(x-2)-6x+4$ とすれば、$x=2\\pm\\sqrt{3}$ のとき $y=-6x+4$ に代入するだけで一瞬かつ安全に極値が求まります！"
+        },
+        {
+          "id": "b",
+          "text": "$x=2\\pm\\sqrt{3}$ をそのまま $x^3-6x^2+3x+2$ に直接代入して3乗を展開する。",
+          "isCorrect": false,
+          "trapType": "calculation_swamp",
+          "feedback": "直接代入でも原理上は求まりますが、$(2\\pm\\sqrt{3})^3$ の展開は計算量が多く符号ミスが激増します。割り算による次数下げを標準装備にしましょう。"
+        },
+        {
+          "id": "c",
+          "text": "$\\sqrt{3}\\fallingdotseq 1.73$ と小数で近似して極値を計算し、端点の値と比較する。",
+          "isCorrect": false,
+          "trapType": "wrong_formula",
+          "feedback": "最大値・最小値は厳密値（$-8-6\\sqrt{3}$ など）で答える必要があります。近似値はあくまで $2\\pm\\sqrt{3}$ が区間 $[-1, 6]$ に入るかや大小比較の目安に留め、大小比較も $108<11^2$ のように厳密に示します。"
+        },
+        {
+          "id": "d",
+          "text": "$y'=0$ が有理数解をもたないので極値は存在しないと判断し、区間の両端 $x=-1, 6$ の値だけを答える。",
+          "isCorrect": false,
+          "trapType": "common_mistake",
+          "feedback": "$x=2\\pm\\sqrt{3}$ は立派な実数解であり、$1<\\sqrt{3}<2$ よりどちらも区間 $-1\\leqq x\\leqq 6$ の内部に含まれます。"
+        }
+      ],
+      "approachCore": {
+        "originalChart": null,
+        "chartSummary": "y'=0 の解が無理数 ➔ y を y'（の2次式）で割った余り R(x) に代入して次数下げで極値計算",
+        "triggerSignals": [
+          "$y'=0$ が因数分解できず解の公式で $p\\pm\\sqrt{q}$ の形になる",
+          "極値と端点の大小比較で根号を含む値の評価が必要"
+        ],
+        "pointerDetail": "$y'=3(x^2-4x+1)=0$ の解 $x=2\\pm\\sqrt{3}$ はどちらも $1<\\sqrt{3}<2$ から区間 $[-1, 6]$ に含まれます。$y$ を $x^2-4x+1$ で割った等式 $y=(x^2-4x+1)(x-2)-6x+4$ を使えば、$x^2-4x+1=0$ のとき $y=-6x+4$ となり計算が劇的に簡単になります。最後に極大値 $-8+6\\sqrt{3}$ と右端 $20$ の大小も不等式で厳密に確認します。"
+      },
+      "practiceSolution": {
+        "finalAnswer": "$x=6$ で最大値 $20$、$x=2+\\sqrt{3}$ で最小値 $-8-6\\sqrt{3}$",
+        "solutionSteps": [
+          "$y'=3x^2-12x+3=3(x^2-4x+1)$。$y'=0$ とすると $x=2\\pm\\sqrt{3}$。",
+          "$1<\\sqrt{3}<2$ より $-1<2-\\sqrt{3}<2+\\sqrt{3}<6$ だから、$2$ つの極値点はともに区間 $-1\\leqq x\\leqq 6$ に含まれる。",
+          "$y$ を $x^2-4x+1$ で割ると $y=(x^2-4x+1)(x-2)-6x+4$。$x=2\\pm\\sqrt{3}$ のとき $x^2-4x+1=0$ より $y=-6x+4$。",
+          "よって $x=2-\\sqrt{3}$ で極大値 $-6(2-\\sqrt{3})+4=-8+6\\sqrt{3}$、$x=2+\\sqrt{3}$ で極小値 $-6(2+\\sqrt{3})+4=-8-6\\sqrt{3}$。また端点は $y(-1)=-8,\\ y(6)=20$。",
+          "$108<11^2$ より $6\\sqrt{3}<11$ すなわち $-8+6\\sqrt{3}<3<20$。また $-8-6\\sqrt{3}<-8$。",
+          "以上より、$x=6$ で最大値 $20$、$x=2+\\sqrt{3}$ で最小値 $-8-6\\sqrt{3}$。"
+        ],
+        "scoringCheckpoints": [
+          "$2\\pm\\sqrt{3}$ が定義域 $-1\\leqq x\\leqq 6$ に含まれることを $1<\\sqrt{3}<2$ などで明記したか",
+          "極大値 $-8+6\\sqrt{3}$ と右端 $20$ の大小比較（$6\\sqrt{3}<28$ または $6\\sqrt{3}<11$）を根拠付きで示したか"
+        ],
+        "reviewNotes": "割り算による次数下げ $A=BQ+R$ は、3次関数だけでなく4次関数や数IIIの極値計算でも頻出する必須テクニックです。"
+      },
+      "alternativeApproaches": [
+        {
+          "id": "alt-1",
+          "title": "関係式 x² = 4x - 1 を順次代入して次数を下げる方法",
+          "firstStep": "$x^2-4x+1=0$ より $x^2=4x-1$ と変形し、$x^3=x^2\\cdot x=(4x-1)x=4x^2-x=4(4x-1)-x=15x-4$ を作る。",
+          "fullSteps": [
+            "$y=x^3-6x^2+3x+2=(15x-4)-6(4x-1)+3x+2=-6x+4$。",
+            "これに $x=2\\pm\\sqrt{3}$ を代入して極大値 $-8+6\\sqrt{3}$、極小値 $-8-6\\sqrt{3}$ を得る。"
+          ],
+          "explanation": "筆算の割り算を書かずに次数下げができるため、計算スペースが狭いときにも便利です（結果は割り算の余り $-6x+4$ と完全に一致します）。"
+        }
+      ],
+      "tags": ["微分法", "最大値・最小値", "次数下げ", "無理数の大小比較"]
+    },
+    {
+      "id": "math2-ex221",
+      "exampleNumber": 221,
+      "category": "basic",
+      "title": "最大・最小の文章題（微分利用）",
+      "difficulty": 3,
+      "sourcePages": { "bookPages": [352], "pdfPages": [19] },
+      "problemStatement": "半径 $a$ の球に内接する円柱の体積の最大値を求めよ。また、そのときの円柱の高さを求めよ。",
+      "focusPrompt": "球に内接する円柱の体積を最大にするため、文字の設定と立式として最も見通しのよい最初の一手はどれか？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "底面の半径を $r\\ (0<r<a)$ とおき、高さ $2\\sqrt{a^2-r^2}$ を掛けて $V=2\\pi r^2\\sqrt{a^2-r^2}$ をそのまま微分する。",
+          "isCorrect": false,
+          "trapType": "calculation_swamp",
+          "feedback": "底面の半径 $r$ を変数にすると根号 $\\sqrt{a^2-r^2}$ が残り、数学IIの範囲では直接微分できません！（※2乗して $V^2$ の最大を考える手はありますが、高さを変数にする方が圧倒的に楽です。）"
+        },
+        {
+          "id": "b",
+          "text": "円柱の高さを $h$ として $r=a-h$ とおき、$V=\\pi(a-h)^2 h$ の最大値を求める。",
+          "isCorrect": false,
+          "trapType": "wrong_formula",
+          "feedback": "球の断面（円）に内接する長方形で三平方の定理を使うと、$r^2+\\left(\\frac{\\text{高さ}}{2}\\right)^2=a^2$ となります。$r=a-h$ ではありません。"
+        },
+        {
+          "id": "c",
+          "text": "円柱の高さを $2h\\ (0<h<a)$、底面の半径を $r$ とおき、三平方の定理 $r^2=a^2-h^2$ から $r^2$ を消去して体積 $V=2\\pi(a^2-h^2)h$ を $h$ の3次関数で表す。",
+          "isCorrect": true,
+          "feedback": "正解です！体積公式に $r^2$ がそのまま含まれているため、高さを $2h$ とおいて $r^2=a^2-h^2$ を代入すると分数も根号も一切出ない綺麗な3次関数になります！"
+        },
+        {
+          "id": "d",
+          "text": "変域を確認せず $V=-2\\pi(h^3-a^2h)$ を微分して $V'=0$ の解 $h=\\pm\\frac{a}{\\sqrt{3}}$ の両方で極値を比較する。",
+          "isCorrect": false,
+          "trapType": "missing_condition",
+          "feedback": "文章題では必ず「変数の変域（$0<h<a$）」を最初に明記します。負の解 $h=-\\frac{a}{\\sqrt{3}}$ は図形的にあり得ず、また開区間 $(0, a)$ で極大が1つだけだから最大となる根拠も変域があって初めて成り立ちます。"
+        }
+      ],
+      "approachCore": {
+        "originalChart": null,
+        "chartSummary": "空間図形の最大・最小 ➔ 断面で三平方の定理を使い、根号が出ない文字（高さ 2h）で変域付き3次関数にする",
+        "triggerSignals": [
+          "球に内接する円柱（円錐）の体積の最大値",
+          "体積公式に底面の半径の2乗 $r^2$ が含まれる"
+        ],
+        "pointerDetail": "文章題の手順は「①変数を決め変域を調べる ②求める量をその変数の式で表す ③微分して増減表で最大・最小を求める」の3ステップです。高さを $h$ ではなく $2h$ とおくと $r^2=a^2-h^2$ に分数が出ず計算がさらに楽になります。また $h=0, a$ は変域に含まれないため、増減表の端の $V$ の値は記入しません。"
+      },
+      "practiceSolution": {
+        "finalAnswer": "体積の最大値 $\\frac{4\\sqrt{3}}{9}\\pi a^3$、そのときの円柱の高さ $\\frac{2\\sqrt{3}}{3}a$",
+        "solutionSteps": [
+          "円柱の高さを $2h\\ (0<2h<2a)$、底面の半径を $r$ とすると、$0<h<a$ かつ三平方の定理より $r^2=a^2-h^2$。",
+          "円柱の体積 $V$ は $V=\\pi r^2\\cdot 2h=2\\pi(a^2-h^2)h=-2\\pi(h^3-a^2h)$。",
+          "$V$ を $h$ で微分すると $V'=-2\\pi(3h^2-a^2)=-2\\pi(\\sqrt{3}h+a)(\\sqrt{3}h-a)$。",
+          "$0<h<a$ において $V'=0$ となるのは $h=\\frac{a}{\\sqrt{3}}$ のみ。増減表より $h=\\frac{a}{\\sqrt{3}}$ の前後で $V'$ は正から負へ変わるから、$V$ は $h=\\frac{a}{\\sqrt{3}}$ で極大かつ最大となる。",
+          "このとき円柱の高さは $2h=\\frac{2\\sqrt{3}}{3}a$、体積の最大値は $2\\pi\\left(a^2-\\frac{a^2}{3}\\right)\\cdot\\frac{a}{\\sqrt{3}}=\\frac{4\\sqrt{3}}{9}\\pi a^3$。"
+        ],
+        "scoringCheckpoints": [
+          "変数の設定（高さ $2h$）と変域 $0<h<a$ を明記したか",
+          "最後の答えで「高さ」を $h=\\frac{\\sqrt{3}}{3}a$ ではなく $2h=\\frac{2\\sqrt{3}}{3}a$ に戻したか"
+        ],
+        "reviewNotes": "高さを $2h$ とおいた場合、最後に2倍し忘れて $\\frac{\\sqrt{3}}{3}a$ と答えてしまうミスが多発します。求めるものが $2h$ であることを最後に必ず確認しましょう。"
+      },
+      "alternativeApproaches": [],
+      "tags": ["微分法", "最大・最小の文章題", "空間図形", "変域の確認"],
+      "interactiveVisual": {
+        "type": "function_graph",
+        "title": "円柱の高さの半分 $h$ と体積 $V(h)$ の変化（半径 $a=3$ の例）",
+        "description": "球の半径を $a=3$ として、スライダー $h$（$0<h<3$）を動かしてみよう。体積 $V(h)=2\\pi(9-h^2)h$ が $h=\\frac{3}{\\sqrt{3}}=\\sqrt{3}\\fallingdotseq 1.73$ で最大になることがわかる。",
+        "params": [
+          { "name": "h", "label": "$h$", "min": 0.1, "max": 2.9, "step": 0.05, "value": 1.75 }
+        ],
+        "vars": [
+          { "name": "vh", "expr": "2*pi*(9 - h^2)*h" },
+          { "name": "vmax", "expr": "4*sqrt(3)/9*pi*27" }
+        ],
+        "xRange": [0, 3.3],
+        "yRange": [0, 80],
+        "curves": [
+          { "expr": "2*pi*(9 - x^2)*x", "label": "$V(h)=2\\pi(9-h^2)h$", "color": "primary", "domain": ["0", "3"] }
+        ],
+        "points": [
+          { "x": "sqrt(3)", "y": "vmax", "label": "最大", "color": "danger" },
+          { "x": "h", "y": "vh", "label": "現在の体積", "color": "accent" }
+        ],
+        "verticalLines": [
+          { "x": "h", "label": "$h$", "color": "accent" }
+        ],
+        "readouts": [
+          { "label": "円柱の高さ $2h$", "expr": "2*h", "digits": 2 },
+          { "label": "体積 $V(h)$", "expr": "vh", "digits": 2 }
+        ]
+      }
+    },
+    {
+      "id": "math2-ex222",
+      "exampleNumber": 222,
+      "category": "basic",
+      "title": "最大値・最小値から3次関数の決定",
+      "difficulty": 3,
+      "sourcePages": { "bookPages": [353], "pdfPages": [20] },
+      "problemStatement": "$0<a<3$ とする。関数 $f(x)=2x^3-3ax^2+b\\ (0\\leqq x\\leqq 3)$ の最大値が $10$、最小値が $-18$ のとき、定数 $a, b$ の値を求めよ。",
+      "focusPrompt": "増減表から最小値は $f(a)$ と1つに決まる一方、最大値の候補が $f(0)$ と $f(3)$ の2つ残ったとき、次に取るべき方針はどれか？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "$0<a<3$ なので右端 $x=3$ の方が常に大きいと決めつけ、$f(3)=10$ だけから $a, b$ を求める。",
+          "isCorrect": false,
+          "trapType": "missing_condition",
+          "feedback": "$a$ の値によっては $f(0)>f(3)$ となることもあります（実際 $2<a<3$ では $f(0)$ が最大）。候補が2つあるときは必ず差を作って大小比較し、場合分けします。"
+        },
+        {
+          "id": "b",
+          "text": "最大値の候補 $f(0)=10$ と $f(3)=10$ を両方同時に成り立つと仮定して連立方程式を解く。",
+          "isCorrect": false,
+          "trapType": "common_mistake",
+          "feedback": "両端が同時に最大値 $10$ になる（$a=2, b=10$）と仮定してしまうと、$f(a)=10-8=2\\neq -18$ となり解が見つかりません。一方が最大になる2つのケースに場合分けします。"
+        },
+        {
+          "id": "c",
+          "text": "$f(x)$ の $x=0$ と $x=3$ の中点 $x=\\frac{3}{2}$ と極小点 $x=a$ の大小で場合分けする。",
+          "isCorrect": false,
+          "trapType": "wrong_formula",
+          "feedback": "放物線（2次関数）なら軸と区間の中点の比較で済みますが、3次関数は極小点に関して線対称ではありません！実際、$f(3)=f(0)$ となる境目は $a=\\frac{3}{2}$ ではなく $a=2$ です。"
+        },
+        {
+          "id": "d",
+          "text": "差 $f(3)-f(0)=-27(a-2)$ を計算して $0<a<2$ と $2\\leqq a<3$ に場合分けし、各ケースで方程式を解いたあと場合分けの条件を満たすか吟味する。",
+          "isCorrect": true,
+          "feedback": "正解です！「大小比較は差を作る」で境目 $a=2$ を正確に特定し、最後に求めた $a$ が場合分けの範囲（$0<a<2$ や $2\\leqq a<3$）に収まるかを必ずチェックします。"
+        }
+      ],
+      "approachCore": {
+        "originalChart": null,
+        "chartSummary": "文字係数3次関数の最大・最小から決定 ➔ 増減表で候補を絞り、差 f(3)-f(0) で場合分け→最後に範囲を吟味",
+        "triggerSignals": [
+          "閉区間での最大値・最小値が与えられて定数 $a, b$ を決定する",
+          "極値点 $x=a$ が区間内にあることがあらかじめ保証されている（$0<a<3$）"
+        ],
+        "pointerDetail": "$f'(x)=6x(x-a)$ と $0<a<3$ から増減表が1通りに定まり、最小値は $f(a)=b-a^3$ に確定します。最大値の候補である両端 $f(0)=b$ と $f(3)=b-27a+54$ は差 $f(3)-f(0)=-27(a-2)$ を作って比較し、$0<a<2$ と $2\\leqq a<3$ に場合分けして解きます。"
+      },
+      "practiceSolution": {
+        "finalAnswer": "$a=1,\\ b=-17$",
+        "solutionSteps": [
+          "$f'(x)=6x^2-6ax=6x(x-a)$。$f'(x)=0$ とすると $x=0, a$。",
+          "$0<a<3$ より $0\\leqq x\\leqq 3$ の増減表から、最小値は $f(a)=b-a^3=-18$ …… ①。最大値の候補は $f(0)=b$ と $f(3)=b-27a+54$。",
+          "$f(3)-f(0)=-27a+54=-27(a-2)$ より、$0<a<2$ で $f(0)<f(3)$、$2\\leqq a<3$ で $f(3)\\leqq f(0)$。",
+          "[1] $0<a<2$ のとき、最大値は $f(3)=b-27a+54=10$ すなわち $b=27a-44$。① に代入して $a^3-27a+26=0$、$(a-1)(a^2+a-26)=0$ より $a=1,\\ \\frac{-1\\pm\\sqrt{105}}{2}$。$0<a<2$ を満たすのは $a=1$ で、① より $b=-17$。",
+          "[2] $2\\leqq a<3$ のとき、最大値は $f(0)=b=10$。① に代入して $a^3=28$。$28>3^3$ より $a=\\sqrt[3]{28}>3$ となり不適。",
+          "[1], [2] より $a=1,\\ b=-17$。"
+        ],
+        "scoringCheckpoints": [
+          "最大値の候補 $f(0)$ と $f(3)$ の大小を差 $f(3)-f(0)=-27(a-2)$ で場合分けできたか",
+          "[1] で3次方程式の解から $0<a<2$ を満たす $a=1$ だけを選び、[2] で $a^3=28>27$ から不適と示せたか"
+        ],
+        "reviewNotes": "$a^3-27a+26=0$ の残りの2解 $\\frac{-1\\pm\\sqrt{105}}{2}$ は、$10<\\sqrt{105}<11$ より負の解と $4.5$ 以上の解になるため $0<a<2$ を満たしません。"
+      },
+      "alternativeApproaches": [],
+      "tags": ["微分法", "最大値・最小値", "関数決定", "場合分け"],
+      "interactiveVisual": {
+        "type": "function_graph",
+        "title": "最小値 $-18$ を保ちながら $a$ を動かして最大値の変化を観察",
+        "description": "最小値条件 $b=a^3-18$ を入れた $f(x)=2x^3-3ax^2+a^3-18$ で $a$ を動かしてみよう。$a=2$ を境に最大値が右端 $f(3)$ から左端 $f(0)$ へ切り替わり、$a=1$ のときちょうど最大値 $10$（破線 $y=10$）に一致する。",
+        "params": [
+          { "name": "a", "label": "$a$", "min": 0.2, "max": 2.8, "step": 0.1, "value": 1 }
+        ],
+        "vars": [
+          { "name": "b", "expr": "a^3 - 18" },
+          { "name": "f0", "expr": "b" },
+          { "name": "f3", "expr": "54 - 27*a + b" }
+        ],
+        "xRange": [-0.5, 3.5],
+        "yRange": [-24, 30],
+        "curves": [
+          { "expr": "2*x^3 - 3*a*x^2 + b", "label": "$y=f(x)$", "color": "primary", "domain": ["0", "3"] },
+          { "expr": "10", "label": "$y=10$", "color": "danger", "dashed": true }
+        ],
+        "points": [
+          { "x": "0", "y": "f0", "label": "左端 f(0)", "color": "secondary" },
+          { "x": "a", "y": "-18", "label": "最小 (-18)", "color": "muted" },
+          { "x": "3", "y": "f3", "label": "右端 f(3)", "color": "accent" }
+        ],
+        "readouts": [
+          { "label": "左端 $f(0)$", "expr": "f0", "digits": 2 },
+          { "label": "右端 $f(3)$", "expr": "f3", "digits": 2 }
+        ]
+      }
+    },
+    {
+      "id": "math2-ex223",
+      "exampleNumber": 223,
+      "category": "basic",
+      "title": "係数に文字を含む3次関数の最大・最小",
+      "difficulty": 3,
+      "sourcePages": { "bookPages": [354, 355], "pdfPages": [21, 22] },
+      "problemStatement": "$a$ を正の定数とする。$3$ 次関数 $f(x)=x^3-2ax^2+a^2x$ の $0\\leqq x\\leqq 1$ における最大値 $M(a)$ を求めよ。",
+      "focusPrompt": "極大点 $x=\\frac{a}{3}$ が文字 $a$ とともに動くとき、区間 $0\\leqq x\\leqq 1$ での最大値 $M(a)$ を求める場合分けの境目をどう見つけるか？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "極大点 $x=\\frac{a}{3}$ が区間 $0\\leqq x\\leqq 1$ に含まれるかどうか（$a>3$ と $0<a\\leqq 3$）の2通りだけで場合分けする。",
+          "isCorrect": false,
+          "trapType": "missing_condition",
+          "feedback": "極大点 $x=\\frac{a}{3}$ が区間に入っていても、右端 $x=1$ がさらに高く跳ね上がって極大値を超える場合があります（$0<a<\\frac{3}{4}$）！極大値と等しい値をとるもう1つの点 $\\alpha=\\frac{4}{3}a$ も境目になります。"
+        },
+        {
+          "id": "b",
+          "text": "増減表で極大点 $x=\\frac{a}{3}$ と極大値 $\\frac{4}{27}a^3$ を求めたあと、$x=\\frac{a}{3}$ 以外に $f(x)=\\frac{4}{27}a^3$ となる $x=\\frac{4}{3}a$ を求め、$\\frac{a}{3}$ と $\\frac{4}{3}a$ が区間 $0\\leqq x\\leqq 1$ に含まれるかどうかで3通りに場合分けする。",
+          "isCorrect": true,
+          "feedback": "正解です！$f(x)-\\frac{4}{27}a^3=0$ は $x=\\frac{a}{3}$ で接するので $\\left(x-\\frac{a}{3}\\right)^2$ で割り切れ、もう1つの点 $x=\\frac{4}{3}a$ がすぐ求まります。これと右端 $1$ の位置関係で場合分けすれば完璧です！"
+        },
+        {
+          "id": "c",
+          "text": "極大点 $x=\\frac{a}{3}$ と極小点 $x=a$ が区間に入るかどうか（$a>3,\\ 1<a\\leqq 3,\\ 0<a\\leqq 1$）で場合分けする。",
+          "isCorrect": false,
+          "trapType": "common_mistake",
+          "feedback": "極小点 $x=a$ が区間に入っても、右端 $x=1$ の高さがまだ極大値 $\\frac{4}{27}a^3$ を超えていない範囲（$\\frac{3}{4}\\leqq a\\leqq 1$）では最大値は極大値のままです。最大値の切り替わりは $x=a$ ではなく $x=\\frac{4}{3}a$ で起きます。"
+        },
+        {
+          "id": "d",
+          "text": "$f(x)$ を $a$ の2次関数と見て平方完成し、$x$ を定数扱いして最大値を求める。",
+          "isCorrect": false,
+          "trapType": "wrong_formula",
+          "feedback": "動かす変数は $x\\ (0\\leqq x\\leqq 1)$ であり、$a$ は定数です。$x$ の3次関数として増減を調べる必要があります。"
+        }
+      ],
+      "approachCore": {
+        "originalChart": null,
+        "chartSummary": "係数に文字がある3次関数の最大値 ➔ 極大点 a/3 だけでなく、極大値と同じ高さをとる点 4a/3 と右端 1 の位置関係で場合分け",
+        "triggerSignals": [
+          "係数に正の定数 $a$ を含む3次関数の、固定区間 $0\\leqq x\\leqq 1$ での最大値 $M(a)$",
+          "極大点と極小点の位置が $a$ に比例して伸縮する"
+        ],
+        "pointerDetail": "$f'(x)=(3x-a)(x-a)$ より $x=\\frac{a}{3}$ で極大値 $\\frac{4}{27}a^3$、$x=a$ で極小値 $0$ をとります。曲線 $y=f(x)$ と接線 $y=\\frac{4}{27}a^3$ は $x=\\frac{a}{3}$ で接するため、$f(x)-\\frac{4}{27}a^3=\\left(x-\\frac{a}{3}\\right)^2\\left(x-\\frac{4}{3}a\\right)$ と因数分解でき、もう1つの共有点 $x=\\frac{4}{3}a$ が得られます。右端 $x=1$ が $[1]\\ 1<\\frac{a}{3}$、$[2]\\ \\frac{a}{3}\\leqq 1\\leqq\\frac{4}{3}a$、$[3]\\ \\frac{4}{3}a<1$ のどこにあるかで場合分けします。"
+      },
+      "practiceSolution": {
+        "finalAnswer": "$0<a<\\frac{3}{4},\\ 3<a$ のとき $M(a)=a^2-2a+1$、$\\frac{3}{4}\\leqq a\\leqq 3$ のとき $M(a)=\\frac{4}{27}a^3$",
+        "solutionSteps": [
+          "$f'(x)=3x^2-4ax+a^2=(3x-a)(x-a)$。$a>0$ より $x=\\frac{a}{3}$ で極大値 $f\\left(\\frac{a}{3}\\right)=\\frac{4}{27}a^3$、$x=a$ で極小値 $f(a)=0$。",
+          "$x=\\frac{a}{3}$ 以外に $f(x)=\\frac{4}{27}a^3$ を満たす $x$ を求めると、$\\left(x-\\frac{a}{3}\\right)^2\\left(x-\\frac{4}{3}a\\right)=0$ より $x=\\frac{4}{3}a$。",
+          "[1] $1<\\frac{a}{3}$ すなわち $a>3$ のとき：$x=1$ で最大となり $M(a)=f(1)=a^2-2a+1$。",
+          "[2] $\\frac{a}{3}\\leqq 1\\leqq\\frac{4}{3}a$ すなわち $\\frac{3}{4}\\leqq a\\leqq 3$ のとき：$x=\\frac{a}{3}$ で最大となり $M(a)=\\frac{4}{27}a^3$。",
+          "[3] $0<\\frac{4}{3}a<1$ すなわち $0<a<\\frac{3}{4}$ のとき：$x=1$ で最大となり $M(a)=f(1)=a^2-2a+1$。",
+          "以上をまとめて、$0<a<\\frac{3}{4},\\ 3<a$ のとき $M(a)=a^2-2a+1$、$\\frac{3}{4}\\leqq a\\leqq 3$ のとき $M(a)=\\frac{4}{27}a^3$。"
+        ],
+        "scoringCheckpoints": [
+          "$f(x)=\\frac{4}{27}a^3$ のもう1つの解 $x=\\frac{4}{3}a$ を求め、境目 $a=\\frac{3}{4}$ と $a=3$ を正確に導いたか",
+          "$[1]$ と $[3]$ の結果が同じ式 $a^2-2a+1$ になることを正しく整理してまとめたか"
+        ],
+        "reviewNotes": "3次関数の対称性（変曲点 $x=\\frac{2}{3}a$ を中心に極大点 $\\frac{a}{3}$、変曲点 $\\frac{2}{3}a$、極小点 $a$、右交点 $\\frac{4}{3}a$ が等間隔 $\\frac{a}{3}$ で並ぶ）を使うと、$x=\\frac{4}{3}a$ を一瞬で検算できます。"
+      },
+      "alternativeApproaches": [],
+      "tags": ["微分法", "文字係数", "最大値の場合分け", "3次関数の対称性"],
+      "interactiveVisual": {
+        "type": "function_graph",
+        "title": "定数 $a$ を動かして最大値をとる位置の切り替わりを観察",
+        "description": "スライダー $a$ を動かしてみよう。区間 $[0, 1]$（実線）での最大値は、$0<a<0.75$ で右端 $x=1$、$0.75\\leqq a\\leqq 3$ で極大点 $x=\\frac{a}{3}$、$a>3$ で再び右端 $x=1$ に切り替わる。",
+        "params": [
+          { "name": "a", "label": "$a$", "min": 0.3, "max": 4.0, "step": 0.05, "value": 1.2 }
+        ],
+        "vars": [
+          { "name": "xpeak", "expr": "a/3" },
+          { "name": "ypeak", "expr": "4/27*a^3" },
+          { "name": "y1", "expr": "a^2 - 2*a + 1" },
+          { "name": "xright", "expr": "4/3*a" }
+        ],
+        "xRange": [-0.2, 2.2],
+        "yRange": [-0.3, 4.5],
+        "curves": [
+          { "expr": "x^3 - 2*a*x^2 + a^2*x", "label": "$y=f(x)$（全体）", "color": "muted", "dashed": true },
+          { "expr": "x^3 - 2*a*x^2 + a^2*x", "label": "区間 $[0, 1]$", "color": "primary", "domain": ["0", "1"] }
+        ],
+        "points": [
+          { "x": "xpeak", "y": "ypeak", "label": "極大 (a/3)", "color": "danger" },
+          { "x": "1", "y": "y1", "label": "右端 f(1)", "color": "accent" },
+          { "x": "xright", "y": "ypeak", "label": "4a/3", "color": "secondary" }
+        ],
+        "verticalLines": [
+          { "x": "1", "label": "$x=1$", "color": "accent" }
+        ],
+        "readouts": [
+          { "label": "極大値 $f(\\frac{a}{3})$", "expr": "ypeak", "digits": 3 },
+          { "label": "右端 $f(1)$", "expr": "y1", "digits": 3 },
+          { "label": "境目 $\\frac{4}{3}a$", "expr": "xright", "digits": 2 }
+        ]
+      }
+    },
+    {
+      "id": "math2-ex224",
+      "exampleNumber": 224,
+      "category": "important",
+      "title": "区間に文字を含む3次関数の最大・最小",
+      "difficulty": 5,
+      "sourcePages": { "bookPages": [356, 357], "pdfPages": [23, 24] },
+      "problemStatement": "$f(x)=x^3-6x^2+9x$ とする。区間 $a\\leqq x\\leqq a+1$ における $f(x)$ の最大値 $M(a)$ を求めよ。",
+      "focusPrompt": "幅 $1$ の区間 $a\\leqq x\\leqq a+1$ が極小点 $x=3$ をまたぐとき、最大値が左端 $f(a)$ から右端 $f(a+1)$ へ切り替わる境目 $\\alpha$ をどう求めるか？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "極小点 $x=3$ に関してグラフは線対称なので、区間の中点 $\\frac{\\alpha+(\\alpha+1)}{2}=3$ から $\\alpha=\\frac{5}{2}$ を境目とする。",
+          "isCorrect": false,
+          "trapType": "common_mistake",
+          "feedback": "青チャートの検討欄で最重要警告されている超有名トラップです！放物線（2次関数）と違い、3次関数のグラフは極値点に関して線対称ではありません！必ず $f(\\alpha)=f(\\alpha+1)$ を解いて $\\alpha=\\frac{9+\\sqrt{33}}{6}$ を求めます。"
+        },
+        {
+          "id": "b",
+          "text": "区間に極小点 $x=3$ が含まれる範囲 $2\\leqq a\\leqq 3$ では、常に左端 $f(a)$ と右端 $f(a+1)$ の平均が最大値になるとする。",
+          "isCorrect": false,
+          "trapType": "wrong_formula",
+          "feedback": "区間に極小点を含むときは「両端のうち大きい方」が最大値です。平均値ではありません。"
+        },
+        {
+          "id": "c",
+          "text": "グラフをかいて区間を左から動かし、極大点 $x=1$ との位置関係で場合分けした上で、極小点 $x=3$ をまたぐ場面では $2<\\alpha<3$ で両端が等しくなる方程式 $f(\\alpha)=f(\\alpha+1)$ を解いて境目 $\\alpha$ を決定する。",
+          "isCorrect": true,
+          "feedback": "正解です！3次関数のグラフは線対称ではないため、極小点をまたいで両端の大小が逆転する境目は必ず方程式 $f(\\alpha)=f(\\alpha+1)$（2次方程式 $3\\alpha^2-9\\alpha+4=0$）を解いて求めます！"
+        },
+        {
+          "id": "d",
+          "text": "極大点 $x=1$ と極小点 $x=3$ の中点（変曲点 $x=2$）が区間に入るかどうかだけで場合分けする。",
+          "isCorrect": false,
+          "trapType": "missing_condition",
+          "feedback": "変曲点 $x=2$ の通過は最大値の位置を切り替える境目ではありません。単調減少区間ではずっと左端 $f(a)$ が最大であり、右端 $f(a+1)$ に逆転するのは $x=3$ をまたいだ後の $a=\\frac{9+\\sqrt{33}}{6}$ です。"
+        }
+      ],
+      "approachCore": {
+        "originalChart": null,
+        "chartSummary": "動く区間の3次関数の最大値 ➔ 極大点通過＋「極小点またぎ」は線対称と誤認せず f(α)=f(α+1) を解いて境目を特定！",
+        "triggerSignals": [
+          "固定された3次関数に対して区間 $a\\leqq x\\leqq a+1$ が動く最大値問題",
+          "区間の幅（$1$）が2つの極値点の間隔（$3-1=2$）より短い"
+        ],
+        "pointerDetail": "まず $y=f(x)$ のグラフ（$x=1$ で極大値 $4$、$x=3$ で極小値 $0$）をかき、幅 $1$ の区間 $[a, a+1]$ を左から右へスライドさせます。① $a+1<1$（単調増加→右端）、② $a<1\\leqq a+1$（極大点を含む→$x=1$）、③ 極大点より右で単調減少または極小点を含む左端優位、④ 極小点を含む右端優位または単調増加、の4ケースに分けます。③と④の境目は $2<\\alpha<3$ での $f(\\alpha)=f(\\alpha+1)$ から求めます。"
+      },
+      "practiceSolution": {
+        "finalAnswer": "$a<0,\\ \\frac{9+\\sqrt{33}}{6}\\leqq a$ のとき $M(a)=a^3-3a^2+4$、$0\\leqq a<1$ のとき $M(a)=4$、$1\\leqq a<\\frac{9+\\sqrt{33}}{6}$ のとき $M(a)=a^3-6a^2+9a$",
+        "solutionSteps": [
+          "$f'(x)=3x^2-12x+9=3(x-1)(x-3)$。$x=1$ で極大値 $4$、$x=3$ で極小値 $0$。",
+          "[1] $a+1<1$ すなわち $a<0$ のとき：区間内で単調増加だから $x=a+1$ で最大、$M(a)=f(a+1)=a^3-3a^2+4$。",
+          "[2] $a<1\\leqq a+1$ すなわち $0\\leqq a<1$ のとき：区間内に極大点 $x=1$ を含むから $M(a)=f(1)=4$。",
+          "次に $2<\\alpha<3$ で $f(\\alpha)=f(\\alpha+1)$ を解くと $\\alpha^3-6\\alpha^2+9\\alpha=\\alpha^3-3\\alpha^2+4$ より $3\\alpha^2-9\\alpha+4=0$。$2<\\alpha<3$ と $5<\\sqrt{33}<6$ より $\\alpha=\\frac{9+\\sqrt{33}}{6}$。",
+          "[3] $1\\leqq a<\\frac{9+\\sqrt{33}}{6}$ のとき：$x=a$ で最大となり $M(a)=f(a)=a^3-6a^2+9a$。",
+          "[4] $\\frac{9+\\sqrt{33}}{6}\\leqq a$ のとき：$x=a+1$ で最大となり $M(a)=f(a+1)=a^3-3a^2+4$。"
+        ],
+        "scoringCheckpoints": [
+          "極小点 $x=3$ をまたぐ境目を $\\frac{5}{2}$ とせず、$f(\\alpha)=f(\\alpha+1)$ から $\\alpha=\\frac{9+\\sqrt{33}}{6}$ を正しく導いたか",
+          "$\\frac{9-\\sqrt{33}}{6}$ を $2<\\alpha<3$ の条件（$5<\\sqrt{33}<6$）で除外したか",
+          "$f(a+1)=a^3-3a^2+4$ を展開ミスなく計算したか"
+        ],
+        "reviewNotes": "3次関数のグラフは変曲点に関して「点対称」ですが、極値点を通る鉛直線に関して「線対称」ではありません。放物線の感覚を引きずって $\\alpha=\\frac{5}{2}$ と誤答しないよう細心の注意が必要です。"
+      },
+      "alternativeApproaches": [],
+      "tags": ["微分法", "動く区間", "最大値の場合分け", "非対称性", "重要難問"],
+      "interactiveVisual": {
+        "type": "function_graph",
+        "title": "動く区間 $[a, a+1]$ と最大値の位置の切り替わりを観察",
+        "description": "スライダー $a$ を左から右へ動かしてみよう。極小点 $x=3$ をまたぐとき、左端 $f(a)$ と右端 $f(a+1)$ が等しくなるのは $a=2.5$ ではなく $a=\\frac{9+\\sqrt{33}}{6}\\fallingdotseq 2.46$ であることが読み取れる！",
+        "params": [
+          { "name": "a", "label": "$a$", "min": -1.2, "max": 3.5, "step": 0.02, "value": 2.46 }
+        ],
+        "vars": [
+          { "name": "fa", "expr": "a^3 - 6*a^2 + 9*a" },
+          { "name": "fa1", "expr": "a^3 - 3*a^2 + 4" }
+        ],
+        "xRange": [-1.5, 5],
+        "yRange": [-4, 9],
+        "curves": [
+          { "expr": "x^3 - 6*x^2 + 9*x", "label": "$y=f(x)$（全体）", "color": "muted", "dashed": true },
+          { "expr": "x^3 - 6*x^2 + 9*x", "label": "区間 $[a, a+1]$", "color": "primary", "domain": ["a", "a+1"] }
+        ],
+        "points": [
+          { "x": "1", "y": "4", "label": "極大 (1, 4)", "color": "danger" },
+          { "x": "3", "y": "0", "label": "極小 (3, 0)", "color": "muted" },
+          { "x": "a", "y": "fa", "label": "左端", "color": "secondary" },
+          { "x": "a+1", "y": "fa1", "label": "右端", "color": "accent" }
+        ],
+        "verticalLines": [
+          { "x": "a", "label": "$a$", "color": "secondary" },
+          { "x": "a+1", "label": "$a+1$", "color": "accent" }
+        ],
+        "readouts": [
+          { "label": "左端 $f(a)$", "expr": "fa", "digits": 3 },
+          { "label": "右端 $f(a+1)$", "expr": "fa1", "digits": 3 },
+          { "label": "差 $f(a+1)-f(a)$", "expr": "fa1 - fa", "digits": 3 }
+        ]
+      }
+    },
+    {
+      "id": "math2-ex225",
+      "exampleNumber": 225,
+      "category": "basic",
+      "title": "三角関数の最大・最小（微分利用）",
+      "difficulty": 3,
+      "sourcePages": { "bookPages": [358], "pdfPages": [25] },
+      "problemStatement": "$0\\leqq x<2\\pi$ のとき、関数 $y=2\\cos 2x\\sin x+6\\cos^2 x+7\\sin x$ の最大値と最小値を求めよ。また、そのときの $x$ の値を求めよ。",
+      "focusPrompt": "三角関数が混ざったこの関数の最大値・最小値を、数学IIの微分の範囲で解くための最初の一手はどれか？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "2倍角の公式 $\\cos 2x=1-2\\sin^2 x$ と相互関係 $\\cos^2 x=1-\\sin^2 x$ で $\\sin x$ だけの式に統一し、$\\sin x=t\\ (-1\\leqq t\\leqq 1)$ とおいて $t$ の3次関数の最大・最小問題に帰着させる。",
+          "isCorrect": true,
+          "feedback": "正解です！$\\sin x$ に統一しておき換えると $y=-4t^3-6t^2+9t+6$ となり、閉区間 $-1\\leqq t\\leqq 1$ の3次関数の問題に完全に帰着できます！おき換え後の変域 $-1\\leqq t\\leqq 1$ を絶対に忘れないことがポイントです。"
+        },
+        {
+          "id": "b",
+          "text": "2倍角の公式 $\\cos 2x=2\\cos^2 x-1$ を使って $\\cos x$ だけの式に統一しようと試みる。",
+          "isCorrect": false,
+          "trapType": "calculation_swamp",
+          "feedback": "式中に $\\sin x$ の1次項が残っているため、$\\cos x$ に統一しようとすると $\\sin x=\\pm\\sqrt{1-\\cos^2 x}$ と根号・場合分けが発生して泥沼化します。次数が奇数の $\\sin x$ に揃えるのが鉄則です。"
+        },
+        {
+          "id": "c",
+          "text": "$\\sin x=t$ とおいて $y=-4t^3-6t^2+9t+6$ を微分し、変域を気にせず $y'=0$ の解 $t=-\\frac{3}{2},\\ \\frac{1}{2}$ をそのまま極小・極大として最小値・最大値を求める。",
+          "isCorrect": false,
+          "trapType": "missing_condition",
+          "feedback": "おき換えの変域チェック忘れです！$-1\\leqq t\\leqq 1$ の範囲に $t=-\\frac{3}{2}$ は含まれません。最小値は極小値ではなく左端 $t=-1$ でとります。"
+        },
+        {
+          "id": "d",
+          "text": "三角関数の合成公式を用いて全体を $r\\sin(2x+\\alpha)$ の形に1つにまとめる。",
+          "isCorrect": false,
+          "trapType": "wrong_formula",
+          "feedback": "$\\cos 2x\\sin x$ や $\\cos^2 x$ のように角や次数が異なる項が混在しているため、単純な合成公式では1つにまとめられません。"
+        }
+      ],
+      "approachCore": {
+        "originalChart": "三角関数のおき換え　-1≦sin●≦1, -1≦cos●≦1 に注意",
+        "chartSummary": "三角関数の3次式型 ➔ 2倍角・相互関係で sin x に統一し t=sin x (-1≦t≦1) とおいて微分！",
+        "triggerSignals": [
+          "$\\cos 2x\\sin x$ や $\\cos^2 x$ と $\\sin x$ が混在した三角関数の最大・最小",
+          "$\\sin x=t$ とおくと $t$ の3次関数になる形"
+        ],
+        "pointerDetail": "$\\cos 2x=1-2\\sin^2 x$、$\\cos^2 x=1-\\sin^2 x$ を代入すると $\\sin x$ のみの3次式になります。$\\sin x=t$ とおいた瞬間に変域 $-1\\leqq t\\leqq 1$ を明記し、増減表で最大値・最小値と $t$ を求めたあと、最後に $0\\leqq x<2\\pi$ の範囲で $x$ の値に戻します。"
+      },
+      "practiceSolution": {
+        "finalAnswer": "$x=\\frac{\\pi}{6},\\ \\frac{5}{6}\\pi$ で最大値 $\\frac{17}{2}$、$x=\\frac{3}{2}\\pi$ で最小値 $-5$",
+        "solutionSteps": [
+          "$y=2(1-2\\sin^2 x)\\sin x+6(1-\\sin^2 x)+7\\sin x=-4\\sin^3 x-6\\sin^2 x+9\\sin x+6$。",
+          "$\\sin x=t$ とおくと、$0\\leqq x<2\\pi$ より $-1\\leqq t\\leqq 1$。$y=-4t^3-6t^2+9t+6$。",
+          "$y'=-12t^2-12t+9=-3(2t-1)(2t+3)$。$-1\\leqq t\\leqq 1$ で $y'=0$ となるのは $t=\\frac{1}{2}$ のみ。",
+          "$-1\\leqq t\\leqq 1$ の増減表より $y(-1)=-5$、極大値 $y\\left(\\frac{1}{2}\\right)=\\frac{17}{2}$、$y(1)=5$。",
+          "よって $t=\\frac{1}{2}$ で最大値 $\\frac{17}{2}$、$t=-1$ で最小値 $-5$。",
+          "$0\\leqq x<2\\pi$ より、$\\sin x=\\frac{1}{2}$ から $x=\\frac{\\pi}{6},\\ \\frac{5}{6}\\pi$、$\\sin x=-1$ から $x=\\frac{3}{2}\\pi$。"
+        ],
+        "scoringCheckpoints": [
+          "$\\sin x=t$ とおいたときの変域 $-1\\leqq t\\leqq 1$ を明記し、$t=-\\frac{3}{2}$ を除外したか",
+          "最後に $t$ のまま終わらせず、$0\\leqq x<2\\pi$ を満たす $x$ をすべて（$\\frac{\\pi}{6},\\ \\frac{5}{6}\\pi$ の2つとも）求めたか"
+        ],
+        "reviewNotes": "おき換え問題では「①おき換え後の変域確認 ②最後に元の変数 $x$ に戻す」の2点が採点の最重要チェック項目です。"
+      },
+      "alternativeApproaches": [],
+      "tags": ["微分法", "三角関数", "変数のおき換え", "変域の確認"],
+      "interactiveVisual": {
+        "type": "function_graph",
+        "title": "おき換え $t=\\sin x$ の変域 $[-1, 1]$ と3次関数の最大・最小",
+        "description": "角度 $x$ を $0$ から $2\\pi$ まで動かすと、横軸 $t=\\sin x$ は実線区間 $[-1, 1]$ の中だけを往復する。極小点 $t=-1.5$ が変域の外にあることも一目でわかる。",
+        "params": [
+          { "name": "theta", "label": "角 $x$ (rad)", "min": 0, "max": 6.28, "step": 0.05, "value": 0.52 }
+        ],
+        "vars": [
+          { "name": "t", "expr": "sin(theta)" },
+          { "name": "yt", "expr": "-4*t^3 - 6*t^2 + 9*t + 6" }
+        ],
+        "xRange": [-2, 1.5],
+        "yRange": [-10, 12],
+        "curves": [
+          { "expr": "-4*x^3 - 6*x^2 + 9*x + 6", "label": "$y(t)$（全体）", "color": "muted", "dashed": true },
+          { "expr": "-4*x^3 - 6*x^2 + 9*x + 6", "label": "変域 $[-1, 1]$", "color": "primary", "domain": ["-1", "1"] }
+        ],
+        "points": [
+          { "x": "0.5", "y": "8.5", "label": "最大 (1/2, 17/2)", "color": "danger" },
+          { "x": "-1", "y": "-5", "label": "最小 (-1, -5)", "color": "secondary" },
+          { "x": "t", "y": "yt", "label": "現在の点", "color": "accent" }
+        ],
+        "verticalLines": [
+          { "x": "-1", "label": "$t=-1$", "color": "muted" },
+          { "x": "1", "label": "$t=1$", "color": "muted" }
+        ],
+        "readouts": [
+          { "label": "$t=\\sin x$", "expr": "t", "digits": 2 },
+          { "label": "$y$ の値", "expr": "yt", "digits": 2 }
+        ]
+      }
+    },
+    {
+      "id": "math2-ex226",
+      "exampleNumber": 226,
+      "category": "basic",
+      "title": "指数関数・対数関数の最大・最小（微分利用）",
+      "difficulty": 3,
+      "sourcePages": { "bookPages": [359], "pdfPages": [26] },
+      "problemStatement": "(1) 関数 $y=8^x-3\\cdot 2^x$ の最小値と、そのときの $x$ の値を求めよ。\n(2) 関数 $y=\\log_3 x+2\\log_3(6-x)$ の最大値と、そのときの $x$ の値を求めよ。",
+      "focusPrompt": "指数関数・対数関数を含む最大・最小問題を3次関数の微分に帰着させる際、最初におさえるべき急所はどれか？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "(1) は $2^x=t$ とおいて $t$ の全実数で考え、(2) は $x(6-x)^2$ の極大値を全実数から求める。",
+          "isCorrect": false,
+          "trapType": "missing_condition",
+          "feedback": "変域チェックが抜けています！(1) は $t=2^x>0$（$t=-1$ は不適）、(2) は真数条件 $x>0$ かつ $6-x>0$ すなわち $0<x<6$ が必須です。変域がないと3次関数は最大値も最小値も存在しません！"
+        },
+        {
+          "id": "b",
+          "text": "(1) は両辺の対数をとって $\\log_2 y$ を微分し、(2) は $x$ と $6-x$ に相加・相乗平均の関係をそのまま適用する。",
+          "isCorrect": false,
+          "trapType": "wrong_formula",
+          "feedback": "(1) は $y$ が負の値もとるため対数をとれません。(2) は $x$ と $(6-x)^2$ の積なので、そのままの相加・相乗平均では和が定数になりません（※3変数に分ける工夫なら可能ですが、本問は微分が王道です）。"
+        },
+        {
+          "id": "c",
+          "text": "(2) の真数条件を $x(6-x)^2>0$ すなわち $x>0,\\ x\\neq 6$ としてから最大値を求める。",
+          "isCorrect": false,
+          "trapType": "common_mistake",
+          "feedback": "超頻出の落とし穴です！真数条件は必ず**変形前の元の式**で確認します。$\\log_3 x$ と $\\log_3(6-x)$ の両方から $x>0$ かつ $6-x>0$、つまり $0<x<6$ となります（$x>6$ は不可！）。"
+        },
+        {
+          "id": "d",
+          "text": "(1) は $2^x=t\\ (t>0)$ とおいて $y=t^3-3t$ の増減を調べ、(2) は元の式で真数条件 $0<x<6$ を確認した上で $y=\\log_3\\{x(6-x)^2\\}$ とまとめ、底 $3>1$ より真数の3次関数 $f(x)=x(6-x)^2$ の最大値を微分で求める。",
+          "isCorrect": true,
+          "feedback": "正解です！(1) の $t>0$、(2) の真数条件 $0<x<6$ と底 $3>1$ の確認——この「変域と単調性の確認」を先に行うことで、どちらもシンプルな3次関数の微分に帰着できます！"
+        }
+      ],
+      "approachCore": {
+        "originalChart": "変数のおき換え　変域が変わることに注意",
+        "chartSummary": "指数・対数の最大最小 ➔ (1) 2^x=t (t>0) で3次関数 (2) 元の式で真数条件を確認→底>1より真数の3次関数を微分",
+        "triggerSignals": [
+          "$8^x=(2^x)^3$ のように $a^x$ の3次式になる指数関数",
+          "対数の和を1つにまとめると真数が3次式になる対数関数"
+        ],
+        "pointerDetail": "(1) は $8^x=(2^x)^3$ に着目し、$2^x=t$ とおくと $t>0$ の範囲で $y=t^3-3t$ の最小値を求める問題になります。(2) は変形する前に必ず真数条件 $x>0$ かつ $6-x>0$（$0<x<6$）を確認し、$y=\\log_3 x(6-x)^2$ とまとめて底 $3>1$ だから真数 $f(x)=x(6-x)^2$ が最大のとき $y$ も最大になることを使います。"
+      },
+      "practiceSolution": {
+        "finalAnswer": "(1) $x=0$ で最小値 $-2$　　(2) $x=2$ で最大値 $5\\log_3 2$（$\\log_3 32$）",
+        "solutionSteps": [
+          "(1) $2^x=t$ とおくと $t>0$。$y=t^3-3t$ を微分すると $y'=3t^2-3=3(t+1)(t-1)$。",
+          "$t>0$ の増減表より $y$ は $t=1$ で極小かつ最小値 $-2$ をとる。$2^x=1$ より $x=0$。よって $x=0$ で最小値 $-2$。",
+          "(2) 真数条件より $x>0$ かつ $6-x>0$ すなわち $0<x<6$。",
+          "$y=\\log_3 x+\\log_3(6-x)^2=\\log_3 x(6-x)^2$。$f(x)=x(6-x)^2=x^3-12x^2+36x$ とおく。",
+          "$f'(x)=3x^2-24x+36=3(x-2)(x-6)$。$0<x<6$ の増減表より $f(x)$ は $x=2$ で極大かつ最大値 $32$ をとる。",
+          "底 $3$ は $1$ より大きいから、$y$ も $x=2$ で最大値 $\\log_3 32=5\\log_3 2$ をとる。"
+        ],
+        "scoringCheckpoints": [
+          "(1) で $t>0$ を明記し、最後に $t=1$ を $x=0$ に戻したか",
+          "(2) で真数条件 $0<x<6$ と「底 $3$ は $1$ より大きいから」の一言を明記したか"
+        ],
+        "reviewNotes": "対数の和を $2\\log_3(6-x)=\\log_3(6-x)^2$ と変形すると $x>6$ でも $(6-x)^2>0$ になってしまいます。真数条件は必ず変形前の元の式から立てる習慣を徹底しましょう。"
+      },
+      "alternativeApproaches": [],
+      "tags": ["微分法", "指数関数", "対数関数", "真数条件", "変数のおき換え"]
+    },
+    {
+      "id": "math2-ex227",
+      "exampleNumber": 227,
+      "category": "basic",
+      "title": "3次方程式の実数解の個数 (1)",
+      "difficulty": 2,
+      "sourcePages": { "bookPages": [360], "pdfPages": [27] },
+      "problemStatement": "(1) 方程式 $2x^3-6x+3=0$ の異なる実数解の個数を求めよ。\n(2) $a$ は実数の定数とする。方程式 $2x^3-6x+3-a=0$ の異なる実数解の個数を調べよ。",
+      "focusPrompt": "特に (2) で定数 $a$ を含む3次方程式 $2x^3-6x+3-a=0$ の異なる実数解の個数を最も見通しよく調べる方針はどれか？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "左辺をそのまま $g(x)=2x^3-6x+3-a$ とおき、$a$ が変わるたびにグラフ全体を描き直して $x$ 軸との交点を数える。",
+          "isCorrect": false,
+          "trapType": "calculation_swamp",
+          "feedback": "間違いではありませんが、曲線を上下に動かすより定数 $a$ を右辺に移項して「固定曲線 $y=2x^3-6x+3$ と水平直線 $y=a$」にした方が図示も視覚的な判断も圧倒的に簡単です。"
+        },
+        {
+          "id": "b",
+          "text": "定数 $a$ を右辺に分離して $2x^3-6x+3=a$ とし、固定された曲線 $y=2x^3-6x+3$（(1) のグラフ）と上下に動く直線 $y=a$ の共有点の個数で調べる。",
+          "isCorrect": true,
+          "feedback": "正解です！「定数分離」は方程式の実数解の個数問題における最強の定石です。曲線は (1) でかいた1つだけで済み、直線 $y=a$ を上下にスキャンして極大値 $7$・極小値 $-1$ と比較するだけで一瞬で答えが出ます！"
+        },
+        {
+          "id": "c",
+          "text": "3次方程式なので $a$ の値にかかわらず常に実数解は3個あると答える。",
+          "isCorrect": false,
+          "trapType": "common_mistake",
+          "feedback": "3次方程式の複素数解は重複を含めて3個ですが、「実数解」の個数は1個・2個（重解あり）・3個のいずれかになります。"
+        },
+        {
+          "id": "d",
+          "text": "導関数 $6x^2-6=0$ の判別式 $D>0$ だから、すべての実数 $a$ について実数解は3個であると判断する。",
+          "isCorrect": false,
+          "trapType": "wrong_formula",
+          "feedback": "$f'(x)=0$ の判別式 $D>0$ は「極値をもつ」条件にすぎず、直線 $y=a$ が極大値と極小値の間を通らなければ実数解は3個になりません。"
+        }
+      ],
+      "approachCore": {
+        "originalChart": "実数解の個数 ⇔ グラフの共有点の個数　定数 a の入った方程式　定数 a を分離する",
+        "chartSummary": "定数入り方程式の実数解の個数 ➔ 定数 a を分離し、固定曲線 y=f(x) と水平線 y=a の共有点の個数に帰着！",
+        "triggerSignals": [
+          "定数 $a$ を含む3次方程式の異なる実数解の個数を調べよ",
+          "定数 $a$ が独立した1次項（$-a$ や $+k$）として現れている"
+        ],
+        "pointerDetail": "方程式 $f(x)=g(x)$ の実数解は2つのグラフ $y=f(x),\\ y=g(x)$ の共有点の $x$ 座標に対応します。(2) では $2x^3-6x+3=a$ と定数 $a$ を分離することで、曲線 $y=2x^3-6x+3$ を固定したまま直線 $y=a$ を上下に動かすだけで、極大値 $7$・極小値 $-1$ を境に共有点の個数がどう変わるかが一目でわかります。"
+      },
+      "practiceSolution": {
+        "finalAnswer": "(1) $3$ 個　　(2) $a<-1,\\ 7<a$ のとき $1$ 個、$a=-1,\\ 7$ のとき $2$ 個、$-1<a<7$ のとき $3$ 個",
+        "solutionSteps": [
+          "(1) $f(x)=2x^3-6x+3$ とおくと $f'(x)=6x^2-6=6(x+1)(x-1)$。",
+          "増減表より $x=-1$ で極大値 $7$、$x=1$ で極小値 $-1$。曲線 $y=f(x)$ と $x$ 軸の共有点は $3$ 個なので、実数解は $3$ 個。",
+          "(2) 方程式を $2x^3-6x+3=a$ と変形する。この実数解の個数は、曲線 $y=2x^3-6x+3$ と直線 $y=a$ の共有点の個数に一致する。",
+          "(1) のグラフで直線 $y=a$ を上下に動かすと、$a<-1,\\ 7<a$ のとき $1$ 個、$a=-1,\\ 7$ のとき $2$ 個、$-1<a<7$ のとき $3$ 個。"
+        ],
+        "scoringCheckpoints": [
+          "(2) で「曲線 $y=2x^3-6x+3$ と直線 $y=a$ の共有点の個数に一致する」と言い換えを明記したか",
+          "極値にちょうど接する $a=-1,\\ 7$ のとき「$2$ 個」となる場合を漏れなく記述したか"
+        ],
+        "reviewNotes": "(1) では $f(0)=3>0$ であることも合わせて見ると、正の実数解が2個、負の実数解が1個であることまで読み取れます。"
+      },
+      "alternativeApproaches": [],
+      "tags": ["微分法", "3次方程式の実数解の個数", "定数分離", "グラフの共有点"],
+      "interactiveVisual": {
+        "type": "function_graph",
+        "title": "定数分離：直線 $y=a$ を上下に動かして共有点の個数を観察",
+        "description": "スライダー $a$ を上下に動かしてみよう。極大値 $7$ と極小値 $-1$ のところで直線 $y=a$ が曲線に接し、共有点（＝実数解）の個数が $1$ 個・$2$ 個・$3$ 個と切り替わることがわかる。",
+        "params": [
+          { "name": "a", "label": "$a$", "min": -4, "max": 10, "step": 0.2, "value": 3 }
+        ],
+        "xRange": [-2.5, 2.5],
+        "yRange": [-5, 11],
+        "curves": [
+          { "expr": "2*x^3 - 6*x + 3", "label": "$y=2x^3-6x+3$", "color": "primary" },
+          { "expr": "a", "label": "$y=a$", "color": "accent", "dashed": true }
+        ],
+        "points": [
+          { "x": "-1", "y": "7", "label": "極大 (-1, 7)", "color": "danger" },
+          { "x": "1", "y": "-1", "label": "極小 (1, -1)", "color": "secondary" }
+        ],
+        "readouts": [
+          { "label": "直線 $y=a$", "expr": "a", "digits": 1 },
+          { "label": "実数解の個数", "expr": "1 + (a >= -1)*(a <= 7) + (a > -1)*(a < 7)", "digits": 0 }
+        ]
+      }
+    },
+    {
+      "id": "math2-ex228",
+      "exampleNumber": 228,
+      "category": "basic",
+      "title": "3次方程式の実数解の個数 (2)",
+      "difficulty": 3,
+      "sourcePages": { "bookPages": [361], "pdfPages": [28] },
+      "problemStatement": "$3$ 次方程式 $x^3-3a^2x+4a=0$ が異なる $3$ 個の実数解をもつとき、定数 $a$ の値の範囲を求めよ。",
+      "focusPrompt": "定数 $a$ が $x$ の係数にも含まれていて定数分離できないとき、3次方程式 $f(x)=0$ が異なる3個の実数解をもつ条件をどう立式するか？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "まず $f(x)$ が極値をもつ条件（$a\\neq 0$）を確認し、$a$ の正負によらず $x=\\pm a$ の一方が極大・他方が極小であることから「(極大値)$\\times$(極小値)$<0$」すなわち $f(-a)f(a)<0$ を解く。",
+          "isCorrect": true,
+          "feedback": "正解です！定数分離できない3次方程式では「極値をもつ」かつ「$($極大値$)\\times($極小値$)<0$」が王道です！積が負（$f(-a)f(a)<0$）の形にすれば、$a>0$ と $a<0$ でどちらが極大かを場合分けせずに1本で処理できます！"
+        },
+        {
+          "id": "b",
+          "text": "$f'(x)=3(x+a)(x-a)$ より $x=-a$ で極大、$x=a$ で極小と決めつけ、$f(-a)>0$ かつ $f(a)<0$ だけを解いて $a>\\sqrt{2}$ と答える。",
+          "isCorrect": false,
+          "trapType": "missing_condition",
+          "feedback": "$a<0$ のときは $a<-a$ なので、極大と極小が入れ替わり $x=a$ で極大、$x=-a$ で極小になります！$a>0$ と決めつけると $a<-\\sqrt{2}$ の範囲を丸ごと落としてしまいます。"
+        },
+        {
+          "id": "c",
+          "text": "定数分離を無理やり行い、$4a=-x^3+3a^2x$ として $y=-x^3+3a^2x$ と直線 $y=4a$ の交点を調べる。",
+          "isCorrect": false,
+          "trapType": "calculation_swamp",
+          "feedback": "右辺の曲線にも $a^2$ が残っているため曲線自体が動いてしまい、定数分離のメリットが全くありません。極値の積 $f(-a)f(a)<0$ で攻めます。"
+        },
+        {
+          "id": "d",
+          "text": "$f'(x)=0$ が異なる2つの実数解をもつ条件 $a\\neq 0$ だけで十分と判断する。",
+          "isCorrect": false,
+          "trapType": "missing_condition",
+          "feedback": "$a\\neq 0$ は「極大値と極小値をもつ」条件にすぎません。$x$ 軸と3点で交わるには、さらに極大値と極小値が異符号（積が負）である必要があります。"
+        }
+      ],
+      "approachCore": {
+        "originalChart": null,
+        "chartSummary": "定数分離できない3次方程式の3実数解 ➔ 極値をもつ（f'=0 が2実解）かつ (極大値)×(極小値) < 0 を解く！",
+        "triggerSignals": [
+          "文字 $a$ が $x$ の係数にも入っていて定数分離できない3次方程式",
+          "異なる3個の実数解をもつ条件"
+        ],
+        "pointerDetail": "3次方程式 $f(x)=0$ が異なる3個の実数解をもつ必要十分条件は、$y=f(x)$ が極値をもち、かつ $($極大値$)>0$、$($極小値$)<0$ となることです。3次関数では常に $($極大値$)>($極小値$)$ なので、これは「$($極大値$)\\times($極小値$)<0$」と同値です。本問では $f(-a)f(a)<0$ を立てることで $a$ の正負による場合分けを回避できます。"
+      },
+      "practiceSolution": {
+        "finalAnswer": "$a<-\\sqrt{2},\\ \\sqrt{2}<a$",
+        "solutionSteps": [
+          "$f(x)=x^3-3a^2x+4a$ とおく。異なる $3$ 個の実数解をもつから、$f(x)$ は極値をもち、極大値と極小値が異符号になる。",
+          "$f'(x)=3x^2-3a^2=3(x+a)(x-a)$。$f'(x)=0$ が異なる $2$ つの実数解をもつから $a\\neq 0$。",
+          "$a$ の正負に関係なく、$x=-a,\\ a$ の一方で極大、他方で極小をとるから、$($極大値$)\\times($極小値$)=f(-a)f(a)<0$。",
+          "$(2a^3+4a)(-2a^3+4a)<0$ すなわち $-4a^2(a^2+2)(a^2-2)<0$ より $4a^2(a^2+2)(a^2-2)>0$。",
+          "$a\\neq 0$ より $4a^2(a^2+2)>0$ であるから $a^2-2>0$。これを解いて $a<-\\sqrt{2},\\ \\sqrt{2}<a$（$a\\neq 0$ を満たす）。"
+        ],
+        "scoringCheckpoints": [
+          "まず極値をもつ条件 $a\\neq 0$ を確認したか",
+          "$a>0$ と $a<0$ の両方で $f(-a)f(a)<0$ が成り立つこと（または両方の場合分け）を正確に処理し、$a<-\\sqrt{2}$ を落とさなかったか"
+        ],
+        "reviewNotes": "3次方程式 $f(x)=0$ の異なる実数解の個数と極値の関係：①1個 $\\iff$ 極値が同符号（$f(\\alpha)f(\\beta)>0$）または極値なし、②2個 $\\iff$ 極値の一方が $0$（$f(\\alpha)f(\\beta)=0$）、③3個 $\\iff$ 極値が異符号（$f(\\alpha)f(\\beta)<0$）。"
+      },
+      "alternativeApproaches": [],
+      "tags": ["微分法", "3次方程式の実数解の個数", "極値の積", "定数分離不可"],
+      "interactiveVisual": {
+        "type": "function_graph",
+        "title": "定数 $a$ を動かして極値の符号と $x$ 軸との共有点数を観察",
+        "description": "スライダー $a$ を動かしてみよう。$|a|>\\sqrt{2}\\fallingdotseq 1.41$ のときだけ極大値と極小値が $x$ 軸を挟んで異符号（$f(-a)f(a)<0$）となり、グラフが $x$ 軸と3回交わる。",
+        "params": [
+          { "name": "a", "label": "$a$", "min": -2.2, "max": 2.2, "step": 0.05, "value": 1.6 }
+        ],
+        "vars": [
+          { "name": "y1", "expr": "2*a^3 + 4*a" },
+          { "name": "y2", "expr": "-2*a^3 + 4*a" },
+          { "name": "prod", "expr": "y1 * y2" }
+        ],
+        "xRange": [-4.5, 4.5],
+        "yRange": [-15, 15],
+        "curves": [
+          { "expr": "x^3 - 3*a^2*x + 4*a", "label": "$y=x^3-3a^2x+4a$", "color": "primary" },
+          { "expr": "0", "label": "$x$ 軸 ($y=0$)", "color": "muted", "dashed": true }
+        ],
+        "points": [
+          { "x": "-a", "y": "y1", "label": "x=-a", "color": "danger" },
+          { "x": "a", "y": "y2", "label": "x=a", "color": "accent" }
+        ],
+        "readouts": [
+          { "label": "定数 $a$", "expr": "a", "digits": 2 },
+          { "label": "極値の積 $f(-a)f(a)$", "expr": "prod", "digits": 2 }
+        ]
+      }
+    },
+    {
+      "id": "math2-ex229",
+      "exampleNumber": 229,
+      "category": "basic",
+      "title": "不等式の証明（微分利用）",
+      "difficulty": 3,
+      "sourcePages": { "bookPages": [362], "pdfPages": [29] },
+      "problemStatement": "次の不等式が成り立つことを証明せよ。\n(1) $x>2$ のとき $x^3+16>12x$　　(2) $x>0$ のとき $x^4-16\\geqq 32(x-2)$",
+      "focusPrompt": "高次式を含む不等式 $A>B$（または $A\\geqq B$）を微分を用いて証明するための基本方針はどれか？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "不等式の両辺をそのまま微分して $3x^2>12$ や $4x^3\\geqq 32$ を導き、これが成り立つことから元の不等式が成り立つと結論づける。",
+          "isCorrect": false,
+          "trapType": "wrong_formula",
+          "feedback": "非常に危険な誤答です！「$f'(x)>0$」だけでは元の関数 $f(x)$ が正かどうかはわかりません（たとえば $f(x)=x-100$ は $f'(x)=1>0$ ですが $x=2$ で負です）。必ず端点や最小値 $f(2)=0$ の確認が必要です。"
+        },
+        {
+          "id": "b",
+          "text": "$x=3, 4, 5$ など具体的な値をいくつか代入して成り立つことを確かめて証明とする。",
+          "isCorrect": false,
+          "trapType": "missing_condition",
+          "feedback": "有限個の具体的な値で成り立っても、区間内のすべての実数 $x$ で成り立つ証明にはなりません。"
+        },
+        {
+          "id": "c",
+          "text": "差の関数 $f(x)=(\\text{左辺})-(\\text{右辺})$ を作り、指定された区間における $f(x)$ の増減表から（単調増加と端点の値、または最小値が $0$ 以上であること）を調べて $f(x)>0$（または $f(x)\\geqq 0$）を示す。",
+          "isCorrect": true,
+          "feedback": "正解です！「大小比較は差を作る」＋「常に正 $\\iff ($最小値$)>0$（または単調増加＋端点 $\\geqq 0$）」が微分による不等式証明の王道です！"
+        },
+        {
+          "id": "d",
+          "text": "(1), (2) ともに両辺を因数分解しようと試み、すべての実数 $x$ で $(x-2)^2\\geqq 0$ の形にまとめる。",
+          "isCorrect": false,
+          "trapType": "calculation_swamp",
+          "feedback": "(1) の $x^3-12x+16=(x-2)^2(x+4)$ はたまたま因数分解できますが、一般の不等式では因数分解できないことが大半です。微分で増減・最小値を調べる方が万能です。"
+        }
+      ],
+      "approachCore": {
+        "originalChart": "不等式の問題　1 大小比較は差を作る　2 常に正 ⇔ (最小値)>0",
+        "chartSummary": "微分による不等式の証明 ➔ f(x)=(左辺)-(右辺) とおき、区間での最小値 ≧ 0（または単調増加かつ端点 ≧ 0）を示す",
+        "triggerSignals": [
+          "指定された区間 $x>a$ での3次・4次不等式の証明",
+          "因数分解や平方完成だけでは処理しにくい高次不等式"
+        ],
+        "pointerDetail": "$f(x)=(\\text{左辺})-(\\text{右辺})$ とおき、指定区間で $f(x)$ の増減を調べます。(1) のように $x>2$ で常に $f'(x)>0$（単調増加）かつ $f(2)=0$ なら $x>2$ で $f(x)>f(2)=0$ となります。(2) のように区間内に極小点がある場合は、増減表から最小値 $f(2)=0$ を求め、$($最小値$)\\geqq 0$ より $f(x)\\geqq 0$ を示します。"
+      },
+      "practiceSolution": {
+        "finalAnswer": "(1) $x\\geqq 2$ で $f(x)=x^3-12x+16$ は単調増加かつ $f(2)=0$ より $x>2$ で $f(x)>0$（証明）　(2) $x>0$ で $f(x)=x^4-32x+48$ は $x=2$ で最小値 $0$ をとるから $f(x)\\geqq 0$（証明）",
+        "solutionSteps": [
+          "(1) $f(x)=(x^3+16)-12x$ とすると $f'(x)=3x^2-12=3(x+2)(x-2)$。",
+          "$f'(x)=0$ とすると $x=\\pm 2$。$x\\geqq 2$ の増減表より $f(x)$ は $x\\geqq 2$ で単調に増加し、$f(2)=0$。",
+          "よって $x>2$ のとき $f(x)>0$、したがって $x^3+16>12x$。",
+          "(2) $f(x)=(x^4-16)-32(x-2)=x^4-32x+48$ とすると $f'(x)=4x^3-32=4(x-2)(x^2+2x+4)$。",
+          "$x^2+2x+4=(x+1)^2+3>0$ より $f'(x)=0$ の実数解は $x=2$ のみ。",
+          "$x>0$ の増減表より、$f(x)$ は $x=2$ で極小かつ最小値 $f(2)=0$ をとる。よって $x>0$ のとき $f(x)\\geqq 0$、したがって $x^4-16\\geqq 32(x-2)$。"
+        ],
+        "scoringCheckpoints": [
+          "(1) で $x=2$ の端点値 $f(2)=0$ を明記し、$x>2$ で厳密に $f(x)>0$ となることを示したか",
+          "(2) で $x^2+2x+4>0$ より $f'(x)=0$ の実数解が $x=2$ のみであることを確認したか"
+        ],
+        "reviewNotes": "(2) の等号成立は $x=2$ のときです。$x>a$ で $f'(x)>0$ かつ $f(a)\\geqq 0$ ならば $x>a$ で $f(x)>0$ となる論法は、数IIIの不等式証明でも多用されます。"
+      },
+      "alternativeApproaches": [
+        {
+          "id": "alt-1",
+          "title": "(1) 増減表を省略して単調増加性から直接示す別解",
+          "firstStep": "$x>2$ のとき $f'(x)=3(x+2)(x-2)>0$ であることを直接述べる。",
+          "fullSteps": [
+            "$x>2$ のとき $f'(x)=3(x+2)(x-2)>0$ ゆえに、$x\\geqq 2$ で $f(x)$ は単調に増加する。",
+            "よって $x>2$ のとき $f(x)>f(2)=0$ すなわち $x^3+16>12x$。"
+          ],
+          "explanation": "導関数の符号が区間内でずっと一定のときは、増減表を書かずに単調増加（減少）から端点の値と比較するだけで簡潔に証明できます。"
+        }
+      ],
+      "tags": ["微分法", "不等式の証明", "差を作る", "最小値と不等式"],
+      "interactiveVisual": {
+        "type": "function_graph",
+        "title": "差の関数 $f(x)$ の最小値と $x$ 軸の位置関係（(2) の例）",
+        "description": "点 $x_0$（$x_0>0$）を動かしてみよう。(2) の差の関数 $f(x)=x^4-32x+48$ は $x=2$ でちょうど $x$ 軸に接して最小値 $0$ をとるため、$x>0$ のどこを動かしても常に $f(x_0)\\geqq 0$ であることが視覚的に確認できる。",
+        "params": [
+          { "name": "x0", "label": "$x_0$", "min": 0.1, "max": 3.4, "step": 0.05, "value": 2 }
+        ],
+        "vars": [
+          { "name": "fx0", "expr": "x0^4 - 32*x0 + 48" }
+        ],
+        "xRange": [0, 3.6],
+        "yRange": [-8, 55],
+        "curves": [
+          { "expr": "x^4 - 32*x + 48", "label": "$f(x)=x^4-32x+48$", "color": "primary", "domain": ["0", "3.6"] },
+          { "expr": "0", "label": "$y=0$", "color": "muted", "dashed": true }
+        ],
+        "points": [
+          { "x": "2", "y": "0", "label": "最小 (2, 0)", "color": "danger" },
+          { "x": "x0", "y": "fx0", "label": "現在の点", "color": "accent" }
+        ],
+        "verticalLines": [
+          { "x": "x0", "label": "$x_0$", "color": "accent" }
+        ],
+        "readouts": [
+          { "label": "$x_0$", "expr": "x0", "digits": 2 },
+          { "label": "$f(x_0)$", "expr": "fx0", "digits": 2 }
+        ]
+      }
+    }
+  ]
+}

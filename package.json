@@ -1,0 +1,11 @@
+{
+  "name": "study-portal",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "6教科の学習アプリ＋試験チェックリストを統合した学習ポータル",
+  "scripts": {
+    "build": "node scripts/build-all.mjs",
+    "preview": "npx --yes serve dist -l 4173"
+  }
+}

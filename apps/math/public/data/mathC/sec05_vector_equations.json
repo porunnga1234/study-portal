@@ -1,0 +1,301 @@
+{
+  "unitId": "mathC-sec05",
+  "subjectId": "mathC",
+  "chapterNumber": 1,
+  "chapterTitle": "平面上のベクトル",
+  "sectionNumber": 5,
+  "sectionTitle": "ベクトル方程式（終点の存在範囲）",
+  "questions": [
+    {
+      "id": "mathC-ex038",
+      "exampleNumber": 38,
+      "category": "basic",
+      "title": "ベクトルの終点の存在範囲 (1)",
+      "difficulty": 2,
+      "sourcePages": { "bookPages": [646], "pdfPages": [117] },
+      "problemStatement": "$\\triangle\\mathrm{OAB}$ に対し、$\\overrightarrow{\\mathrm{OP}}=s\\overrightarrow{\\mathrm{OA}}+t\\overrightarrow{\\mathrm{OB}}$ とする。実数 $s, t$ が次の条件を満たしながら動くとき、点 $\\mathrm{P}$ の存在範囲を求めよ。\n(1) $s+2t=3$\n(2) $3s+t\\leqq 1,\\ s\\geqq 0,\\ t\\geqq 0$",
+      "focusPrompt": "$s, t$ の1次式・1次不等式で与えられた点 $\\mathrm{P}$ の存在範囲を求める「最初の一手」はどれか？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "基本形「係数の和 $=1$」を導くため、(1) は両辺を $3$ で割って $\\frac{1}{3}s+\\frac{2}{3}t=1$ に合わせて $\\overrightarrow{\\mathrm{OA}'}=3\\overrightarrow{\\mathrm{OA}},\\ \\overrightarrow{\\mathrm{OB}'}=\\frac{3}{2}\\overrightarrow{\\mathrm{OB}}$ とおき、(2) は $3s+t=k\\ (0\\leqq k\\leqq 1)$ と固定してから同様に変形する。",
+          "isCorrect": true,
+          "feedback": "正解です！終点の存在範囲の鉄則は「まず係数の和 $=1$ の形（直線・線分）を無理やり作る」ことです。不等式 $3s+t\\leqq 1$ も、イコール $k$ とおいて線分を作り、あとから $k$ を $0\\leqq k\\leqq 1$ で動かして線分を塗りつぶします。"
+        },
+        {
+          "id": "b",
+          "text": "(1) の $s+2t=3$ の係数そのままから、$\\overrightarrow{\\mathrm{OA}'}=\\overrightarrow{\\mathrm{OA}},\\ \\overrightarrow{\\mathrm{OB}'}=2\\overrightarrow{\\mathrm{OB}}$ を結ぶ直線と答える。",
+          "isCorrect": false,
+          "trapType": "common_mistake",
+          "feedback": "逆数の取り違え＆右辺の $3$ の処理漏れです！$\\frac{1}{3}s\\cdot(3\\overrightarrow{\\mathrm{OA}})+\\frac{2}{3}t\\cdot\\left(\\frac{3}{2}\\overrightarrow{\\mathrm{OB}}\\right)$ と変形するため、新しい基準点は $3\\overrightarrow{\\mathrm{OA}}$ と $\\frac{3}{2}\\overrightarrow{\\mathrm{OB}}$ になります。"
+        },
+        {
+          "id": "c",
+          "text": "$\\overrightarrow{\\mathrm{OA}}$ と $\\overrightarrow{\\mathrm{OB}}$ が直交し長さが $1$ であると勝手に仮定して、通常の直交座標で円の面積などを計算する。",
+          "isCorrect": false,
+          "trapType": "missing_condition",
+          "feedback": "一般の $\\triangle\\mathrm{OAB}$ なので直交も長さ $1$ も成り立ちません。（※斜交座標の考え方自体は検算に非常に有効ですが、答案では新しい点 $\\mathrm{A}', \\mathrm{B}'$ を定義して図形的に記述する必要があります。）"
+        },
+        {
+          "id": "d",
+          "text": "(2) で $t\\leqq 1-3s$ をそのまま $\\overrightarrow{\\mathrm{OP}}$ に不等号として代入し、$\\overrightarrow{\\mathrm{OP}}\\leqq s\\overrightarrow{\\mathrm{OA}}+(1-3s)\\overrightarrow{\\mathrm{OB}}$ というベクトルの大小関係を作る。",
+          "isCorrect": false,
+          "trapType": "wrong_formula",
+          "feedback": "ベクトルには向きがあるため、$\\overrightarrow{\\mathrm{OP}}\\leqq \\cdots$ のようなベクトル同士の不等号（大小関係）は定義されません！"
+        }
+      ],
+      "approachCore": {
+        "originalChart": null,
+        "chartSummary": "終点の存在範囲 ➔ 「■ + ▲ = 1」の形を作り、対応する基準ベクトル OA', OB' に書き換える（不等式は = k とおく）",
+        "triggerSignals": [
+          "OP = sOA + tOB で s, t の1次等式または不等式が与えられている",
+          "点 P の存在範囲を求めよ"
+        ],
+        "pointerDetail": "$\\overrightarrow{\\mathrm{OP}}=s'\\overrightarrow{\\mathrm{OA}'}+t'\\overrightarrow{\\mathrm{OB}'}$ において $s'+t'=1$ なら直線 $\\mathrm{A}'\\mathrm{B}'$、さらに $s'\\geqq 0, t'\\geqq 0$ なら線分 $\\mathrm{A}'\\mathrm{B}'$ を表します。不等式 $as+bt\\leqq c\\ (s\\geqq 0, t\\geqq 0)$ は $as+bt=k\\ (0\\leqq k\\leqq c)$ とおいて $k$ を固定し、線分を動かして三角形の周および内部を導きます。"
+      },
+      "practiceSolution": {
+        "finalAnswer": "(1) $3\\overrightarrow{\\mathrm{OA}}=\\overrightarrow{\\mathrm{OA}'},\\ \\frac{3}{2}\\overrightarrow{\\mathrm{OB}}=\\overrightarrow{\\mathrm{OB}'}$ とすると直線 $\\mathrm{A}'\\mathrm{B}'$　　(2) $\\frac{1}{3}\\overrightarrow{\\mathrm{OA}}=\\overrightarrow{\\mathrm{OC}}$ とすると $\\triangle\\mathrm{OCB}$ の周および内部",
+        "solutionSteps": [
+          "(1) $s+2t=3$ の両辺を $3$ で割ると $\\frac{1}{3}s+\\frac{2}{3}t=1$。",
+          "$\\overrightarrow{\\mathrm{OP}}=\\frac{1}{3}s(3\\overrightarrow{\\mathrm{OA}})+\\frac{2}{3}t\\left(\\frac{3}{2}\\overrightarrow{\\mathrm{OB}}\\right)$ と変形できるから、$3\\overrightarrow{\\mathrm{OA}}=\\overrightarrow{\\mathrm{OA}'},\\ \\frac{3}{2}\\overrightarrow{\\mathrm{OB}}=\\overrightarrow{\\mathrm{OB}'}$ とすると直線 $\\mathrm{A}'\\mathrm{B}'$。",
+          "(2) $3s+t=k$ とおくと、$s\\geqq 0, t\\geqq 0$ より $0\\leqq k\\leqq 1$。$k=0$ のとき $s=t=0$ で点 $\\mathrm{O}$ に一致。",
+          "$0<k\\leqq 1$ のとき $\\frac{3s}{k}+\\frac{t}{k}=1$ であり、$\\overrightarrow{\\mathrm{OP}}=\\frac{3s}{k}\\left(\\frac{k}{3}\\overrightarrow{\\mathrm{OA}}\\right)+\\frac{t}{k}(k\\overrightarrow{\\mathrm{OB}})$ より線分 $\\mathrm{A}'\\mathrm{B}'$（$\\overrightarrow{\\mathrm{OA}'}=\\frac{k}{3}\\overrightarrow{\\mathrm{OA}},\\ \\overrightarrow{\\mathrm{OB}'}=k\\overrightarrow{\\mathrm{OB}}$）を描く。",
+          "$k$ を $0\\leqq k\\leqq 1$ で動かすと、$\\frac{1}{3}\\overrightarrow{\\mathrm{OA}}=\\overrightarrow{\\mathrm{OC}}$ として $\\triangle\\mathrm{OCB}$ の周および内部。"
+        ],
+        "scoringCheckpoints": [
+          "新たに導入した点 $\\mathrm{A}', \\mathrm{B}', \\mathrm{C}$ がどの位置の点かを式（$\\overrightarrow{\\mathrm{OC}}=\\frac{1}{3}\\overrightarrow{\\mathrm{OA}}$ 等）で明記したか",
+          "(2) で $k=0$ の場合（分母が $0$ になるため別扱い）を分け、「周および内部」と正確に答えたか"
+        ]
+      },
+      "alternativeApproaches": [
+        {
+          "id": "alt-1",
+          "title": "斜交座標（p.649 参考事項）による図形の即時見抜き・検算",
+          "firstStep": "$s$ を $x$ 座標、$t$ を $y$ 座標とみなした $st$ 直交平面で領域をかいて、そのまま $\\overrightarrow{\\mathrm{OA}}, \\overrightarrow{\\mathrm{OB}}$ 軸に読み替える。",
+          "explanation": "(1) $x+2y=3$ は切片 $(3, 0)$ と $(0, 3/2)$ を通る直線、(2) $3x+y\\leqq 1, x\\geqq 0, y\\geqq 0$ は $(0,0), (1/3, 0), (0, 1)$ を頂点とする三角形の周および内部です。記述答案を書く前に最終図形が10秒で確信できる最強の検算法です。"
+        }
+      ],
+      "tags": ["平面ベクトル", "終点の存在範囲", "斜交座標"],
+      "interactiveVisual": {
+        "type": "vector_2d",
+        "title": "終点の存在範囲：$s+2t=3$ と $3s+t\\leqq 1,\\ s\\geqq 0,\\ t\\geqq 0$",
+        "description": "$k=3s+t$ と比 $u$ を動かすと、点 $\\mathrm{P}$ が (2) の三角形 $\\triangle\\mathrm{OCB}$（$\\overrightarrow{\\mathrm{OC}}=\\frac{1}{3}\\overrightarrow{\\mathrm{OA}}$）の周および内部をくまなく動くことがわかる。また (1) の直線 $s+2t=3$ もあわせて確認しよう。",
+        "a": [3.5, 0.4],
+        "b": [1.0, 2.8],
+        "params": [
+          { "name": "k", "label": "$k=3s+t$", "min": 0, "max": 1, "step": 0.02, "value": 0.7 },
+          { "name": "u", "label": "線分上の比 $u$", "min": 0, "max": 1, "step": 0.02, "value": 0.4 }
+        ],
+        "vars": [
+          { "name": "s", "expr": "k*(1-u)/3" },
+          { "name": "t", "expr": "k*u" }
+        ],
+        "point": { "alpha": "s", "beta": "t", "label": "P" },
+        "regions": [
+          { "kind": "polygon", "coords": [[0, 0], [0.3333, 0], [0, 1]], "label": "(2) $\\triangle\\mathrm{OCB}$", "color": "primary" },
+          { "kind": "line", "coords": [[3, 0], [0, 1.5]], "label": "(1) $s+2t=3$", "color": "accent" }
+        ],
+        "extraPoints": [
+          { "alpha": "0.3333", "beta": "0", "label": "C" }
+        ],
+        "showGrid": true,
+        "readouts": [
+          { "label": "$s$", "expr": "s", "digits": 2 },
+          { "label": "$t$", "expr": "t", "digits": 2 },
+          { "label": "$3s+t$", "expr": "3*s + t", "digits": 2 }
+        ]
+      }
+    },
+    {
+      "id": "mathC-ex039",
+      "exampleNumber": 39,
+      "category": "basic",
+      "title": "ベクトルの終点の存在範囲 (2)",
+      "difficulty": 3,
+      "sourcePages": { "bookPages": [647], "pdfPages": [118] },
+      "problemStatement": "$\\triangle\\mathrm{OAB}$ に対し、$\\overrightarrow{\\mathrm{OP}}=s\\overrightarrow{\\mathrm{OA}}+t\\overrightarrow{\\mathrm{OB}}$ とする。実数 $s, t$ が次の条件を満たしながら動くとき、点 $\\mathrm{P}$ の存在範囲を求めよ。\n(1) $1\\leqq s+t\\leqq 2,\\ s\\geqq 0,\\ t\\geqq 0$\n(2) $1\\leqq s\\leqq 2,\\ 0\\leqq t\\leqq 1$",
+      "focusPrompt": "特に (2) のように「$s$ と $t$ がそれぞれ独立な区間で動くとき」の点 $\\mathrm{P}$ の存在範囲を求める最初の方針はどれか？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "$s, t$ を同時に動かすと捉えにくいため、まず一方の文字 $s$ を固定して $t$ だけを $0\\leqq t\\leqq 1$ で動かした線分を求め、次に $s$ を $1\\leqq s\\leqq 2$ で動かしてその線分を平行移動させる。",
+          "isCorrect": true,
+          "feedback": "正解です！独立な2変数 $(s, t)$ が動く問題（予選決勝法と同じ発想）では、「1文字固定 ➔ 線分を描く ➔ もう1文字を動かして線分を掃引（平行移動）させる」と考えると驚くほど明快に平行四辺形が導けます。"
+        },
+        {
+          "id": "b",
+          "text": "(2) の2つの不等式を辺々足して $1\\leqq s+t\\leqq 3,\\ s\\geqq 0,\\ t\\geqq 0$ と変形し、(1) と同じ台形の領域として求める。",
+          "isCorrect": false,
+          "trapType": "missing_condition",
+          "feedback": "非常に危険な同値変形ミスです！不等式を辺々足しただけの $1\\leqq s+t\\leqq 3$ は必要条件にすぎず、たとえば $(s, t)=(0, 2)$ のような元の条件を満たさない点まで大量に含んでしまいます。"
+        },
+        {
+          "id": "c",
+          "text": "(2) の端点の組 $(s, t)=(1, 0)$ と $(2, 1)$ の $2$ 点だけを求め、その $2$ 点を結ぶ線分と答える。",
+          "isCorrect": false,
+          "trapType": "missing_condition",
+          "feedback": "$s$ と $t$ は連動して動くのではなく独立に動きます。頂点は $(1,0), (2,0), (2,1), (1,1)$ の $4$ 組あり、線分ではなく平面的な広がり（平行四辺形の周および内部）になります。"
+        },
+        {
+          "id": "d",
+          "text": "$s+t=1$ に帰着させるため、(2) の両辺を $s+t$ で割って分数式の範囲を求める。",
+          "isCorrect": false,
+          "trapType": "calculation_swamp",
+          "feedback": "$s+t$ が一定の範囲で与えられる (1) とは異なり、(2) では $s+t=k$ とおくと $k$ の値によって $s, t$ のとりうる範囲が場合分けだらけになり破綻します。"
+        }
+      ],
+      "approachCore": {
+        "originalChart": null,
+        "chartSummary": "(1) a ≦ s+t ≦ b 型は s+t = k と固定　(2) 独立区間 p ≦ s ≦ q, r ≦ t ≦ u 型は1文字固定で平行移動",
+        "triggerSignals": [
+          "(1) s + t の和の範囲が与えられている（台形型）",
+          "(2) s と t が別々の不等式で与えられている（平行四辺形型）"
+        ],
+        "pointerDetail": "(1) は $s+t=k\\ (1\\leqq k\\leqq 2)$ と固定して線分を拡大移動させます（台形）。一方 (2) は「和が一定」の形を作れないため、$s$ を固定して $0\\leqq t\\leqq 1$ で線分を描き、次に $s$ を $1\\leqq s\\leqq 2$ で動かして線分を平行移動させます。"
+      },
+      "practiceSolution": {
+        "finalAnswer": "(1) $2\\overrightarrow{\\mathrm{OA}}=\\overrightarrow{\\mathrm{OC}},\\ 2\\overrightarrow{\\mathrm{OB}}=\\overrightarrow{\\mathrm{OD}}$ とすると台形 $\\mathrm{ACDB}$ の周および内部　　(2) $\\overrightarrow{\\mathrm{OA}}+\\overrightarrow{\\mathrm{OB}}=\\overrightarrow{\\mathrm{OC}},\\ 2\\overrightarrow{\\mathrm{OA}}=\\overrightarrow{\\mathrm{OD}},\\ 2\\overrightarrow{\\mathrm{OA}}+\\overrightarrow{\\mathrm{OB}}=\\overrightarrow{\\mathrm{OE}}$ とすると平行四辺形 $\\mathrm{ADEC}$ の周および内部",
+        "solutionSteps": [
+          "(1) $s+t=k\\ (1\\leqq k\\leqq 2)$ とおくと $\\frac{s}{k}+\\frac{t}{k}=1,\\ \\frac{s}{k}\\geqq 0,\\ \\frac{t}{k}\\geqq 0$。",
+          "$\\overrightarrow{\\mathrm{OP}}=\\frac{s}{k}(k\\overrightarrow{\\mathrm{OA}})+\\frac{t}{k}(k\\overrightarrow{\\mathrm{OB}})$ より、$k$ 一定のとき $\\mathrm{AB}$ に平行な線分 $\\mathrm{A}'\\mathrm{B}'$ を動く。$k$ を $1\\leqq k\\leqq 2$ で動かすと台形 $\\mathrm{ACDB}$ の周および内部。",
+          "(2) $s$ を固定し $\\overrightarrow{\\mathrm{OA}'}=s\\overrightarrow{\\mathrm{OA}}$ とすると $\\overrightarrow{\\mathrm{OP}}=\\overrightarrow{\\mathrm{OA}'}+t\\overrightarrow{\\mathrm{OB}}$。$0\\leqq t\\leqq 1$ で動かすと、点 $\\mathrm{A}'$ を通り $\\overrightarrow{\\mathrm{OB}}$ に平行で長さが $|\\overrightarrow{\\mathrm{OB}}|$ の線分 $\\mathrm{A}'\\mathrm{C}'$ を動く。",
+          "さらに $s$ を $1\\leqq s\\leqq 2$ で動かすと線分 $\\mathrm{A}'\\mathrm{C}'$ が線分 $\\mathrm{AC}$ から線分 $\\mathrm{DE}$ まで平行に動くため、平行四辺形 $\\mathrm{ADEC}$ の周および内部。"
+        ],
+        "scoringCheckpoints": [
+          "台形・平行四辺形の頂点の並び順が一周する順（$\\mathrm{A}\\to\\mathrm{C}\\to\\mathrm{D}\\to\\mathrm{B}$ 等）に正しく書かれているか",
+          "導入した各頂点の位置ベクトルを漏れなく定義したか"
+        ]
+      },
+      "alternativeApproaches": [
+        {
+          "id": "alt-1",
+          "title": "(2) を s' = s - 1 と置換して基本の平行四辺形を平行移動する別解",
+          "firstStep": "$1\\leqq s\\leqq 2$ から $s'=s-1$ とおくと $0\\leqq s'\\leqq 1,\\ 0\\leqq t\\leqq 1$ となり、$\\overrightarrow{\\mathrm{OP}}=(s'\\overrightarrow{\\mathrm{OA}}+t\\overrightarrow{\\mathrm{OB}})+\\overrightarrow{\\mathrm{OA}}$ と変形する。",
+          "fullSteps": [
+            "$\\overrightarrow{\\mathrm{OQ}}=s'\\overrightarrow{\\mathrm{OA}}+t\\overrightarrow{\\mathrm{OB}}\\ (0\\leqq s'\\leqq 1,\\ 0\\leqq t\\leqq 1)$ とおくと、点 $\\mathrm{Q}$ は平行四辺形 $\\mathrm{OACB}$（$\\overrightarrow{\\mathrm{OC}}=\\overrightarrow{\\mathrm{OA}}+\\overrightarrow{\\mathrm{OB}}$）の周および内部を描く。",
+            "$\\overrightarrow{\\mathrm{OP}}=\\overrightarrow{\\mathrm{OQ}}+\\overrightarrow{\\mathrm{OA}}$ であるから、点 $\\mathrm{P}$ の存在範囲は平行四辺形 $\\mathrm{OACB}$ を $\\overrightarrow{\\mathrm{OA}}$ だけ平行移動した図形である。"
+          ],
+          "explanation": "基本パターン $0\\leqq s'\\leqq 1,\\ 0\\leqq t\\leqq 1$（平行四辺形）に帰着させて平行移動するだけなので、1文字固定の議論すら省けて非常にスマートです。"
+        }
+      ],
+      "tags": ["平面ベクトル", "終点の存在範囲", "1文字固定", "平行移動"],
+      "interactiveVisual": {
+        "type": "vector_2d",
+        "title": "独立区間 $1\\leqq s\\leqq 2,\\ 0\\leqq t\\leqq 1$ と台形 $1\\leqq s+t\\leqq 2$",
+        "description": "$s$ と $t$ を独立に動かすと点 $\\mathrm{P}$ が (2) の平行四辺形 $\\mathrm{ADEC}$ の周および内部を動くことがわかる。(1) の台形 $\\mathrm{ACDB}$ との領域の違いも比較しよう。",
+        "a": [3.2, 0.3],
+        "b": [0.8, 2.5],
+        "params": [
+          { "name": "s", "label": "$s$", "min": 1, "max": 2, "step": 0.05, "value": 1.4 },
+          { "name": "t", "label": "$t$", "min": 0, "max": 1, "step": 0.05, "value": 0.6 }
+        ],
+        "point": { "alpha": "s", "beta": "t", "label": "P" },
+        "regions": [
+          { "kind": "polygon", "coords": [[1, 0], [2, 0], [2, 1], [1, 1]], "label": "(2) 平行四辺形", "color": "primary" },
+          { "kind": "polygon", "coords": [[1, 0], [2, 0], [0, 2], [0, 1]], "label": "(1) 台形", "color": "secondary" }
+        ],
+        "extraPoints": [
+          { "alpha": "1", "beta": "1", "label": "C" },
+          { "alpha": "2", "beta": "0", "label": "D" },
+          { "alpha": "2", "beta": "1", "label": "E" }
+        ],
+        "showGrid": true,
+        "readouts": [
+          { "label": "$s$", "expr": "s", "digits": 2 },
+          { "label": "$t$", "expr": "t", "digits": 2 },
+          { "label": "$s+t$", "expr": "s + t", "digits": 2 }
+        ]
+      }
+    },
+    {
+      "id": "mathC-ex040",
+      "exampleNumber": 40,
+      "category": "basic",
+      "title": "ベクトルの終点の存在範囲 (3)",
+      "difficulty": 3,
+      "sourcePages": { "bookPages": [648], "pdfPages": [155] },
+      "problemStatement": "$\\triangle\\mathrm{OAB}$ において、次の条件を満たす点 $\\mathrm{P}$ の存在範囲を求めよ。\n(1) $\\overrightarrow{\\mathrm{OP}}=s\\overrightarrow{\\mathrm{OA}}+t(\\overrightarrow{\\mathrm{OA}}+\\overrightarrow{\\mathrm{OB}}),\\ 0\\leqq s+t\\leqq 1,\\ s\\geqq 0,\\ t\\geqq 0$\n(2) $\\overrightarrow{\\mathrm{OP}}=s\\overrightarrow{\\mathrm{OA}}+(s+t)\\overrightarrow{\\mathrm{OB}},\\ 0\\leqq s\\leqq 1,\\ 0\\leqq t\\leqq 1$",
+      "focusPrompt": "$\\overrightarrow{\\mathrm{OP}}$ の式が標準形 $s\\overrightarrow{\\mathrm{OA}}+t\\overrightarrow{\\mathrm{OB}}$ とずれているときの「最初の一手」はどれか？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "与えられた $s, t$ の不等式の形がそのまま活かせるように、$\\overrightarrow{\\mathrm{OP}}$ の式を「$s(\\text{定ベクトル})+t(\\text{定ベクトル})$」の形に括り直して新しい基準点 $\\mathrm{C}$ を設定する。",
+          "isCorrect": true,
+          "feedback": "正解です！これが本問最大の急所です。(2) をそのまま展開済みだからといって無理に $u=s+t$ と置換すると $u$ の範囲に $s$ が絡んで面倒になりますが、$s(\\overrightarrow{\\mathrm{OA}}+\\overrightarrow{\\mathrm{OB}})+t\\overrightarrow{\\mathrm{OB}}$ と $s, t$ で括り直せば、$0\\leqq s\\leqq 1, 0\\leqq t\\leqq 1$ の基本平行四辺形が一発で見えます！"
+        },
+        {
+          "id": "b",
+          "text": "(1) を展開して $\\overrightarrow{\\mathrm{OP}}=(s+t)\\overrightarrow{\\mathrm{OA}}+t\\overrightarrow{\\mathrm{OB}}$ とし、$\\overrightarrow{\\mathrm{OA}}$ の係数と $\\overrightarrow{\\mathrm{OB}}$ の係数が独立に $0$ から $1$ まで動くと考えて平行四辺形とする。",
+          "isCorrect": false,
+          "trapType": "common_mistake",
+          "feedback": "$s+t$ と $t$ は独立ではありません（例えば $t=1$ のとき $s+t$ は $0$ になれず必ず $1$ になります）。無理に $\\overrightarrow{\\mathrm{OA}}, \\overrightarrow{\\mathrm{OB}}$ に戻すのではなく、$\\overrightarrow{\\mathrm{OA}}+\\overrightarrow{\\mathrm{OB}}=\\overrightarrow{\\mathrm{OC}}$ とまとめておけばそのまま $\\triangle\\mathrm{OAC}$ と分かります。"
+        },
+        {
+          "id": "c",
+          "text": "(2) で $\\overrightarrow{\\mathrm{OB}}$ の係数 $s+t$ のとりうる範囲が $0\\leqq s+t\\leqq 2$ だから、$0\\leqq s\\leqq 1$ かつ $0\\leqq t'\\leqq 2$ の平行四辺形として求める。",
+          "isCorrect": false,
+          "trapType": "missing_condition",
+          "feedback": "$t'=s+t$ とおいたとき、$s=0$ なら $0\\leqq t'\\leqq 1$、$s=1$ なら $1\\leqq t'\\leqq 2$ となり、$s$ と $t'$ は独立には動けません！"
+        },
+        {
+          "id": "d",
+          "text": "(1), (2) ともに $s=t$ の場合だけを調べて対角線上の線分を求める。",
+          "isCorrect": false,
+          "trapType": "missing_condition",
+          "feedback": "$s$ と $t$ が等しいという条件はどこにもありません。条件を満たすすべての $(s, t)$ の組に対応する領域を求める必要があります。"
+        }
+      ],
+      "approachCore": {
+        "originalChart": null,
+        "chartSummary": "係数に s+t などが混ざる式 ➔ 不等式の文字 s, t で OP = s(■) + t(▲) に整理して基本4パターンへ帰着",
+        "triggerSignals": [
+          "OP のベクトル係数に (s+t) などが含まれている",
+          "s, t についての基本不等式（0≦s+t≦1 や 0≦s≦1, 0≦t≦1）が与えられている"
+        ],
+        "pointerDetail": "条件の不等式が $s, t$ で綺麗に書かれているときは、$\\overrightarrow{\\mathrm{OA}}, \\overrightarrow{\\mathrm{OB}}$ で整理するのではなく、**パラメータ $s, t$ について整理した $\\overrightarrow{\\mathrm{OP}}=s\\overrightarrow{\\mathrm{OM}}+t\\overrightarrow{\\mathrm{ON}}$ の形**を作ります。すると基本4パターン（直線・線分・三角形・平行四辺形）がそのまま適用できます。"
+      },
+      "practiceSolution": {
+        "finalAnswer": "(1) $\\overrightarrow{\\mathrm{OA}}+\\overrightarrow{\\mathrm{OB}}=\\overrightarrow{\\mathrm{OC}}$ とすると $\\triangle\\mathrm{OAC}$ の周および内部　　(2) $\\overrightarrow{\\mathrm{OA}}+\\overrightarrow{\\mathrm{OB}}=\\overrightarrow{\\mathrm{OC}}$ とすると線分 $\\mathrm{OB}, \\mathrm{OC}$ を隣り合う $2$ 辺とする平行四辺形の周および内部",
+        "solutionSteps": [
+          "(1) $\\overrightarrow{\\mathrm{OA}}+\\overrightarrow{\\mathrm{OB}}=\\overrightarrow{\\mathrm{OC}}$ とおくと $\\overrightarrow{\\mathrm{OP}}=s\\overrightarrow{\\mathrm{OA}}+t\\overrightarrow{\\mathrm{OC}}$。",
+          "条件 $0\\leqq s+t\\leqq 1,\\ s\\geqq 0,\\ t\\geqq 0$ より、点 $\\mathrm{P}$ の存在範囲は $\\triangle\\mathrm{OAC}$ の周および内部。",
+          "(2) 右辺を $s, t$ について整理すると $\\overrightarrow{\\mathrm{OP}}=s(\\overrightarrow{\\mathrm{OA}}+\\overrightarrow{\\mathrm{OB}})+t\\overrightarrow{\\mathrm{OB}}$。",
+          "$\\overrightarrow{\\mathrm{OA}}+\\overrightarrow{\\mathrm{OB}}=\\overrightarrow{\\mathrm{OC}}$ とおくと $\\overrightarrow{\\mathrm{OP}}=s\\overrightarrow{\\mathrm{OC}}+t\\overrightarrow{\\mathrm{OB}}\\ (0\\leqq s\\leqq 1,\\ 0\\leqq t\\leqq 1)$。",
+          "よって線分 $\\mathrm{OB}, \\mathrm{OC}$ を隣り合う $2$ 辺とする平行四辺形の周および内部。"
+        ],
+        "scoringCheckpoints": [
+          "(2) を $s(\\overrightarrow{\\mathrm{OA}}+\\overrightarrow{\\mathrm{OB}})+t\\overrightarrow{\\mathrm{OB}}$ と $s, t$ で括り直せたか",
+          "$\\overrightarrow{\\mathrm{OC}}=\\overrightarrow{\\mathrm{OA}}+\\overrightarrow{\\mathrm{OB}}$ の定義を答案に明記したか"
+        ],
+        "reviewNotes": "基本4パターン（[1] $s+t=1$: 直線、[2] $s+t=1, s\\geqq 0, t\\geqq 0$: 線分、[3] $0\\leqq s+t\\leqq 1, s\\geqq 0, t\\geqq 0$: 三角形、[4] $0\\leqq s\\leqq 1, 0\\leqq t\\leqq 1$: 平行四辺形）はそのまま用いて簡潔に記述して構いません。"
+      },
+      "alternativeApproaches": [],
+      "tags": ["平面ベクトル", "終点の存在範囲", "式の括り直し", "基本4パターン"],
+      "interactiveVisual": {
+        "type": "vector_2d",
+        "title": "式の括り直し：$\\overrightarrow{\\mathrm{OP}}=s\\overrightarrow{\\mathrm{OC}}+t\\overrightarrow{\\mathrm{OB}}$ の存在範囲",
+        "description": "$\\overrightarrow{\\mathrm{OC}}=\\overrightarrow{\\mathrm{OA}}+\\overrightarrow{\\mathrm{OB}}$ とおいて $s, t$ を $0\\leqq s\\leqq 1,\\ 0\\leqq t\\leqq 1$ で動かすと、点 $\\mathrm{P}$ が (2) の平行四辺形（辺 $\\mathrm{OB},\\ \\mathrm{OC}$）を掃引する様子が見える。(1) の $\\triangle\\mathrm{OAC}$ も同時に比較しよう。",
+        "a": [3.4, 0.4],
+        "b": [0.8, 2.2],
+        "params": [
+          { "name": "s", "label": "$s$", "min": 0, "max": 1, "step": 0.05, "value": 0.5 },
+          { "name": "t", "label": "$t$", "min": 0, "max": 1, "step": 0.05, "value": 0.5 }
+        ],
+        "point": { "alpha": "s", "beta": "s+t", "label": "P" },
+        "regions": [
+          { "kind": "polygon", "coords": [[0, 0], [0, 1], [1, 2], [1, 1]], "label": "(2) 平行四辺形", "color": "primary" },
+          { "kind": "polygon", "coords": [[0, 0], [1, 0], [1, 1]], "label": "(1) $\\triangle\\mathrm{OAC}$", "color": "accent" }
+        ],
+        "extraPoints": [
+          { "alpha": "1", "beta": "1", "label": "C" }
+        ],
+        "showGrid": true,
+        "readouts": [
+          { "label": "$s$", "expr": "s", "digits": 2 },
+          { "label": "$t$", "expr": "t", "digits": 2 },
+          { "label": "$\\overrightarrow{\\mathrm{OB}}$ の係数 $s+t$", "expr": "s + t", "digits": 2 }
+        ]
+      }
+    }
+  ]
+}

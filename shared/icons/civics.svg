@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="bg-civics" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#8B5CF6"/>
+      <stop offset="100%" stop-color="#6D28D9"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#bg-civics)"/>
+  <path d="M32 14V48M22 48H42" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round"/>
+  <path d="M16 22H48" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+  <path d="M19 22L13 35H25L19 22Z" fill="#DDD6FE" fill-opacity="0.3" stroke="#FFFFFF" stroke-width="2.4" stroke-linejoin="round"/>
+  <path d="M45 22L39 35H51L45 22Z" fill="#DDD6FE" fill-opacity="0.3" stroke="#FFFFFF" stroke-width="2.4" stroke-linejoin="round"/>
+  <path d="M13 35C13 38.5 15.7 41 19 41C22.3 41 25 38.5 25 35H13Z" fill="#FFFFFF"/>
+  <path d="M39 35C39 38.5 41.7 41 45 41C48.3 41 51 38.5 51 35H39Z" fill="#FFFFFF"/>
+  <circle cx="32" cy="14" r="3" fill="#FDE047"/>
+</svg>

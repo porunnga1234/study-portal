@@ -1,0 +1,1252 @@
+/* Study Portal - Unified Learning Tracker, Cloud Account Sync, Ranking & Shared Header */
+(function (global) {
+  'use strict';
+
+  const STATS_KEY = 'study_portal_stats_v1';
+  const ACCOUNT_KEY = 'study_portal_account_v1';
+  const CHECKLIST_KEY = 'exam-checklist-2026-2b-v1';
+  const DEFAULT_FIREBASE_DB_URL =
+    'https://chirimaster-8170e-default-rtdb.asia-southeast1.firebasedatabase.app';
+  const FIREBASE_NAMESPACE = 'rooms/_study_portal_v1';
+  const CUSTOM_DB_KEY = 'study_portal_custom_db_v1';
+
+  const SUBJECTS = [
+    {
+      id: 'english-word',
+      name: '英単語',
+      appName: 'LEAP英単語マスター',
+      shortName: '英単語',
+      description: 'LEAP英単語を4択・スペル・音声で効率よく反復暗記',
+      color: '#2563EB',
+      soft: '#EFF6FF',
+      path: './english-word/',
+      icon: 'english-word.svg',
+    },
+    {
+      id: 'english-grammar',
+      name: '英文法',
+      appName: 'Vision Quest Ace',
+      shortName: '英文法',
+      description: '論理・表現Ⅱ Ace 修行プリントを演習・暗記帳・分析で定着',
+      color: '#0284C7',
+      soft: '#F0F9FF',
+      path: './english-grammar/',
+      icon: 'english-grammar.svg',
+    },
+    {
+      id: 'math',
+      name: '数学',
+      appName: '青チャート数学マスター',
+      shortName: '数学',
+      description: '数II・B・C のアプローチ特化＆実践記述・模試演習',
+      color: '#EA580C',
+      soft: '#FFF7ED',
+      path: './math/',
+      icon: 'math.svg',
+    },
+    {
+      id: 'civics',
+      name: '公共',
+      appName: '公共クイズバトル',
+      shortName: '公共',
+      description: '政治・経済・倫理の重要語句をソロ演習＆オンライン対戦で習得',
+      color: '#7C3AED',
+      soft: '#F5F3FF',
+      path: './civics/',
+      icon: 'civics.svg',
+    },
+    {
+      id: 'geography',
+      name: '地理',
+      appName: '地理クイズバトル',
+      shortName: '地理',
+      description: '4択・並び替え・穴埋め・赤シート・対戦で地理を完全攻略',
+      color: '#059669',
+      soft: '#ECFDF5',
+      path: './geography/',
+      icon: 'geography.svg',
+    },
+    {
+      id: 'health',
+      name: '保健',
+      appName: '保健クイズ',
+      shortName: '保健',
+      description: '保健の重要単元をクイズ・暗記カード・バトルで総仕上げ',
+      color: '#E11D48',
+      soft: '#FFF1F2',
+      path: './health/',
+      icon: 'health.svg',
+    },
+  ];
+
+  const CHECKLIST_META = {
+    id: 'checklist',
+    name: '試験チェックリスト',
+    appName: '定期考査チェックリスト',
+    shortName: 'チェックリスト',
+    description: 'テスト範囲・提出物・試験時間割・持ち物を一覧管理',
+    color: '#0D9488',
+    soft: '#F0FDFA',
+    path: './checklist/',
+    icon: 'checklist.svg',
+  };
+
+  const ANIMALS = [
+    {
+      id: 'cat',
+      name: 'ねこ',
+      color: '#d99b75',
+      face: '<path d="M6 10 4 4l6 3m4 0 6-3-2 6"/><path d="M5 13c0-4 3-6 7-6s7 2 7 6-3 7-7 7-7-3-7-7Z"/><path d="M10 13h.01M14 13h.01m-2 1 1 1h-2l1-1Zm-3 3c1.5 1 3.5 1 5 0"/>',
+    },
+    {
+      id: 'rabbit',
+      name: 'うさぎ',
+      color: '#c78d98',
+      face: '<path d="M8 9C5 4 6 2 8 2s4 3 4 7m4 0c0-6 2-8 4-7s0 5-1 8"/><path d="M5 14c0-4 3-7 7-7s7 3 7 7-3 7-7 7-7-3-7-7Z"/><path d="M10 13h.01M14 13h.01m-2 1 1 1h-2l1-1Zm-3 3c1.5 1 3.5 1 5 0"/>',
+    },
+    {
+      id: 'bear',
+      name: 'くま',
+      color: '#b99268',
+      face: '<path d="M7 8 5 4l4 1m8 3 2-4-4 1"/><path d="M5 13c0-4 3-7 7-7s7 3 7 7-3 7-7 7-7-3-7-7Z"/><path d="M10 13h.01M14 13h.01m-2 1 1 1h-2l1-1Zm-3 3c1.5 1 3.5 1 5 0"/>',
+    },
+    {
+      id: 'fox',
+      name: 'きつね',
+      color: '#cf8053',
+      face: '<path d="m5 10-2-6 7 3m9 3 2-6-7 3"/><path d="M5 13c0-4 3-7 7-7s7 3 7 7-3 7-7 7-7-3-7-7Z"/><path d="M10 13h.01M14 13h.01m-2 1 1 1h-2l1-1Zm-3 3c1.5 1 3.5 1 5 0"/>',
+    },
+    {
+      id: 'owl',
+      name: 'ふくろう',
+      color: '#6366f1',
+      face: '<path d="M6 6l3 2m9-2-3 2"/><circle cx="12" cy="13" r="7"/><circle cx="9.5" cy="12" r="1.6"/><circle cx="14.5" cy="12" r="1.6"/><path d="M12 14l1 1.5h-2L12 14Z"/>',
+    },
+    {
+      id: 'penguin',
+      name: 'ペンギン',
+      color: '#0ea5e9',
+      face: '<path d="M6 13c0-4.5 2.5-8 6-8s6 3.5 6 8-2.5 7-6 7-6-2.5-6-7Z"/><path d="M9.5 11.5h.01M14.5 11.5h.01"/><path d="M10.5 14h3l-1.5 2-1.5-2Z"/>',
+    },
+  ];
+
+  function getTodayStr(dateObj) {
+    const d = dateObj || new Date();
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, '0');
+    const day = String(d.getDate()).padStart(2, '0');
+    return `${y}-${m}-${day}`;
+  }
+
+  function escapeHtml(value) {
+    return String(value ?? '').replace(/[&<>"']/g, (c) => ({
+      '&': '&amp;',
+      '<': '&lt;',
+      '>': '&gt;',
+      '"': '&quot;',
+      "'": '&#39;',
+    })[c]);
+  }
+
+  function animalSvg(id, size) {
+    const s = size || 22;
+    const animal = ANIMALS.find((a) => a.id === id) || ANIMALS[0];
+    return `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="${animal.color}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${animal.face}</svg>`;
+  }
+
+  function createEmptyStats() {
+    const subjects = {};
+    for (const s of SUBJECTS) {
+      subjects[s.id] = { answered: 0, correct: 0, lastStudiedAt: null };
+    }
+    return {
+      version: 1,
+      totalAnswered: 0,
+      totalCorrect: 0,
+      studyDays: [],
+      dailyCounts: {},
+      subjects,
+      updatedAt: 0,
+    };
+  }
+
+  function normalizeStats(raw) {
+    const base = createEmptyStats();
+    if (!raw || typeof raw !== 'object') return base;
+
+    const subjects = base.subjects;
+    let totalAnswered = 0;
+    let totalCorrect = 0;
+
+    if (raw.subjects && typeof raw.subjects === 'object') {
+      for (const s of SUBJECTS) {
+        const entry = raw.subjects[s.id];
+        if (entry && typeof entry === 'object') {
+          const a = Math.max(0, Number(entry.answered) || 0);
+          const c = Math.max(0, Math.min(a, Number(entry.correct) || 0));
+          subjects[s.id] = {
+            answered: a,
+            correct: c,
+            lastStudiedAt: entry.lastStudiedAt || null,
+          };
+          totalAnswered += a;
+          totalCorrect += c;
+        }
+      }
+    }
+
+    const studyDaysSet = new Set(
+      Array.isArray(raw.studyDays)
+        ? raw.studyDays.filter((d) => typeof d === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d))
+        : []
+    );
+
+    const dailyCounts = {};
+    if (raw.dailyCounts && typeof raw.dailyCounts === 'object') {
+      for (const [k, v] of Object.entries(raw.dailyCounts)) {
+        if (/^\d{4}-\d{2}-\d{2}$/.test(k) && Number(v) > 0) {
+          dailyCounts[k] = Number(v);
+          studyDaysSet.add(k);
+        }
+      }
+    }
+
+    return {
+      version: 1,
+      totalAnswered: Math.max(totalAnswered, Number(raw.totalAnswered) || 0),
+      totalCorrect: Math.max(totalCorrect, Number(raw.totalCorrect) || 0),
+      studyDays: Array.from(studyDaysSet).sort(),
+      dailyCounts,
+      subjects,
+      updatedAt: Number(raw.updatedAt) || 0,
+    };
+  }
+
+  function loadStats() {
+    try {
+      const raw = localStorage.getItem(STATS_KEY);
+      if (!raw) return createEmptyStats();
+      return normalizeStats(JSON.parse(raw));
+    } catch {
+      return createEmptyStats();
+    }
+  }
+
+  function saveStats(stats) {
+    try {
+      localStorage.setItem(STATS_KEY, JSON.stringify(stats));
+    } catch {
+      // ignore storage quota errors
+    }
+  }
+
+  function calculateStreak(studyDays) {
+    if (!Array.isArray(studyDays) || studyDays.length === 0) return 0;
+    const set = new Set(studyDays);
+    const today = new Date();
+    const todayStr = getTodayStr(today);
+    const yesterday = new Date(today);
+    yesterday.setDate(yesterday.getDate() - 1);
+    const yesterdayStr = getTodayStr(yesterday);
+
+    let cursor;
+    if (set.has(todayStr)) {
+      cursor = new Date(today);
+    } else if (set.has(yesterdayStr)) {
+      cursor = new Date(yesterday);
+    } else {
+      return 0;
+    }
+
+    let streak = 0;
+    while (set.has(getTodayStr(cursor))) {
+      streak++;
+      cursor.setDate(cursor.getDate() - 1);
+    }
+    return streak;
+  }
+
+  function getSummary() {
+    const stats = loadStats();
+    const today = getTodayStr();
+    const streak = calculateStreak(stats.studyDays);
+    const todayCount = Number(stats.dailyCounts[today]) || 0;
+    const accuracy =
+      stats.totalAnswered > 0
+        ? Math.round((stats.totalCorrect / stats.totalAnswered) * 100)
+        : 0;
+
+    return {
+      totalAnswered: stats.totalAnswered,
+      totalCorrect: stats.totalCorrect,
+      accuracy,
+      streak,
+      todayCount,
+      studyDays: stats.studyDays,
+      dailyCounts: stats.dailyCounts,
+      subjects: stats.subjects,
+      updatedAt: stats.updatedAt,
+    };
+  }
+
+  function getChecklistSummary() {
+    try {
+      const raw = localStorage.getItem(CHECKLIST_KEY);
+      if (!raw) return { doneCount: 0, totalTracked: 0, hasData: false };
+      const parsed = JSON.parse(raw);
+      const statusMap = parsed?.status || {};
+      const doneMap = parsed?.done || {};
+      const keys = new Set([...Object.keys(statusMap), ...Object.keys(doneMap)]);
+      let doneCount = 0;
+      for (const k of keys) {
+        if (statusMap[k] === 'done' || doneMap[k] === true) doneCount++;
+      }
+      return {
+        doneCount,
+        totalTracked: keys.size,
+        hasData: true,
+      };
+    } catch {
+      return { doneCount: 0, totalTracked: 0, hasData: false };
+    }
+  }
+
+  function loadAccount() {
+    try {
+      const raw = localStorage.getItem(ACCOUNT_KEY);
+      if (!raw) return null;
+      const parsed = JSON.parse(raw);
+      if (!parsed || !parsed.userKey || !parsed.username) return null;
+      return parsed;
+    } catch {
+      return null;
+    }
+  }
+
+  function saveAccount(acc) {
+    try {
+      if (acc) {
+        localStorage.setItem(ACCOUNT_KEY, JSON.stringify(acc));
+      } else {
+        localStorage.removeItem(ACCOUNT_KEY);
+      }
+    } catch {
+      // ignore
+    }
+    dispatchUpdate('studyportal:account', acc);
+  }
+
+  function getFirebaseBaseUrl() {
+    try {
+      const custom = (localStorage.getItem(CUSTOM_DB_KEY) || '').trim().replace(/\/+$/, '');
+      if (custom && /^https:\/\/.+/.test(custom)) return custom;
+    } catch {
+      // ignore
+    }
+    return DEFAULT_FIREBASE_DB_URL;
+  }
+
+  function fbUrl(subPath) {
+    return `${getFirebaseBaseUrl()}/${FIREBASE_NAMESPACE}/${subPath}.json`;
+  }
+
+  async function sha256Hex(text) {
+    const data = new TextEncoder().encode(text);
+    if (global.crypto && global.crypto.subtle) {
+      const buf = await global.crypto.subtle.digest('SHA-256', data);
+      return Array.from(new Uint8Array(buf))
+        .map((b) => b.toString(16).padStart(2, '0'))
+        .join('');
+    }
+    // Fallback deterministic hash if SubtleCrypto unavailable
+    let h = 2166136261;
+    for (let i = 0; i < data.length; i++) {
+      h ^= data[i];
+      h = Math.imul(h, 16777619);
+    }
+    return (h >>> 0).toString(16).padStart(8, '0');
+  }
+
+  function toUserKey(username) {
+    const cleaned = String(username || '')
+      .trim()
+      .toLowerCase()
+      .replace(/[.#$/\[\]\s]+/g, '_');
+    return cleaned;
+  }
+
+  async function makeSafeUserKey(username) {
+    const normalized = String(username || '').trim().toLowerCase();
+    const hash = await sha256Hex('sp_user_key_v1:' + normalized);
+    const ascii = toUserKey(normalized).replace(/[^a-z0-9_-]/g, '').slice(0, 16);
+    return (ascii ? ascii + '_' : 'u_') + hash.slice(0, 14);
+  }
+
+  function mergeStats(localStats, remoteStats) {
+    const a = normalizeStats(localStats);
+    const b = normalizeStats(remoteStats);
+    const merged = createEmptyStats();
+
+    let totalAnswered = 0;
+    let totalCorrect = 0;
+    for (const s of SUBJECTS) {
+      const sa = a.subjects[s.id];
+      const sb = b.subjects[s.id];
+      const answered = Math.max(sa.answered, sb.answered);
+      const correct = Math.min(answered, Math.max(sa.correct, sb.correct));
+      const lastStudiedAt =
+        (sa.lastStudiedAt || '') >= (sb.lastStudiedAt || '')
+          ? sa.lastStudiedAt || sb.lastStudiedAt
+          : sb.lastStudiedAt;
+      merged.subjects[s.id] = { answered, correct, lastStudiedAt };
+      totalAnswered += answered;
+      totalCorrect += correct;
+    }
+
+    const days = new Set([...a.studyDays, ...b.studyDays]);
+    const dailyCounts = {};
+    const allDayKeys = new Set([
+      ...Object.keys(a.dailyCounts),
+      ...Object.keys(b.dailyCounts),
+    ]);
+    for (const k of allDayKeys) {
+      dailyCounts[k] = Math.max(Number(a.dailyCounts[k]) || 0, Number(b.dailyCounts[k]) || 0);
+      if (dailyCounts[k] > 0) days.add(k);
+    }
+
+    merged.totalAnswered = totalAnswered;
+    merged.totalCorrect = totalCorrect;
+    merged.studyDays = Array.from(days).sort();
+    merged.dailyCounts = dailyCounts;
+    merged.updatedAt = Date.now();
+    return merged;
+  }
+
+  async function fbFetch(path, options) {
+    const res = await fetch(fbUrl(path), {
+      headers: { 'Content-Type': 'application/json' },
+      ...(options || {}),
+    });
+    if (!res.ok) {
+      throw new Error(`同期サーバー通信エラー (${res.status})`);
+    }
+    return res.json();
+  }
+
+  let syncTimer = null;
+  function scheduleSync() {
+    const acc = loadAccount();
+    if (!acc) return;
+    if (syncTimer) clearTimeout(syncTimer);
+    syncTimer = setTimeout(() => {
+      syncNow({ silent: true }).catch(() => {});
+    }, 1500);
+  }
+
+  function dispatchUpdate(eventName, detail) {
+    try {
+      global.dispatchEvent(new CustomEvent(eventName, { detail }));
+    } catch {
+      // ignore
+    }
+  }
+
+  function record(subjectId, options) {
+    const valid = SUBJECTS.some((s) => s.id === subjectId);
+    if (!valid) return null;
+
+    const opts = options || {};
+    const count = Math.max(1, Number(opts.count) || 1);
+    const correctDelta =
+      typeof opts.correctCount === 'number'
+        ? Math.max(0, Math.min(count, opts.correctCount))
+        : opts.correct === true
+          ? count
+          : 0;
+
+    const stats = loadStats();
+    const today = getTodayStr();
+    const nowIso = new Date().toISOString();
+
+    const subj = stats.subjects[subjectId] || { answered: 0, correct: 0, lastStudiedAt: null };
+    subj.answered += count;
+    subj.correct += correctDelta;
+    subj.lastStudiedAt = nowIso;
+    stats.subjects[subjectId] = subj;
+
+    stats.totalAnswered = SUBJECTS.reduce((sum, s) => sum + (stats.subjects[s.id]?.answered || 0), 0);
+    stats.totalCorrect = SUBJECTS.reduce((sum, s) => sum + (stats.subjects[s.id]?.correct || 0), 0);
+
+    if (!stats.studyDays.includes(today)) {
+      stats.studyDays.push(today);
+      stats.studyDays.sort();
+    }
+    stats.dailyCounts[today] = (Number(stats.dailyCounts[today]) || 0) + count;
+    stats.updatedAt = Date.now();
+
+    saveStats(stats);
+    const summary = getSummary();
+    dispatchUpdate('studyportal:updated', summary);
+    updateTopbarDisplays();
+    scheduleSync();
+    return summary;
+  }
+
+  async function registerAccount({ username, passcode, animal }) {
+    const cleanName = String(username || '').trim();
+    const cleanPass = String(passcode || '').trim();
+    if (cleanName.length < 2 || cleanName.length > 20) {
+      throw new Error('ユーザー名は2〜20文字で入力してください。');
+    }
+    if (cleanPass.length < 4) {
+      throw new Error('あいことばは4文字以上で入力してください。');
+    }
+    const chosenAnimal = ANIMALS.some((a) => a.id === animal) ? animal : 'cat';
+    const userKey = await makeSafeUserKey(cleanName);
+
+    const existing = await fbFetch(`accounts/${userKey}`);
+    if (existing && existing.username) {
+      throw new Error('そのユーザー名は既に登録されています。「ログイン」タブから入ってください。');
+    }
+
+    const salt = Math.random().toString(36).slice(2) + Date.now().toString(36);
+    const passHash = await sha256Hex(`${salt}:${cleanPass}`);
+    const stats = loadStats();
+    const checklistRaw = localStorage.getItem(CHECKLIST_KEY) || '';
+    const now = Date.now();
+
+    const accountRecord = {
+      userKey,
+      username: cleanName,
+      animal: chosenAnimal,
+      salt,
+      passHash,
+      createdAt: now,
+      updatedAt: now,
+      stats,
+      checklistRaw,
+    };
+
+    await fbFetch(`accounts/${userKey}`, {
+      method: 'PUT',
+      body: JSON.stringify(accountRecord),
+    });
+
+    await pushLeaderboardEntry({ userKey, username: cleanName, animal: chosenAnimal }, stats);
+
+    const localAcc = {
+      userKey,
+      username: cleanName,
+      animal: chosenAnimal,
+      passHash,
+      salt,
+      lastSyncedAt: now,
+    };
+    saveAccount(localAcc);
+    updateTopbarDisplays();
+    return localAcc;
+  }
+
+  async function loginAccount({ username, passcode }) {
+    const cleanName = String(username || '').trim();
+    const cleanPass = String(passcode || '').trim();
+    if (!cleanName || !cleanPass) {
+      throw new Error('ユーザー名とあいことばを入力してください。');
+    }
+    const userKey = await makeSafeUserKey(cleanName);
+    const remote = await fbFetch(`accounts/${userKey}`);
+    if (!remote || !remote.passHash) {
+      throw new Error('アカウントが見つかりません。ユーザー名を確認するか新規登録してください。');
+    }
+    const checkHash = await sha256Hex(`${remote.salt || ''}:${cleanPass}`);
+    if (checkHash !== remote.passHash) {
+      throw new Error('あいことばが正しくありません。');
+    }
+
+    const merged = mergeStats(loadStats(), remote.stats);
+    saveStats(merged);
+
+    // Restore checklist if local is empty and remote has backup
+    if (!localStorage.getItem(CHECKLIST_KEY) && remote.checklistRaw) {
+      try {
+        localStorage.setItem(CHECKLIST_KEY, remote.checklistRaw);
+      } catch {
+        // ignore
+      }
+    }
+
+    const now = Date.now();
+    const updatedRemote = {
+      ...remote,
+      stats: merged,
+      checklistRaw: localStorage.getItem(CHECKLIST_KEY) || remote.checklistRaw || '',
+      updatedAt: now,
+    };
+
+    await fbFetch(`accounts/${userKey}`, {
+      method: 'PUT',
+      body: JSON.stringify(updatedRemote),
+    });
+    await pushLeaderboardEntry(
+      { userKey, username: remote.username, animal: remote.animal || 'cat' },
+      merged
+    );
+
+    const localAcc = {
+      userKey,
+      username: remote.username,
+      animal: remote.animal || 'cat',
+      passHash: remote.passHash,
+      salt: remote.salt,
+      lastSyncedAt: now,
+    };
+    saveAccount(localAcc);
+    dispatchUpdate('studyportal:updated', getSummary());
+    updateTopbarDisplays();
+    return localAcc;
+  }
+
+  async function pushLeaderboardEntry(acc, stats) {
+    const subjectCounts = {};
+    for (const s of SUBJECTS) {
+      subjectCounts[s.id] = Number(stats.subjects[s.id]?.answered) || 0;
+    }
+    const entry = {
+      userKey: acc.userKey,
+      username: acc.username,
+      animal: acc.animal || 'cat',
+      totalAnswered: stats.totalAnswered,
+      totalCorrect: stats.totalCorrect,
+      streak: calculateStreak(stats.studyDays),
+      subjects: subjectCounts,
+      updatedAt: Date.now(),
+    };
+    await fbFetch(`leaderboard/${acc.userKey}`, {
+      method: 'PUT',
+      body: JSON.stringify(entry),
+    });
+  }
+
+  async function syncNow(opts) {
+    const acc = loadAccount();
+    if (!acc) return null;
+
+    const remote = await fbFetch(`accounts/${acc.userKey}`);
+    const localStats = loadStats();
+    const merged = remote && remote.stats ? mergeStats(localStats, remote.stats) : localStats;
+    saveStats(merged);
+
+    const now = Date.now();
+    const payload = {
+      ...(remote || {}),
+      userKey: acc.userKey,
+      username: acc.username,
+      animal: acc.animal,
+      salt: acc.salt,
+      passHash: acc.passHash,
+      stats: merged,
+      checklistRaw: localStorage.getItem(CHECKLIST_KEY) || (remote && remote.checklistRaw) || '',
+      updatedAt: now,
+    };
+
+    await fbFetch(`accounts/${acc.userKey}`, {
+      method: 'PUT',
+      body: JSON.stringify(payload),
+    });
+    await pushLeaderboardEntry(acc, merged);
+
+    const nextAcc = { ...acc, lastSyncedAt: now };
+    saveAccount(nextAcc);
+    dispatchUpdate('studyportal:updated', getSummary());
+    updateTopbarDisplays();
+
+    if (!opts?.silent) {
+      showToast('学習データをクラウドと同期しました');
+    }
+    return merged;
+  }
+
+  async function updateAnimal(animalId) {
+    const acc = loadAccount();
+    if (!acc || !ANIMALS.some((a) => a.id === animalId)) return;
+    const nextAcc = { ...acc, animal: animalId };
+    saveAccount(nextAcc);
+    updateTopbarDisplays();
+    await syncNow({ silent: true });
+    showToast('アイコンを変更しました');
+  }
+
+  function logoutAccount() {
+    saveAccount(null);
+    updateTopbarDisplays();
+    showToast('ログアウトしました（この端末のデータは保持されます）');
+  }
+
+  async function fetchRanking() {
+    const data = await fbFetch('leaderboard');
+    if (!data || typeof data !== 'object') return [];
+    return Object.values(data).filter((item) => item && item.username);
+  }
+
+  function exportBackupJson() {
+    return JSON.stringify(
+      {
+        exportedAt: new Date().toISOString(),
+        stats: loadStats(),
+        checklistRaw: localStorage.getItem(CHECKLIST_KEY) || null,
+      },
+      null,
+      2
+    );
+  }
+
+  function importBackupJson(rawText) {
+    const parsed = JSON.parse(rawText);
+    if (!parsed || !parsed.stats) {
+      throw new Error('バックアップJSONの形式が正しくありません。');
+    }
+    const merged = mergeStats(loadStats(), parsed.stats);
+    saveStats(merged);
+    if (parsed.checklistRaw) {
+      localStorage.setItem(CHECKLIST_KEY, parsed.checklistRaw);
+    }
+    dispatchUpdate('studyportal:updated', getSummary());
+    updateTopbarDisplays();
+    scheduleSync();
+    return merged;
+  }
+
+  // Toast helper
+  let toastTimer = null;
+  function showToast(message) {
+    let el = document.getElementById('sp-toast');
+    if (!el) {
+      el = document.createElement('div');
+      el.id = 'sp-toast';
+      el.className = 'sp-toast';
+      document.body.appendChild(el);
+    }
+    el.textContent = message;
+    el.classList.add('sp-show');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('sp-show'), 2800);
+  }
+
+  // Modals (Account & Ranking)
+  function ensureModals() {
+    if (document.getElementById('sp-account-modal')) return;
+
+    const accountBackdrop = document.createElement('div');
+    accountBackdrop.id = 'sp-account-modal';
+    accountBackdrop.className = 'sp-modal-backdrop';
+    accountBackdrop.innerHTML = `
+      <div class="sp-modal" role="dialog" aria-modal="true" aria-labelledby="sp-account-modal-title">
+        <div class="sp-modal-header">
+          <h3 class="sp-modal-title" id="sp-account-modal-title">アカウント同期</h3>
+          <button type="button" class="sp-modal-close" data-sp-close="account" aria-label="閉じる">×</button>
+        </div>
+        <div class="sp-modal-body" id="sp-account-modal-body"></div>
+      </div>
+    `;
+    accountBackdrop.addEventListener('click', (e) => {
+      if (e.target === accountBackdrop || e.target.closest('[data-sp-close="account"]')) {
+        accountBackdrop.classList.remove('sp-open');
+      }
+    });
+
+    const rankingBackdrop = document.createElement('div');
+    rankingBackdrop.id = 'sp-ranking-modal';
+    rankingBackdrop.className = 'sp-modal-backdrop';
+    rankingBackdrop.innerHTML = `
+      <div class="sp-modal" role="dialog" aria-modal="true" aria-labelledby="sp-ranking-modal-title">
+        <div class="sp-modal-header">
+          <h3 class="sp-modal-title" id="sp-ranking-modal-title">学習ランキング</h3>
+          <button type="button" class="sp-modal-close" data-sp-close="ranking" aria-label="閉じる">×</button>
+        </div>
+        <div class="sp-modal-body" id="sp-ranking-modal-body"></div>
+      </div>
+    `;
+    rankingBackdrop.addEventListener('click', (e) => {
+      if (e.target === rankingBackdrop || e.target.closest('[data-sp-close="ranking"]')) {
+        rankingBackdrop.classList.remove('sp-open');
+      }
+    });
+
+    document.body.appendChild(accountBackdrop);
+    document.body.appendChild(rankingBackdrop);
+  }
+
+  let accountTab = 'register';
+  let selectedAnimal = 'cat';
+
+  function openAccountModal(initialTab) {
+    ensureModals();
+    if (initialTab) accountTab = initialTab;
+    renderAccountModal();
+    document.getElementById('sp-account-modal').classList.add('sp-open');
+  }
+
+  function renderAccountModal(errorMsg, successMsg) {
+    const body = document.getElementById('sp-account-modal-body');
+    if (!body) return;
+    const acc = loadAccount();
+    const summary = getSummary();
+
+    let html = '';
+    if (errorMsg) html += `<div class="sp-alert sp-alert-error">${escapeHtml(errorMsg)}</div>`;
+    if (successMsg) html += `<div class="sp-alert sp-alert-success">${escapeHtml(successMsg)}</div>`;
+
+    if (acc) {
+      const syncedStr = acc.lastSyncedAt
+        ? new Date(acc.lastSyncedAt).toLocaleString('ja-JP')
+        : '未同期';
+      html += `
+        <div class="sp-alert sp-alert-success" style="display:flex;align-items:center;gap:12px;">
+          <div>${animalSvg(acc.animal, 36)}</div>
+          <div style="flex:1;min-width:0;">
+            <div style="font-weight:800;font-size:15px;">${escapeHtml(acc.username)} さん</div>
+            <div style="font-size:12px;opacity:0.85;">6教科合計 ${summary.totalAnswered}問 ・ ${summary.streak}日連続</div>
+            <div style="font-size:11px;opacity:0.75;margin-top:2px;">最終同期: ${escapeHtml(syncedStr)}</div>
+          </div>
+        </div>
+
+        <div class="sp-field">
+          <label class="sp-label">動物アイコンを変更</label>
+          <div class="sp-animal-grid">
+            ${ANIMALS.map(
+              (a) => `
+              <button type="button" class="sp-animal-opt ${acc.animal === a.id ? 'sp-selected' : ''}" data-sp-pick-animal="${a.id}">
+                ${animalSvg(a.id, 28)}
+                <span>${a.name}</span>
+              </button>
+            `
+            ).join('')}
+          </div>
+        </div>
+
+        <div style="display:flex;gap:8px;margin-bottom:14px;">
+          <button type="button" class="sp-btn sp-btn-primary" style="flex:1;" id="sp-btn-sync-now">今すぐ同期</button>
+          <button type="button" class="sp-btn sp-btn-danger" id="sp-btn-logout">ログアウト</button>
+        </div>
+      `;
+    } else {
+      html += `
+        <div class="sp-alert sp-alert-info">
+          アカウントを作成すると、スマホとPC間で<strong>全6教科の学習数・連続日数・チェックリスト</strong>を自動同期し、全体ランキングに参加できます。
+        </div>
+        <div class="sp-tabs">
+          <button type="button" class="sp-tab ${accountTab === 'register' ? 'sp-active' : ''}" data-sp-auth-tab="register">新規登録</button>
+          <button type="button" class="sp-tab ${accountTab === 'login' ? 'sp-active' : ''}" data-sp-auth-tab="login">ログイン</button>
+        </div>
+        <form id="sp-auth-form">
+          <div class="sp-field">
+            <label class="sp-label">ユーザー名（2〜20文字）</label>
+            <input type="text" class="sp-input" id="sp-auth-username" placeholder="例: porunnga" maxlength="20" required />
+          </div>
+          <div class="sp-field">
+            <label class="sp-label">あいことば（4文字以上）</label>
+            <input type="password" class="sp-input" id="sp-auth-passcode" placeholder="忘れないあいことばを入力" minlength="4" required />
+          </div>
+          ${
+            accountTab === 'register'
+              ? `
+            <div class="sp-field">
+              <label class="sp-label">動物アイコンを選択</label>
+              <div class="sp-animal-grid">
+                ${ANIMALS.map(
+                  (a) => `
+                  <button type="button" class="sp-animal-opt ${selectedAnimal === a.id ? 'sp-selected' : ''}" data-sp-reg-animal="${a.id}">
+                    ${animalSvg(a.id, 26)}
+                    <span>${a.name}</span>
+                  </button>
+                `
+                ).join('')}
+              </div>
+            </div>
+          `
+              : ''
+          }
+          <button type="submit" class="sp-btn sp-btn-primary sp-btn-full" id="sp-auth-submit">
+            ${accountTab === 'register' ? 'アカウントを作成して同期開始' : 'ログインしてデータを同期'}
+          </button>
+        </form>
+      `;
+    }
+
+    html += `
+      <hr style="border:none;border-top:1px solid #E2E8F0;margin:16px 0;" />
+      <div class="sp-field" style="margin-bottom:0;">
+        <label class="sp-label">ローカルバックアップ（JSON）</label>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="sp-btn sp-btn-secondary" id="sp-btn-export" style="flex:1;">書き出し</button>
+          <label class="sp-btn sp-btn-secondary" style="flex:1;margin:0;">
+            読み込み
+            <input type="file" accept="application/json" id="sp-input-import" style="display:none;" />
+          </label>
+        </div>
+      </div>
+    `;
+
+    body.innerHTML = html;
+
+    body.querySelectorAll('[data-sp-auth-tab]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        accountTab = btn.getAttribute('data-sp-auth-tab');
+        renderAccountModal();
+      });
+    });
+
+    body.querySelectorAll('[data-sp-reg-animal]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        selectedAnimal = btn.getAttribute('data-sp-reg-animal');
+        renderAccountModal();
+      });
+    });
+
+    body.querySelectorAll('[data-sp-pick-animal]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const id = btn.getAttribute('data-sp-pick-animal');
+        try {
+          await updateAnimal(id);
+          renderAccountModal('', 'アイコンを更新しました');
+        } catch (err) {
+          renderAccountModal(err.message);
+        }
+      });
+    });
+
+    const form = body.querySelector('#sp-auth-form');
+    if (form) {
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const username = body.querySelector('#sp-auth-username').value;
+        const passcode = body.querySelector('#sp-auth-passcode').value;
+        const submitBtn = body.querySelector('#sp-auth-submit');
+        submitBtn.disabled = true;
+        submitBtn.textContent = '通信中...';
+        try {
+          if (accountTab === 'register') {
+            await registerAccount({ username, passcode, animal: selectedAnimal });
+            renderAccountModal('', '登録が完了し、クラウド同期を開始しました！');
+          } else {
+            await loginAccount({ username, passcode });
+            renderAccountModal('', 'ログインし、学習データを同期しました！');
+          }
+        } catch (err) {
+          renderAccountModal(err.message || '処理に失敗しました。');
+        }
+      });
+    }
+
+    const syncBtn = body.querySelector('#sp-btn-sync-now');
+    if (syncBtn) {
+      syncBtn.addEventListener('click', async () => {
+        syncBtn.disabled = true;
+        syncBtn.textContent = '同期中...';
+        try {
+          await syncNow();
+          renderAccountModal('', 'クラウドと最新データを同期しました！');
+        } catch (err) {
+          renderAccountModal(err.message || '同期に失敗しました。');
+        }
+      });
+    }
+
+    const logoutBtn = body.querySelector('#sp-btn-logout');
+    if (logoutBtn) {
+      logoutBtn.addEventListener('click', () => {
+        logoutAccount();
+        renderAccountModal();
+      });
+    }
+
+    const exportBtn = body.querySelector('#sp-btn-export');
+    if (exportBtn) {
+      exportBtn.addEventListener('click', () => {
+        const blob = new Blob([exportBackupJson()], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `study-portal-backup-${getTodayStr()}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast('バックアップを書き出しました');
+      });
+    }
+
+    const importInput = body.querySelector('#sp-input-import');
+    if (importInput) {
+      importInput.addEventListener('change', (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            importBackupJson(String(reader.result || ''));
+            renderAccountModal('', 'バックアップを読み込みました！');
+          } catch (err) {
+            renderAccountModal(err.message || '読み込みに失敗しました。');
+          }
+        };
+        reader.readAsText(file);
+      });
+    }
+  }
+
+  let rankingFilter = 'all';
+  let rankingCache = null;
+
+  async function openRankingModal(filter) {
+    ensureModals();
+    if (filter) rankingFilter = filter;
+    const modal = document.getElementById('sp-ranking-modal');
+    modal.classList.add('sp-open');
+    await loadAndRenderRanking();
+  }
+
+  async function loadAndRenderRanking() {
+    const body = document.getElementById('sp-ranking-modal-body');
+    if (!body) return;
+    body.innerHTML = `<div class="sp-alert sp-alert-info">ランキングを読み込み中...</div>`;
+    try {
+      rankingCache = await fetchRanking();
+      renderRankingBody();
+    } catch (err) {
+      body.innerHTML = `<div class="sp-alert sp-alert-error">ランキングの取得に失敗しました: ${escapeHtml(err.message)}</div>`;
+    }
+  }
+
+  function renderRankingBody() {
+    const body = document.getElementById('sp-ranking-modal-body');
+    if (!body) return;
+    const acc = loadAccount();
+    const list = Array.isArray(rankingCache) ? [...rankingCache] : [];
+
+    const tabs = [
+      { id: 'all', label: '総合' },
+      { id: 'streak', label: '連続日数' },
+      ...SUBJECTS.map((s) => ({ id: s.id, label: s.shortName })),
+    ];
+
+    const getScore = (item) => {
+      if (rankingFilter === 'all') return Number(item.totalAnswered) || 0;
+      if (rankingFilter === 'streak') return Number(item.streak) || 0;
+      return Number(item.subjects?.[rankingFilter]) || 0;
+    };
+
+    const unit = rankingFilter === 'streak' ? '日' : '問';
+
+    list.sort((a, b) => getScore(b) - getScore(a) || (b.totalAnswered || 0) - (a.totalAnswered || 0));
+    const filtered = list.filter((item) => getScore(item) > 0 || (acc && item.userKey === acc.userKey));
+
+    let html = `
+      <div class="sp-tabs">
+        ${tabs
+          .map(
+            (t) =>
+              `<button type="button" class="sp-tab ${rankingFilter === t.id ? 'sp-active' : ''}" data-sp-rank-tab="${t.id}">${t.label}</button>`
+          )
+          .join('')}
+      </div>
+    `;
+
+    if (!acc) {
+      html += `
+        <div class="sp-alert sp-alert-info" style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
+          <span>アカウント登録するとランキングに参加できます</span>
+          <button type="button" class="sp-btn sp-btn-primary" id="sp-rank-join-btn" style="padding:6px 12px;font-size:12px;">参加する</button>
+        </div>
+      `;
+    }
+
+    if (filtered.length === 0) {
+      html += `<div class="sp-alert sp-alert-info">まだこのカテゴリの記録がありません。最初の1問を解いてみましょう！</div>`;
+    } else {
+      html += `<div class="sp-rank-list">`;
+      filtered.slice(0, 50).forEach((item, idx) => {
+        const rank = idx + 1;
+        const isMe = acc && item.userKey === acc.userKey;
+        const score = getScore(item);
+        const accPct =
+          item.totalAnswered > 0
+            ? Math.round(((item.totalCorrect || 0) / item.totalAnswered) * 100)
+            : 0;
+        const rankClass = rank <= 3 ? `sp-rank-${rank}` : '';
+        html += `
+          <div class="sp-rank-row ${isMe ? 'sp-rank-me' : ''}">
+            <span class="sp-rank-num ${rankClass}">${rank}</span>
+            <div style="flex-shrink:0;">${animalSvg(item.animal, 28)}</div>
+            <div class="sp-rank-info">
+              <div class="sp-rank-name">${escapeHtml(item.username)}${isMe ? ' (あなた)' : ''}</div>
+              <div class="sp-rank-meta">総合 ${item.totalAnswered || 0}問 ・ 正答率 ${accPct}% ・ ${item.streak || 0}日連続</div>
+            </div>
+            <div class="sp-rank-score">
+              <div class="sp-rank-score-val">${score.toLocaleString()}</div>
+              <div class="sp-rank-score-unit">${unit}</div>
+            </div>
+          </div>
+        `;
+      });
+      html += `</div>`;
+    }
+
+    body.innerHTML = html;
+
+    body.querySelectorAll('[data-sp-rank-tab]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        rankingFilter = btn.getAttribute('data-sp-rank-tab');
+        renderRankingBody();
+      });
+    });
+
+    const joinBtn = body.querySelector('#sp-rank-join-btn');
+    if (joinBtn) {
+      joinBtn.addEventListener('click', () => {
+        document.getElementById('sp-ranking-modal').classList.remove('sp-open');
+        openAccountModal('register');
+      });
+    }
+  }
+
+  let mountedSubjectId = null;
+
+  function updateTopbarDisplays() {
+    const summary = getSummary();
+    const acc = loadAccount();
+
+    const todayEl = document.getElementById('sp-topbar-today');
+    if (todayEl) todayEl.textContent = `今日 ${summary.todayCount}問`;
+
+    const streakEl = document.getElementById('sp-topbar-streak');
+    if (streakEl) streakEl.textContent = `🔥 ${summary.streak}日`;
+
+    const subjEl = document.getElementById('sp-topbar-subj-count');
+    if (subjEl && mountedSubjectId && summary.subjects[mountedSubjectId]) {
+      subjEl.textContent = `${summary.subjects[mountedSubjectId].answered}問`;
+    }
+
+    const accAvatar = document.getElementById('sp-topbar-avatar');
+    const accName = document.getElementById('sp-topbar-account-name');
+    if (accAvatar) {
+      accAvatar.innerHTML = acc ? animalSvg(acc.animal, 18) : '👤';
+    }
+    if (accName) {
+      accName.textContent = acc ? acc.username : '同期';
+    }
+  }
+
+  function mountHeader(subjectId, options) {
+    const opts = options || {};
+    const homeHref = opts.homeHref || '../index.html';
+    const sharedPath = opts.sharedPath || '../shared';
+    const meta =
+      subjectId === 'checklist'
+        ? CHECKLIST_META
+        : SUBJECTS.find((s) => s.id === subjectId);
+    if (!meta) return;
+
+    mountedSubjectId = subjectId;
+    document.documentElement.setAttribute('data-subject', subjectId);
+
+    const inject = () => {
+      if (document.getElementById('sp-topbar')) {
+        updateTopbarDisplays();
+        return;
+      }
+      document.body.classList.add('sp-subapp');
+
+      const bar = document.createElement('header');
+      bar.id = 'sp-topbar';
+      bar.className = 'sp-topbar';
+      bar.innerHTML = `
+        <div class="sp-topbar-inner">
+          <div class="sp-topbar-left">
+            <a class="sp-home-btn" href="${escapeHtml(homeHref)}" title="学習ポータルへ戻る">
+              <span>←</span>
+              <span>ホーム</span>
+            </a>
+            <div class="sp-subject-badge">
+              <img class="sp-subject-icon" src="${escapeHtml(sharedPath)}/icons/${escapeHtml(meta.icon)}" alt="${escapeHtml(meta.name)}" />
+              <span class="sp-subject-pill">${escapeHtml(meta.shortName)}</span>
+              <span class="sp-subject-title">${escapeHtml(meta.appName)}</span>
+            </div>
+          </div>
+          <div class="sp-topbar-right">
+            ${
+              subjectId !== 'checklist'
+                ? `<span class="sp-bar-stat sp-bar-stat-hide-sm" id="sp-topbar-today">今日 0問</span>`
+                : ''
+            }
+            <span class="sp-bar-stat" id="sp-topbar-streak">🔥 0日</span>
+            <button type="button" class="sp-bar-btn" id="sp-topbar-ranking-btn" title="全体ランキング">
+              <span>🏆</span>
+              <span class="sp-btn-label-sm">ランキング</span>
+            </button>
+            <button type="button" class="sp-bar-btn sp-bar-btn-account" id="sp-topbar-account-btn" title="アカウント同期">
+              <span class="sp-avatar-mini" id="sp-topbar-avatar">👤</span>
+              <span class="sp-btn-label-sm" id="sp-topbar-account-name">同期</span>
+            </button>
+          </div>
+        </div>
+      `;
+
+      document.body.insertBefore(bar, document.body.firstChild);
+
+      bar.querySelector('#sp-topbar-ranking-btn').addEventListener('click', () => {
+        openRankingModal(subjectId === 'checklist' ? 'all' : subjectId);
+      });
+      bar.querySelector('#sp-topbar-account-btn').addEventListener('click', () => {
+        openAccountModal();
+      });
+
+      updateTopbarDisplays();
+    };
+
+    if (document.body) {
+      inject();
+    } else {
+      document.addEventListener('DOMContentLoaded', inject, { once: true });
+    }
+  }
+
+  // Listen to storage changes across tabs
+  global.addEventListener('storage', (e) => {
+    if (e.key === STATS_KEY || e.key === ACCOUNT_KEY) {
+      dispatchUpdate('studyportal:updated', getSummary());
+      updateTopbarDisplays();
+    }
+  });
+
+  // Auto-mount if script tag has data-subject attribute
+  const currentScript = document.currentScript;
+  if (currentScript && currentScript.dataset.subject) {
+    mountHeader(currentScript.dataset.subject, {
+      homeHref: currentScript.dataset.home || '../index.html',
+      sharedPath: currentScript.dataset.shared || '../shared',
+    });
+  }
+
+  global.StudyPortalTracker = {
+    SUBJECTS,
+    CHECKLIST_META,
+    ANIMALS,
+    record,
+    getSummary,
+    getChecklistSummary,
+    loadStats,
+    loadAccount,
+    registerAccount,
+    loginAccount,
+    logoutAccount,
+    syncNow,
+    updateAnimal,
+    fetchRanking,
+    exportBackupJson,
+    importBackupJson,
+    openAccountModal,
+    openRankingModal,
+    mountHeader,
+    animalSvg,
+    showToast,
+  };
+})(window);

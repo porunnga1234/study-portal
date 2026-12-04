@@ -1,0 +1,1803 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#F6F5F0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141412" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="提出物">
+<meta name="format-detection" content="telephone=no">
+<title>後期第Ⅱ中間考査 — 提出物・時間割ノート</title>
+<link rel="icon" type="image/svg+xml" href="../shared/icons/checklist.svg">
+<link rel="stylesheet" href="../shared/theme.css">
+<script>
+(function(){
+  try{
+    var m = localStorage.getItem('exam-theme-2026-2b') || 'system';
+    var d = m === 'dark' || (m === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    if(d) document.documentElement.classList.add('dark');
+  }catch(e){}
+})();
+</script>
+<style>
+/* ============================================================
+   後期第Ⅱ中間考査 提出物・時間割ノート
+   紙の手帳のような落ち着いた配色。外部CDNなし（オフラインで動く）
+   ============================================================ */
+:root{
+  color-scheme: light;
+  --paper:#F6F5F0;
+  --card:#FFFFFF;
+  --sub:#EFECE5;
+  --line:#E4E0D6;
+  --ink:#1C1B18;
+  --muted:#6A675F;
+  --soft:#969288;
+  --navy:#223A59;
+  --verm:#C0422D;
+  --moss:#2D6B4F;
+  --ochre:#A3681C;
+  --verm-soft:rgba(192,66,45,.055);
+  --moss-soft:rgba(45,107,79,.10);
+  --ochre-soft:rgba(163,104,28,.10);
+  --navy-soft:rgba(34,58,89,.075);
+  --ink-soft:rgba(28,27,24,.06);
+  --shadow:0 18px 50px rgba(28,27,24,.18);
+}
+html.dark{
+  color-scheme: dark;
+  --paper:#141412;
+  --card:#1C1C19;
+  --sub:#252420;
+  --line:#2E2D28;
+  --ink:#EFECE6;
+  --muted:#9A978E;
+  --soft:#7F7C74;
+  --navy:#8BB1E3;
+  --verm:#EE8675;
+  --moss:#63C196;
+  --ochre:#E1A85C;
+  --verm-soft:rgba(238,134,117,.07);
+  --moss-soft:rgba(99,193,150,.13);
+  --ochre-soft:rgba(225,168,92,.13);
+  --navy-soft:rgba(139,177,227,.10);
+  --ink-soft:rgba(239,236,230,.07);
+  --shadow:0 18px 50px rgba(0,0,0,.55);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+html,body{margin:0;padding:0}
+body{
+  background:var(--paper);color:var(--ink);
+  font-family:"Inter",-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Helvetica Neue",Arial,sans-serif;
+  font-size:16px;line-height:1.5;letter-spacing:-0.01em;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  padding-bottom:calc(90px + env(safe-area-inset-bottom));
+  overflow-x:hidden;min-height:100vh;
+}
+body.locked{overflow:hidden}
+h1,h2,h3,p,ul,figure,dl,dd,dt{margin:0;padding:0}
+ul{list-style:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+a{color:var(--navy);text-decoration:none}
+[hidden]{display:none !important}
+svg{display:block}
+::selection{background:rgba(34,58,89,.15)}
+:focus-visible{outline:2px solid var(--navy);outline-offset:2px;border-radius:4px}
+.tnum{font-variant-numeric:tabular-nums}
+
+/* ---------------- sticky header ---------------- */
+.topbar{
+  position:sticky;top:0;z-index:30;
+  background:color-mix(in srgb, var(--paper) 90%, transparent);
+  background:var(--paper);
+  -webkit-backdrop-filter:blur(14px) saturate(140%);
+  backdrop-filter:blur(14px) saturate(140%);
+  border-bottom:1px solid var(--line);
+}
+@supports (background:color-mix(in srgb, #fff 50%, transparent)){
+  .topbar{background:color-mix(in srgb, var(--paper) 88%, transparent)}
+}
+.topbar-in{
+  max-width:672px;margin:0 auto;padding:12px 16px;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+}
+.topbar-id{min-width:0}
+.topbar-meta{
+  display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+  font-size:11px;font-weight:500;letter-spacing:.08em;color:var(--muted);text-transform:uppercase;
+}
+.topbar-meta .slash{opacity:.4}
+#header-title{font-size:17px;font-weight:700;letter-spacing:-0.02em;line-height:1.35;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topbar-right{display:flex;align-items:center;gap:10px;flex:none}
+.prog{text-align:right;line-height:1.15}
+.prog-l{font-size:10px;font-weight:500;color:var(--muted)}
+.prog-n{font-size:14px;font-weight:600;color:var(--ink)}
+.prog-t{color:var(--soft);font-weight:400}
+.btn-add{
+  display:inline-flex;align-items:center;justify-content:center;gap:4px;
+  height:36px;padding:0 12px;border-radius:8px;
+  background:var(--ink);color:var(--paper);font-size:12px;font-weight:600;
+  transition:opacity .15s ease,transform .1s ease;
+}
+html.dark .btn-add{background:var(--ink);color:#141412}
+.btn-add:active{transform:scale(.98);opacity:.9}
+.btn-add svg{width:14px;height:14px;stroke:currentColor;stroke-width:2.4;fill:none;stroke-linecap:round}
+.rail{height:2.5px;width:100%;background:var(--line);overflow:hidden}
+#pbar{height:100%;width:0;background:var(--ink);transition:width .3s ease}
+
+/* ---------------- layout ---------------- */
+.wrap{max-width:672px;margin:0 auto;padding:0 16px}
+.view{padding-top:16px}
+.hint{font-size:12px;line-height:1.65;color:var(--muted);margin-bottom:16px}
+
+/* ---------------- next deadline strip ---------------- */
+.strip{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  background:var(--card);border:1px solid var(--line);border-radius:12px;
+  padding:12px 16px;margin-bottom:16px;
+}
+.strip-btn{display:block;text-align:left;min-width:0;flex:1}
+.strip-k{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:600}
+.strip-k .k{color:var(--navy)}
+.strip-k .k.urgent{color:var(--verm)}
+.strip-k .left{color:var(--soft);font-weight:500}
+.strip-t{font-size:14px;font-weight:600;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.strip-s{font-size:12px;color:var(--muted);margin-top:2px}
+.strip-badge{flex:none;text-align:right;padding-left:12px;border-left:1px solid var(--line);line-height:1.25}
+.strip-badge .b-k{font-size:10px;color:var(--muted)}
+.strip-badge .b-k.warn{color:var(--verm);font-weight:600}
+.strip-badge .b-v{font-size:14px;font-weight:700}
+.strip-badge .b-v.sm{font-size:12px;font-weight:600;margin-top:2px}
+.strip-plain{font-size:14px;font-weight:600;min-width:0}
+.strip-plain .p-k{font-size:11px;font-weight:600;color:var(--muted);margin-bottom:2px}
+
+/* ---------------- controls ---------------- */
+.controls{margin-bottom:20px}
+.searchrow{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.searchwrap{position:relative;flex:1;min-width:0}
+.searchicon{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:16px;height:16px;stroke:var(--soft);stroke-width:2;fill:none;stroke-linecap:round;pointer-events:none}
+#search-input{
+  width:100%;height:40px;padding:0 12px 0 36px;border-radius:8px;
+  background:var(--card);border:1px solid var(--line);color:var(--ink);
+  font-family:inherit;font-size:14px;appearance:none;-webkit-appearance:none;
+  transition:border-color .15s ease;
+}
+#search-input::placeholder{color:var(--soft)}
+#search-input:focus{outline:none;border-color:var(--ink)}
+#search-input::-webkit-search-cancel-button{filter:grayscale(1);opacity:.5}
+.btn-quiet{
+  flex:none;height:40px;padding:0 12px;border-radius:8px;
+  border:1px solid var(--line);background:var(--card);
+  font-size:12px;font-weight:500;color:var(--muted);
+  transition:color .15s ease,border-color .15s ease;
+}
+.btn-quiet[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper);font-weight:600}
+html.dark .btn-quiet[aria-pressed="true"]{color:#141412}
+.chips{display:flex;align-items:center;gap:6px;overflow-x:auto;padding:2px 1px 4px;margin:0 -1px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{
+  flex:none;padding:6px 12px;border-radius:8px;border:1px solid var(--line);
+  background:var(--card);color:var(--muted);font-size:12px;font-weight:500;white-space:nowrap;
+  transition:border-color .15s ease,color .15s ease,background .15s ease;
+}
+.chip .n{font-variant-numeric:tabular-nums;opacity:.7;margin-left:2px}
+.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper);font-weight:600}
+html.dark .chip[aria-pressed="true"]{color:#141412}
+.chips .divider{flex:none;width:1px;height:16px;background:var(--line);margin:0 4px}
+
+/* ---------------- timeline ---------------- */
+.timeline{display:flex;flex-direction:column;gap:26px;padding-bottom:8px}
+.day-h{display:flex;align-items:baseline;gap:8px;padding:0 2px;margin-bottom:8px}
+.day-date{font-size:16px;font-weight:700;letter-spacing:-0.02em;font-variant-numeric:tabular-nums}
+.day-wd{font-size:12px;color:var(--muted)}
+.tag-rel{font-size:11px;font-weight:700;color:var(--verm)}
+.tag-rel.tomorrow{color:var(--navy)}
+.tag-exam{font-size:11px;font-weight:600;color:var(--muted);background:var(--sub);padding:1px 8px;border-radius:4px}
+.day-count{margin-left:auto;font-size:11px;color:var(--soft);font-variant-numeric:tabular-nums}
+.day-note{
+  font-size:12px;line-height:1.65;color:var(--muted);
+  padding-left:12px;border-left:2px solid var(--line);margin-bottom:10px;
+}
+.day-note b{color:var(--ink);font-weight:600}
+.day-card{
+  background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;
+}
+.row-item{display:flex;align-items:flex-start;gap:12px;padding:14px;transition:background .15s ease}
+.row-item + .row-item{border-top:1px solid var(--line)}
+.row-item.done{background:var(--ink-soft)}
+.row-item:active{background:var(--ink-soft)}
+.tick{margin-top:2px;padding:6px;margin-left:-6px;border-radius:8px;flex:none;display:flex;align-items:center;justify-content:center}
+.box{
+  width:20px;height:20px;border-radius:6px;border:1.5px solid var(--soft);
+  display:flex;align-items:center;justify-content:center;transition:all .15s ease;
+}
+.box.on{background:var(--moss);border-color:var(--moss);color:#fff}
+html.dark .box.on{color:#141412}
+.box.mid{border-color:var(--ochre);background:var(--ochre-soft)}
+.box.mid i{width:8px;height:8px;border-radius:50%;background:var(--ochre);display:block}
+.box svg{width:13px;height:13px;stroke:currentColor;stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.info-dot{margin-top:11px;margin-left:2px;margin-right:3px;width:8px;height:8px;border-radius:50%;border:1px solid var(--soft);flex:none}
+.row-body{flex:1;min-width:0;cursor:pointer;-webkit-user-select:none;user-select:none}
+.row-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.row-meta{display:flex;align-items:center;flex-wrap:wrap;gap:0 6px;font-size:11.5px;color:var(--muted);min-width:0}
+.row-meta .s{font-weight:600;color:var(--ink);opacity:.8}
+.row-meta .sep{opacity:.4}
+.flag-wip{color:var(--ochre);font-weight:600}
+.flag-over{color:var(--verm);font-weight:600}
+.flag-added{font-size:10px;padding:0 6px;border-radius:4px;background:var(--sub);color:var(--muted);margin-left:2px}
+.flag-doc{display:inline-flex;align-items:center;gap:2px;font-size:10.5px;font-weight:500;color:var(--soft);font-variant-numeric:tabular-nums;margin-left:2px}
+.flag-doc svg{width:11px;height:11px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linejoin:round}
+.row-time{flex:none;font-size:12px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+.row-time.soft{color:var(--soft);font-weight:500}
+.row-time.alert{color:var(--verm)}
+.row-title{font-size:14.5px;font-weight:600;line-height:1.45;margin-top:2px;letter-spacing:-0.01em;overflow-wrap:anywhere}
+.row-item.done .row-title{text-decoration:line-through;color:var(--soft);font-weight:400}
+.row-detail{margin-top:6px;display:flex;flex-direction:column;gap:2px}
+.row-detail li{position:relative;padding-left:10px;font-size:12px;line-height:1.6;color:var(--muted);overflow-wrap:anywhere}
+.row-detail li::before{content:"";position:absolute;left:0;top:8px;width:4px;height:4px;border-radius:50%;background:var(--soft);opacity:.6}
+.row-warn{
+  margin-top:8px;padding-left:10px;border-left:2px solid var(--verm);
+  font-size:12px;line-height:1.6;color:var(--verm);
+}
+.row-warn.compact{margin-top:4px;font-size:11.5px;border-left:0;padding-left:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row-warn.compact::before{content:"※ "}
+.row-link{margin-top:8px}
+.row-link a{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.row-memo{
+  margin-top:8px;display:inline-flex;align-items:flex-start;gap:6px;
+  font-size:12px;color:var(--navy);background:var(--navy-soft);
+  padding:3px 10px;border-radius:6px;
+}
+.row-memo .l{opacity:.6;flex:none}
+.row-memo .v{overflow-wrap:anywhere}
+.empty{padding:64px 16px;text-align:center;font-size:14px;color:var(--muted)}
+.empty button{margin-top:12px;font-size:12px;font-weight:600;text-decoration:underline;text-underline-offset:3px;color:var(--navy)}
+.jump-flash{border-radius:12px;box-shadow:0 0 0 2px var(--navy) inset;transition:box-shadow .3s ease}
+
+/* ---------------- schedule ---------------- */
+.sched{display:flex;flex-direction:column;gap:20px}
+.sday{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.sday-h{
+  display:flex;align-items:baseline;justify-content:space-between;gap:8px;
+  padding:12px 16px;background:var(--sub);border-bottom:1px solid var(--line);
+}
+.sday-date{font-size:16px;font-weight:700;font-variant-numeric:tabular-nums}
+.sday-wd{font-size:12px;color:var(--muted);margin-left:4px}
+.sday-tag{font-size:12px;font-weight:600;color:var(--muted)}
+.slot{display:flex;align-items:flex-start;gap:12px;padding:12px 16px}
+.slot + .slot{border-top:1px solid var(--line)}
+.slot-p{width:44px;flex:none;padding-top:2px;line-height:1.25;cursor:pointer}
+.slot-p .p{font-size:12px;font-weight:700;color:var(--muted)}
+.slot-p .t{font-size:11px;color:var(--soft);font-variant-numeric:tabular-nums;margin-top:2px}
+.slot-body{flex:1;min-width:0;cursor:pointer}
+.slot-t{font-size:14px;font-weight:600;line-height:1.45}
+.slot.empty .slot-t{color:var(--muted);font-weight:400}
+.slot-note{font-size:12px;color:var(--muted);line-height:1.6;margin-top:2px}
+.slot-right{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:6px;padding-top:1px}
+.room{font-size:11px;font-weight:600;padding:1px 8px;border-radius:4px;border:1px solid var(--line);background:var(--sub);white-space:nowrap}
+.room.wait{background:transparent;color:var(--soft)}
+.study{font-size:11px;font-weight:600;padding:1px 8px;border-radius:4px;border:1px solid var(--line);color:var(--soft);background:transparent;transition:all .15s ease;white-space:nowrap}
+.study.s1{border-color:var(--ochre);color:var(--ochre);background:var(--ochre-soft)}
+.study.s2{border-color:var(--moss);color:var(--moss);background:var(--moss-soft)}
+.sday-subs{padding:10px 16px 12px;border-top:1px solid var(--line);background:var(--ink-soft)}
+.sday-subs-h{font-size:11px;font-weight:600;color:var(--muted);margin-bottom:6px}
+.sub-check{
+  width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;
+  text-align:left;padding:4px 0;
+}
+.sub-check .l{display:flex;align-items:center;gap:8px;min-width:0}
+.sub-check .b{width:16px;height:16px;border-radius:4px;border:1.5px solid var(--soft);flex:none;display:flex;align-items:center;justify-content:center}
+.sub-check .b.on{background:var(--moss);border-color:var(--moss);color:#fff}
+html.dark .sub-check .b.on{color:#141412}
+.sub-check .b svg{width:11px;height:11px;stroke:currentColor;stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.sub-check .x{font-size:12px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sub-check .x.done{text-decoration:line-through;color:var(--soft);font-weight:400}
+.sub-check .tm{flex:none;font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
+.sday-foot{padding:10px 16px;border-top:1px solid var(--line);background:var(--sub);font-size:12px;line-height:1.65;color:var(--muted)}
+.sday-foot b{color:var(--ink);font-weight:600}
+.timecard{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.timecard h2{font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--muted);text-transform:uppercase;margin-bottom:12px}
+.timegrid{display:grid;grid-template-columns:1fr 1fr;gap:8px 16px;font-size:12px;font-variant-numeric:tabular-nums}
+.timegrid div{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid var(--line);padding-bottom:6px}
+.timegrid dt{color:var(--muted)}
+.timegrid dd{font-weight:600}
+.timecard .lk{margin-top:12px;display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:600;color:var(--navy);text-decoration:underline;text-underline-offset:3px}
+
+/* ---------------- 参考 cards ---------------- */
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:20px}
+.card-h{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line);background:var(--sub)}
+.card-h h2{font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--muted);text-transform:uppercase}
+.card-h .badge{font-size:11px;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums}
+.card-note{padding:10px 16px 0;font-size:12px;line-height:1.65;color:var(--muted)}
+.sheet-list{padding:6px 0}
+.row-sheet{
+  width:100%;display:flex;align-items:center;gap:12px;text-align:left;
+  padding:8px 16px;
+}
+.row-sheet + .row-sheet{border-top:1px solid var(--line)}
+.row-sheet:active{background:var(--ink-soft)}
+.row-sheet img{width:42px;height:56px;object-fit:cover;object-position:top center;border-radius:4px;background:#fff;border:1px solid var(--line);flex:none}
+.row-sheet .m{flex:1;min-width:0}
+.row-sheet .t{display:block;font-size:14px;font-weight:600;line-height:1.4}
+.row-sheet .s{display:block;font-size:12px;color:var(--muted);line-height:1.45;margin-top:1px}
+.chev{width:7px;height:12px;flex:none;stroke:var(--soft);stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.trow{padding:12px 16px}
+.trow + .trow{border-top:1px solid var(--line)}
+.tt{font-size:13.5px;font-weight:600;line-height:1.45}
+.tm{font-size:12px;line-height:1.65;color:var(--muted);margin-top:2px}
+.tm b{color:var(--ink);font-weight:600}
+.tlink{display:inline-flex;align-items:center;gap:4px;margin-top:6px;font-size:12px;font-weight:600;color:var(--navy);text-decoration:underline;text-underline-offset:3px}
+.settingrow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px}
+.settingrow .l .t{font-size:13.5px;font-weight:600}
+.settingrow .l .s{font-size:12px;color:var(--muted);margin-top:2px;line-height:1.5}
+.theme-switch{display:inline-flex;flex:none;padding:3px;border-radius:8px;background:var(--sub);font-size:12px;font-weight:500}
+.theme-btn{padding:5px 9px;border-radius:6px;color:var(--muted);transition:all .15s ease}
+.theme-btn.on{background:var(--card);color:var(--ink);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.10)}
+.btnrow{display:flex;flex-wrap:wrap;gap:8px;padding:0 16px 14px}
+.btn-line{
+  display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border-radius:8px;
+  border:1px solid var(--line);background:var(--paper);font-size:12px;font-weight:600;
+  transition:border-color .15s ease;
+}
+.btn-line:active{background:var(--sub)}
+.btn-line svg{width:14px;height:14px;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.borderless{border-top:1px solid var(--line)}
+.about{padding:12px 16px;font-size:11.5px;line-height:1.8;color:var(--muted)}
+.about b{color:var(--ink);font-weight:600}
+.danger-row{
+  display:block;width:100%;text-align:center;padding:12px 16px;
+  font-size:12px;font-weight:600;color:var(--verm);
+}
+.danger-row:active{background:var(--verm-soft)}
+.card-pad{padding:16px}
+
+/* ---------------- bottom nav ---------------- */
+.nav{
+  position:fixed;left:0;right:0;bottom:0;z-index:30;
+  background:var(--card);
+  -webkit-backdrop-filter:blur(14px) saturate(140%);
+  backdrop-filter:blur(14px) saturate(140%);
+  border-top:1px solid var(--line);
+  padding-bottom:env(safe-area-inset-bottom);
+}
+@supports (background:color-mix(in srgb, #fff 50%, transparent)){
+  .nav{background:color-mix(in srgb, var(--card) 92%, transparent)}
+}
+.nav-in{max-width:672px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr)}
+.nav-tab{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+  min-height:56px;padding:8px 0;font-size:11px;font-weight:600;color:var(--soft);
+  transition:color .15s ease;
+}
+.nav-tab svg{width:20px;height:20px;stroke:currentColor;stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.nav-tab[aria-selected="true"]{color:var(--ink)}
+
+/* ---------------- modals ---------------- */
+.modal{position:fixed;inset:0;z-index:50;display:flex;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.45);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+.modal.center{align-items:center;padding:16px}
+.mcard{
+  width:100%;max-width:512px;max-height:88vh;display:flex;flex-direction:column;
+  background:var(--card);border:1px solid var(--line);border-top-left-radius:16px;border-top-right-radius:16px;
+  overflow:hidden;box-shadow:var(--shadow);
+}
+.modal.center .mcard{border-radius:16px;max-height:85vh}
+.mhead{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:14px 20px 12px;border-bottom:1px solid var(--line)}
+.mhead .min{min-width:0}
+.mmeta{font-size:12px;font-weight:500;color:var(--muted);font-variant-numeric:tabular-nums}
+.mtitle{font-size:16px;font-weight:700;line-height:1.45;margin-top:4px;overflow-wrap:anywhere}
+.xbtn{padding:8px;margin:-8px -8px 0 0;border-radius:8px;color:var(--muted);flex:none}
+.xbtn svg{width:18px;height:18px;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round}
+.mbody{padding:20px;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;display:flex;flex-direction:column;gap:16px}
+.mfoot{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 20px;border-top:1px solid var(--line);background:var(--sub)}
+.mfoot .r{margin-left:auto;display:flex;gap:8px}
+.lbl{font-size:11px;font-weight:600;color:var(--muted);margin-bottom:8px}
+.statusbtns{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stbtn{padding:10px 4px;border-radius:8px;border:1px solid var(--line);font-size:12px;font-weight:600;color:var(--muted)}
+.stbtn.on-todo{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+html.dark .stbtn.on-todo{color:#141412}
+.stbtn.on-wip{background:var(--ochre);border-color:var(--ochre);color:#fff}
+html.dark .stbtn.on-wip{color:#141412}
+.stbtn.on-done{background:var(--moss);border-color:var(--moss);color:#fff}
+html.dark .stbtn.on-done{color:#141412}
+.md-clearing{margin:0;display:flex;flex-direction:column;gap:6px}
+.md-clearing li{position:relative;padding-left:11px;font-size:13.5px;line-height:1.65;overflow-wrap:anywhere}
+.md-clearing li::before{content:"";position:absolute;left:0;top:9px;width:4px;height:4px;border-radius:50%;background:var(--soft)}
+.md-warn{padding:6px 0 6px 12px;border-left:2px solid var(--verm);background:var(--verm-soft);border-radius:0 8px 8px 0}
+.md-warn .k{font-size:11px;font-weight:700;color:var(--verm)}
+.md-warn p{font-size:12px;line-height:1.65;margin-top:2px}
+.md-link{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;text-decoration:underline;text-underline-offset:4px}
+.md-link svg{width:13px;height:13px;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round}
+.figure{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card)}
+.figure + .figure{margin-top:10px}
+.figure .shot{display:block;width:100%;padding:0;line-height:0;cursor:zoom-in;background:var(--card)}
+.figure img{display:block;width:100%;height:auto;background:#fff}
+.figure figcaption{padding:9px 12px 11px;font-size:11.5px;line-height:1.6;color:var(--muted);border-top:1px solid var(--line)}
+.figure figcaption b{display:block;font-size:12.5px;color:var(--ink);font-weight:600;margin-bottom:1px}
+.figure.failed .shot{min-height:90px;display:flex;align-items:center;justify-content:center;cursor:default}
+.figure.failed .shot::after{content:"資料の画像を読み込めませんでした";font-size:12px;color:var(--verm)}
+.figure.failed img{display:none}
+.memo, .field input, .field select, .field textarea{
+  width:100%;border:1px solid var(--line);border-radius:8px;background:var(--paper);
+  color:var(--ink);font-family:inherit;font-size:13.5px;padding:9px 11px;
+}
+.memo:focus, .field input:focus, .field select:focus, .field textarea:focus{outline:none;border-color:var(--ink)}
+.field{margin-bottom:12px}
+.field label{display:block;font-size:11px;font-weight:600;color:var(--muted);margin-bottom:5px}
+.field .req{color:var(--verm)}
+.field input,.field select{height:40px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.btn-solid{padding:9px 16px;border-radius:8px;background:var(--ink);color:var(--paper);font-size:12px;font-weight:600}
+html.dark .btn-solid{color:#141412}
+.btn-ghost{padding:9px 16px;border-radius:8px;border:1px solid var(--line);font-size:12px;font-weight:600}
+.btn-del{padding:9px 12px;border-radius:8px;font-size:12px;font-weight:600;color:var(--verm)}
+.btn-del:active{background:var(--verm-soft)}
+.confirm-txt{font-size:12px;line-height:1.7;color:var(--muted)}
+#backup-text{width:100%;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;line-height:1.6;padding:11px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);resize:vertical}
+.modal.center .mcard.plain{padding:0}
+.confirm-body{padding:20px}
+.confirm-body h3{font-size:16px;font-weight:700}
+
+/* ---------------- lightbox ---------------- */
+.lb{position:fixed;inset:0;z-index:80;display:flex;flex-direction:column;background:#000}
+.lb-bar{display:flex;align-items:center;gap:10px;flex:none;padding:calc(env(safe-area-inset-top) + 10px) 16px 10px}
+.lb-bar .t{flex:1;min-width:0;text-align:center;font-size:14px;font-weight:600;color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lb-bar button{flex:none;font-size:15px;font-weight:600;color:#8BB1E3}
+.lb-scroll{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding-bottom:24px}
+.lb-scroll img{display:block;width:100%;height:auto;background:#fff}
+.lb-scroll img.big{width:250%;max-width:none}
+.lb-cap{color:#9A978E;font-size:11.5px;line-height:1.6;padding:12px 16px 0;text-align:center}
+
+/* ---------------- toast ---------------- */
+.toast{
+  position:fixed;left:50%;bottom:88px;transform:translate(-50%,8px);z-index:90;
+  opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease;
+}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.toast .msg{background:var(--ink);color:var(--paper);font-size:12px;font-weight:600;padding:8px 16px;border-radius:999px;white-space:nowrap;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+html.dark .toast .msg{color:#141412}
+
+@media (min-width: 640px){
+  .modal{align-items:center;padding:16px}
+  .mcard{border-radius:16px;max-height:85vh}
+}
+@media (prefers-reduced-motion: reduce){
+  *{transition:none !important;animation:none !important;scroll-behavior:auto !important}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="topbar-id">
+      <div class="topbar-meta"><span>2年 後期第Ⅱ中間考査</span><span class="slash">/</span><span class="tnum">12.3 — 12.9</span></div>
+      <h1 id="header-title">提出物リスト</h1>
+    </div>
+    <div class="topbar-right">
+      <div class="prog">
+        <div class="prog-l">完了</div>
+        <div class="prog-n"><span id="pc">0</span><span class="prog-t"> / <span id="pt">0</span></span></div>
+      </div>
+      <button id="btn-open-add" type="button" aria-label="提出物を追加" class="btn-add">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+        <span>追加</span>
+      </button>
+    </div>
+  </div>
+  <div class="rail"><div id="pbar"></div></div>
+</header>
+
+<div class="wrap">
+  <section id="view-timeline" class="view">
+    <div id="next-strip" class="strip"></div>
+    <div class="controls">
+      <div class="searchrow">
+        <div class="searchwrap">
+          <svg class="searchicon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input id="search-input" type="search" placeholder="教科・提出物名で絞り込む..." autocomplete="off">
+        </div>
+        <button id="toggle-compact" class="btn-quiet" type="button" aria-pressed="false">簡潔表示</button>
+      </div>
+      <div id="filters" class="chips">
+        <button type="button" class="chip" data-f="all" aria-pressed="true">すべて <span class="n" id="n-all"></span></button>
+        <button type="button" class="chip" data-f="todo" aria-pressed="false">未完了 <span class="n" id="n-todo"></span></button>
+        <button type="button" class="chip" data-f="wip" aria-pressed="false">作業中 <span class="n" id="n-wip"></span></button>
+        <span class="divider" aria-hidden="true"></span>
+        <button type="button" class="chip" data-f="sheets" aria-pressed="false">資料</button>
+        <button type="button" class="chip" data-f="loilo" aria-pressed="false">ロイロ</button>
+        <button type="button" class="chip" data-f="paper" aria-pressed="false">紙・ノート</button>
+        <button type="button" class="chip" data-f="other" aria-pressed="false">Forms・他</button>
+      </div>
+    </div>
+    <main id="timeline" class="timeline"></main>
+  </section>
+
+  <section id="view-schedule" class="view" hidden>
+    <p class="hint">各科目の右の印をタップすると勉強の進み具合（未・復習中・OK）を記録できます。その日の提出物も連動してチェックできます。</p>
+    <main id="schedule" class="sched"></main>
+  </section>
+
+  <section id="view-more" class="view" hidden>
+
+    <div class="card">
+      <div class="card-h"><h2>配布資料</h2><span class="badge" id="sheets-count"></span></div>
+      <p class="card-note">11/25にClassroomへ上がった範囲表と、各教科の課題プリント。タップで拡大して読めます。</p>
+      <ul id="sheet-list" class="sheet-list"></ul>
+    </div>
+
+    <div class="card">
+      <div class="card-h"><h2>小テスト・授業内テスト</h2></div>
+      <div class="trow">
+        <div class="tt">Scramble 第16回（時制・受動態・助動詞）</div>
+        <div class="tm">11/30(月)・英語の授業内。</div>
+      </div>
+      <div class="trow">
+        <div class="tt">地理総合 第4回小テスト</div>
+        <div class="tm">11/30(月)・アングロアメリカ／ラテンアメリカの地形・国・都市から20問。11/27 → <b>11/30の公共の授業内</b>に変更。</div>
+      </div>
+      <div class="trow">
+        <div class="tt">古典探究 文法・句形テスト第6回</div>
+        <div class="tm">12月3週目・授業内10分。古文: 助詞 ／ 漢文: 用字②(5〜9)。</div>
+        <button class="tlink" type="button" data-lb="kobunTest">文法・句形テストの予定表<svg class="chev" viewBox="0 0 8 13" aria-hidden="true"><path d="M1.4 1.6L6 6.5 1.4 11.4"/></svg></button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-h"><h2>週末課題・長期のもの</h2></div>
+      <div class="trow">
+        <div class="tt">古典探究 週末課題（学習ノート＋目標設定シート）</div>
+        <div class="tm tnum">12/14・12/21・1/12・1/18・1/25・2/1・2/8・3/8・3/17</div>
+        <button class="tlink" type="button" data-lb="kobunWeekend">週末課題の流れ<svg class="chev" viewBox="0 0 8 13" aria-hidden="true"><path d="M1.4 1.6L6 6.5 1.4 11.4"/></svg></button>
+      </div>
+      <div class="trow">
+        <div class="tt">論表Ⅱ ロイロ</div>
+        <div class="tm">7件とも12/8(火) 8:30で一区切り。試験直しは考査後にWORKBOOK・FINAL DRAFTで提出。</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-h"><h2>締切が過ぎたもの（参考）</h2></div>
+      <div class="trow">
+        <div class="tt">2保健③「食品の安全性と健康」提出プリント</div>
+        <div class="tm">11/27 18:43 締切 — 締切時点で未提出（クラス全員未提出のまま）。今から出せるかは担当の先生に確認。</div>
+      </div>
+      <div class="trow">
+        <div class="tt">総合探究 志望理由書・自己PRプレテスト</div>
+        <div class="tm">11/26 総探の授業時 — 提出状況は未確認。</div>
+      </div>
+      <div class="trow">
+        <div class="tt">長文精構 Part 1-7</div>
+        <div class="tm">11/24 8:30 締切。</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="settingrow">
+        <div class="l">
+          <div class="t">画面のテーマ</div>
+          <div class="s">夜の勉強向けにダーク表示へ切替できます</div>
+        </div>
+        <div id="theme-switcher" class="theme-switch">
+          <button type="button" class="theme-btn" data-theme="system">自動</button>
+          <button type="button" class="theme-btn" data-theme="light">紙</button>
+          <button type="button" class="theme-btn" data-theme="dark">夜</button>
+        </div>
+      </div>
+      <div class="borderless"></div>
+      <div class="settingrow" style="padding-bottom:8px"><div class="l"><div class="t">便利な機能</div></div></div>
+      <div class="btnrow">
+        <button id="btn-copy-todo" type="button" class="btn-line">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          未完了リストを文章でコピー
+        </button>
+        <button id="btn-backup" type="button" class="btn-line">データの引き継ぎ・復元</button>
+      </div>
+      <div class="borderless"></div>
+      <div class="about">
+        最終確認: 2026/11/29 16:30 時点のロイロノートと Google Classroom の表示。<br>
+        資料の画像は、Classroomに添付されていたPDF（11/25「２年次 後期第Ⅱ中間考査 範囲」ほか）を1ページずつ画像にしたものです。<br>
+        チェックやメモはこの端末のブラウザに自動保存されます（通信なしで動きます）。<br>
+        提出状況は変更される場合があるため、提出前にロイロの提出箱等で最終確認してください。<br>
+        個人情報（氏名・出席番号・メールアドレス）は載せていません。
+      </div>
+      <div class="borderless"></div>
+      <button id="btn-reset-open" type="button" class="danger-row">チェック・進捗をすべて初期化</button>
+    </div>
+
+  </section>
+</div>
+
+<nav class="nav" role="tablist" aria-label="画面">
+  <div class="nav-in">
+    <button role="tab" type="button" class="nav-tab" data-tab="timeline" aria-selected="true">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="m3.5 6 1.2 1.2L6.8 5M3.5 12l1.2 1.2L6.8 11M3.5 18l1.2 1.2L6.8 17"/></svg>
+      <span>提出物</span>
+    </button>
+    <button role="tab" type="button" class="nav-tab" data-tab="schedule" aria-selected="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4M16 2v4M3 10h18"/></svg>
+      <span>時間割</span>
+    </button>
+    <button role="tab" type="button" class="nav-tab" data-tab="more" aria-selected="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+      <span>参考・設定</span>
+    </button>
+  </div>
+</nav>
+
+<!-- 詳細シート -->
+<div id="modal-detail" class="modal" hidden>
+  <div class="mcard" role="dialog" aria-modal="true" aria-labelledby="md-title">
+    <div class="mhead">
+      <div class="min">
+        <div id="md-meta" class="mmeta"></div>
+        <h3 id="md-title" class="mtitle"></h3>
+      </div>
+      <button type="button" class="xbtn" data-close-modal="modal-detail" aria-label="閉じる">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="mbody">
+      <div id="md-status-wrap">
+        <div class="lbl">進み具合</div>
+        <div class="statusbtns">
+          <button type="button" data-set-status="todo" class="stbtn">未着手</button>
+          <button type="button" data-set-status="wip" class="stbtn">作業中</button>
+          <button type="button" data-set-status="done" class="stbtn">提出済み</button>
+        </div>
+      </div>
+      <div id="md-detail-wrap">
+        <div class="lbl">内容・範囲</div>
+        <ul id="md-details" class="md-clearing"></ul>
+      </div>
+      <div id="md-warn-wrap" class="md-warn" hidden>
+        <div class="k">注意</div>
+        <p id="md-warn"></p>
+      </div>
+      <div id="md-link-wrap" hidden>
+        <a id="md-link" href="#" target="_blank" rel="noopener noreferrer" class="md-link">
+          <span id="md-link-text"></span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+        </a>
+      </div>
+      <div id="md-sheets-wrap">
+        <div class="lbl" id="md-sheets-lbl">Classroomの資料</div>
+        <div id="md-sheets"></div>
+      </div>
+      <div id="md-memo-wrap">
+        <label for="md-memo" class="lbl" style="display:block">自分用メモ（どこまで進めたか・持ち物など）</label>
+        <textarea id="md-memo" class="memo" rows="2" placeholder="例：p.176まで終わった、あとは印刷するだけ"></textarea>
+      </div>
+    </div>
+    <div class="mfoot">
+      <button id="md-delete" type="button" class="btn-del" hidden>この項目を削除</button>
+      <div class="r">
+        <button type="button" class="btn-solid" data-close-modal="modal-detail">閉じる</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 追加 -->
+<div id="modal-add" class="modal" hidden>
+  <form id="form-add" class="mcard" role="dialog" aria-modal="true" aria-labelledby="add-h">
+    <div class="mhead">
+      <h3 id="add-h" class="mtitle" style="margin-top:0">提出物・予定を追加</h3>
+      <button type="button" class="xbtn" data-close-modal="modal-add" aria-label="閉じる">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="mbody">
+      <div class="field">
+        <label for="add-title">提出物・タイトル <span class="req">*</span></label>
+        <input id="add-title" required type="text" placeholder="例：数学Ⅱ 追加プリント">
+      </div>
+      <div class="grid2">
+        <div class="field">
+          <label for="add-date">締切日 <span class="req">*</span></label>
+          <input id="add-date" required type="date" value="2026-12-03">
+        </div>
+        <div class="field">
+          <label for="add-time">時刻・タイミング</label>
+          <input id="add-time" type="text" placeholder="例：8:30 / 考査時">
+        </div>
+      </div>
+      <div class="grid2">
+        <div class="field">
+          <label for="add-subject">教科・区分</label>
+          <input id="add-subject" type="text" placeholder="例：数学Ⅱ">
+        </div>
+        <div class="field">
+          <label for="add-method">提出方法</label>
+          <select id="add-method">
+            <option value="paper">紙・ノート</option>
+            <option value="loilo">ロイロ</option>
+            <option value="other">Forms・その他</option>
+          </select>
+        </div>
+      </div>
+      <div class="field" style="margin-bottom:0">
+        <label for="add-detail">範囲・詳細メモ（改行で箇条書き）</label>
+        <textarea id="add-detail" rows="2" placeholder="例：p.40〜45&#10;赤ペンで丸付けまで"></textarea>
+      </div>
+    </div>
+    <div class="mfoot">
+      <div class="r">
+        <button type="button" class="btn-ghost" data-close-modal="modal-add">キャンセル</button>
+        <button type="submit" class="btn-solid">追加する</button>
+      </div>
+    </div>
+  </form>
+</div>
+
+<!-- バックアップ -->
+<div id="modal-backup" class="modal" hidden>
+  <div class="mcard" role="dialog" aria-modal="true" aria-labelledby="bk-h">
+    <div class="mhead">
+      <h3 id="bk-h" class="mtitle" style="margin-top:0">データの引き継ぎ・復元</h3>
+      <button type="button" class="xbtn" data-close-modal="modal-backup" aria-label="閉じる">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="mbody">
+      <p class="confirm-txt">別端末や別ブラウザへ移す場合は、下のテキストをコピーして保存し、移行先で貼り付けて「復元する」を押してください。</p>
+      <textarea id="backup-text" rows="5"></textarea>
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px">
+        <button id="btn-backup-copy" type="button" class="btn-ghost">データをコピー</button>
+        <button id="btn-backup-restore" type="button" class="btn-solid">この内容で復元する</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 初期化 -->
+<div id="modal-reset" class="modal center" hidden>
+  <div class="mcard plain" style="max-width:400px" role="dialog" aria-modal="true" aria-labelledby="rs-h">
+    <div class="confirm-body">
+      <h3 id="rs-h">チェックをすべて初期化しますか？</h3>
+      <p class="confirm-txt" style="margin-top:8px">提出済みのチェック、作業中マーク、時間割の勉強進捗が初期状態に戻ります。（自分で追加した提出物とメモは残ります）</p>
+      <div style="margin-top:20px;display:flex;justify-content:flex-end;gap:8px">
+        <button type="button" class="btn-ghost" data-close-modal="modal-reset">キャンセル</button>
+        <button id="btn-reset-confirm" type="button" class="btn-solid" style="background:var(--verm);color:#fff">初期化する</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ライトボックス -->
+<div id="lb" class="lb" hidden>
+  <div class="lb-bar">
+    <button id="lb-x" type="button">完了</button>
+    <span class="t" id="lb-t"></span>
+    <button id="lb-size" type="button" aria-pressed="false">拡大</button>
+  </div>
+  <div class="lb-scroll" id="lb-scroll"><img id="lb-img" alt=""></div>
+</div>
+
+<div id="toast" class="toast"><div class="msg" id="toast-msg"></div></div>
+
+<script>
+(function(){
+"use strict";
+
+var STORE_KEY = "exam-checklist-2026-2b-v1";
+var THEME_KEY = "exam-theme-2026-2b";
+
+/* ================= 配布資料（Classroomの紙） ================= */
+  var SHEETS = {
+    kokugo:       {file:"sheets/kokugo.webp",      title:"国語科 範囲のおしらせ", sub:"文学国語・古典探究", src:"10.後期第Ⅱ中間考査（国語）.pdf"},
+    suugaku:      {file:"sheets/suugaku.webp",     title:"数学 範囲", sub:"数Ⅱ・数B(Ⅲ)・数C", src:"20.後期第Ⅱ中間考査（数学）.pdf"},
+    eigo:         {file:"sheets/eigo.webp",        title:"英語 試験範囲", sub:"英コミュⅡ（上段）・論表Ⅱ（下段）", src:"30.後期第Ⅱ中間考査（英語）.pdf"},
+    kagaku:       {file:"sheets/kagaku.webp",      title:"化学前半 範囲と提出課題", sub:"問題集ノートの範囲・提出場所", src:"40.後期第Ⅱ中間考査(理系　化学前半).pdf"},
+    butsuri:      {file:"sheets/butsuri.webp",     title:"理系物理基礎 範囲と提出", sub:"授業プリント・リードα", src:"41.後期第Ⅱ中間考査(理系　物理基礎).pdf"},
+    chiri:        {file:"sheets/chiri.webp",       title:"地理総合 範囲・課題", sub:"振り返りフォームは12/20まで", src:"52.後期第Ⅱ中間考査(地理総合).pdf"},
+    koukyou:      {file:"sheets/koukyou.webp",     title:"公共 範囲と提出物", sub:"11/24版（訂正はClassroomで）", src:"53.後期第Ⅱ中間考査（公共）.pdf"},
+    hoken:        {file:"sheets/hoken.webp",       title:"保健 範囲と提出物", sub:"訂正版（11/25）", src:"60.後期第Ⅱ中間考査（保健）訂正版.pdf"},
+    jikoku:       {file:"sheets/jikoku.webp",      title:"考査時間割（教室掲示）", sub:"全学年・時程つき", src:"後期第Ⅱ中間考査　時間割.pdf"},
+    kobunWeekend: {file:"sheets/kobun-weekend.webp", title:"古典探究 週末課題の流れ", sub:"目標設定シートと実施予定", src:"古典探究課題について　自走.pdf"},
+    kobunTest:    {file:"sheets/kobun-test.webp",  title:"古典探究 文法・句形テスト予定", sub:"修正版（11/24）", src:"古典探究中テストについて　訂.pdf"},
+    koukyouOld:   {file:"sheets/koukyou-old.webp", title:"公共 11/5版の提出物一覧", sub:"旧版・p123を含む", src:"(生徒用)2026年後期第２中間まで.pdf"}
+  };
+
+  /* ================= 提出物 ================= */
+  var DAYS = [
+    {date:"2026-11-30", label:"11/30", wd:"月", note:"<b>小テスト</b> Scramble第16回（時制・受動態・助動詞）／地理総合 第4回（公共の授業内）。ロイロの締切が時限ごとに細かく切られています。"},
+    {date:"2026-12-01", label:"12/1", wd:"火", note:null},
+    {date:"2026-12-02", label:"12/2", wd:"水", note:"物理基礎の<b>テスト前最後の授業</b>。ファイル提出はこの日。"},
+    {date:"2026-12-03", label:"12/3", wd:"木", exam:true, note:"英コミュⅡ⑦（2-6）→ 数学C（2-6）→ 物理基礎(理)（2-1）。英語の提出物一式を持参。"},
+    {date:"2026-12-04", label:"12/4", wd:"金", exam:true, note:"公共⑦（2-6）→ 2保健③（2-7）→ 3限は履修なし（待機: C棟2階 学習室）。"},
+    {date:"2026-12-07", label:"12/7", wd:"月", exam:true, note:"古典探究（2-3）→ 数学Ⅱ（2-6）→ 地理総合（2-2）。4限は化学の考査前日補習（希望者）。"},
+    {date:"2026-12-08", label:"12/8", wd:"火", exam:true, note:"論理・表現Ⅱ（2-1）→ 化学前半（2-3）→ 3限は履修なし。化学のノートは考査の解散後すぐ。"},
+    {date:"2026-12-09", label:"12/9", wd:"水", exam:true, note:"文学国語（2-2）→ 数学B（2-6）→ 3限 人権・性教育講演会。"},
+    {date:"2026-12-20", label:"12/20", wd:"日", note:null}
+  ];
+
+  var ITEMS = [
+    /* ---- 11/30 ---- */
+    {id:"eng-long-part1-8", date:"2026-11-30", time:"8:30", subject:"英語", g:"eng", method:"loilo",
+     title:"長文精構 Part 1 〜 8",
+     detail:["ロイロ「48回生英語2年」の提出箱へ","Part1-9は12/14 8:30、Part1-10は12/21 8:30"],
+     warn:"朝8:30締切。登校前（前日夜）に仕上げる前提で。",
+     sheets:[{k:"eigo", tip:"範囲表の「長文精構 Part1-5,7,8（4,6は範囲外）」"}]},
+    {id:"eng-note-l6p3", date:"2026-11-30", time:"11:39", subject:"英ComⅡ⑦", g:"eng", method:"loilo",
+     title:"学習ノート L6 Part3",
+     detail:["ロイロ「英ComⅡ⑦」の提出箱へ","学習ノートの範囲は pp.50-61"],
+     sheets:[{k:"eigo", tip:"上段「英語コミュニケーションⅡ」"}]},
+    {id:"eng-note-l7p2", date:"2026-11-30", time:"11:41", subject:"英ComⅡ⑦", g:"eng", method:"loilo",
+     title:"学習ノート L7 Part2",
+     detail:["ロイロ「英ComⅡ⑦」の提出箱へ"],
+     sheets:[{k:"eigo", tip:"上段「英語コミュニケーションⅡ」"}]},
+    {id:"eng-note-l6p4", date:"2026-11-30", time:"11:48", subject:"英ComⅡ⑦", g:"eng", method:"loilo",
+     title:"学習ノート L6 part4・L7 part1",
+     detail:["1つの提出箱にまとめて"],
+     sheets:[{k:"eigo", tip:"上段「英語コミュニケーションⅡ」"}]},
+    {id:"eng-ce-u2-7", date:"2026-11-30", time:"14:02", subject:"英ComⅡ⑦", g:"eng", method:"loilo",
+     title:"Cutting Edge U2-7（p26〜29）",
+     detail:["解答をロイロで提出","範囲表では Unit2 Chapter6・7"],
+     sheets:[{k:"eigo", tip:"上段「Cutting Edge Green」"}]},
+    {id:"eng-ce-u2-6", date:"2026-11-30", time:"14:11", subject:"英ComⅡ⑦", g:"eng", method:"loilo",
+     title:"Cutting Edge U2-6（p22〜25）",
+     detail:["解答をロイロで提出"],
+     sheets:[{k:"eigo", tip:"上段「Cutting Edge Green」"}]},
+    {id:"sci-abstract", date:"2026-11-30", time:"17:36", subject:"科学•技術（数物化）②", g:"otr", method:"loilo",
+     title:"研究要旨 PDF",
+     detail:["総合探究の研究要旨をPDFにしてロイロへ","提出箱の表記は「11月30日(月)17:00まで」、実際の締切表示は17:36"],
+     warn:"TimeTreeには未登録だったもの。締切が一番見落としやすい。"},
+    {id:"pe-selfeval", date:"2026-11-30", time:"要確認", subject:"2体育③", g:"pe", method:"other",
+     title:"自己評価シート（男子バドミントン選択者）",
+     detail:["Classroom（11/4）の案内は「期限11月30日（金）」","ロイロの「２体育③男子バドミントン」の提出箱は締切が11/13(金)で閉じている"],
+     warn:"提出口が見つからないままです。11/30の体育の授業で先生に提出先を確認（クラス参加コード 52435）。"},
+    {id:"vote-50th", date:"2026-11-30", time:"23:59", subject:"年次", g:"otr", method:"other",
+     title:"創立50周年 キャラクター＆ロゴ投票",
+     detail:["キャラクター1作品・記念ロゴ1作品を選んで投票（1人1回）","学校アカウントでログインしてFormsから"],
+     link:{href:"https://forms.gle/5fWVqCY7GgfUvScs7", text:"投票フォームを開く（11/27 再掲のフォーム）"}},
+
+    /* ---- 12/1 ---- */
+    {id:"eng-note-l6p2", date:"2026-12-01", time:"11:41", subject:"英ComⅡ⑦", g:"eng", method:"loilo",
+     title:"学習ノート L6 Part2",
+     detail:["ロイロ「英ComⅡ⑦」の提出箱へ"],
+     sheets:[{k:"eigo", tip:"上段「英語コミュニケーションⅡ」"}]},
+
+    /* ---- 12/2 ---- */
+    {id:"phys-file", date:"2026-12-02", time:"授業中", subject:"物理基礎(理)①", g:"sci", method:"paper",
+     title:"授業プリント＋自学15問",
+     detail:["A4フラットファイルに指定どおりに綴じる","範囲: 円・単振動・万有引力（リードα 第8〜10章）","テスト前最後の授業中に提出"],
+     sheets:[{k:"butsuri"}]},
+
+    /* ---- 12/3 ---- */
+    {id:"eng-set", date:"2026-12-03", time:"考査時", subject:"英ComⅡ⑦", g:"eng", method:"paper",
+     title:"英語 提出物一式",
+     detail:["学習ノート・語彙ノート・Advanced Exercises","Reading Core 3 第11〜14回（pp.26-33）／Keys to listeningⅡ L11〜14（pp.22-29・54-57）","提出方法は担当者の指示に従う"],
+     sheets:[{k:"eigo", tip:"上段の「提出物」欄がそのまま当日の持ち物"}]},
+
+    /* ---- 12/4 ---- */
+    {id:"pub-note", date:"2026-12-04", time:"考査当日", subject:"公共⑦", g:"soc", method:"paper",
+     title:"授業ノート",
+     detail:["38・39・40・41・44・47・48 の該当ページ","配布プリントも一緒に","提出方法は担当者の指示"],
+     sheets:[{k:"koukyou", tip:"「その1 授業ノート提出」のページ割り"}]},
+    {id:"pub-task4", date:"2026-12-04", time:"考査当日", subject:"公共⑦", g:"soc", method:"paper",
+     title:"後期課題④（ワーク）",
+     detail:["p111・114〜115・118・120・124〜127","p123は訂正で提出物から外れた（11/27）","p124〜127は範囲なので忘れずに"],
+     warn:"11/27の訂正連絡でp123が除外。以前の一覧のまま出さないように。",
+     sheets:[{k:"koukyou", tip:"「その2 後期課題④」。p123の除外は11/27の連絡（この紙は11/24版）"}]},
+    {id:"health-submit", date:"2026-12-04", time:"考査当日", subject:"2保健③", g:"pe", method:"paper",
+     title:"保健の提出物",
+     detail:["各クラスの担当者の指示を確認","11/27の「食品の安全性と健康」プリントは別件（締切済み）"],
+     sheets:[{k:"hoken", tip:"範囲表の末尾「各クラス担当者からの指示を確認」"}]},
+    {id:"sys-control", date:"2026-12-04", time:"申込締切", subject:"年次", g:"otr", method:"other", info:true,
+     title:"システム制御講演会 申込（12/16開催）",
+     detail:["12/16(水) 16:00〜17:00・A棟1階会議室","定員30名（超過時は物理基礎選択者優先）","希望するなら早めに申込"]},
+
+    /* ---- 12/7 ---- */
+    {id:"geo-winner", date:"2026-12-07", time:"3限終了後", subject:"地理総合②", g:"soc", method:"paper",
+     title:"ウィニングコンパス リピートノート",
+     detail:["⑤農林水産業: ポイント整理 p42・43＋前回未着手の演習問題すべて","⑥鉱工業: ポイント整理1の②＋演習問題 問2・6・7","テスト終了後に提出"],
+     sheets:[{k:"chiri", tip:"「〇課題」の⑤⑥がそのまま提出範囲"}]},
+    {id:"chem-course", date:"2026-12-07", time:"4限", subject:"化学前③", g:"sci", method:"other", info:true,
+     title:"化学 考査前日補習（希望者）",
+     detail:["12/7(月) 4限 11:55〜12:45・60点目標","先着30名程度・場所は決定次第連絡","申し込むなら早めに"],
+     link:{href:"https://forms.gle/4pHgVdT7GZJgrZXo6", text:"補習の申込フォーム"},
+     sheets:[{k:"kagaku", tip:"補習の案内ではなく、化学前半の範囲表"}]},
+
+    /* ---- 12/8 ---- */
+    {id:"chem-notebook", date:"2026-12-08", time:"考査終了後すぐ", subject:"化学前③", g:"sci", method:"paper",
+     title:"問題集ノート",
+     detail:["P173〜175 例題すべて／P176〜178 問題すべて（問273は除く）","P180 問283・284／P181 問286〜288","P185〜186 例題すべて／P187〜188 問題すべて","解き方と筆算の跡も残す（評価対象）"],
+     warn:"試験終了・解散後すぐ、B棟1階 化学講義室前。休み時間に取りに戻る余裕はなし。",
+     sheets:[{k:"kagaku", tip:"「2 問題集の範囲（提出課題）」"}]},
+    {id:"ronpyo-loilo", date:"2026-12-08", time:"8:30", subject:"論表Ⅱ②", g:"eng", method:"loilo",
+     title:"ロイロ 7件（Ace・FINAL）",
+     detail:["Ace BuildUp3／Ace7-1／Ace7-2／Ace8","FINAL6／FINAL7／FINAL8","7つとも同じ締切（12/8 8:30）"],
+     warn:"朝8:30締切。1限の論理・表現Ⅱの前までに。",
+     sheets:[{k:"eigo", tip:"下段「論理・表現Ⅱ」"}]},
+    {id:"ronpyo-paper", date:"2026-12-08", time:"考査後", subject:"論表Ⅱ②", g:"eng", method:"paper",
+     title:"WORKBOOK＋FINAL DRAFT（試験直し）",
+     detail:["WORKBOOK pp.44-45・48-57（pp.46-47・58-59は範囲外）","FINAL DRAFT pp.28-39","考査の試験直しをして提出。授業メモ・ノートも併せて"],
+     sheets:[{k:"eigo", tip:"下段「論理・表現Ⅱ」の提出物欄"}]},
+
+    /* ---- 12/9 ---- */
+    {id:"mathb-note", date:"2026-12-09", time:"考査日", subject:"数学B(Ⅲ)③", g:"math", method:"paper",
+     title:"完成ノート",
+     detail:["例題62〜65・68〜70・72〜74 の基本例題と基本練習","数学準備室前へ"],
+     sheets:[{k:"suugaku", tip:"「数B(Ⅲ)」のブロック"}]},
+
+    /* ---- 12/20 ---- */
+    {id:"geo-reflection", date:"2026-12-20", time:"23:59", subject:"地理総合②", g:"soc", method:"other",
+     title:"後期後半の振り返り（Googleフォーム）",
+     detail:["自己評価＋学習で気になったこと・疑問","配信されたフォームから回答（文量と内容で評価）"],
+     warn:"範囲表も12/20(日)23:59。別プリントの「2月20日」は日付が合わないので12/20を優先。",
+     sheets:[{k:"chiri", tip:"「〇課題」の振り返り"}]}
+  ];
+
+  var SCHEDULE = [
+    {date:"2026-12-03", label:"12/3", wd:"木", tag:"考査1日目",
+     slots:[
+       {p:"1限", t:"英語コミュニケーションⅡ⑦", note:"筆記＋リスニング", room:"2年6組", g:"eng", sheet:"eigo", tip:"上段「英語コミュニケーションⅡ」"},
+       {p:"2限", t:"数学C（数Ⅲ履修者）②", note:"前回範囲（P41・42、P63〜65 など）も出題", room:"2年6組", g:"math", sheet:"suugaku", tip:"「数C」のブロック"},
+       {p:"3限", t:"物理基礎（理系）①", note:"円・単振動・万有引力", room:"2年1組", g:"sci", sheet:"butsuri"}
+     ], foot:"当日の提出: 英語の提出物一式（学習ノート・語彙ノート・Advanced Exercises・Reading Core・Keys to listeningⅡ）"},
+    {date:"2026-12-04", label:"12/4", wd:"金", tag:"考査2日目",
+     slots:[
+       {p:"1限", t:"公共⑦", note:"教科書p153〜197・準拠ノート中心", room:"2年6組", g:"soc", sheet:"koukyou"},
+       {p:"2限", t:"2保健③", note:"記述問題あり・訂正版が最新", room:"2年7組", g:"pe", sheet:"hoken"},
+       {p:"3限", t:"履修なし", note:"待機: C棟2階 学習室", room:""}
+     ], foot:"当日の提出: 公共 授業ノート＋後期課題④（p123を除く）／保健の提出物"},
+    {date:"2026-12-07", label:"12/7", wd:"月", tag:"考査3日目",
+     slots:[
+       {p:"1限", t:"古典探究 前半2④", note:"漢文3題＋古文「光源氏誕生」（2単位・小柴垣は範囲外）", room:"2年3組", g:"jp", sheet:"kokugo", tip:"下段「古典探究前半【2単位】」"},
+       {p:"2限", t:"数学Ⅱ（数Ⅲ履修者）③", note:"教科書P195〜230・チャート209〜258", room:"2年6組", g:"math", sheet:"suugaku", tip:"「数Ⅱ」のブロック"},
+       {p:"3限", t:"2地理総合②", note:"プリント⑳〜㉔・地図帳のアメリカ都市", room:"2年2組", g:"soc", sheet:"chiri"}
+     ], foot:"3限終了後に地理のリピートノート提出。4限は化学の考査前日補習（希望者・11:55〜12:45）"},
+    {date:"2026-12-08", label:"12/8", wd:"火", tag:"考査4日目",
+     slots:[
+       {p:"1限", t:"論理・表現Ⅱ②", note:"WORKBOOK pp.44-45・48-57／FINAL DRAFT pp.28-39", room:"2年1組", g:"eng", sheet:"eigo", tip:"下段「論理・表現Ⅱ」"},
+       {p:"2限", t:"化学前半③", note:"電池・電気分解・反応の速さ＋化学基礎の酸化還元から約20点", room:"2年3組", g:"sci", sheet:"kagaku"},
+       {p:"3限", t:"履修なし", note:"待機: C棟2階 学習室", room:""}
+     ], foot:"化学の考査が終わったら<b>解散後すぐ</b>、B棟1階 化学講義室前へ問題集ノートを提出"},
+    {date:"2026-12-09", label:"12/9", wd:"水", tag:"考査5日目",
+     slots:[
+       {p:"1限", t:"文学国語 前半③", note:"『こころ』P133〜156・現代文トレーニングP120〜131", room:"2年2組", g:"jp", sheet:"kokugo", tip:"上段「文学国語前半」"},
+       {p:"2限", t:"数学B（数Ⅲ履修者）③", note:"教科書P70〜99・P106〜108の問題", room:"2年6組", g:"math", sheet:"suugaku", tip:"「数B(Ⅲ)」のブロック"},
+       {p:"3限", t:"人権・性教育講演会", note:"考査ではない", room:"講演", noStudy:true}
+     ], foot:"数学Bの考査日に完成ノートを数学準備室前へ"}
+  ];
+
+/* ================= state ================= */
+var state = loadState();
+var currentFilter = "all";
+var searchQuery = "";
+var compactMode = false;
+var activeDetailId = null;
+var toastTimer = null;
+
+function defaultState(){
+  return {status:{}, memos:{}, study:{}, custom:[]};
+}
+
+function loadState(){
+  var st = defaultState();
+  try{
+    var raw = localStorage.getItem(STORE_KEY);
+    if(raw){
+      var o = JSON.parse(raw);
+      if(o && typeof o === "object"){
+        if(o.status || o.memos || o.study || o.custom){
+          st.status = o.status || {};
+          st.memos = o.memos || {};
+          st.study = o.study || {};
+          st.custom = Array.isArray(o.custom) ? o.custom : [];
+          return st;
+        }
+        if(o.done && typeof o.done === "object"){
+          Object.keys(o.done).forEach(function(k){ if(o.done[k]) st.status[k] = "done"; });
+        }
+      }
+    }
+  }catch(e){}
+  return st;
+}
+
+function saveState(){
+  try{
+    var doneMap = {};
+    Object.keys(state.status).forEach(function(k){ if(state.status[k] === "done") doneMap[k] = true; });
+    localStorage.setItem(STORE_KEY, JSON.stringify({
+      v: 2,
+      status: state.status,
+      memos: state.memos,
+      study: state.study,
+      custom: state.custom,
+      done: doneMap,
+      saved: new Date().toISOString()
+    }));
+  }catch(e){}
+}
+
+function allItems(){
+  return ITEMS.concat(state.custom || []);
+}
+function submitItems(){
+  return allItems().filter(function(i){ return !i.info; });
+}
+function itemById(id){
+  var list = allItems();
+  for(var i=0;i<list.length;i++){ if(list[i].id === id) return list[i]; }
+  return null;
+}
+function statusOf(id){ return state.status[id] || "todo"; }
+
+/* ================= helpers ================= */
+function esc(s){
+  return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
+    return ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c];
+  });
+}
+function methodLabel(m){ return m === "loilo" ? "ロイロ" : m === "paper" ? "紙・ノート" : "Forms・他"; }
+function parseDue(item){
+  var m = /^(\d{1,2}):(\d{2})$/.exec(item.time || "");
+  if(!m) return null;
+  var hh = ("0" + m[1]).slice(-2);
+  return new Date(item.date + "T" + hh + ":" + m[2] + ":00+09:00");
+}
+function endOfDay(d){ return new Date(d + "T23:59:59+09:00"); }
+function dayKey(offset){
+  return new Date(Date.now() + offset * 86400000).toLocaleDateString("en-CA", {timeZone:"Asia/Tokyo"});
+}
+function shortDate(d){ var p = d.split("-"); return parseInt(p[1],10) + "/" + parseInt(p[2],10); }
+var WD = ["日","月","火","水","木","金","土"];
+function wdOf(d){ return WD[new Date(d + "T12:00:00+09:00").getDay()]; }
+function dateInfo(d){
+  for(var i=0;i<DAYS.length;i++){ if(DAYS[i].date === d) return DAYS[i]; }
+  return {date:d, label:shortDate(d), wd:wdOf(d), note:null};
+}
+function sheetList(item){
+  return (item.sheets || []).map(function(s){
+    return typeof s === "string" ? {k:s} : s;
+  }).filter(function(s){ return SHEETS[s.k]; });
+}
+function sheetFile(k){ return (SHEETS[k] && SHEETS[k].file) || ""; }
+function showToast(msg){
+  var el = document.getElementById("toast");
+  document.getElementById("toast-msg").textContent = msg;
+  el.classList.add("on");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ el.classList.remove("on"); }, 2100);
+}
+function copyText(text){
+  var ta = document.createElement("textarea");
+  ta.value = text;
+  ta.style.position = "fixed"; ta.style.top = "-9999px";
+  document.body.appendChild(ta);
+  ta.select();
+  var ok = false;
+  try{ ok = document.execCommand("copy"); }catch(e){}
+  document.body.removeChild(ta);
+  return ok;
+}
+
+/* ================= theme ================= */
+function applyTheme(mode){
+  try{ localStorage.setItem(THEME_KEY, mode); }catch(e){}
+  var isDark = mode === "dark" || (mode === "system" && window.matchMedia("(prefers-color-scheme: dark)").matches);
+  document.documentElement.classList.toggle("dark", isDark);
+  Array.prototype.forEach.call(document.querySelectorAll(".theme-btn"), function(btn){
+    btn.classList.toggle("on", btn.getAttribute("data-theme") === mode);
+  });
+}
+var themeMode = "system";
+try{ themeMode = localStorage.getItem(THEME_KEY) || "system"; }catch(e){}
+
+/* ================= header / counts ================= */
+function updateCounts(){
+  var subs = submitItems();
+  var total = subs.length;
+  var done = subs.filter(function(i){ return statusOf(i.id) === "done"; }).length;
+  var wip = subs.filter(function(i){ return statusOf(i.id) === "wip"; }).length;
+  document.getElementById("pc").textContent = done;
+  document.getElementById("pt").textContent = total;
+  document.getElementById("pbar").style.width = (total ? (done / total * 100) : 0) + "%";
+  var na = document.getElementById("n-all"), nt = document.getElementById("n-todo"), nw = document.getElementById("n-wip");
+  if(na) na.textContent = total;
+  if(nt) nt.textContent = total - done;
+  if(nw) nw.textContent = wip;
+}
+
+/* ================= next strip ================= */
+function renderNextStrip(){
+  var host = document.getElementById("next-strip");
+  var now = new Date();
+  var subs = submitItems();
+  var upcoming = subs
+    .filter(function(i){ return statusOf(i.id) !== "done"; })
+    .map(function(i){ return {item:i, at:parseDue(i)}; })
+    .filter(function(x){ return x.at && x.at > now; })
+    .sort(function(a,b){ return a.at - b.at; });
+
+  var examStart = new Date("2026-12-03T08:35:00+09:00");
+  var diffDays = Math.ceil((examStart - now) / 86400000);
+  var badge = "";
+  if(diffDays > 0){
+    badge = '<div class="strip-badge"><div class="b-k">考査初日まで</div><div class="b-v tnum">あと ' + diffDays + ' 日</div></div>';
+  }else if(diffDays >= -6){
+    badge = '<div class="strip-badge"><div class="b-k warn">考査期間中</div><div class="b-v sm">時間割を確認</div></div>';
+  }
+
+  if(!upcoming.length){
+    var remaining = subs.filter(function(i){ return statusOf(i.id) !== "done"; }).length;
+    host.innerHTML =
+      '<div class="strip-plain"><div class="p-k">ステータス</div>' +
+      (remaining === 0 ? "すべての提出物が完了しています" : "時刻指定の締切は残りありません（未完了 " + remaining + "件）") +
+      '</div>' + badge;
+    return;
+  }
+  var top = upcoming[0];
+  var ms = top.at - now;
+  var hours = Math.floor(ms / 3600000);
+  var mins = Math.round((ms % 3600000) / 60000);
+  var leftText = hours >= 24
+    ? (Math.floor(hours / 24) + "日 " + (hours % 24) + "時間")
+    : (hours > 0 ? (hours + "時間 " + mins + "分") : (mins + "分"));
+  var urgent = hours < 18;
+
+  host.innerHTML =
+    '<button type="button" class="strip-btn" data-jump-id="' + esc(top.item.id) + '">' +
+      '<div class="strip-k"><span class="k' + (urgent ? ' urgent' : '') + '">次の締切</span>' +
+      '<span class=" left tnum">あと ' + leftText + '</span></div>' +
+      '<div class="strip-t">' + esc(top.item.title) + '</div>' +
+      '<div class="strip-s tnum">' + esc(shortDate(top.item.date)) + " " + esc(top.item.time) + " · " + esc(top.item.subject) + '</div>' +
+    '</button>' + badge;
+}
+
+/* ================= filters ================= */
+function updateFilterStyles(){
+  Array.prototype.forEach.call(document.querySelectorAll(".chip"), function(btn){
+    btn.setAttribute("aria-pressed", btn.getAttribute("data-f") === currentFilter ? "true" : "false");
+  });
+}
+
+/* ================= timeline ================= */
+function matches(item){
+  var st = statusOf(item.id);
+  if(currentFilter === "todo" && (item.info || st === "done")) return false;
+  if(currentFilter === "wip" && (item.info || st !== "wip")) return false;
+  if(currentFilter === "sheets" && !sheetList(item).length) return false;
+  if(currentFilter === "loilo" && item.method !== "loilo") return false;
+  if(currentFilter === "paper" && item.method !== "paper") return false;
+  if(currentFilter === "other" && item.method !== "other") return false;
+  if(searchQuery){
+    var q = searchQuery.toLowerCase();
+    var hay = [
+      item.title, item.subject, item.time, methodLabel(item.method),
+      (item.detail || []).join(" "), item.warn || "", state.memos[item.id] || ""
+    ].join(" ").toLowerCase();
+    if(hay.indexOf(q) === -1) return false;
+  }
+  return true;
+}
+
+var CHECK_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>';
+var DOC_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h7L18.5 8v12.5H7z"/><path d="M13.8 3.7V8.2h4.5"/></svg>';
+
+function rowHTML(item, now){
+  var st = statusOf(item.id);
+  var isDone = st === "done";
+  var isWip = st === "wip";
+  var dueAt = parseDue(item) || endOfDay(item.date);
+  var isOverdue = !item.info && !isDone && dueAt < now;
+  var memo = state.memos[item.id] || "";
+  var h = '<article id="item-' + esc(item.id) + '" class="row-item' + (isDone ? " done" : "") + '">';
+
+  if(!item.info){
+    h += '<button type="button" class="tick" data-toggle-check="' + esc(item.id) + '" aria-label="' + esc(item.title) + 'の完了切替" aria-pressed="' + (isDone ? "true" : "false") + '">' +
+         '<span class="box' + (isDone ? " on" : (isWip ? " mid" : "")) + '">' +
+         (isDone ? CHECK_SVG : (isWip ? "<i></i>" : "")) + '</span></button>';
+  }else{
+    h += '<div class="info-dot" title="お知らせ・任意"></div>';
+  }
+
+  h += '<div class="row-body" data-open-detail="' + esc(item.id) + '">';
+  h += '<div class="row-top"><div class="row-meta"><span class="s">' + esc(item.subject) + '</span><span class="sep">·</span><span>' + esc(methodLabel(item.method)) + '</span>';
+  if(item.info){ h += '<span class="sep">·</span><span>任意 / 参考</span>'; }
+  else if(isWip){ h += '<span class="flag-wip">作業中</span>'; }
+  else if(isOverdue){ h += '<span class="flag-over">期限経過</span>'; }
+  if(item.custom){ h += '<span class="flag-added">追加</span>'; }
+  var sc = sheetList(item).length;
+  if(sc){ h += '<span class="flag-doc" title="Classroomの資料' + sc + '枚">' + DOC_SVG + '<span>' + sc + '</span></span>'; }
+  h += '</div>';
+
+  var timeCls = isDone ? "soft" : ((isOverdue || item.time === "8:30" || item.time === "要確認" || item.time === "解散後すぐ") ? "alert" : "");
+  h += '<span class="row-time ' + timeCls + '">' + esc(item.time || "—") + '</span></div>';
+
+  h += '<h3 class="row-title">' + esc(item.title) + '</h3>';
+
+  if(!compactMode && !isDone){
+    if(item.detail && item.detail.length){
+      h += '<ul class="row-detail">' + item.detail.map(function(line){ return "<li>" + esc(line) + "</li>"; }).join("") + '</ul>';
+    }
+    if(item.warn){ h += '<div class="row-warn">' + esc(item.warn) + '</div>'; }
+    if(item.link){
+      h += '<div class="row-link"><a href="' + esc(item.link.href) + '" target="_blank" rel="noopener noreferrer" data-stop-prop="true">' + esc(item.link.text) + ' ↗</a></div>';
+    }
+  }else if(compactMode && !isDone && item.warn){
+    h += '<div class="row-warn compact">' + esc(item.warn) + '</div>';
+  }
+
+  if(memo){
+    h += '<div class="row-memo"><span class="l">メモ:</span><span class="v">' + esc(memo) + '</span></div>';
+  }
+  h += '</div></article>';
+  return h;
+}
+
+function renderTimeline(){
+  var host = document.getElementById("timeline");
+  var now = new Date();
+  var today = dayKey(0), tomorrow = dayKey(1);
+  var list = allItems();
+  var dateSet = {};
+  DAYS.forEach(function(d){ dateSet[d.date] = true; });
+  list.forEach(function(i){ if(i.date) dateSet[i.date] = true; });
+  var dates = Object.keys(dateSet).sort();
+
+  var html = "", totalShown = 0;
+
+  dates.forEach(function(ds){
+    var day = dateInfo(ds);
+    var items = list.filter(function(i){ return i.date === ds && matches(i); });
+    if(!items.length) return;
+    totalShown += items.length;
+
+    items.sort(function(a,b){
+      var ta = parseDue(a), tb = parseDue(b);
+      if(ta && tb) return ta - tb;
+      if(ta) return -1;
+      if(tb) return 1;
+      return 0;
+    });
+
+    var rel = "";
+    if(ds === today) rel = '<span class="tag-rel">今日</span>';
+    else if(ds === tomorrow) rel = '<span class="tag-rel tomorrow">明日</span>';
+    var examTag = "";
+    for(var si=0; si<SCHEDULE.length; si++){ if(SCHEDULE[si].date === ds) examTag = SCHEDULE[si].tag; }
+    var exam = examTag ? '<span class="tag-exam">' + esc(examTag) + '</span>' : "";
+    var subs = items.filter(function(i){ return !i.info; });
+    var done = subs.filter(function(i){ return statusOf(i.id) === "done"; }).length;
+    var count = subs.length ? '<span class="day-count">' + done + "/" + subs.length + '</span>' : "";
+
+    html += '<section class="day">';
+    html += '<div class="day-h"><h2 class="day-date">' + esc(day.label) + '</h2><span class="day-wd">(' + esc(day.wd) + ')</span>' + rel + exam + count + '</div>';
+    if(day.note && !compactMode){ html += '<p class="day-note">' + day.note + '</p>'; }
+    html += '<div class="day-card">';
+    items.forEach(function(item){ html += rowHTML(item, now); });
+    html += '</div></section>';
+  });
+
+  if(!totalShown){
+    html = '<div class="empty"><p>該当する項目はありません</p><button type="button" id="btn-clear-filter">絞り込みを解除する</button></div>';
+  }
+  host.innerHTML = html;
+}
+
+/* ================= schedule ================= */
+var PERIOD_TIME = {"1限":"8:40","2限":"9:45","3限":"10:50","4限":"11:55"};
+var STUDY = [
+  {text:"未", cls:""},
+  {text:"復習中", cls:"s1"},
+  {text:"OK", cls:"s2"}
+];
+
+function renderSchedule(){
+  var host = document.getElementById("schedule");
+  var list = allItems();
+  var html = "";
+
+  SCHEDULE.forEach(function(day){
+    var daySubs = list.filter(function(i){ return i.date === day.date && !i.info; });
+    html += '<section class="sday">';
+    html += '<div class="sday-h"><div><span class="sday-date">' + esc(day.label) + '</span><span class="sday-wd">(' + esc(day.wd) + ')</span></div>' +
+            '<span class="sday-tag">' + esc(day.tag) + '</span></div>';
+
+    day.slots.forEach(function(slot, idx){
+      var empty = slot.empty === true || !slot.room;
+      var sid = "ex-" + day.date + "-" + idx;
+      var level = state.study[sid] || 0;
+      var meta = STUDY[level] || STUDY[0];
+      var tappable = slot.sheet && SHEETS[slot.sheet];
+      var startAt = slot.time || PERIOD_TIME[slot.p] || "";
+
+      html += '<div class="slot' + (empty ? " empty" : "") + '">';
+      html += '<div class="slot-p"' + (tappable ? ' data-slot="' + esc(day.date) + "|" + esc(slot.p) + '"' : "") + '>' +
+              '<div class="p">' + esc(slot.p) + '</div><div class="t">' + esc(startAt) + '</div></div>';
+      html += '<div class="slot-body"' + (tappable ? ' data-slot="' + esc(day.date) + "|" + esc(slot.p) + '"' : "") + '>' +
+              '<div class="slot-t">' + esc(slot.t) + '</div>' +
+              (slot.note ? '<div class="slot-note">' + esc(slot.note) + '</div>' : "") + '</div>';
+      html += '<div class="slot-right">' +
+              '<span class="room' + (empty ? " wait" : "") + '">' + (empty ? "待機" : esc(slot.room)) + '</span>' +
+              (!empty && !slot.noStudy ? '<button type="button" class="study ' + meta.cls + '" data-cycle-study="' + esc(sid) + '" aria-label="' + esc(slot.t) + 'の勉強の進み具合">' + meta.text + '</button>' : "") +
+              '</div></div>';
+    });
+
+    if(daySubs.length){
+      html += '<div class="sday-subs"><div class="sday-subs-h">この日の提出物（タップでチェック）</div>';
+      daySubs.forEach(function(item){
+        var done = statusOf(item.id) === "done";
+        html += '<button type="button" class="sub-check" data-toggle-check="' + esc(item.id) + '">' +
+                '<span class="l"><span class="b' + (done ? " on" : "") + '">' + (done ? CHECK_SVG : "") + '</span>' +
+                '<span class="x' + (done ? " done" : "") + '">' + esc(item.subject) + '：' + esc(item.title) + '</span></span>' +
+                '<span class="tm">' + esc(item.time) + '</span></button>';
+      });
+      html += '</div>';
+    }
+
+    if(day.foot){ html += '<div class="sday-foot">' + day.foot + '</div>'; }
+    html += '</section>';
+  });
+
+  html += '<section class="timecard"><h2>考査日の時程</h2><dl class="timegrid">' +
+    '<div><dt>予鈴</dt><dd>8:35</dd></div>' +
+    '<div><dt>1校時</dt><dd>8:40〜9:30</dd></div>' +
+    '<div><dt>2校時</dt><dd>9:45〜10:35</dd></div>' +
+    '<div><dt>3校時</dt><dd>10:50〜11:40</dd></div>' +
+    '<div><dt>4校時</dt><dd>11:55〜12:45</dd></div>' +
+    '<div><dt>待機教室</dt><dd>C棟2階 学習室</dd></div>' +
+    '</dl><button type="button" class="lk" data-lb="jikoku">教室掲示の時間割を開く<svg class="chev" viewBox="0 0 8 13" aria-hidden="true"><path d="M1.4 1.6L6 6.5 1.4 11.4"/></svg></button></section>';
+
+  host.innerHTML = html;
+}
+
+/* ================= more: sheets list ================= */
+var SHEET_ORDER = ["kokugo","suugaku","eigo","kagaku","butsuri","chiri","koukyou","hoken","jikoku","kobunWeekend","kobunTest","koukyouOld"];
+
+function renderSheetList(){
+  var host = document.getElementById("sheet-list");
+  if(host.dataset.done) return;
+  var html = SHEET_ORDER.map(function(k){
+    var s = SHEETS[k];
+    if(!s) return "";
+    return '<li><button type="button" class="row-sheet" data-lb="' + k + '">' +
+      '<img src="' + s.file + '" alt="" loading="lazy">' +
+      '<span class="m"><span class="t">' + esc(s.title) + '</span><span class="s">' + esc(s.sub) + '</span></span>' +
+      '<svg class="chev" viewBox="0 0 8 13" aria-hidden="true"><path d="M1.4 1.6L6 6.5 1.4 11.4"/></svg>' +
+      '</button></li>';
+  }).join("");
+  host.innerHTML = html;
+  host.dataset.done = "1";
+  document.getElementById("sheets-count").textContent = SHEET_ORDER.filter(function(k){ return !!SHEETS[k]; }).length + "枚";
+  Array.prototype.forEach.call(host.querySelectorAll("img"), function(img){
+    img.addEventListener("error", function(){ img.style.visibility = "hidden"; });
+  });
+}
+
+/* ================= detail modal ================= */
+function openModal(id){
+  var el = document.getElementById(id);
+  if(!el) return;
+  el.hidden = false;
+  document.body.classList.add("locked");
+}
+function closeModal(id){
+  var el = document.getElementById(id);
+  if(!el) return;
+  el.hidden = true;
+  if(!document.getElementById("lb").hidden) return;
+  if(document.getElementById("modal-detail").hidden && document.getElementById("modal-add").hidden &&
+     document.getElementById("modal-backup").hidden && document.getElementById("modal-reset").hidden){
+    document.body.classList.remove("locked");
+  }
+}
+
+function paintStatusButtons(status){
+  Array.prototype.forEach.call(document.querySelectorAll(".stbtn"), function(btn){
+    var s = btn.getAttribute("data-set-status");
+    btn.className = "stbtn" + (s === status ? " on-" + s : "");
+  });
+}
+
+function openDetail(id){
+  var item = itemById(id);
+  if(!item) return;
+  activeDetailId = id;
+
+  document.getElementById("md-meta").textContent =
+    shortDate(item.date) + "（" + wdOf(item.date) + "） " + (item.time || "") + " · " + item.subject + " · " + methodLabel(item.method);
+  document.getElementById("md-title").textContent = item.title;
+
+  document.getElementById("md-status-wrap").hidden = !!item.info;
+  if(!item.info) paintStatusButtons(statusOf(id));
+
+  var detailWrap = document.getElementById("md-detail-wrap");
+  var details = item.detail || [];
+  if(details.length){
+    detailWrap.hidden = false;
+    document.getElementById("md-details").innerHTML = details.map(function(line){ return "<li>" + esc(line) + "</li>"; }).join("");
+  }else{
+    detailWrap.hidden = true;
+  }
+
+  var warnWrap = document.getElementById("md-warn-wrap");
+  if(item.warn){ warnWrap.hidden = false; document.getElementById("md-warn").textContent = item.warn; }
+  else warnWrap.hidden = true;
+
+  var linkWrap = document.getElementById("md-link-wrap");
+  if(item.link){
+    linkWrap.hidden = false;
+    document.getElementById("md-link").href = item.link.href;
+    document.getElementById("md-link-text").textContent = item.link.text;
+  }else linkWrap.hidden = true;
+
+  var sheets = sheetList(item);
+  var shWrap = document.getElementById("md-sheets-wrap");
+  if(sheets.length){
+    shWrap.hidden = false;
+    document.getElementById("md-sheets-lbl").textContent = "Classroomの資料（" + sheets.length + "枚）";
+    document.getElementById("md-sheets").innerHTML = sheets.map(function(s){
+      var meta = SHEETS[s.k];
+      return '<figure class="figure"><button type="button" class="shot" data-lb="' + esc(s.k) + '" aria-label="' + esc(meta.title) + 'を拡大して読む">' +
+        '<img src="' + sheetFile(s.k) + '" alt="' + esc(meta.title) + '" loading="eager" decoding="async"></button>' +
+        '<figcaption><b>' + esc(meta.title) + '</b>' + esc(s.tip || meta.sub) + '<br>原本: ' + esc(meta.src) + '　タップで拡大</figcaption></figure>';
+    }).join("");
+    Array.prototype.forEach.call(document.querySelectorAll("#md-sheets img"), function(img){
+      img.addEventListener("error", function(){
+        var fig = img.closest(".figure");
+        if(fig) fig.classList.add("failed");
+      });
+    });
+  }else{
+    shWrap.hidden = true;
+    document.getElementById("md-sheets").innerHTML = "";
+  }
+
+  document.getElementById("md-memo-wrap").hidden = false;
+  document.getElementById("md-memo").value = state.memos[id] || "";
+  document.getElementById("md-delete").hidden = !item.custom;
+
+  openModal("modal-detail");
+  var body = document.querySelector("#modal-detail .mbody");
+  if(body) body.scrollTop = 0;
+}
+
+function openSlotSheet(dayDate, period){
+  var day = null;
+  for(var i=0;i<SCHEDULE.length;i++){ if(SCHEDULE[i].date === dayDate) day = SCHEDULE[i]; }
+  if(!day) return;
+  var slot = null;
+  for(var j=0;j<day.slots.length;j++){ if(day.slots[j].p === period) slot = day.slots[j]; }
+  if(!slot) return;
+
+  activeDetailId = null;
+  var startAt = slot.time || PERIOD_TIME[slot.p] || "";
+  document.getElementById("md-meta").textContent = day.label + "（" + day.wd + "）" + slot.p + " " + startAt + " · " + (slot.room || "") + " · " + day.tag;
+  document.getElementById("md-title").textContent = slot.t;
+  document.getElementById("md-status-wrap").hidden = true;
+
+  var details = [];
+  if(slot.note) details.push(slot.note);
+  if(slot.room) details.push("教室: " + slot.room);
+  document.getElementById("md-detail-wrap").hidden = !details.length;
+  document.getElementById("md-details").innerHTML = details.map(function(l){ return "<li>" + esc(l) + "</li>"; }).join("");
+  document.getElementById("md-warn-wrap").hidden = true;
+  document.getElementById("md-link-wrap").hidden = true;
+
+  var shWrap = document.getElementById("md-sheets-wrap");
+  if(slot.sheet && SHEETS[slot.sheet]){
+    var meta = SHEETS[slot.sheet];
+    shWrap.hidden = false;
+    document.getElementById("md-sheets-lbl").textContent = "Classroomの資料（1枚）";
+    document.getElementById("md-sheets").innerHTML =
+      '<figure class="figure"><button type="button" class="shot" data-lb="' + esc(slot.sheet) + '" aria-label="' + esc(meta.title) + 'を拡大して読む">' +
+      '<img src="' + sheetFile(slot.sheet) + '" alt="' + esc(meta.title) + '" loading="eager" decoding="async"></button>' +
+      '<figcaption><b>' + esc(meta.title) + '</b>' + esc(slot.tip || meta.sub) + '<br>原本: ' + esc(meta.src) + '　タップで拡大</figcaption></figure>';
+  }else{
+    shWrap.hidden = true;
+    document.getElementById("md-sheets").innerHTML = "";
+  }
+
+  document.getElementById("md-memo-wrap").hidden = true;
+  document.getElementById("md-memo").value = "";
+  document.getElementById("md-delete").hidden = true;
+  openModal("modal-detail");
+  var body = document.querySelector("#modal-detail .mbody");
+  if(body) body.scrollTop = 0;
+}
+
+/* ================= lightbox ================= */
+var lb = document.getElementById("lb");
+var lbImg = document.getElementById("lb-img");
+var lbT = document.getElementById("lb-t");
+var lbSize = document.getElementById("lb-size");
+
+function openLB(k){
+  var s = SHEETS[k];
+  if(!s) return;
+  lbImg.src = s.file;
+  lbImg.alt = s.title;
+  lbImg.classList.remove("big");
+  lbSize.setAttribute("aria-pressed","false");
+  lbSize.textContent = "拡大";
+  lbT.textContent = s.title;
+  lb.hidden = false;
+  document.body.classList.add("locked");
+  document.getElementById("lb-scroll").scrollTop = 0;
+}
+function closeLB(){
+  lb.hidden = true;
+  lbImg.removeAttribute("src");
+  if(document.getElementById("modal-detail").hidden && document.getElementById("modal-add").hidden &&
+     document.getElementById("modal-backup").hidden && document.getElementById("modal-reset").hidden){
+    document.body.classList.remove("locked");
+  }
+}
+
+/* ================= tabs ================= */
+var TAB_TITLE = {timeline:"提出物リスト", schedule:"考査時間割", more:"参考・設定"};
+function setActiveTab(tab){
+  document.getElementById("header-title").textContent = TAB_TITLE[tab] || "提出物リスト";
+  document.getElementById("view-timeline").hidden = tab !== "timeline";
+  document.getElementById("view-schedule").hidden = tab !== "schedule";
+  document.getElementById("view-more").hidden = tab !== "more";
+  Array.prototype.forEach.call(document.querySelectorAll(".nav-tab"), function(btn){
+    btn.setAttribute("aria-selected", btn.getAttribute("data-tab") === tab ? "true" : "false");
+  });
+  window.scrollTo(0, 0);
+}
+
+/* ================= refresh ================= */
+function refreshAll(){
+  updateCounts();
+  renderNextStrip();
+  renderTimeline();
+  renderSchedule();
+}
+
+/* ================= events ================= */
+document.addEventListener("click", function(e){
+  if(e.target.closest('[data-stop-prop="true"]')) return;
+
+  var checkBtn = e.target.closest("[data-toggle-check]");
+  if(checkBtn){
+    var cid = checkBtn.getAttribute("data-toggle-check");
+    if(statusOf(cid) === "done"){
+      delete state.status[cid];
+      showToast("未完了に戻しました");
+    }else{
+      state.status[cid] = "done";
+      showToast("提出済みにしました");
+    }
+    saveState();
+    refreshAll();
+    return;
+  }
+
+  var detailBtn = e.target.closest("[data-open-detail]");
+  if(detailBtn){ openDetail(detailBtn.getAttribute("data-open-detail")); return; }
+
+  var lbBtn = e.target.closest("[data-lb]");
+  if(lbBtn){ openLB(lbBtn.getAttribute("data-lb")); return; }
+
+  var slotBtn = e.target.closest("[data-slot]");
+  if(slotBtn){
+    var parts = slotBtn.getAttribute("data-slot").split("|");
+    openSlotSheet(parts[0], parts[1]);
+    return;
+  }
+
+  var jump = e.target.closest("[data-jump-id]");
+  if(jump){
+    var jid = jump.getAttribute("data-jump-id");
+    var target = document.getElementById("item-" + jid);
+    if(!target){
+      currentFilter = "all"; searchQuery = "";
+      document.getElementById("search-input").value = "";
+      updateFilterStyles(); renderTimeline();
+      target = document.getElementById("item-" + jid);
+    }
+    if(target){
+      target.scrollIntoView({behavior:"smooth", block:"center"});
+      target.classList.add("jump-flash");
+      setTimeout(function(){ target.classList.remove("jump-flash"); }, 1500);
+    }
+    return;
+  }
+
+  var studyBtn = e.target.closest("[data-cycle-study]");
+  if(studyBtn){
+    var sid = studyBtn.getAttribute("data-cycle-study");
+    var next = ((state.study[sid] || 0) + 1) % 3;
+    if(next === 0) delete state.study[sid]; else state.study[sid] = next;
+    saveState();
+    renderSchedule();
+    return;
+  }
+
+  var stBtn = e.target.closest("[data-set-status]");
+  if(stBtn && activeDetailId){
+    var newSt = stBtn.getAttribute("data-set-status");
+    if(newSt === "todo") delete state.status[activeDetailId];
+    else state.status[activeDetailId] = newSt;
+    saveState();
+    paintStatusButtons(newSt);
+    refreshAll();
+    return;
+  }
+
+  var closeBtn = e.target.closest("[data-close-modal]");
+  if(closeBtn){ closeModal(closeBtn.getAttribute("data-close-modal")); return; }
+
+  if(e.target.id === "btn-clear-filter"){
+    currentFilter = "all"; searchQuery = "";
+    document.getElementById("search-input").value = "";
+    updateFilterStyles(); renderTimeline();
+    return;
+  }
+
+  var themeBtn = e.target.closest(".theme-btn");
+  if(themeBtn){ themeMode = themeBtn.getAttribute("data-theme"); applyTheme(themeMode); return; }
+
+  var navTab = e.target.closest(".nav-tab");
+  if(navTab){ setActiveTab(navTab.getAttribute("data-tab")); return; }
+});
+
+["modal-detail","modal-add","modal-backup","modal-reset"].forEach(function(mid){
+  document.getElementById(mid).addEventListener("click", function(e){
+    if(e.target === this) closeModal(mid);
+  });
+});
+
+document.addEventListener("keydown", function(e){
+  if(e.key === "Escape"){
+    if(!lb.hidden){ closeLB(); return; }
+    ["modal-detail","modal-add","modal-backup","modal-reset"].forEach(closeModal);
+  }
+});
+
+document.getElementById("md-memo").addEventListener("input", function(){
+  if(!activeDetailId) return;
+  var val = this.value.trim();
+  if(val) state.memos[activeDetailId] = val; else delete state.memos[activeDetailId];
+  saveState();
+  renderTimeline();
+});
+
+document.getElementById("md-delete").addEventListener("click", function(){
+  if(!activeDetailId) return;
+  state.custom = (state.custom || []).filter(function(i){ return i.id !== activeDetailId; });
+  delete state.status[activeDetailId];
+  delete state.memos[activeDetailId];
+  saveState();
+  closeModal("modal-detail");
+  refreshAll();
+  showToast("追加した項目を削除しました");
+});
+
+document.getElementById("filters").addEventListener("click", function(e){
+  var btn = e.target.closest(".chip");
+  if(!btn) return;
+  currentFilter = btn.getAttribute("data-f");
+  updateFilterStyles();
+  renderTimeline();
+});
+
+document.getElementById("search-input").addEventListener("input", function(){
+  searchQuery = this.value.trim();
+  renderTimeline();
+});
+
+document.getElementById("toggle-compact").addEventListener("click", function(){
+  compactMode = !compactMode;
+  this.setAttribute("aria-pressed", compactMode ? "true" : "false");
+  this.textContent = compactMode ? "詳細表示" : "簡潔表示";
+  renderTimeline();
+  renderSheetList();
+});
+
+document.getElementById("btn-open-add").addEventListener("click", function(){
+  document.getElementById("form-add").reset();
+  document.getElementById("add-date").value = dayKey(0);
+  openModal("modal-add");
+  setTimeout(function(){ document.getElementById("add-title").focus(); }, 80);
+});
+
+document.getElementById("form-add").addEventListener("submit", function(e){
+  e.preventDefault();
+  var title = document.getElementById("add-title").value.trim();
+  var date = document.getElementById("add-date").value;
+  if(!title || !date) return;
+  var raw = document.getElementById("add-detail").value.trim();
+  var details = raw ? raw.split(/\n+/).map(function(s){ return s.trim(); }).filter(Boolean) : [];
+  var newItem = {
+    id: "custom-" + Date.now(),
+    date: date,
+    time: document.getElementById("add-time").value.trim() || "未定",
+    subject: document.getElementById("add-subject").value.trim() || "その他",
+    method: document.getElementById("add-method").value,
+    title: title,
+    detail: details,
+    custom: true
+  };
+  state.custom = state.custom || [];
+  state.custom.push(newItem);
+  saveState();
+  closeModal("modal-add");
+  setActiveTab("timeline");
+  refreshAll();
+  showToast("提出物を追加しました");
+});
+
+document.getElementById("btn-copy-todo").addEventListener("click", function(){
+  var remaining = submitItems()
+    .filter(function(i){ return statusOf(i.id) !== "done"; })
+    .sort(function(a,b){ return a.date.localeCompare(b.date); });
+  if(!remaining.length){ showToast("未完了の提出物はありません"); return; }
+  var lines = ["【未完了の提出物（" + remaining.length + "件）】"];
+  remaining.forEach(function(i){
+    var mark = statusOf(i.id) === "wip" ? "△" : "□";
+    var memo = state.memos[i.id] ? "（" + state.memos[i.id] + "）" : "";
+    lines.push(mark + " " + shortDate(i.date) + " " + i.time + " [" + i.subject + "] " + i.title + memo);
+  });
+  showToast(copyText(lines.join("\n")) ? "未完了リストをコピーしました" : "コピーに失敗しました");
+});
+
+document.getElementById("btn-backup").addEventListener("click", function(){
+  document.getElementById("backup-text").value = JSON.stringify(state);
+  openModal("modal-backup");
+});
+
+document.getElementById("btn-backup-copy").addEventListener("click", function(){
+  showToast(copyText(document.getElementById("backup-text").value) ? "バックアップデータをコピーしました" : "コピーに失敗しました");
+});
+
+document.getElementById("btn-backup-restore").addEventListener("click", function(){
+  try{
+    var parsed = JSON.parse(document.getElementById("backup-text").value.trim());
+    if(!parsed || typeof parsed !== "object") throw new Error("invalid");
+    state = {
+      status: parsed.status || (parsed.done ? Object.keys(parsed.done).reduce(function(acc,k){ if(parsed.done[k]) acc[k]="done"; return acc; }, {}) : {}),
+      memos: parsed.memos || {},
+      study: parsed.study || {},
+      custom: Array.isArray(parsed.custom) ? parsed.custom : []
+    };
+    saveState();
+    closeModal("modal-backup");
+    refreshAll();
+    showToast("データを復元しました");
+  }catch(err){
+    showToast("データの形式が正しくありません");
+  }
+});
+
+document.getElementById("btn-reset-open").addEventListener("click", function(){ openModal("modal-reset"); });
+
+document.getElementById("btn-reset-confirm").addEventListener("click", function(){
+  state.status = {};
+  state.study = {};
+  saveState();
+  closeModal("modal-reset");
+  refreshAll();
+  showToast("チェックを初期化しました");
+});
+
+document.getElementById("lb-x").addEventListener("click", closeLB);
+document.getElementById("lb-size").addEventListener("click", function(){
+  var big = lbImg.classList.toggle("big");
+  this.setAttribute("aria-pressed", big ? "true" : "false");
+  this.textContent = big ? "全体" : "拡大";
+});
+
+var mq = window.matchMedia("(prefers-color-scheme: dark)");
+function onSchemeChange(){ if(themeMode === "system") applyTheme("system"); }
+if(mq.addEventListener) mq.addEventListener("change", onSchemeChange);
+else if(mq.addListener) mq.addListener(onSchemeChange);
+
+/* ================= init ================= */
+applyTheme(themeMode);
+updateFilterStyles();
+refreshAll();
+renderSheetList();
+setInterval(renderNextStrip, 60000);
+})();
+</script>
+<script src="../shared/tracker.js" data-subject="checklist"></script>
+</body>
+</html>

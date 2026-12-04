@@ -1,0 +1,647 @@
+{
+  "unitId": "math2-sec40",
+  "subjectId": "math2",
+  "chapterNumber": 7,
+  "chapterTitle": "積分法",
+  "sectionNumber": 40,
+  "sectionTitle": "定積分",
+  "questions": [
+    {
+      "id": "math2-ex238",
+      "exampleNumber": 238,
+      "category": "basic",
+      "title": "定積分の計算 (1)",
+      "difficulty": 1,
+      "sourcePages": { "bookPages": [375], "pdfPages": [42] },
+      "problemStatement": "次の定積分を求めよ。\n(1) $\\int_0^2 (x^3-3x^2-1)dx$　　(2) $\\int_{-1}^2 (3t-1)(t+1)dt$\n(3) $\\int_1^4 (x+1)^2 dx - \\int_1^4 (x-1)^2 dx$　　(4) $\\int_{-2}^0 (3x^3+x^2)dx - \\int_2^0 (3x^3+x^2)dx$",
+      "focusPrompt": "定積分の基本計算、特に (2)〜(4) を最小限の計算量でミスなく処理するための最初の方針はどれか？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "(2) は $(3t-1)$ と $(t+1)$ を別々に不定積分して掛け合わせ、(3)・(4) もそれぞれの定積分を独立に計算してから引き算する。",
+          "isCorrect": false,
+          "trapType": "wrong_formula",
+          "feedback": "積の積分は「積分の積」にはなりません（$\\int f(t)g(t)dt \\neq \\int f(t)dt \\cdot \\int g(t)dt$）。また (3)・(4) を別々に計算すると分数計算が増えてミスの元になります。"
+        },
+        {
+          "id": "b",
+          "text": "基本は不定積分 $F(x)$ を求めて $F(b)-F(a)$ とし、(2) は展開してから積分、(3) は共通の積分区間 $[1, 4]$ で1つにまとめ、(4) は上端・下端を入れ替えて符号を変え区間 $[-2, 2]$ に連結する。",
+          "isCorrect": true,
+          "feedback": "正解です！定積分の性質（区間の共通化・上端下端の交換 $\\int_b^a f(x)dx=-\\int_a^b f(x)dx$・区間の連結）を先に使うと、(3) は $4x$ だけになり、(4) も $[-2, 2]$ の1本にまとまって計算が大幅に楽になります。"
+        },
+        {
+          "id": "c",
+          "text": "(4) では被積分関数が同じなので、引き算の結果は常に $0$ になると判断して計算を省略する。",
+          "isCorrect": false,
+          "trapType": "common_mistake",
+          "feedback": "積分区間が $[-2, 0]$ と $[2, 0]$ で異なるため打ち消し合いません！第2項の上端と下端を入れ替えると $-\\int_2^0 = +\\int_0^2$ となり、区間が $[-2, 0]$ と $[0, 2]$ でつながって $\\int_{-2}^2$ になります。"
+        },
+        {
+          "id": "d",
+          "text": "(2) は積分変数が $t$ なので、$t$ の式を残したまま $F(2)-F(-1)+C$ のように積分定数 $C$ を付けて答える。",
+          "isCorrect": false,
+          "trapType": "missing_condition",
+          "feedback": "定積分は上端・下端を代入した数値になり、積分定数 $C$ は差し引きで消えるため不要です。また積分変数が $t$ でも $x$ でも定積分の値は同じです。"
+        }
+      ],
+      "approachCore": {
+        "originalChart": null,
+        "chartSummary": "定積分の基本 ➔ 不定積分 F(x) から F(b)-F(a)。先に展開・区間統一・上端下端の交換で式を整理",
+        "triggerSignals": [
+          "積の形 (3t-1)(t+1) が被積分関数にある",
+          "同じ積分区間の和・差や、同じ被積分関数で端点が共通な定積分の和・差"
+        ],
+        "pointerDetail": "定積分 $\\int_a^b f(x)dx$ の基本は $f(x)$ の不定積分 $F(x)$ を求めて $F(b)-F(a)$ を計算することです。(2) の積の形はまず展開します。(3) のように積分区間が共通なら1つにまとめ、(4) のように被積分関数が同じなら $\\int_b^a f(x)dx = -\\int_a^b f(x)dx$ と区間の分割公式 $\\int_a^c + \\int_c^b = \\int_a^b$ で1つの定積分にまとめると計算が簡単になります。"
+      },
+      "practiceSolution": {
+        "finalAnswer": "(1) $-6$　　(2) $9$　　(3) $30$　　(4) $\\frac{16}{3}$",
+        "solutionSteps": [
+          "(1) $\\int_0^2 (x^3-3x^2-1)dx = \\left[\\frac{x^4}{4}-x^3-x\\right]_0^2 = (4-8-2)-0 = -6$。",
+          "(2) 展開して $\\int_{-1}^2 (3t^2+2t-1)dt = \\left[t^3+t^2-t\\right]_{-1}^2 = (8+4-2)-(-1+1+1) = 10-1 = 9$。",
+          "(3) 積分区間 $[1, 4]$ が共通なのでまとめて $\\int_1^4 \\{(x+1)^2-(x-1)^2\\}dx = \\int_1^4 4x\\,dx = 4\\left[\\frac{x^2}{2}\\right]_1^4 = 4\\left(8-\\frac{1}{2}\\right) = 30$。",
+          "(4) 第2項の上端と下端を入れ替えて $-\\int_2^0 (3x^3+x^2)dx = +\\int_0^2 (3x^3+x^2)dx$。区間を連結して $\\int_{-2}^2 (3x^3+x^2)dx = \\left[\\frac{3}{4}x^4+\\frac{x^3}{3}\\right]_{-2}^2 = \\left(12+\\frac{8}{3}\\right)-\\left(12-\\frac{8}{3}\\right) = \\frac{16}{3}$。"
+        ],
+        "scoringCheckpoints": [
+          "(2) で下端 $t=-1$ の代入時の符号（$-(-1+1+1)$）をミスせず計算できたか",
+          "(3) で区間をまとめてから被積分関数を $4x$ に簡単化できたか",
+          "(4) で $-\\int_2^0 = +\\int_0^2$ と正しく符号変換して $\\int_{-2}^2$ に連結できたか"
+        ],
+        "reviewNotes": "定積分は積分変数の文字には無関係なので、(2) は $\\int_{-1}^2 (3x-1)(x+1)dx$ とまったく同じ値になります。また (4) の $\\int_{-2}^2 (3x^3+x^2)dx$ は次の例題239で学ぶ偶関数・奇関数の性質を使うとさらに速く計算できます。"
+      },
+      "alternativeApproaches": [],
+      "tags": ["定積分", "積分区間の連結", "上端下端の交換", "基本計算"]
+    },
+    {
+      "id": "math2-ex239",
+      "exampleNumber": 239,
+      "category": "basic",
+      "title": "定積分の計算 (2) … 偶関数・奇関数",
+      "difficulty": 3,
+      "sourcePages": { "bookPages": [376], "pdfPages": [43] },
+      "problemStatement": "次の定積分を求めよ。\n(1) $\\int_{-2}^2 (2x^3-x^2-3x+4)dx$　　(2) $\\int_{-1}^1 (3x-1)^2 dx$",
+      "focusPrompt": "積分区間が $[-a, a]$ のように原点に関して対称な定積分を効率よく計算する最初の方針はどれか？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "区間 $[-a, a]$ ではすべての項が $2$ 倍になるので、そのまま $2\\int_0^a f(x)dx$ に書き換えて計算する。",
+          "isCorrect": false,
+          "trapType": "wrong_formula",
+          "feedback": "$2\\int_0^a f(x)dx$ になるのは偶関数（偶数次の項と定数項）だけです。奇数次の項（$x^3, x$ など）は $0$ になるため、そのまま残すと誤答になります。"
+        },
+        {
+          "id": "b",
+          "text": "偶関数・奇関数は考えず、すべての項を不定積分してから上端と下端の値を1つずつ代入して引き算する。",
+          "isCorrect": false,
+          "trapType": "calculation_swamp",
+          "feedback": "答えは出ますが、負の数 $-2$ や $-1$ を高次項に代入して引き算するため符号ミスが激増します。対称区間 $[-a, a]$ を見たら偶奇の公式を使うのが定石です。"
+        },
+        {
+          "id": "c",
+          "text": "区間 $[-a, a]$ に着目し、(2) は展開した上で、奇数次（奇関数）の項は定積分 $0$ として消し、偶数次と定数項（偶関数）だけを $2\\int_0^a$ として計算する。",
+          "isCorrect": true,
+          "feedback": "正解です！積分区間が $[-a, a]$ なら「奇数次は $0$、偶数次（定数項は $0$ 次なので偶数次）は $2\\int_0^a$」が使え、下端が $0$ になるため代入計算が圧倒的に楽になります。"
+        },
+        {
+          "id": "d",
+          "text": "定数項は $x$ の次数が $0$ で偶数次ではないため、(1) の $+4$ や (2) の $+1$ も $0$ として消してから $2\\int_0^a$ を計算する。",
+          "isCorrect": false,
+          "trapType": "common_mistake",
+          "feedback": "よくある勘違いです！定数関数 $f(x)=c$ は $f(-x)=c=f(x)$ を満たす偶関数（$0$ 次＝偶数次）なので、消さずに $2\\int_0^a c\\,dx$ の中に残します。"
+        }
+      ],
+      "approachCore": {
+        "originalChart": null,
+        "chartSummary": "積分区間 [-a, a] ➔ 奇数次（奇関数）は 0 で消し、偶数次・定数項（偶関数）は 2∫₀ᵃ に変換",
+        "triggerSignals": [
+          "積分区間が [-2, 2] や [-1, 1] のように [-a, a] の形",
+          "被積分関数が多項式（または展開すると多項式になる形）"
+        ],
+        "pointerDetail": "偶関数（$f(-x)=f(x)$、$y$ 軸対称）なら $\\int_{-a}^a f(x)dx = 2\\int_0^a f(x)dx$、奇関数（$f(-x)=-f(x)$、原点対称）なら $\\int_{-a}^a f(x)dx = 0$ が成り立ちます。多項式では偶数次の項（定数項も $0$ 次で偶数次）が偶関数、奇数次の項が奇関数になるため、(2) の $(3x-1)^2$ も展開して $x$ の $1$ 次項が消えることを見越して処理すると高速です。"
+      },
+      "practiceSolution": {
+        "finalAnswer": "(1) $\\frac{32}{3}$　　(2) $8$",
+        "solutionSteps": [
+          "(1) 積分区間が $[-2, 2]$ なので、奇数次の $2x^3, -3x$ は積分すると $0$、偶数次の $-x^2$ と定数項 $4$ は $2\\int_0^2$ になる。",
+          "$\\int_{-2}^2 (2x^3-x^2-3x+4)dx = 2\\int_0^2 (-x^2+4)dx = 2\\left[-\\frac{x^3}{3}+4x\\right]_0^2 = 2\\left(-\\frac{8}{3}+8\\right) = \\frac{32}{3}$。",
+          "(2) $(3x-1)^2=9x^2-6x+1$ と展開すると、積分区間が $[-1, 1]$ なので奇数次の $-6x$ は消える。",
+          "$\\int_{-1}^1 (9x^2-6x+1)dx = 2\\int_0^1 (9x^2+1)dx = 2\\left[3x^3+x\\right]_0^1 = 2(3+1) = 8$。"
+        ],
+        "scoringCheckpoints": [
+          "定数項（$4$ や $1$）を偶関数として $2\\int_0^a$ の中に正しく残したか",
+          "先頭の係数 $2$ を掛け忘れずに最終結果を計算できたか"
+        ],
+        "reviewNotes": "奇関数は原点対称なので $[-a, 0]$ と $[0, a]$ で符号付き面積が完全に打ち消し合って $0$ になり、偶関数は $y$ 軸対称なので左右が同じ値になって $[0, a]$ の $2$ 倍になります。"
+      },
+      "alternativeApproaches": [
+        {
+          "id": "alt-1",
+          "title": "(2) を (ax+b)ⁿ の不定積分公式で直接計算する別解",
+          "firstStep": "展開せず、公式 $\\int (ax+b)^n dx = \\frac{1}{a}\\cdot\\frac{(ax+b)^{n+1}}{n+1}+C$ をそのまま適用する。",
+          "fullSteps": [
+            "$\\int_{-1}^1 (3x-1)^2 dx = \\left[\\frac{1}{3}\\cdot\\frac{(3x-1)^3}{3}\\right]_{-1}^1 = \\frac{2^3-(-4)^3}{9} = \\frac{8+64}{9} = 8$。"
+          ],
+          "explanation": "$(3x-1)^3$ や $(2x-5)^4$ のように次数が高い場合は展開よりもこの公式が速いですが、$(3x-1)^2$ 程度なら偶奇の公式も非常に簡潔です。$x$ の係数 $3$ で割る（$\\frac{1}{3}$ を掛ける）のを忘れないよう注意しましょう。"
+        }
+      ],
+      "tags": ["定積分", "偶関数", "奇関数", "対称区間"],
+      "interactiveVisual": {
+        "type": "function_graph",
+        "title": "区間 $[-a, a]$ での偶関数・奇関数の面積の対称性",
+        "description": "スライダーで区間端 $a$ を動かしてみよう。奇関数 $y=2x^3-3x$（赤）は $[-a, 0]$ と $[0, a]$ で上下の面積が常に等しく打ち消し合って積分が $0$ になり、偶関数 $y=-x^2+4$（青）は $y$ 軸対称で $[0, a]$ の $2$ 倍になることが確認できる。",
+        "params": [
+          { "name": "a", "label": "区間端 $a$", "min": 0.4, "max": 2.0, "step": 0.1, "value": 2.0 }
+        ],
+        "xRange": [-2.4, 2.4],
+        "yRange": [-11, 11],
+        "curves": [
+          { "expr": "2*x^3 - 3*x", "label": "奇関数 $y=2x^3-3x$", "color": "danger" },
+          { "expr": "-x^2 + 4", "label": "偶関数 $y=-x^2+4$", "color": "primary" }
+        ],
+        "shades": [
+          { "upper": "2*x^3 - 3*x", "lower": "0", "from": "-a", "to": "0", "label": "奇(左)", "color": "danger" },
+          { "upper": "2*x^3 - 3*x", "lower": "0", "from": "0", "to": "a", "label": "奇(右)", "color": "accent" },
+          { "upper": "-x^2 + 4", "lower": "0", "from": "-a", "to": "a", "label": "偶(全体)", "color": "primary" }
+        ],
+        "verticalLines": [
+          { "x": "-a", "label": "$x=-a$", "color": "muted" },
+          { "x": "a", "label": "$x=a$", "color": "muted" }
+        ],
+        "readouts": [
+          { "label": "奇関数の定積分 $\\int_{-a}^a (2x^3-3x)dx$", "expr": "0", "digits": 2 },
+          { "label": "偶関数の定積分 $2\\int_0^a (-x^2+4)dx$", "expr": "2*(-a^3/3 + 4*a)", "digits": 2 }
+        ]
+      }
+    },
+    {
+      "id": "math2-ex240",
+      "exampleNumber": 240,
+      "category": "basic",
+      "title": "定積分の計算 (3) … 1/6 公式",
+      "difficulty": 2,
+      "sourcePages": { "bookPages": [377], "pdfPages": [44] },
+      "problemStatement": "(1) 等式 $\\int_\\alpha^\\beta (x-\\alpha)(x-\\beta)dx = -\\frac{1}{6}(\\beta-\\alpha)^3$ を証明せよ。\n(2) 次の定積分を求めよ。\n　(ア) $\\int_2^3 (x-2)(x-3)dx$　　(イ) $\\int_{1-\\sqrt{2}}^{1+\\sqrt{2}} (x^2-2x-1)dx$",
+      "focusPrompt": "(1) の証明と (2)(イ) のような無理数端点の定積分を最も手際よく進める最初の一手はどれか？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "(1) では $(x-\\alpha)(x-\\beta)=(x-\\alpha)\\{(x-\\alpha)+(\\alpha-\\beta)\\}$ と変形して $(x-\\alpha)$ の累乗で積分し、(2)(イ) では上端・下端が被積分関数 $=0$ の $2$ 解であることを確かめて $1/6$ 公式を適用する。",
+          "isCorrect": true,
+          "feedback": "正解です！$(x-\\alpha)$ に揃える変形により下端 $x=\\alpha$ の代入がすべて $0$ になって証明が一瞬で終わります。(2)(イ) も $1\\pm\\sqrt{2}$ を直接 $3$ 乗せず、差 $\\beta-\\alpha=2\\sqrt{2}$ を $1/6$ 公式に入れるだけで完了します。"
+        },
+        {
+          "id": "b",
+          "text": "(2)(イ) は $x^2-2x-1$ を不定積分 $\\frac{x^3}{3}-x^2-x$ にしてから、$1+\\sqrt{2}$ と $1-\\sqrt{2}$ をそれぞれ直接代入して展開する。",
+          "isCorrect": false,
+          "trapType": "calculation_swamp",
+          "feedback": "無理数 $1\\pm\\sqrt{2}$ の $3$ 乗・$2$ 乗を分数込みで展開すると計算が泥沼化し、ミスが起こりやすくなります。上下端が被積分関数 $=0$ の解なら必ず $1/6$ 公式を使います。"
+        },
+        {
+          "id": "c",
+          "text": "(2) の定積分はどちらも面積を表すので、符号を正にして $\\frac{1}{6}(\\beta-\\alpha)^3$ を計算する。",
+          "isCorrect": false,
+          "trapType": "common_mistake",
+          "feedback": "最頻出の符号ミスです！$\\alpha<\\beta$ のとき、区間 $(\\alpha, \\beta)$ で放物線 $y=(x-\\alpha)(x-\\beta)$ は $x$ 軸より下側（負）にあるため、定積分の値には必ずマイナスが付きます（$-\\frac{1}{6}(\\beta-\\alpha)^3$）。"
+        },
+        {
+          "id": "d",
+          "text": "(1) の証明で $x-\\alpha$ と $x-\\beta$ をそのまま展開せず、$(x-\\alpha)$ と $(x-\\beta)$ の不定積分を掛けて $\\frac{1}{2}(x-\\alpha)^2 \\cdot \\frac{1}{2}(x-\\beta)^2$ とする。",
+          "isCorrect": false,
+          "trapType": "wrong_formula",
+          "feedback": "積の不定積分はそれぞれの不定積分の積にはなりません。必ず $(x-\\alpha)^2+(\\alpha-\\beta)(x-\\alpha)$ のように和の形に直してから積分します。"
+        }
+      ],
+      "approachCore": {
+        "originalChart": null,
+        "chartSummary": "1/6 公式 ➔ (x-α)(x-β) を (x-α) の累乗で変形して証明。上端・下端が被積分関数=0の解なら -1/6(β-α)³ を即適用",
+        "triggerSignals": [
+          "∫_α^β (x-α)(x-β)dx の形",
+          "上端・下端が 1±√2 のような無理数で、被積分関数 = 0 の2解と一致している"
+        ],
+        "pointerDetail": "(1) の証明では $(x-\\beta)=(x-\\alpha)+(\\alpha-\\beta)$ と変形すると、下端 $x=\\alpha$ を代入した項がすべて $0$ になり因数分解なしで $-\\frac{1}{6}(\\beta-\\alpha)^3$ が導けます。(2) のように「上端・下端が（被積分関数）$=0$ の解」であれば、係数に注意して $1/6$ 公式 $\\int_\\alpha^\\beta (x-\\alpha)(x-\\beta)dx = -\\frac{1}{6}(\\beta-\\alpha)^3$ を直接使います。マイナスの付け忘れに要注意です。"
+      },
+      "practiceSolution": {
+        "finalAnswer": "(1) 証明は解説参照　　(2) (ア) $-\\frac{1}{6}$　(イ) $-\\frac{8\\sqrt{2}}{3}$",
+        "solutionSteps": [
+          "(1) $(x-\\alpha)(x-\\beta)=(x-\\alpha)\\{(x-\\alpha)+(\\alpha-\\beta)\\}=(x-\\alpha)^2+(\\alpha-\\beta)(x-\\alpha)$ と変形する。",
+          "$\\int_\\alpha^\\beta (x-\\alpha)(x-\\beta)dx = \\left[\\frac{1}{3}(x-\\alpha)^3+\\frac{\\alpha-\\beta}{2}(x-\\alpha)^2\\right]_\\alpha^\\beta = \\frac{1}{3}(\\beta-\\alpha)^3-\\frac{1}{2}(\\beta-\\alpha)^3 = -\\frac{1}{6}(\\beta-\\alpha)^3$。",
+          "(2)(ア) $\\alpha=2, \\beta=3$ として $1/6$ 公式より $\\int_2^3 (x-2)(x-3)dx = -\\frac{1}{6}(3-2)^3 = -\\frac{1}{6}$。",
+          "(2)(イ) $x^2-2x-1=0$ を解くと $x=1\\pm\\sqrt{2}$。$\\alpha=1-\\sqrt{2}, \\beta=1+\\sqrt{2}$ とおくと $\\beta-\\alpha=2\\sqrt{2}$ なので、$\\int_\\alpha^\\beta (x-\\alpha)(x-\\beta)dx = -\\frac{1}{6}(2\\sqrt{2})^3 = -\\frac{8\\sqrt{2}}{3}$。"
+        ],
+        "scoringCheckpoints": [
+          "(1) で $(x-\\alpha)$ に揃える変形、または展開後の因数分解を最後まで正しく示せたか",
+          "(2)(イ) で $x^2-2x-1=0$ の解が $1\\pm\\sqrt{2}$ であることを明記し、マイナス符号を忘れず $-\\frac{8\\sqrt{2}}{3}$ と答えたか"
+        ],
+        "reviewNotes": "同じ変形 $(x-\\alpha)^n(x-\\beta)=(x-\\alpha)^{n+1}+(\\alpha-\\beta)(x-\\alpha)^n$ は $n\\geqq 2$ の積分（いわゆる $1/12$ 公式など）にもそのまま拡張できます。また、$x^2$ の係数が $a\\neq 1$ のときは必ず $a$ を積分の外にくくり出してから $1/6$ 公式を使います。"
+      },
+      "alternativeApproaches": [],
+      "tags": ["定積分", "1/6公式", "2次方程式の解", "面積の符号"],
+      "interactiveVisual": {
+        "type": "function_graph",
+        "title": "$1/6$ 公式：放物線 $y=(x-\\alpha)(x-\\beta)$ と $x$ 軸で囲む領域",
+        "description": "$\\alpha, \\beta$ を動かして、放物線が $x$ 軸の下側に潜る面積 $S=\\frac{1}{6}(\\beta-\\alpha)^3$ と定積分の値 $-S=-\\frac{1}{6}(\\beta-\\alpha)^3$ の変化を観察しよう。幅 $\\beta-\\alpha$ が $2$ 倍になると面積は $8$ 倍（$3$ 乗に比例）になる。",
+        "params": [
+          { "name": "a", "label": "$\\alpha$", "min": -1.5, "max": 2.2, "step": 0.1, "value": 2.0 },
+          { "name": "b", "label": "$\\beta$", "min": 2.3, "max": 4.5, "step": 0.1, "value": 3.0 }
+        ],
+        "xRange": [-2.2, 5.2],
+        "yRange": [-10, 6],
+        "curves": [
+          { "expr": "(x - a)*(x - b)", "label": "$y=(x-\\alpha)(x-\\beta)$", "color": "primary" }
+        ],
+        "shades": [
+          { "upper": "0", "lower": "(x - a)*(x - b)", "from": "a", "to": "b", "label": "$S$", "color": "secondary" }
+        ],
+        "points": [
+          { "x": "a", "y": "0", "label": "$\\alpha$", "color": "accent" },
+          { "x": "b", "y": "0", "label": "$\\beta$", "color": "accent" }
+        ],
+        "readouts": [
+          { "label": "幅 $\\beta-\\alpha$", "expr": "b - a", "digits": 2 },
+          { "label": "定積分 $-\\frac{1}{6}(\\beta-\\alpha)^3$", "expr": "-(b - a)^3 / 6", "digits": 3 },
+          { "label": "囲む面積 $S=\\frac{1}{6}(\\beta-\\alpha)^3$", "expr": "(b - a)^3 / 6", "digits": 3 }
+        ]
+      }
+    },
+    {
+      "id": "math2-ex241",
+      "exampleNumber": 241,
+      "category": "basic",
+      "title": "定積分で表された関数",
+      "difficulty": 2,
+      "sourcePages": { "bookPages": [378, 379], "pdfPages": [45, 46] },
+      "problemStatement": "次の等式を満たす関数 $f(x)$ を求めよ。\n(1) $f(x)=6x^2-x+\\int_{-1}^1 f(t)dt$　　(2) $f(x)=\\int_0^1 (x+t)f(t)dt+1$",
+      "focusPrompt": "積分区間が定数から定数までの定積分を含む関数方程式（特に (2)）を解くための最初の一手はどれか？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "(2) の $\\int_0^1 (x+t)f(t)dt$ 全体を定数 $a$ とおき、$f(x)=a+1$ として代入する。",
+          "isCorrect": false,
+          "trapType": "common_mistake",
+          "feedback": "青チャートの検討欄で厳重注意とされている誤りです！被積分関数に $x$ が含まれているため、$\\int_0^1 (x+t)f(t)dt$ は $x$ の関数であり定数ではありません。先に $x$ を積分の外に出す必要があります。"
+        },
+        {
+          "id": "b",
+          "text": "(2) を $x\\int_0^1 f(t)dt + t\\int_0^1 f(t)dt$ と変形し、$\\int_0^1 f(t)dt=a$ だけの $1$ 文字でおく。",
+          "isCorrect": false,
+          "trapType": "wrong_formula",
+          "feedback": "積分変数 $t$ を $\\int_0^1$ の外に出すことはできません！積分の外に出せるのは積分変数 $t$ に無関係な $x$ だけであり、$\\int_0^1 f(t)dt$ と $\\int_0^1 tf(t)dt$ は別の定数になります。"
+        },
+        {
+          "id": "c",
+          "text": "(1)・(2) ともに両辺を $x$ で微分して定積分の記号を消去してから $f(x)$ を求める。",
+          "isCorrect": false,
+          "trapType": "wrong_formula",
+          "feedback": "積分区間が定数から定数（$[-1, 1]$ や $[0, 1]$）なので、定積分を $x$ で微分すると $0$ になってしまい、定数項の情報が失われて $f(x)$ が決まりません。微分するのは上端・下端に $x$ がある場合（例題242）です。"
+        },
+        {
+          "id": "d",
+          "text": "定数から定数までの定積分は定数なので、(1) は $\\int_{-1}^1 f(t)dt=a$ とおき、(2) はまず展開して $x$ を積分の前に出した上で $\\int_0^1 f(t)dt=a,\\ \\int_0^1 tf(t)dt=b$ と別々の定数でおいて連立方程式を立てる。",
+          "isCorrect": true,
+          "feedback": "正解です！「積分変数 $t$ 以外の文字 $x$ は定数扱いして積分の前に出す」「定数区間の定積分は文字でおき換える（異なる積分は別文字）」の2点が鉄則です。"
+        }
+      ],
+      "approachCore": {
+        "originalChart": null,
+        "chartSummary": "定数区間の定積分を含む等式 ➔ 積分変数以外の x を外に出し、各定積分を別々の文字（定数）でおいて方程式を解く",
+        "triggerSignals": [
+          "右辺に ∫_{-1}^1 f(t)dt のように上端・下端が定数の定積分がある",
+          "被積分関数の中に積分変数 t と無関係な x が混ざっている（(x+t)f(t) など）"
+        ],
+        "pointerDetail": "定数から定数までの定積分 $\\int_a^b f(t)dt$ は $t$ にも $x$ にもよらない「定数」です。(1) はこれを $a$ とおいて $f(x)=6x^2-x+a$ を元の定積分に代入します。(2) はまず $\\int_0^1 (x+t)f(t)dt = x\\int_0^1 f(t)dt + \\int_0^1 tf(t)dt$ と $x$ を外に出してから、異なる $2$ つの定積分をそれぞれ $a, b$ とおいて $a, b$ の連立方程式を解きます。"
+      },
+      "practiceSolution": {
+        "finalAnswer": "(1) $f(x)=6x^2-x-4$　　(2) $f(x)=-12x-6$",
+        "solutionSteps": [
+          "(1) $\\int_{-1}^1 f(t)dt=a$ とおくと $f(x)=6x^2-x+a$。",
+          "$a=\\int_{-1}^1 (6t^2-t+a)dt = 2\\int_0^1 (6t^2+a)dt = 2\\left[2t^3+at\\right]_0^1 = 2(2+a)$。これより $a=-4$、よって $f(x)=6x^2-x-4$。",
+          "(2) $x$ は積分変数 $t$ に無関係なので $\\int_0^1 (x+t)f(t)dt = x\\int_0^1 f(t)dt + \\int_0^1 tf(t)dt$。ゆえに $f(x)=x\\int_0^1 f(t)dt + \\int_0^1 tf(t)dt + 1$。",
+          "$\\int_0^1 f(t)dt=a,\\ \\int_0^1 tf(t)dt=b$ とおくと $f(x)=ax+b+1$。",
+          "$a=\\int_0^1 (at+b+1)dt = \\frac{a}{2}+b+1$ より $a-2b=2$。また $b=\\int_0^1 t(at+b+1)dt = \\frac{a}{3}+\\frac{b+1}{2}$ より $2a-3b=-3$。",
+          "この連立方程式を解いて $a=-12,\\ b=-7$。したがって $f(x)=-12x-7+1=-12x-6$。"
+        ],
+        "scoringCheckpoints": [
+          "(2) で $x$ だけを積分の前に出し、$t$ は積分の中に残したか",
+          "(2) で $f(x)=ax+b+1$ の定数項 $+1$ を忘れずに $b+1=-6$ としたか"
+        ],
+        "reviewNotes": "次の3つの誤りに注意：✕ $\\int_0^1 xf(t)dt=a$ とおく、✕ $\\int_0^1 tf(t)dt=t\\int_0^1 f(t)dt$ と変形する、✕ $\\int_0^1 tf(t)dt=tb$ とおく。常に「積分変数が何か」を意識しましょう。"
+      },
+      "alternativeApproaches": [],
+      "tags": ["定積分で表された関数", "定数でおく", "連立方程式", "積分変数"]
+    },
+    {
+      "id": "math2-ex242",
+      "exampleNumber": 242,
+      "category": "basic",
+      "title": "定積分と微分法",
+      "difficulty": 2,
+      "sourcePages": { "bookPages": [380], "pdfPages": [47] },
+      "problemStatement": "次の等式を満たす関数 $f(x)$ および定数 $a$ の値を求めよ。\n(1) $\\int_a^x f(t)dt = x^2-3x-4$　　(2) $\\int_x^a f(t)dt = x^3-3x$",
+      "focusPrompt": "積分区間の上端または下端に変数 $x$ を含む等式から $f(x)$ と定数 $a$ を求めるための最初の方針はどれか？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "左辺の定積分を定数 $k$ とおいて $k=x^2-3x-4$ を $x$ について解き、$f(x)$ を決定する。",
+          "isCorrect": false,
+          "trapType": "common_mistake",
+          "feedback": "例題241との混同に注意！上端・下端に変数 $x$ が含まれているため、$\\int_a^x f(t)dt$ は定数ではなく「$x$ の関数」です。"
+        },
+        {
+          "id": "b",
+          "text": "(2) はまず $\\int_a^x f(t)dt = -x^3+3x$ と上端を $x$ に直してから、①両辺を $x$ で微分して $f(x)$ を求め、②両辺に $x=a$ を代入して左辺 $=0$ から $a$ の方程式を解く。",
+          "isCorrect": true,
+          "feedback": "正解です！上端・下端に $x$ を含む定積分を見たら「① $x$ で微分して $f(x)$ を出す」「② $x=a$ を代入して $\\int_a^a = 0$ から $a$ を出す」の2点セットが絶対定石です。"
+        },
+        {
+          "id": "c",
+          "text": "(1)・(2) ともに両辺を $x$ で微分して $f(x)$ を求めたあと、$f(a)=0$ を解いて定数 $a$ の値を求める。",
+          "isCorrect": false,
+          "trapType": "wrong_formula",
+          "feedback": "微分後の $f(a)=0$ ではなく、微分する前の元の等式に $x=a$ を代入して $\\int_a^a f(t)dt=0$ を使う必要があります。$f(a)=0$ を解くとまったく別の値が出てしまいます。"
+        },
+        {
+          "id": "d",
+          "text": "(2) の $\\int_x^a f(t)dt$ もそのまま両辺を $x$ で微分すると左辺は $f(x)$ になるので、$f(x)=3x^2-3$ と求める。",
+          "isCorrect": false,
+          "trapType": "common_mistake",
+          "feedback": "符号が逆です！$F'(t)=f(t)$ とすると $\\int_x^a f(t)dt = F(a)-F(x)$ なので、$x$ で微分すると $-F'(x)=-f(x)$ になります。必ず最初に $\\int_x^a = -\\int_a^x$ と上端を $x$ に揃えるのが安全です。"
+        }
+      ],
+      "approachCore": {
+        "originalChart": "定積分の扱い　∫_a^x, ∫_x^a を含むなら x で微分",
+        "chartSummary": "∫ₐˣ, ∫ₓᵃ を含む等式 ➔ ①上端を x に揃えて両辺を x で微分（f(x)決定） ②元の式に x=a 代入で左辺=0（a決定）",
+        "triggerSignals": [
+          "積分区間の上端または下端に変数 x がある（∫_a^x や ∫_x^a）",
+          "関数 f(x) と定数 a の両方を求めよ"
+        ],
+        "pointerDetail": "$F'(t)=f(t)$ とおくと $\\int_a^x f(t)dt = F(x)-F(a)$ であり、$F(a)$ は定数なので $x$ で微分すると $\\frac{d}{dx}\\int_a^x f(t)dt = f(x)$ が成り立ちます。また、元の等式に $x=a$ を代入すると $\\int_a^a f(t)dt=0$ より $a$ の方程式が得られます。(2) は先に上端と下端を入れ替えて符号を変えておくとミスを防げます。"
+      },
+      "practiceSolution": {
+        "finalAnswer": "(1) $f(x)=2x-3,\\ a=-1, 4$　　(2) $f(x)=-3x^2+3,\\ a=0, \\pm\\sqrt{3}$",
+        "solutionSteps": [
+          "(1) $\\int_a^x f(t)dt = x^2-3x-4$ の両辺を $x$ で微分すると $f(x)=2x-3$。",
+          "元の等式で $x=a$ とおくと左辺は $0$ になるから $0=a^2-3a-4=(a+1)(a-4)$。よって $a=-1, 4$。",
+          "(2) 上端と下端を入れ替えて $\\int_a^x f(t)dt = -x^3+3x$。両辺を $x$ で微分すると $f(x)=-3x^2+3$。",
+          "この等式で $x=a$ とおくと $0=-a^3+3a \\iff a(a^2-3)=0$。よって $a=0, \\pm\\sqrt{3}$。"
+        ],
+        "scoringCheckpoints": [
+          "(2) で下端に $x$ があることを見落とさず、マイナス符号を正しく処理して $f(x)=-3x^2+3$ としたか",
+          "元の等式に $x=a$ を代入して $a$ の値をすべて（(1) は2つ、(2) は3つ）求めたか"
+        ],
+        "reviewNotes": "(2) は上端と下端を交換せず、直接 $\\frac{d}{dx}\\int_x^a f(t)dt = -f(x)$ を用いて $-f(x)=3x^2-3$ から $f(x)=-3x^2+3$ としても同じ結果が得られます。"
+      },
+      "alternativeApproaches": [],
+      "tags": ["定積分と微分", "微積分の基本定理", "x=a代入", "上端下端の交換"],
+      "interactiveVisual": {
+        "type": "function_graph",
+        "title": "定積分 $\\int_a^x (2t-3)dt$ の微分と $x=a$ の意味",
+        "description": "上端 $x_0$ を動かしてみよう。直線 $y=2x-3$（緑）の下の符号付き面積が放物線 $y=x^2-3x-4$（青）の値と一致する。下端 $a$ は $x_0=a$ で面積が $0$ になる点（$x=-1$ または $x=4$）であることも確かめよう。",
+        "params": [
+          { "name": "x0", "label": "上端 $x_0$", "min": -2.0, "max": 5.0, "step": 0.1, "value": 2.0 },
+          { "name": "a", "label": "下端 $a$（$-1$ か $4$ で一致）", "min": -1.0, "max": 4.0, "step": 0.5, "value": -1.0 }
+        ],
+        "xRange": [-2.5, 5.5],
+        "yRange": [-8, 8],
+        "curves": [
+          { "expr": "x^2 - 3*x - 4", "label": "右辺 $y=x^2-3x-4$", "color": "primary" },
+          { "expr": "2*x - 3", "label": "導関数 $f(x)=2x-3$", "color": "success" }
+        ],
+        "shades": [
+          { "upper": "2*x - 3", "lower": "0", "from": "a", "to": "x0", "label": "積分", "color": "secondary" }
+        ],
+        "points": [
+          { "x": "x0", "y": "(x0^2 - 3*x0) - (a^2 - 3*a)", "label": "定積分の値", "color": "danger" },
+          { "x": "-1", "y": "0", "label": "$a=-1$", "color": "accent" },
+          { "x": "4", "y": "0", "label": "$a=4$", "color": "accent" }
+        ],
+        "verticalLines": [
+          { "x": "x0", "label": "$x=x_0$", "color": "danger" }
+        ],
+        "readouts": [
+          { "label": "左辺 $\\int_a^{x_0} (2t-3)dt$", "expr": "(x0^2 - 3*x0) - (a^2 - 3*a)", "digits": 2 },
+          { "label": "右辺 $x_0^2-3x_0-4$", "expr": "x0^2 - 3*x0 - 4", "digits": 2 },
+          { "label": "傾き $f(x_0)=2x_0-3$", "expr": "2*x0 - 3", "digits": 2 }
+        ]
+      }
+    },
+    {
+      "id": "math2-ex243",
+      "exampleNumber": 243,
+      "category": "basic",
+      "title": "定積分で表された関数の極値",
+      "difficulty": 3,
+      "sourcePages": { "bookPages": [381], "pdfPages": [48] },
+      "problemStatement": "関数 $f(x)=\\int_{-2}^x (t^2+t-2)dt$ の極値を求めよ。",
+      "focusPrompt": "定積分で表された関数 $f(x)$ の極値を求めるための最初の一手として最も適切な方針はどれか？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "被積分関数 $t^2+t-2$ を $t$ で微分した $2t+1=0$ から極値をとる点を求める。",
+          "isCorrect": false,
+          "trapType": "wrong_formula",
+          "feedback": "$f(x)$ を $x$ で微分すると被積分関数そのもの $x^2+x-2$ が導関数 $f'(x)$ になります。被積分関数をさらに微分すると $f''(x)$（2階導関数）になってしまいます。"
+        },
+        {
+          "id": "b",
+          "text": "$f(x)$ を微分して $f'(x)=x^2+x-2$ を求め、$f'(x)=0$ の解 $x=-2, 1$ を被積分関数 $t^2+t-2$ に代入した値を極値とする。",
+          "isCorrect": false,
+          "trapType": "common_mistake",
+          "feedback": "$t^2+t-2$ に代入すると $f'(-2)=0,\\ f'(1)=0$ しか出てきません！極値とは元の関数 $f(x)=\\int_{-2}^x (t^2+t-2)dt$ の値なので、定積分を計算して $f(-2)$ と $f(1)$ を求めます。"
+        },
+        {
+          "id": "c",
+          "text": "上端に $x$ を含むので両辺を $x$ で微分して $f'(x)=x^2+x-2=(x+2)(x-1)$ を直ちに得て増減表を作り、極大・極小をとる $x=-2, 1$ での $f(x)$ の値を定積分で計算する。",
+          "isCorrect": true,
+          "feedback": "正解です！定積分を展開しなくても $f'(x)=x^2+x-2$ が一瞬で分かり、増減表から $x=-2$ で極大、$x=1$ で極小と特定できます。さらに別解のように $f(-2)=0$ と $1/6$ 公式を使えば $f(x)$ の式すら作らずに極値が求まります！"
+        },
+        {
+          "id": "d",
+          "text": "下端が $-2$ なので $f(-2)=0$ のみを求め、$3$ 次関数だから $x=-2$ が極小値 $0$ であると判断する。",
+          "isCorrect": false,
+          "trapType": "missing_condition",
+          "feedback": "$f(-2)=0$ であることは正しいですが、増減表を書かずに極大か極小かを決めつけることはできません。実際 $f'(x)=(x+2)(x-1)$ の符号変化より $x=-2$ は極大値 $0$ です。"
+        }
+      ],
+      "approachCore": {
+        "originalChart": null,
+        "chartSummary": "∫ₐˣ g(t)dt の極値 ➔ x で微分して f'(x)=g(x) から増減表を作成し、極値だけ定積分（または1/6公式）で計算",
+        "triggerSignals": [
+          "f(x) = ∫_{-2}^x (t²+t-2)dt のように上端が x の定積分で定義された関数",
+          "極値を求めよ"
+        ],
+        "pointerDetail": "極値を求めるには導関数 $f'(x)$ が必要です。$\\frac{d}{dx}\\int_{-2}^x (t^2+t-2)dt = x^2+x-2$ を用いれば、定積分を計算する前に $f'(x)=(x+2)(x-1)$ が即座に得られ、増減表から $x=-2$ で極大、$x=1$ で極小と分かります。あとは定積分を計算して $f(-2)$ と $f(1)$ を求めます。"
+      },
+      "practiceSolution": {
+        "finalAnswer": "$x=-2$ で極大値 $0$、$x=1$ で極小値 $-\\frac{9}{2}$",
+        "solutionSteps": [
+          "$f'(x)=\\frac{d}{dx}\\int_{-2}^x (t^2+t-2)dt = x^2+x-2 = (x+2)(x-1)$。",
+          "$f'(x)=0$ とすると $x=-2, 1$。$f'(x)$ の符号は $x<-2$ で $+$、$-2<x<1$ で $-$、$x>1$ で $+$ なので、増減表より $x=-2$ で極大、$x=1$ で極小となる。",
+          "ここで $f(x)=\\int_{-2}^x (t^2+t-2)dt = \\left[\\frac{t^3}{3}+\\frac{t^2}{2}-2t\\right]_{-2}^x = \\frac{x^3}{3}+\\frac{x^2}{2}-2x-\\frac{10}{3}$。",
+          "ゆえに $f(-2)=0$、$f(1)=\\frac{1}{3}+\\frac{1}{2}-2-\\frac{10}{3}=-\\frac{9}{2}$。",
+          "よって、$x=-2$ で極大値 $0$、$x=1$ で極小値 $-\\frac{9}{2}$ をとる。"
+        ],
+        "scoringCheckpoints": [
+          "$f'(x)=(x+2)(x-1)$ から増減表を作成し、極大・極小の別と $x$ の値を明示したか",
+          "下端 $t=-2$ の代入符号ミスを防ぎ、$f(-2)=0,\\ f(1)=-\\frac{9}{2}$ を正確に求めたか"
+        ],
+        "reviewNotes": "本問のように下端 $-2$ がちょうど $f'(x)=0$ の解と一致している場合、別解のように $f(x)$ を展開せず $\\int_{-2}^{-2}=0$ と $1/6$ 公式を使うと計算ミスが激減します。"
+      },
+      "alternativeApproaches": [
+        {
+          "id": "alt-1",
+          "title": "f(x) を展開せず、∫ₐᵃ=0 と 1/6 公式で極値を直接求める別解",
+          "firstStep": "増減表で $x=-2$ が極大、$x=1$ が極小と分かったら、$f(x)$ の式を作らずに $f(-2)$ と $f(1)$ の定積分だけを直接計算する。",
+          "fullSteps": [
+            "$f(-2)=\\int_{-2}^{-2} (t^2+t-2)dt = 0$。",
+            "$f(1)=\\int_{-2}^1 (t+2)(t-1)dt = -\\frac{1}{6}\\{1-(-2)\\}^3 = -\\frac{27}{6} = -\\frac{9}{2}$。",
+            "よって、$x=-2$ で極大値 $0$、$x=1$ で極小値 $-\\frac{9}{2}$。"
+          ],
+          "explanation": "定積分で表された $3$ 次関数の極値問題では、$f(x)$ を展開すると定数項の計算で分数ミスが起きがちです。直接 $x=-2, 1$ を上端に代入して $1/6$ 公式を使えば暗算レベルで正確な値が出せます。"
+        }
+      ],
+      "tags": ["定積分で表された関数", "極値", "増減表", "1/6公式"],
+      "interactiveVisual": {
+        "type": "function_graph",
+        "title": "導関数 $f'(t)=t^2+t-2$ の符号付き面積と $f(x)$ の極値",
+        "description": "上端 $x_0$ を動かしてみよう。$x_0=-2$ で積分は $0$（極大）、$-2<x_0<1$ では $f'(t)<0$（緑の曲線が $x$ 軸の下）のため面積が減り続け、$x_0=1$ で極小値 $-\\frac{9}{2}=-4.5$ に達することが一目で分かる。",
+        "params": [
+          { "name": "x0", "label": "上端 $x_0$", "min": -3.2, "max": 2.5, "step": 0.1, "value": 1.0 }
+        ],
+        "xRange": [-3.5, 3.0],
+        "yRange": [-6.5, 6.5],
+        "curves": [
+          { "expr": "x^3/3 + x^2/2 - 2*x - 10/3", "label": "$y=f(x)$", "color": "primary" },
+          { "expr": "x^2 + x - 2", "label": "$y=f'(x)=x^2+x-2$", "color": "success", "dashed": true }
+        ],
+        "shades": [
+          { "upper": "x^2 + x - 2", "lower": "0", "from": "-2", "to": "x0", "label": "$f(x_0)$", "color": "secondary" }
+        ],
+        "points": [
+          { "x": "-2", "y": "0", "label": "極大 $(-2, 0)$", "color": "accent" },
+          { "x": "1", "y": "-4.5", "label": "極小 $(1, -\\frac{9}{2})$", "color": "accent" },
+          { "x": "x0", "y": "x0^3/3 + x0^2/2 - 2*x0 - 10/3", "label": "$(x_0, f(x_0))$", "color": "danger" }
+        ],
+        "verticalLines": [
+          { "x": "x0", "label": "$x=x_0$", "color": "danger" }
+        ],
+        "readouts": [
+          { "label": "$f'(x_0)=x_0^2+x_0-2$", "expr": "x0^2 + x0 - 2", "digits": 2 },
+          { "label": "$f(x_0)=\\int_{-2}^{x_0} f'(t)dt$", "expr": "x0^3/3 + x0^2/2 - 2*x0 - 10/3", "digits": 2 }
+        ]
+      }
+    },
+    {
+      "id": "math2-ex244",
+      "exampleNumber": 244,
+      "category": "basic",
+      "title": "定積分と恒等式",
+      "difficulty": 3,
+      "sourcePages": { "bookPages": [382], "pdfPages": [49] },
+      "problemStatement": "どんな $2$ 次関数 $f(x)$ に対しても $\\int_0^1 f(x)dx = \\frac{1}{2}\\{f(\\alpha)+f(\\beta)\\}$ が成立するような定数 $\\alpha, \\beta\\ (\\alpha<\\beta)$ の値を求めよ。",
+      "focusPrompt": "「どんな $2$ 次関数 $f(x)$ に対しても等式が成り立つ」という条件を処理する最初の一手はどれか？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "$f(x)=ax^2+bx+c\\ (a\\neq 0)$ とおいて両辺を計算し、定数 $a, b, c$ について整理した式が $a, b, c$ の恒等式となるように係数を比較して $\\alpha, \\beta$ の連立方程式を解く。",
+          "isCorrect": true,
+          "feedback": "正解です！「どんな $2$ 次関数 $f(x)$ に対しても」を「どんな定数 $a, b, c$（ただし $a\\neq 0$）に対しても」と言い換え、$a, b, c$ の恒等式（係数比較）に帰着させるのが王道方針です。"
+        },
+        {
+          "id": "b",
+          "text": "具体的な $2$ 次関数 $f(x)=x^2$ だけを $1$ つ代入して $\\alpha^2+\\beta^2=\\frac{2}{3}$ を得て、対称性から $\\alpha=0$ と決めて $\\beta$ を求める。",
+          "isCorrect": false,
+          "trapType": "missing_condition",
+          "feedback": "$f(x)=x^2$ だけでは必要条件が1本しか出ず、$\\alpha, \\beta$ の2文字が決まりません。$f(x)=ax^2+bx+c$ として $a, b, c$ すべてに対する恒等式条件（係数比較）を立てる必要があります。"
+        },
+        {
+          "id": "c",
+          "text": "等式の両辺を $x$ で微分して $f(x)=\\frac{1}{2}\\{f'(\\alpha)+f'(\\beta)\\}$ とし、$x$ の恒等式として係数を比較する。",
+          "isCorrect": false,
+          "trapType": "wrong_formula",
+          "feedback": "$\\int_0^1 f(x)dx$ も $\\frac{1}{2}\\{f(\\alpha)+f(\\beta)\\}$ も $x$ を含まない定数なので、$x$ で微分すると両辺とも $0=0$ になってしまい情報が消えます。"
+        },
+        {
+          "id": "d",
+          "text": "区間 $[0, 1]$ の両端で平均をとればよいと考えて $\\alpha=0, \\beta=1$ とおき、台形公式 $\\frac{1}{2}\\{f(0)+f(1)\\}$ が成り立つと結論づける。",
+          "isCorrect": false,
+          "trapType": "common_mistake",
+          "feedback": "台形公式 $\\frac{1}{2}\\{f(0)+f(1)\\}$ が厳密に一致するのは $1$ 次関数（直線）までです。$2$ 次関数 $f(x)=x^2$ では左辺が $\\frac{1}{3}$、右辺が $\\frac{1}{2}$ となり一致しません。"
+        }
+      ],
+      "approachCore": {
+        "originalChart": null,
+        "chartSummary": "どんな2次関数 f(x) でも成立 ➔ f(x)=ax²+bx+c (a≠0) を代入し、a, b, c の恒等式として係数比較",
+        "triggerSignals": [
+          "「どんな2次関数 f(x) に対しても」という全称条件",
+          "定積分 ∫₀¹ f(x)dx と関数の値 f(α), f(β) の等式"
+        ],
+        "pointerDetail": "一般の $2$ 次関数を $f(x)=ax^2+bx+c\\ (a\\neq 0)$ とおくと、「どんな $2$ 次関数に対しても」は「どんな $a, b, c$ に対しても」と同値になります。両辺を $a, b, c$ について整理し、$pa+qb+rc = p'a+q'b+r'c$ が恒等式となる条件 $p=p',\\ q=q',\\ r=r'$ から $\\alpha+\\beta$ と $\\alpha^2+\\beta^2$ の連立方程式を導いて解きます。"
+      },
+      "practiceSolution": {
+        "finalAnswer": "$\\alpha=\\frac{3-\\sqrt{3}}{6},\\ \\beta=\\frac{3+\\sqrt{3}}{6}$",
+        "solutionSteps": [
+          "$f(x)=ax^2+bx+c\\ (a\\neq 0)$ とおくと、左辺は $\\int_0^1 (ax^2+bx+c)dx = \\left[\\frac{1}{3}ax^3+\\frac{1}{2}bx^2+cx\\right]_0^1 = \\frac{1}{3}a+\\frac{1}{2}b+c$。",
+          "右辺は $\\frac{1}{2}\\{(a\\alpha^2+b\\alpha+c)+(a\\beta^2+b\\beta+c)\\} = \\frac{1}{2}(\\alpha^2+\\beta^2)a + \\frac{1}{2}(\\alpha+\\beta)b + c$。",
+          "これが $a, b, c$ についての恒等式となる条件は $\\frac{1}{2}(\\alpha^2+\\beta^2)=\\frac{1}{3},\\ \\frac{1}{2}(\\alpha+\\beta)=\\frac{1}{2}$。",
+          "すなわち $3(\\alpha^2+\\beta^2)=2$ …… ①、$\\alpha+\\beta=1$ …… ②。",
+          "②より $\\beta=1-\\alpha$ を①に代入して $3\\{\\alpha^2+(1-\\alpha)^2\\}=2$、整理すると $6\\alpha^2-6\\alpha+1=0$。",
+          "これを解いて $\\alpha=\\frac{3\\pm\\sqrt{3}}{6}$、$\\beta=1-\\alpha=\\frac{3\\mp\\sqrt{3}}{6}$（複号同順）。$\\alpha<\\beta$ より $\\alpha=\\frac{3-\\sqrt{3}}{6},\\ \\beta=\\frac{3+\\sqrt{3}}{6}$。"
+        ],
+        "scoringCheckpoints": [
+          "$f(x)=ax^2+bx+c\\ (a\\neq 0)$ とおき、両辺を $a, b, c$ の線形結合に整理して恒等式条件を立てたか",
+          "最後に大小条件 $\\alpha<\\beta$ を使って $\\alpha$ と $\\beta$ を一意に確定したか"
+        ],
+        "reviewNotes": "実はこの2点 $\\alpha=\\frac{3-\\sqrt{3}}{6},\\ \\beta=\\frac{3+\\sqrt{3}}{6}$ は数値積分で有名な「2点ガウス・ルジャンドル求積法」の分点であり、驚くことに $3$ 次関数まで厳密に等式が成り立ちます。"
+      },
+      "alternativeApproaches": [
+        {
+          "id": "alt-1",
+          "title": "基本対称式 α+β, αβ から2次方程式を作る別解",
+          "firstStep": "①の $3(\\alpha^2+\\beta^2)=2$ を $3\\{(\\alpha+\\beta)^2-2\\alpha\\beta\\}=2$ と変形し、②の $\\alpha+\\beta=1$ を代入して積 $\\alpha\\beta$ を求める。",
+          "fullSteps": [
+            "$3(1^2-2\\alpha\\beta)=2$ より $6\\alpha\\beta=1$、すなわち $\\alpha\\beta=\\frac{1}{6}$。",
+            "和 $\\alpha+\\beta=1$、積 $\\alpha\\beta=\\frac{1}{6}$ より、$\\alpha, \\beta$ は2次方程式 $t^2-t+\\frac{1}{6}=0$（すなわち $6t^2-6t+1=0$）の2解である。",
+            "$\\alpha<\\beta$ より $\\alpha=\\frac{3-\\sqrt{3}}{6},\\ \\beta=\\frac{3+\\sqrt{3}}{6}$。"
+          ],
+          "explanation": "対称式として処理すると $\\beta=1-\\alpha$ の代入展開を省いて一気に2次方程式を作れるため、計算がスマートでミスも減ります。"
+        }
+      ],
+      "tags": ["定積分", "恒等式", "係数比較", "対称式"],
+      "interactiveVisual": {
+        "type": "function_graph",
+        "title": "どんな2次関数でも $\\int_0^1 f(x)dx = \\frac{1}{2}\\{f(\\alpha)+f(\\beta)\\}$",
+        "description": "2次関数 $f(x)=ax^2+bx+1$ の係数 $a, b$ を自由に動かしてみよう。2点 $\\alpha=\\frac{3-\\sqrt{3}}{6},\\ \\beta=\\frac{3+\\sqrt{3}}{6}$ での関数値の平均が、常に区間 $[0, 1]$ の定積分とピタリ一致することを確認できる。",
+        "params": [
+          { "name": "a", "label": "$a$", "min": -3.0, "max": 3.0, "step": 0.2, "value": 2.0 },
+          { "name": "b", "label": "$b$", "min": -2.0, "max": 2.0, "step": 0.2, "value": -1.0 }
+        ],
+        "vars": [
+          { "name": "al", "expr": "(3 - sqrt(3))/6" },
+          { "name": "be", "expr": "(3 + sqrt(3))/6" },
+          { "name": "fa", "expr": "a*al^2 + b*al + 1" },
+          { "name": "fb", "expr": "a*be^2 + b*be + 1" }
+        ],
+        "xRange": [-0.2, 1.2],
+        "yRange": [-1.5, 4.5],
+        "curves": [
+          { "expr": "a*x^2 + b*x + 1", "label": "$y=ax^2+bx+1$", "color": "primary" },
+          { "expr": "(fa + fb)/2", "label": "$y=\\frac{f(\\alpha)+f(\\beta)}{2}$", "color": "accent", "dashed": true }
+        ],
+        "shades": [
+          { "upper": "a*x^2 + b*x + 1", "lower": "0", "from": "0", "to": "1", "label": "$\\int_0^1 f(x)dx$", "color": "secondary" }
+        ],
+        "points": [
+          { "x": "al", "y": "fa", "label": "$(\\alpha, f(\\alpha))$", "color": "danger" },
+          { "x": "be", "y": "fb", "label": "$(\\beta, f(\\beta))$", "color": "danger" }
+        ],
+        "verticalLines": [
+          { "x": "al", "label": "$\\alpha$", "color": "muted" },
+          { "x": "be", "label": "$\\beta$", "color": "muted" }
+        ],
+        "readouts": [
+          { "label": "定積分 $\\int_0^1 f(x)dx$", "expr": "a/3 + b/2 + 1", "digits": 4 },
+          { "label": "平均 $\\frac{1}{2}\\{f(\\alpha)+f(\\beta)\\}$", "expr": "(fa + fb)/2", "digits": 4 }
+        ]
+      }
+    }
+  ]
+}

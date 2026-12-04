@@ -1,0 +1,285 @@
+{
+  "unitId": "mathB-sec11",
+  "subjectId": "mathB",
+  "chapterNumber": 2,
+  "chapterTitle": "統計的な推測",
+  "sectionNumber": 11,
+  "sectionTitle": "推定",
+  "questions": [
+    {
+      "id": "mathB-ex089",
+      "exampleNumber": 89,
+      "category": "basic",
+      "title": "母平均の推定 (1)",
+      "difficulty": 2,
+      "sourcePages": { "bookPages": [558], "pdfPages": [105] },
+      "problemStatement": "ある工場で大量生産されている電球の中から無作為に抽出した $25$ 個について試験したところ、それらの寿命の平均値は $1500$ 時間であった。製品全体の平均寿命を信頼度 $95\\%$ で推定せよ。ただし、製品の寿命は正規分布に従い、標準偏差は $110$ 時間である。",
+      "focusPrompt": "母標準偏差 $\\sigma=110$ が既知のとき、母平均 $m$ を信頼度 $95\\%$ で推定するための正しい方針はどれか？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "信頼度 $95\\%$ なので係数 $1.96$ を用いて $[1500-1.96\\cdot 110,\\ 1500+1.96\\cdot 110]$ を計算する。",
+          "isCorrect": false,
+          "trapType": "common_mistake",
+          "feedback": "$110$ は電球 $1$ 個あたりの母標準偏差 $\\sigma$ です！標本平均 $\\overline{X}$ の標準偏差は $\\frac{\\sigma}{\\sqrt{n}}=\\frac{110}{\\sqrt{25}}=22$ なので、$\\sqrt{25}=5$ で割り忘れてはいけません。"
+        },
+        {
+          "id": "b",
+          "text": "信頼度 $95\\%$ の係数として $2.58$ を用い、$\\left[1500-2.58\\cdot\\frac{110}{\\sqrt{25}},\\ 1500+2.58\\cdot\\frac{110}{\\sqrt{25}}\\right]$ を計算する。",
+          "isCorrect": false,
+          "trapType": "wrong_formula",
+          "feedback": "$2.58$ は「信頼度 $99\\%$」の係数です！信頼度 $95\\%$ は $P(|Z|\\leqq 1.96)=0.95$ に対応する $1.96$ を使います。"
+        },
+        {
+          "id": "c",
+          "text": "標本の大きさ $n=25$ でそのまま割った $\\left[1500-1.96\\cdot\\frac{110}{25},\\ 1500+1.96\\cdot\\frac{110}{25}\\right]$ を計算する。",
+          "isCorrect": false,
+          "trapType": "wrong_formula",
+          "feedback": "分母は $n=25$ ではなく $\\sqrt{n}=\\sqrt{25}=5$ です。標本平均の標準偏差 $\\frac{\\sigma}{\\sqrt{n}}$ を正確に代入しましょう。"
+        },
+        {
+          "id": "d",
+          "text": "問題文から $n=25,\\ \\overline{X}=1500,\\ \\sigma=110$ を読み取り、母集団が正規分布に従うことから信頼度 $95\\%$ の信頼区間の公式 $\\left[\\overline{X}-1.96\\cdot\\frac{\\sigma}{\\sqrt{n}},\\ \\overline{X}+1.96\\cdot\\frac{\\sigma}{\\sqrt{n}}\\right]$ に代入する。",
+          "isCorrect": true,
+          "feedback": "正解です！「信頼度 $95\\%$ で推定せよ」＝「信頼度 $95\\%$ の信頼区間を求めよ」です。母集団が正規分布に従うので $n=25$ でも $\\overline{X}\\sim N\\left(m, \\frac{\\sigma^2}{n}\\right)$ が厳密に成り立ち、公式へ直接代入できます。"
+        }
+      ],
+      "approachCore": {
+        "originalChart": null,
+        "chartSummary": "母平均 m の信頼度 95% 推定 ➔ [X̄ - 1.96·σ/√n, X̄ + 1.96·σ/√n] に X̄, n, σ を代入",
+        "triggerSignals": [
+          "「無作為に抽出した n 個の平均値が X̄ であった」",
+          "「全体の平均を信頼度 95% で推定せよ」（母標準偏差 σ が既知）"
+        ],
+        "pointerDetail": "母平均 $m$ に対して信頼度 $95\\%$ の信頼区間を求めることを「母平均 $m$ を信頼度 $95\\%$ で推定する」といいます。問題文から $n=25,\\ \\overline{X}=1500,\\ \\sigma=110$ を正確に区別して読み取り、信頼区間 $\\left[\\overline{X}-1.96\\cdot\\frac{\\sigma}{\\sqrt{n}},\\ \\overline{X}+1.96\\cdot\\frac{\\sigma}{\\sqrt{n}}\\right]$ を計算します。"
+      },
+      "practiceSolution": {
+        "finalAnswer": "$[1457, 1543]$（ただし、単位は 時間）",
+        "solutionSteps": [
+          "標本の大きさは $n=25$、標本平均は $\\overline{X}=1500$、母標準偏差は $\\sigma=110$ であり、製品の寿命は正規分布に従うから、標本平均 $\\overline{X}$ は正規分布 $N\\left(m, \\frac{\\sigma^2}{n}\\right)$ に従う。",
+          "よって母平均 $m$ に対する信頼度 $95\\%$ の信頼区間は $\\left[1500-1.96\\cdot\\frac{110}{\\sqrt{25}},\\ 1500+1.96\\cdot\\frac{110}{\\sqrt{25}}\\right]$。",
+          "$1.96\\cdot\\frac{110}{\\sqrt{25}}=1.96\\cdot 22=43.12$ であるから、区間は $[1456.88,\\ 1543.12]$。",
+          "問題文中の条件が整数値であるから、小数第 $1$ 位を四捨五入して $[1457, 1543]$（ただし、単位は 時間）。"
+        ],
+        "scoringCheckpoints": [
+          "母標準偏差 $\\sigma$ を $\\sqrt{n}=5$ で割って $1.96\\cdot 22=43.12$ を正しく計算したか",
+          "単位（時間）と端数の丸め処理を明記したか"
+        ],
+        "reviewNotes": "同じデータで信頼度 $99\\%$（係数 $2.58$）にすると、$2.58\\cdot 22=56.76$ より $[1443, 1557]$ 時間となり、信頼度を高くするほど信頼区間の幅は広くなります。"
+      },
+      "alternativeApproaches": [],
+      "tags": ["母平均の推定", "信頼区間", "信頼度95%", "標準誤差"],
+      "interactiveVisual": {
+        "type": "normal_dist",
+        "title": "信頼度と標本サイズ $n$ による信頼区間の幅の変化",
+        "description": "係数 $z$（$95\\%: 1.96$、$99\\%: 2.58$）や標本サイズ $n$ を動かして、信頼区間の幅 $2z\\frac{\\sigma}{\\sqrt{n}}$ がどう変わるか観察しよう（本問は $n=25,\\ z=1.96$）。",
+        "params": [
+          { "name": "n", "label": "標本の大きさ $n$", "min": 9, "max": 100, "step": 1, "value": 25 },
+          { "name": "z", "label": "信頼係数 $z$", "min": 1.0, "max": 3.0, "step": 0.01, "value": 1.96 }
+        ],
+        "vars": [
+          { "name": "se", "expr": "110 / sqrt(n)" },
+          { "name": "half", "expr": "z * se" },
+          { "name": "lo", "expr": "1500 - half" },
+          { "name": "hi", "expr": "1500 + half" }
+        ],
+        "mean": "1500",
+        "sd": "se",
+        "region": "between",
+        "lower": "lo",
+        "upper": "hi",
+        "showZAxis": true,
+        "xLabel": "寿命 (時間)",
+        "readouts": [
+          { "label": "下限", "expr": "lo", "digits": 2 },
+          { "label": "上限", "expr": "hi", "digits": 2 },
+          { "label": "信頼区間の幅", "expr": "2 * half", "digits": 2 }
+        ]
+      }
+    },
+    {
+      "id": "mathB-ex090",
+      "exampleNumber": 90,
+      "category": "basic",
+      "title": "母平均の推定 (2)",
+      "difficulty": 2,
+      "sourcePages": { "bookPages": [560], "pdfPages": [107] },
+      "problemStatement": "ある高校で $100$ 人の生徒を無作為に抽出して調べたところ、本人を含む兄弟の数 $X$ は下の表のようであった。$1$ 人あたりの本人を含む兄弟の数の平均値を、信頼度 $95\\%$ で推定せよ。ただし、$\\sqrt{22}=4.69$ とし、小数第 $2$ 位を四捨五入して小数第 $1$ 位まで求めよ。",
+      "problemSupplement": {
+        "markdownTable": "| 本人を含む兄弟の数 | $1$ | $2$ | $3$ | $4$ | $5$ | 計 |\n|---|---|---|---|---|---|---|\n| 度数 | $34$ | $41$ | $17$ | $7$ | $1$ | $100$ |"
+      },
+      "focusPrompt": "母標準偏差 $\\sigma$ が与えられていない度数分布表から母平均を信頼度 $95\\%$ で推定する最初の方針はどれか？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "母標準偏差 $\\sigma$ が問題文に書かれていないため、母平均の信頼区間は求められない。",
+          "isCorrect": false,
+          "trapType": "missing_condition",
+          "feedback": "標本の大きさ $n=100$ が十分大きいときは、未知の母標準偏差 $\\sigma$ の代わりに「標本標準偏差 $S$」を用いて差し支えありません。"
+        },
+        {
+          "id": "b",
+          "text": "$xf,\\ x^2f$ の表を作って標本平均 $\\overline{X}$ と標本標準偏差 $S=\\sqrt{\\frac{1}{n}\\sum x_i^2f_i-(\\overline{X})^2}$ を計算し、$n=100$ が十分大きいことから $\\sigma$ の代わりに $S$ を用いた信頼区間 $\\left[\\overline{X}-1.96\\cdot\\frac{S}{\\sqrt{n}},\\ \\overline{X}+1.96\\cdot\\frac{S}{\\sqrt{n}}\\right]$ を求める。",
+          "isCorrect": true,
+          "feedback": "正解です！まず $xf,\\ x^2f$ の表で $\\overline{X}=2$ と $S=\\sqrt{0.88}=\\frac{2\\sqrt{22}}{10}=0.938$ を素早く出し、$n=100$ が大きいことから $\\sigma$ を $S$ で代用して信頼区間を計算します。"
+        },
+        {
+          "id": "c",
+          "text": "表の階級は $1, 2, 3, 4, 5$ の $5$ つなので、$n=5$ として $\\overline{X}$ と $S$ を計算し、分母に $\\sqrt{5}$ を用いる。",
+          "isCorrect": false,
+          "trapType": "common_mistake",
+          "feedback": "標本の大きさ $n$ は変量の種類の数（$5$）ではなく、抽出した生徒の合計人数 $n=100$ です。"
+        },
+        {
+          "id": "d",
+          "text": "標本分散 $S^2=0.88$ をそのまま公式に代入して $\\left[2-1.96\\cdot\\frac{0.88}{\\sqrt{100}},\\ 2+1.96\\cdot\\frac{0.88}{\\sqrt{100}}\\right]$ を計算する。",
+          "isCorrect": false,
+          "trapType": "common_mistake",
+          "feedback": "$0.88$ は「分散 $S^2$」です！公式に入れるのは平方根をとった標準偏差 $S=\\sqrt{0.88}=0.938$ です。問題文のヒント $\\sqrt{22}=4.69$ を使う場面を意識しましょう。"
+        }
+      ],
+      "approachCore": {
+        "originalChart": "標準偏差　[1] xf, x²f の表を作る　[2] √((x²の平均値)-(xの平均値)²) で計算",
+        "chartSummary": "σ 未知で n が大 ➔ xf, x²f の表から X̄ と標本標準偏差 S を求め、σ を S で代用して推定",
+        "triggerSignals": [
+          "度数分布表のみ与えられ、母標準偏差 σ が未知",
+          "「100 人の生徒を無作為に抽出」（n が十分大きい）＋「√22 = 4.69」"
+        ],
+        "pointerDetail": "一般には母標準偏差 $\\sigma$ は未知ですが、標本の大きさ $n$ が十分大きいときは $\\sigma$ の代わりに標本標準偏差 $S$ を用いて $\\left[\\overline{X}-1.96\\cdot\\frac{S}{\\sqrt{n}},\\ \\overline{X}+1.96\\cdot\\frac{S}{\\sqrt{n}}\\right]$ で推定できます。$xf$ と $x^2f$ の表を作ると $\\overline{X}$ と $S$ が手早く正確に求まります。"
+      },
+      "practiceSolution": {
+        "finalAnswer": "$[1.8, 2.2]$（ただし、単位は 人）",
+        "solutionSteps": [
+          "$xf$ と $x^2f$ の合計を求めると、$\\sum xf = 1\\cdot 34+2\\cdot 41+3\\cdot 17+4\\cdot 7+5\\cdot 1 = 34+82+51+28+5 = 200$、$\\sum x^2f = 1\\cdot 34+4\\cdot 41+9\\cdot 17+16\\cdot 7+25\\cdot 1 = 34+164+153+112+25 = 488$。",
+          "標本平均は $\\overline{X}=\\frac{200}{100}=2$。",
+          "標本標準偏差は $S=\\sqrt{\\frac{488}{100}-2^2}=\\sqrt{0.88}=\\frac{\\sqrt{88}}{10}=\\frac{2\\sqrt{22}}{10}=\\frac{2\\cdot 4.69}{10}=0.938$。",
+          "$n=100$ は十分大きいから、$\\overline{X}$ は近似的に正規分布 $N\\left(m, \\frac{S^2}{n}\\right)$ に従う。",
+          "よって母平均に対する信頼度 $95\\%$ の信頼区間は $\\left[2-1.96\\cdot\\frac{0.938}{\\sqrt{100}},\\ 2+1.96\\cdot\\frac{0.938}{\\sqrt{100}}\\right]=[1.816152,\\ 2.183848]$。小数第 $2$ 位を四捨五入して $[1.8, 2.2]$（ただし、単位は 人）。"
+        ],
+        "scoringCheckpoints": [
+          "$xf,\\ x^2f$ の合計 $200,\\ 488$ から $\\overline{X}=2$、$S=0.938$ を正しく求めたか",
+          "「$n=100$ は十分大きいので $\\sigma$ の代わりに $S$ を用いる」根拠を明記したか"
+        ],
+        "reviewNotes": "$\\sqrt{0.88}$ を見たときに $\\frac{\\sqrt{88}}{10}=\\frac{2\\sqrt{22}}{10}$ と変形すれば、与えられた $\\sqrt{22}=4.69$ をきれいに当てはめられます。"
+      },
+      "alternativeApproaches": [],
+      "tags": ["母平均の推定", "標本標準偏差", "度数分布表", "信頼区間"],
+      "interactiveVisual": {
+        "type": "normal_dist",
+        "title": "標本標準偏差 $S=0.938$ による信頼度 $95\\%$ の信頼区間",
+        "description": "標本サイズ $n$ を動かして、$n=100$ のときの信頼区間 $[1.816, 2.184]$ と、$n$ を増やしたときに区間が狭まって推定精度が上がる様子を観察しよう。",
+        "params": [
+          { "name": "n", "label": "標本の大きさ $n$", "min": 25, "max": 400, "step": 25, "value": 100 }
+        ],
+        "vars": [
+          { "name": "se", "expr": "0.938 / sqrt(n)" },
+          { "name": "half", "expr": "1.96 * se" },
+          { "name": "lo", "expr": "2 - half" },
+          { "name": "hi", "expr": "2 + half" }
+        ],
+        "mean": "2",
+        "sd": "se",
+        "region": "between",
+        "lower": "lo",
+        "upper": "hi",
+        "showZAxis": true,
+        "xLabel": "兄弟の数 (人)",
+        "readouts": [
+          { "label": "下限", "expr": "lo", "digits": 3 },
+          { "label": "上限", "expr": "hi", "digits": 3 },
+          { "label": "信頼区間の幅", "expr": "2 * half", "digits": 3 }
+        ]
+      }
+    },
+    {
+      "id": "mathB-ex091",
+      "exampleNumber": 91,
+      "category": "basic",
+      "title": "母比率の推定",
+      "difficulty": 2,
+      "sourcePages": { "bookPages": [561], "pdfPages": [108] },
+      "problemStatement": "(1) ある高校の $1$ 年生 $100$ 人について、バス通学者は $64$ 人であった。これを無作為標本として、この高校の $1$ 年生全体におけるバス通学者の割合を信頼度 $95\\%$ で推定せよ。\n(2) ある意見に対する賛成率は約 $60\\%$ と予想されている。この意見に対する賛成率を、信頼度 $95\\%$ で信頼区間の幅が $8\\%$ 以下になるように推定したい。何人以上抽出して調べればよいか。",
+      "focusPrompt": "(1) の母比率の信頼区間と、(2) の「信頼区間の幅が $8\\%$ 以下になる最小人数」を求める最初の方針はどれか？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "(2) で信頼区間の幅を $1.96\\sqrt{\\frac{0.6\\cdot 0.4}{n}}$ とおき、$1.96\\sqrt{\\frac{0.24}{n}}\\leqq 0.08$ を解く。",
+          "isCorrect": false,
+          "trapType": "common_mistake",
+          "feedback": "超頻出ミスです！$1.96\\sqrt{\\frac{R(1-R)}{n}}$ は信頼区間の「片側（半分の幅）」です。信頼区間 $[R-E, R+E]$ の「幅」はその $2$ 倍の $2\\times 1.96\\sqrt{\\frac{R(1-R)}{n}}$ になります！"
+        },
+        {
+          "id": "b",
+          "text": "(1) で $R=0.64$ の標準誤差を $\\sqrt{\\frac{0.64}{100}}=0.08$ として信頼区間を計算する。",
+          "isCorrect": false,
+          "trapType": "wrong_formula",
+          "feedback": "分子は $R$ だけではなく $R(1-R)=0.64\\times 0.36$ です。$(1-R)$ を掛け忘れないよう注意しましょう。"
+        },
+        {
+          "id": "c",
+          "text": "(1) は標本比率 $R=0.64$ を用いて $\\left[R-1.96\\sqrt{\\frac{R(1-R)}{n}},\\ R+1.96\\sqrt{\\frac{R(1-R)}{n}}\\right]$ を計算し、(2) は幅 $2\\times 1.96\\sqrt{\\frac{R(1-R)}{n}}\\leqq 0.08$ に $R\\fallingdotseq 0.60$ を代入して $n$ を解く。",
+          "isCorrect": true,
+          "feedback": "正解です！母比率の信頼度 $95\\%$ 信頼区間の幅は「片側の $2$ 倍」で $3.92\\sqrt{\\frac{R(1-R)}{n}}$ です。また $R$ が予想値 $0.60$ に近いとみなして不等式を解けば $n\\geqq 576.24$ より最小の自然数 $577$ 人が得られます。"
+        },
+        {
+          "id": "d",
+          "text": "(2) で $n\\geqq 576.24$ が得られたら、小数第 $1$ 位を四捨五入して $576$ 人以上と答える。",
+          "isCorrect": false,
+          "trapType": "common_mistake",
+          "feedback": "$n=576$ では不等式 $n\\geqq 576.24$ を満たしません（幅が $8\\%$ をわずかに超えてしまいます）。「何人以上必要か」では必ず切り上げて $577$ 人とします。"
+        }
+      ],
+      "approachCore": {
+        "originalChart": null,
+        "chartSummary": "母比率の推定 ➔ [R - 1.96√(R(1-R)/n), R + 1.96√(R(1-R)/n)]、幅は 2×1.96√(R(1-R)/n)",
+        "triggerSignals": [
+          "「100 人中 64 人」「全体の割合を信頼度 95% で推定せよ」（母比率の推定）",
+          "「信頼区間の幅が 8% 以下になるように」「何人以上抽出すればよいか」"
+        ],
+        "pointerDetail": "標本の大きさ $n$ が大きいとき、標本比率 $R$ を用いた母比率 $p$ の信頼度 $95\\%$ の信頼区間は $\\left[R-1.96\\sqrt{\\frac{R(1-R)}{n}},\\ R+1.96\\sqrt{\\frac{R(1-R)}{n}}\\right]$ です。(2) の「幅」は片側の $2$ 倍（$3.92\\sqrt{\\frac{R(1-R)}{n}}$）であることに注意し、予想賛成率 $R\\fallingdotseq 0.60$ を代入して不等式を解きます。"
+      },
+      "practiceSolution": {
+        "finalAnswer": "(1) $[0.546, 0.734]$（$54.6\\%$ 以上 $73.4\\%$ 以下）　　(2) $577$ 人以上",
+        "solutionSteps": [
+          "(1) 標本比率は $R=\\frac{64}{100}=0.64$、$n=100$ より $\\sqrt{\\frac{R(1-R)}{n}}=\\sqrt{\\frac{0.64\\cdot 0.36}{100}}=\\frac{0.8\\cdot 0.6}{10}=0.048$。",
+          "信頼度 $95\\%$ の信頼区間は $[0.64-1.96\\cdot 0.048,\\ 0.64+1.96\\cdot 0.048]$。$1.96\\cdot 0.048=0.09408\\fallingdotseq 0.094$ より $[0.546, 0.734]$（$54.6\\%$ 以上 $73.4\\%$ 以下）。",
+          "(2) 信頼度 $95\\%$ の信頼区間の幅は $2\\times 1.96\\sqrt{\\frac{R(1-R)}{n}}=3.92\\sqrt{\\frac{R(1-R)}{n}}$。",
+          "幅を $8\\%$（$0.08$）以下とする条件に $R\\fallingdotseq 0.60$ を代入すると $3.92\\sqrt{\\frac{0.6\\cdot 0.4}{n}}\\leqq 0.08$。",
+          "$\\frac{3.92}{0.08}=49$ より $\\sqrt{n}\\geqq 49\\sqrt{0.24}$。両辺を $2$ 乗して $n\\geqq 49^2\\cdot 0.24=2401\\cdot 0.24=576.24$。これを満たす最小の自然数は $n=577$ なので、$577$ 人以上抽出すればよい。"
+        ],
+        "scoringCheckpoints": [
+          "(2) で信頼区間の幅を片側ではなく $2$ 倍の $3.92\\sqrt{\\frac{R(1-R)}{n}}$ としたか",
+          "$n\\geqq 576.24$ から切り上げて最小の自然数 $n=577$ と答えたか"
+        ],
+        "reviewNotes": "(2) の計算では先に $\\frac{3.92}{0.08}=49$ と割り切れることに気づくと、$49^2\\cdot 0.24=2401\\cdot 0.24=576.24$ と非常にきれいに計算できます。"
+      },
+      "alternativeApproaches": [],
+      "tags": ["母比率の推定", "信頼区間", "信頼区間の幅", "標本サイズ"],
+      "interactiveVisual": {
+        "type": "normal_dist",
+        "title": "母比率の信頼区間の幅 $2\\times 1.96\\sqrt{\\frac{0.6\\cdot 0.4}{n}}$",
+        "description": "スライダーで抽出人数 $n$ を動かして、$n=577$ で信頼区間の幅が初めて $0.0800$（$8\\%$）以下になることを確かめよう。",
+        "params": [
+          { "name": "n", "label": "抽出人数 $n$", "min": 100, "max": 1000, "step": 1, "value": 577 }
+        ],
+        "vars": [
+          { "name": "se", "expr": "sqrt(0.6 * 0.4 / n)" },
+          { "name": "half", "expr": "1.96 * se" },
+          { "name": "width", "expr": "2 * half" }
+        ],
+        "mean": "0.6",
+        "sd": "se",
+        "region": "between",
+        "lower": "0.6 - half",
+        "upper": "0.6 + half",
+        "showZAxis": true,
+        "xLabel": "標本比率 R",
+        "readouts": [
+          { "label": "信頼区間の幅", "expr": "width", "digits": 4 },
+          { "label": "下限", "expr": "0.6 - half", "digits": 3 },
+          { "label": "上限", "expr": "0.6 + half", "digits": 3 }
+        ]
+      }
+    }
+  ]
+}

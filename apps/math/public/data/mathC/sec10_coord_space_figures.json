@@ -1,0 +1,463 @@
+{
+  "unitId": "mathC-sec10",
+  "subjectId": "mathC",
+  "chapterNumber": 2,
+  "chapterTitle": "空間のベクトル",
+  "sectionNumber": 10,
+  "sectionTitle": "座標空間の図形",
+  "questions": [
+    {
+      "id": "mathC-ex074",
+      "exampleNumber": 74,
+      "category": "basic",
+      "title": "分点の座標",
+      "difficulty": 2,
+      "sourcePages": { "bookPages": [703], "pdfPages": [136] },
+      "problemStatement": "(1) $\\mathrm{A}(-1, 2, 3),\\ \\mathrm{B}(2, -1, 6)$ のとき、線分 $\\mathrm{AB}$ を $1:2$ に内分する点 $\\mathrm{P}$、外分する点 $\\mathrm{Q}$ の座標をそれぞれ求めよ。\n(2) $3$ 点 $\\mathrm{A}(-1, 4, a),\\ \\mathrm{B}(-2, b, -3),\\ \\mathrm{C}(-4, 2, -1)$ があり、$\\mathrm{B}$ は線分 $\\mathrm{AC}$ 上にあるとき、$a,\\ b$ の値を求めよ。",
+      "focusPrompt": "(1) の外分点の計算ミスを防ぎ、(2) の「線分 $\\mathrm{AC}$ 上の点 $\\mathrm{B}$」を正確に立式する最初の方針として最も適切なものはどれか？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "(1) の外分点は常に分母を $m-n$ で固定し、(2) は $x, y$ 座標だけで直線の傾きを作って $a, b$ を求める。",
+          "isCorrect": false,
+          "trapType": "common_mistake",
+          "feedback": "$m<n$ のときに分母を $m-n<0$ のまま計算すると符号ミスが起きやすく、また空間の直線では $x, y$ の傾きだけでは $z$ 座標の条件が処理できません。"
+        },
+        {
+          "id": "b",
+          "text": "(1) は空間の分点公式を $x, y, z$ 各成分に適用し（外分は $m<n$ なので分母が正となる $-m+n$ で計算）、(2) は線分 $\\mathrm{AC}$ を $t:(1-t)$ に内分する点が $\\mathrm{B}$ に一致する（または $\\overrightarrow{\\mathrm{AB}}=k\\overrightarrow{\\mathrm{AC}},\\ 0\\leqq k\\leqq 1$）とおいて成分比較する。",
+          "isCorrect": true,
+          "feedback": "正解です！外分公式は $m<n$ のとき $\\frac{nx_1-mx_2}{-m+n}$ のように分母を正にすると符号ミスが激減します。また (2) は内分比 $t:(1-t)$ とおいて3成分を比較すれば一発で $t, a, b$ が求まります。"
+        },
+        {
+          "id": "c",
+          "text": "(1) の内分点で $m=1$ を点 $\\mathrm{A}$ の座標に、$n=2$ を点 $\\mathrm{B}$ の座標にそれぞれ掛けて足し、$1+2$ で割る。",
+          "isCorrect": false,
+          "trapType": "wrong_formula",
+          "feedback": "内分公式のたすき掛けが逆です！$m:n$ に内分する点は $\\frac{n\\vec{a}+m\\vec{b}}{m+n}$ であり、遠い方の比を掛けます（$1:2$ なら $\\mathrm{A}$ に近いので $\\mathrm{A}$ に $2$、$\\mathrm{B}$ に $1$ を掛けます）。"
+        },
+        {
+          "id": "d",
+          "text": "(2) で $\\mathrm{B}$ は線分 $\\mathrm{AC}$ の中点であると決めつけて、$\\frac{-1-4}{2}=-2$ のように計算する。",
+          "isCorrect": false,
+          "trapType": "missing_condition",
+          "feedback": "「線分 $\\mathrm{AC}$ 上にある」だけで中点とは限らず、実際に $x$ 座標を見ると $-1$ と $-4$ の中点は $-\\frac{5}{2}$ で $-2$ とは一致しません。必ず文字 $t$ で一般の内分比をおきます。"
+        }
+      ],
+      "approachCore": {
+        "originalChart": null,
+        "chartSummary": "空間の分点 ➔ 平面と同じ公式を z 座標にも適用（外分は分母>0）／線分上の点は t:(1-t) 内分で成分比較",
+        "triggerSignals": [
+          "空間の2点を m:n に内分・外分する点の座標",
+          "点 B が線分 AC 上にあるとき、未知の座標 a, b を求める"
+        ],
+        "pointerDetail": "(1) 空間の分点公式は平面の公式に $z$ 座標を加えただけです。外分点 $m:n$ では、$m>n$ なら分母を $m-n$、$m<n$ なら分母を $-m+n$ として **(分母)$>0$** にすると符号ミスを防げます。(2) 「$\\mathrm{B}$ は線分 $\\mathrm{AC}$ 上 $\\iff$ $\\mathrm{A, B, C}$ の順に一直線上」より、線分 $\\mathrm{AC}$ を $t:(1-t)$ に内分する点が $\\mathrm{B}$ に一致するとおきます。"
+      },
+      "practiceSolution": {
+        "finalAnswer": "(1) $\\mathrm{P}(0, 1, 4),\\ \\mathrm{Q}(-4, 5, 0)$　　(2) $a=-4,\\ b=\\frac{10}{3}$",
+        "solutionSteps": [
+          "(1) 内分点 $\\mathrm{P}$ の座標は $\\left(\\frac{2\\cdot(-1)+1\\cdot 2}{1+2},\\ \\frac{2\\cdot 2+1\\cdot(-1)}{1+2},\\ \\frac{2\\cdot 3+1\\cdot 6}{1+2}\\right)$ より $\\mathrm{P}(0, 1, 4)$。",
+          "外分点 $\\mathrm{Q}$ は $1<2$ なので分母を $-1+2(>0)$ として $\\left(\\frac{2\\cdot(-1)-1\\cdot 2}{-1+2},\\ \\frac{2\\cdot 2-1\\cdot(-1)}{-1+2},\\ \\frac{2\\cdot 3-1\\cdot 6}{-1+2}\\right)$ より $\\mathrm{Q}(-4, 5, 0)$。",
+          "(2) 線分 $\\mathrm{AC}$ を $t:(1-t)$ に内分する点の座標は $((1-t)\\cdot(-1)+t\\cdot(-4),\\ (1-t)\\cdot 4+t\\cdot 2,\\ (1-t)a+t\\cdot(-1))=(-1-3t,\\ 4-2t,\\ a-(a+1)t)$。",
+          "これが点 $\\mathrm{B}(-2, b, -3)$ に一致するから、$-1-3t=-2$ …… ①、$4-2t=b$ …… ②、$a-(a+1)t=-3$ …… ③。",
+          "① から $t=\\frac{1}{3}$。②, ③ に代入して $b=4-\\frac{2}{3}=\\frac{10}{3}$、$a-\\frac{1}{3}(a+1)=-3 \\iff \\frac{2}{3}a=-\\frac{8}{3}$ より $a=-4$。"
+        ],
+        "scoringCheckpoints": [
+          "内分・外分公式で $z$ 座標の計算を落とさず、たすき掛けの比を正しく対応させたか",
+          "外分で $m<n$ の符号処理（分母を $-m+n>0$ とする等）を正確に行えたか"
+        ]
+      },
+      "alternativeApproaches": [
+        {
+          "id": "alt-1",
+          "title": "(2) をベクトルの実数倍 AB = kAC (0 ≦ k ≦ 1) で解く別解",
+          "firstStep": "点 $\\mathrm{B}$ が線分 $\\mathrm{AC}$ 上にある条件を $\\overrightarrow{\\mathrm{AB}}=k\\overrightarrow{\\mathrm{AC}}\\ (0\\leqq k\\leqq 1)$ として成分比較する。",
+          "fullSteps": [
+            "$\\overrightarrow{\\mathrm{AB}}=(-1, b-4, -3-a),\\ \\overrightarrow{\\mathrm{AC}}=(-3, -2, -1-a)$ より $(-1, b-4, -3-a)=k(-3, -2, -1-a)$。",
+            "$1=3k,\\ b-4=-2k,\\ 3+a=(1+a)k$ を解いて $k=\\frac{1}{3},\\ a=-4,\\ b=\\frac{10}{3}$。"
+          ],
+          "explanation": "内分公式の $(1-t)$ を展開する手間がなく、$x$ 成分から即座に $k=\\frac{1}{3}$ が求まる簡潔な解法です。"
+        }
+      ],
+      "tags": ["空間座標", "内分点", "外分点", "共線条件"],
+      "interactiveVisual": {
+        "type": "vector_3d",
+        "title": "比 $m:n$ を動かして内分点 $\\mathrm{P}$・外分点 $\\mathrm{Q}$ の位置を観察",
+        "description": "$m, n$ のスライダーを動かすと、線分 $\\mathrm{AB}$ を $m:n$ に内分する点 $\\mathrm{P}$（緑）と外分する点 $\\mathrm{Q}$（赤）が直線 $\\mathrm{AB}$ 上を動く様子を確認しよう（初期値 $m=1, n=2$ が例題74(1)）。",
+        "params": [
+          { "name": "m", "label": "$m$", "min": 0.5, "max": 1.4, "step": 0.1, "value": 1 },
+          { "name": "n", "label": "$n$", "min": 2, "max": 5, "step": 0.25, "value": 2 }
+        ],
+        "vars": [
+          { "name": "px", "expr": "(n*(-1) + m*2)/(m+n)" },
+          { "name": "py", "expr": "(n*2 + m*(-1))/(m+n)" },
+          { "name": "pz", "expr": "(n*3 + m*6)/(m+n)" },
+          { "name": "qx", "expr": "(n*(-1) - m*2)/(-m+n)" },
+          { "name": "qy", "expr": "(n*2 - m*(-1))/(-m+n)" },
+          { "name": "qz", "expr": "(n*3 - m*6)/(-m+n)" }
+        ],
+        "points": [
+          { "name": "A", "coord": ["-1", "2", "3"], "color": "primary" },
+          { "name": "B", "coord": ["2", "-1", "6"], "color": "primary" },
+          { "name": "P", "coord": ["px", "py", "pz"], "color": "success" },
+          { "name": "Q", "coord": ["qx", "qy", "qz"], "color": "danger" }
+        ],
+        "segments": [
+          { "from": "Q", "to": "A", "dashed": true, "color": "danger" },
+          { "from": "A", "to": "B", "color": "primary" }
+        ],
+        "showAxes": true,
+        "scale": 8,
+        "readouts": [
+          { "label": "内分点 $P_x$", "expr": "px", "digits": 2 },
+          { "label": "内分点 $P_y$", "expr": "py", "digits": 2 },
+          { "label": "内分点 $P_z$", "expr": "pz", "digits": 2 },
+          { "label": "外分点 $Q_x$", "expr": "qx", "digits": 2 },
+          { "label": "外分点 $Q_y$", "expr": "qy", "digits": 2 },
+          { "label": "外分点 $Q_z$", "expr": "qz", "digits": 2 }
+        ]
+      }
+    },
+    {
+      "id": "mathC-ex077",
+      "exampleNumber": 77,
+      "category": "basic",
+      "title": "球面の方程式 (2)",
+      "difficulty": 2,
+      "sourcePages": { "bookPages": [706], "pdfPages": [137] },
+      "problemStatement": "$4$ 点 $(0, 0, 0),\\ (6, 0, 0),\\ (0, 4, 0),\\ (0, 0, -8)$ を通る球面の方程式を求めよ。また、その中心の座標と半径を求めよ。",
+      "focusPrompt": "中心も半径もわからない状態で「通る $4$ 点」が与えられたとき、球面の方程式を求める最も定石的な最初の一手はどれか？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "球面の一般形 $x^2+y^2+z^2+Ax+By+Cz+D=0$ とおき、$4$ 点の座標を代入して $A, B, C, D$ の連立1次方程式を解き、最後に平方完成して中心と半径を求める。",
+          "isCorrect": true,
+          "feedback": "正解です！標準形 $(x-a)^2+(y-b)^2+(z-c)^2=r^2$ に代入すると2乗の展開が必要ですが、一般形なら $A, B, C, D$ についての簡単な1次方程式になり一瞬で解けます！"
+        },
+        {
+          "id": "b",
+          "text": "球面の方程式を $x^2+y^2+z^2+Ax+By+Cz=0$（定数項 $D$ なし）と常に置いて計算する。",
+          "isCorrect": false,
+          "trapType": "missing_condition",
+          "feedback": "今回はたまたま原点 $(0,0,0)$ を通るため結果的に $D=0$ になりますが、一般の4点問題では定数項 $D$ を必ず含めた $x^2+y^2+z^2+Ax+By+Cz+D=0$ から出発する必要があります。"
+        },
+        {
+          "id": "c",
+          "text": "与えられた $4$ 点の重心 $\\left(\\frac{3}{2}, 1, -2\\right)$ が球面の中心であるとみなして半径を計算する。",
+          "isCorrect": false,
+          "trapType": "wrong_formula",
+          "feedback": "4点の重心は外接球の中心（外心）とは一致しません！例えば $(0,0,0)$ と $(6,0,0)$ から等距離にある点は $x=3$ 上にあり、重心（$x=\\frac{3}{2}$）は等距離ではありません。"
+        },
+        {
+          "id": "d",
+          "text": "$x^2+y^2+z^2-6x-4y+8z=0$ を得たあと、係数をそのまま符号反転せず $(-6, -4, 8)$ を中心と答える。",
+          "isCorrect": false,
+          "trapType": "common_mistake",
+          "feedback": "平方完成 $(x-3)^2+(y-2)^2+(z+4)^2=29$ を行うと、係数の半分かつ符号反転した $(3, 2, -4)$ が中心になります！"
+        }
+      ],
+      "approachCore": {
+        "originalChart": null,
+        "chartSummary": "4点を通る球面 ➔ 一般形 x²+y²+z²+Ax+By+Cz+D=0 に代入して連立1次方程式 → 平方完成",
+        "triggerSignals": [
+          "中心も半径も与えられておらず、球面上の4点の座標が与えられている"
+        ],
+        "pointerDetail": "球面の方程式には **[1] 標準形 $(x-a)^2+(y-b)^2+(z-c)^2=r^2$** と **[2] 一般形 $x^2+y^2+z^2+Ax+By+Cz+D=0$** の2種類があります。中心も半径もわからない「4点通過型」は一般形に代入すると1次連立方程式になり計算が圧倒的に楽です。中心と半径は最後に $x, y, z$ それぞれ平方完成して求めます。"
+      },
+      "practiceSolution": {
+        "finalAnswer": "方程式：$x^2+y^2+z^2-6x-4y+8z=0$（または $(x-3)^2+(y-2)^2+(z+4)^2=29$）　中心：$(3, 2, -4)$　半径：$\\sqrt{29}$",
+        "solutionSteps": [
+          "求める球面の方程式を $x^2+y^2+z^2+Ax+By+Cz+D=0$ とする。",
+          "点 $(0, 0, 0)$ を通るから $D=0$。",
+          "点 $(6, 0, 0)$ を通るから $36+6A+D=0$、点 $(0, 4, 0)$ を通るから $16+4B+D=0$、点 $(0, 0, -8)$ を通るから $64-8C+D=0$。",
+          "$D=0$ を代入して解くと $A=-6,\\ B=-4,\\ C=8$。よって求める方程式は $x^2+y^2+z^2-6x-4y+8z=0$。",
+          "平方完成すると $(x-3)^2+(y-2)^2+(z+4)^2=9+4+16=29$。よって中心は $(3, 2, -4)$、半径は $\\sqrt{29}$。"
+        ],
+        "scoringCheckpoints": [
+          "平方完成の定数項の移項（$-9-4-16$ を右辺に移して $+29$）で符号ミスをしていないか",
+          "半径を $29$ ではなく $\\sqrt{29}$ と正しく答えたか"
+        ],
+        "reviewNotes": "本問のように座標軸上の点と原点を通る場合は、各線分の垂直二等分面の交点として中心 $(3, 2, -4)$ を暗算で検算できます。"
+      },
+      "alternativeApproaches": [
+        {
+          "id": "alt-1",
+          "title": "垂直二等分面（空間図形の性質）を用いて中心を即座に求める別解",
+          "firstStep": "$\\mathrm{O}(0,0,0),\\ \\mathrm{A}(6,0,0),\\ \\mathrm{B}(0,4,0),\\ \\mathrm{C}(0,0,-8)$ とし、球の中心 $\\mathrm{D}$ が $\\mathrm{OD}=\\mathrm{AD}=\\mathrm{BD}=\\mathrm{CD}$ を満たすことを使う。",
+          "fullSteps": [
+            "$\\mathrm{OD}=\\mathrm{AD}$ より点 $\\mathrm{D}$ は線分 $\\mathrm{OA}$ の垂直二等分面 $x=3$ 上にある。",
+            "同様に $\\mathrm{OD}=\\mathrm{BD}$ より平面 $y=2$ 上、$\\mathrm{OD}=\\mathrm{CD}$ より平面 $z=-4$ 上にある。",
+            "よって中心は $\\mathrm{D}(3, 2, -4)$、半径は $\\mathrm{OD}=\\sqrt{3^2+2^2+(-4)^2}=\\sqrt{29}$。"
+          ],
+          "explanation": "連立方程式も平方完成も一切使わず、各座標の中点から中心 $(3, 2, -4)$ が一瞬で見抜ける空間図形ならではの美しい解法です！"
+        }
+      ],
+      "tags": ["空間座標", "球面の方程式", "一般形", "平方完成"],
+      "interactiveVisual": {
+        "type": "vector_3d",
+        "title": "4点 $\\mathrm{O, A, B, C}$ を通る球面と中心 $\\mathrm{D}$",
+        "description": "軸上の3点 $\\mathrm{A}(a,0,0),\\ \\mathrm{B}(0,b,0),\\ \\mathrm{C}(0,0,c)$ の座標を動かすと、中心 $\\mathrm{D}\\left(\\frac{a}{2}, \\frac{b}{2}, \\frac{c}{2}\\right)$ と球面の大きさが連動して変化することを確認しよう（初期値 $a=6, b=4, c=-8$ が例題77）。",
+        "params": [
+          { "name": "a", "label": "$a$（$\\mathrm{A}$ の $x$ 座標）", "min": 2, "max": 8, "step": 1, "value": 6 },
+          { "name": "b", "label": "$b$（$\\mathrm{B}$ の $y$ 座標）", "min": 2, "max": 8, "step": 1, "value": 4 },
+          { "name": "c", "label": "$c$（$\\mathrm{C}$ の $z$ 座標）", "min": -10, "max": -2, "step": 1, "value": -8 }
+        ],
+        "vars": [
+          { "name": "dx", "expr": "a/2" },
+          { "name": "dy", "expr": "b/2" },
+          { "name": "dz", "expr": "c/2" },
+          { "name": "r", "expr": "sqrt(dx^2 + dy^2 + dz^2)" }
+        ],
+        "points": [
+          { "name": "O", "coord": ["0", "0", "0"], "color": "primary" },
+          { "name": "A", "coord": ["a", "0", "0"], "color": "primary" },
+          { "name": "B", "coord": ["0", "b", "0"], "color": "primary" },
+          { "name": "C", "coord": ["0", "0", "c"], "color": "primary" },
+          { "name": "D", "coord": ["dx", "dy", "dz"], "color": "danger" }
+        ],
+        "segments": [
+          { "from": "D", "to": "O", "dashed": true, "color": "danger" },
+          { "from": "D", "to": "A", "dashed": true, "color": "accent" },
+          { "from": "D", "to": "B", "dashed": true, "color": "accent" },
+          { "from": "D", "to": "C", "dashed": true, "color": "accent" }
+        ],
+        "spheres": [
+          { "center": ["dx", "dy", "dz"], "radius": "r", "color": "secondary" }
+        ],
+        "showAxes": true,
+        "scale": 9,
+        "readouts": [
+          { "label": "中心 $x$", "expr": "dx", "digits": 1 },
+          { "label": "中心 $y$", "expr": "dy", "digits": 1 },
+          { "label": "中心 $z$", "expr": "dz", "digits": 1 },
+          { "label": "半径 $r$", "expr": "r", "digits": 2 },
+          { "label": "$r^2$", "expr": "dx^2 + dy^2 + dz^2", "digits": 1 }
+        ]
+      }
+    },
+    {
+      "id": "mathC-ex078",
+      "exampleNumber": 78,
+      "category": "basic",
+      "title": "球面と平面が交わってできる円",
+      "difficulty": 3,
+      "sourcePages": { "bookPages": [707], "pdfPages": [138] },
+      "problemStatement": "中心が点 $(1, -3, 2)$ で、原点を通る球面を $S$ とする。\n(1) $S$ と $yz$ 平面の交わりは円になる。この円の中心と半径を求めよ。\n(2) $S$ と平面 $z=k$ の交わりが半径 $\\sqrt{5}$ の円になるという。$k$ の値を求めよ。",
+      "focusPrompt": "球面 $S$ と座標平面に平行な平面（$yz$ 平面や $z=k$）との交わり（切り口の円）を求める最初の方針はどれか？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "球面 $S$ の半径を中心座標の和 $|1|+|-3|+|2|=6$ として方程式を立てる。",
+          "isCorrect": false,
+          "trapType": "wrong_formula",
+          "feedback": "原点と中心 $(1, -3, 2)$ の距離は三平方の定理 $\\sqrt{1^2+(-3)^2+2^2}=\\sqrt{14}$ です。座標の絶対値の和ではありません！"
+        },
+        {
+          "id": "b",
+          "text": "(1) の $yz$ 平面との交わりを求めるため、球面の方程式に $y=0,\\ z=0$ を代入する。",
+          "isCorrect": false,
+          "trapType": "common_mistake",
+          "feedback": "$y=0,\\ z=0$ は $x$ 軸を表してしまいます！$yz$ 平面の方程式は「残りの文字 $=0$」すなわち $x=0$ です。"
+        },
+        {
+          "id": "c",
+          "text": "中心と原点との距離から球面 $S$ の方程式 $(x-1)^2+(y+3)^2+(z-2)^2=14$ を立て、(1) は $x=0$、(2) は $z=k$ をそれぞれ代入して切り口の円の方程式（右辺 $=$ 半径$^2$）を作る。",
+          "isCorrect": true,
+          "feedback": "正解です！球面と平面 $\\square=k$ の交わりは、球面の方程式に $\\square=k$ を代入して残りの2文字の円の方程式に整理するだけで、中心も半径も一発で読み取れます。"
+        },
+        {
+          "id": "d",
+          "text": "(2) で $14-(k-2)^2=\\sqrt{5}$ として $k$ の方程式を解く。",
+          "isCorrect": false,
+          "trapType": "common_mistake",
+          "feedback": "円の方程式の右辺は「半径の2乗」なので、$(\\sqrt{5})^2=5$ と等置する必要があります！$\\sqrt{5}$ のまま置くと答えが狂います。"
+        }
+      ],
+      "approachCore": {
+        "originalChart": "球面と平面 □=k の交わりは, □=k とおいた円",
+        "chartSummary": "球面と平面 □=k の交わり ➔ 球面の方程式に □=k を代入し、残りの2変数の円の方程式の右辺 = (半径)² を読む",
+        "triggerSignals": [
+          "球面 S と yz 平面（または平面 z=k）の交わりは円になる",
+          "切り口の円の中心・半径や平面の位置 k を求める"
+        ],
+        "pointerDetail": "まず原点を通ることから半径の2乗 $r^2=1^2+(-3)^2+2^2=14$ を求めます。(1) $yz$ 平面は $x=0$ なので球面の方程式に $x=0$ を代入します。(2) 平面 $z=k$ との交わりは $z=k$ を代入して $(x-1)^2+(y+3)^2=14-(k-2)^2$ と整理し、右辺が $(\\sqrt{5})^2=5$ になる $k$ を求めます。"
+      },
+      "practiceSolution": {
+        "finalAnswer": "(1) 中心 $(0, -3, 2)$、半径 $\\sqrt{13}$　　(2) $k=-1,\\ 5$",
+        "solutionSteps": [
+          "(1) 球面 $S$ の半径 $r$ は中心 $(1, -3, 2)$ と原点との距離に等しいから $r^2=1^2+(-3)^2+2^2=14$。よって $S$ の方程式は $(x-1)^2+(y+3)^2+(z-2)^2=14$。",
+          "$yz$ 平面（$x=0$）との交わりは $(0-1)^2+(y+3)^2+(z-2)^2=14,\\ x=0$ すなわち $(y+3)^2+(z-2)^2=13,\\ x=0$。",
+          "よって中心 $(0, -3, 2)$、半径 $\\sqrt{13}$ の円。",
+          "(2) 平面 $z=k$ との交わりは $(x-1)^2+(y+3)^2+(k-2)^2=14,\\ z=k$ すなわち $(x-1)^2+(y+3)^2=14-(k-2)^2,\\ z=k$。",
+          "この円の半径が $\\sqrt{5}$ であるから $14-(k-2)^2=(\\sqrt{5})^2$。整理して $(k-2)^2=9$ より $k-2=\\pm 3$、したがって $k=-1,\\ 5$。"
+        ],
+        "scoringCheckpoints": [
+          "空間内の円の方程式を表すとき、平面の式（$x=0$ や $z=k$）を書き添えたか",
+          "円の中心座標を $(0, -3, 2)$ のように3次元座標として正しく答えたか",
+          "(2) で $(k-2)^2=9$ から $k=-1, 5$ の2つの解を両方求めたか"
+        ],
+        "reviewNotes": "幾何学的には、球の中心 $\\mathrm{C}$ から平面に下ろした垂線の足を $\\mathrm{H}$、距離を $d=\\mathrm{CH}$ とすると、三平方の定理より切り口の円の半径は $\\sqrt{r^2-d^2}$ になります。"
+      },
+      "alternativeApproaches": [],
+      "tags": ["空間座標", "球面と平面の交わり", "切り口の円", "三平方の定理"],
+      "interactiveVisual": {
+        "type": "vector_3d",
+        "title": "平面 $z=k$ を動かして切り口の円の半径 $\\sqrt{r^2-d^2}$ を観察",
+        "description": "スライダーで $k$ を動かすと、球の中心 $\\mathrm{C}(1,-3,2)$ からの距離 $d=|k-2|$ に応じて切り口の円の半径 $\\sqrt{14-d^2}$ が変化します。$k=-1$ と $k=5$ の2か所で半径が $\\sqrt{5}\\approx 2.24$（$r_c^2=5$）になることを確かめよう。",
+        "params": [
+          { "name": "k", "label": "$k$（平面 $z=k$）", "min": -1.7, "max": 5.7, "step": 0.1, "value": 5 }
+        ],
+        "vars": [
+          { "name": "d", "expr": "abs(k - 2)" },
+          { "name": "rc2", "expr": "max(0, 14 - (k - 2)^2)" },
+          { "name": "rc", "expr": "sqrt(rc2)" }
+        ],
+        "points": [
+          { "name": "C", "coord": ["1", "-3", "2"], "color": "primary" },
+          { "name": "H", "coord": ["1", "-3", "k"], "color": "danger" },
+          { "name": "P", "coord": ["1 + rc", "-3", "k"], "color": "accent" },
+          { "name": "PL1", "coord": ["-3", "-7", "k"], "hidden": true },
+          { "name": "PL2", "coord": ["5", "-7", "k"], "hidden": true },
+          { "name": "PL3", "coord": ["5", "1", "k"], "hidden": true },
+          { "name": "PL4", "coord": ["-3", "1", "k"], "hidden": true }
+        ],
+        "segments": [
+          { "from": "C", "to": "H", "dashed": true, "color": "danger" },
+          { "from": "H", "to": "P", "color": "accent" },
+          { "from": "C", "to": "P", "color": "primary" }
+        ],
+        "polygons": [
+          { "vertices": ["PL1", "PL2", "PL3", "PL4"], "color": "secondary", "opacity": 0.12 }
+        ],
+        "spheres": [
+          { "center": ["1", "-3", "2"], "radius": "sqrt(14)", "color": "primary" }
+        ],
+        "circles": [
+          { "center": ["1", "-3", "k"], "normal": ["0", "0", "1"], "radius": "rc", "color": "danger" }
+        ],
+        "showAxes": true,
+        "scale": 7,
+        "readouts": [
+          { "label": "距離 $d=|k-2|$", "expr": "d", "digits": 2 },
+          { "label": "円の半径 $\\sqrt{14-d^2}$", "expr": "rc", "digits": 2 },
+          { "label": "半径の2乗 $14-d^2$", "expr": "rc2", "digits": 2 }
+        ]
+      }
+    },
+    {
+      "id": "mathC-ex079",
+      "exampleNumber": 79,
+      "category": "important",
+      "title": "球面のベクトル方程式",
+      "difficulty": 3,
+      "sourcePages": { "bookPages": [708], "pdfPages": [139] },
+      "problemStatement": "空間において、点 $\\mathrm{A}(0, 6, 0)$ を中心とする半径 $3$ の球面上を動く点 $\\mathrm{Q}$ を考える。更に、原点を $\\mathrm{O}$、線分 $\\mathrm{OQ}$ の中点を $\\mathrm{P}$ とし、点 $\\mathrm{A},\\ \\mathrm{Q},\\ \\mathrm{P}$ の位置ベクトルをそれぞれ $\\vec{a},\\ \\vec{q},\\ \\vec{p}$ とする。\nこのとき、点 $\\mathrm{P}$ が満たすベクトル方程式を求めよ。また、点 $\\mathrm{P}(x, y, z)$ が描く図形の方程式を $x,\\ y,\\ z$ を用いて表せ。",
+      "focusPrompt": "動点 $\\mathrm{Q}$ が球面上を動くとき、線分 $\\mathrm{OQ}$ の中点 $\\mathrm{P}$ のベクトル方程式を導く最初の一手はどれか？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "点 $\\mathrm{Q}$ が球面上にある条件を $|\\vec{q}-\\vec{a}|=3$ と立てたあと、$\\vec{q}=\\frac{1}{2}\\vec{p}$ を代入して変形する。",
+          "isCorrect": false,
+          "trapType": "common_mistake",
+          "feedback": "$\\vec{p}$ と $\\vec{q}$ の関係が逆です！$\\mathrm{P}$ が $\\mathrm{OQ}$ の中点なので $\\vec{p}=\\frac{1}{2}\\vec{q}$、したがって $\\vec{q}=2\\vec{p}$ を代入します。"
+        },
+        {
+          "id": "b",
+          "text": "球面のベクトル方程式として $(\\vec{q}-\\vec{a})\\cdot\\vec{q}=0$ を立ててから $\\vec{q}=2\\vec{p}$ を代入する。",
+          "isCorrect": false,
+          "trapType": "wrong_formula",
+          "feedback": "$(\\vec{q}-\\vec{a})\\cdot\\vec{q}=0$ は「線分 $\\mathrm{OA}$ を直径とする球面」の方程式です。今回は「中心 $\\mathrm{A}$、半径 $3$」なので $|\\vec{q}-\\vec{a}|=3$ を使います。"
+        },
+        {
+          "id": "c",
+          "text": "いきなり $\\vec{q}=(s, t, u)$ と成分表示で展開してから、最後にベクトル方程式の形を推測する。",
+          "isCorrect": false,
+          "trapType": "calculation_swamp",
+          "feedback": "後半の座標方程式だけなら軌跡の手法でも出せますが、本問は先に「点 $\\mathrm{P}$ が満たすベクトル方程式」を問われているため、ベクトルのまま消去する方が圧倒的に速く正確です。"
+        },
+        {
+          "id": "d",
+          "text": "点 $\\mathrm{Q}$ の条件を $|\\vec{q}-\\vec{a}|=3$ と表し、中点条件 $\\vec{p}=\\frac{1}{2}\\vec{q}$ すなわち $\\vec{q}=2\\vec{p}$ を代入して $\\vec{q}$ を消去し、標準形 $|\\vec{p}-\\vec{c}|=r$ に直す。",
+          "isCorrect": true,
+          "feedback": "正解です！平面の円のベクトル方程式とまったく同じ発想で、$\\vec{q}$ を消去して $|2\\vec{p}-\\vec{a}|=3 \\iff \\left|\\vec{p}-\\frac{\\vec{a}}{2}\\right|=\\frac{3}{2}$ とすれば、中心と半径も同時に読み取れます！"
+        }
+      ],
+      "approachCore": {
+        "originalChart": null,
+        "chartSummary": "球面のベクトル方程式 ➔ 動点 Q の条件 |q - a| = r に q = 2p を代入して標準形 |p - c| = r' へ",
+        "triggerSignals": [
+          "球面上を動く点 Q に対して中点 P のベクトル方程式を求める",
+          "位置ベクトル a, q, p が与えられている"
+        ],
+        "pointerDetail": "中心 $\\mathrm{C}(\\vec{c})$、半径 $r$ の球面のベクトル方程式は $|\\vec{p}-\\vec{c}|=r$（平面の円と全く同じ形）です。動点 $\\mathrm{Q}$ の条件 $|\\vec{q}-\\vec{a}|=3$ に中点条件 $\\vec{q}=2\\vec{p}$ を代入して $\\vec{q}$ を消去し、$\\vec{p}$ の係数が $1$ になるように両辺を $2$ で割って標準形に整えます。"
+      },
+      "practiceSolution": {
+        "finalAnswer": "ベクトル方程式：$\\left|\\vec{p}-\\frac{\\vec{a}}{2}\\right|=\\frac{3}{2}$　　図形の方程式：$x^2+(y-3)^2+z^2=\\frac{9}{4}$",
+        "solutionSteps": [
+          "点 $\\mathrm{Q}$ は点 $\\mathrm{A}(\\vec{a})$ を中心とする半径 $3$ の球面上の点であるから、$|\\vec{q}-\\vec{a}|=3$ を満たす。",
+          "線分 $\\mathrm{OQ}$ の中点が $\\mathrm{P}$ であるから、$\\vec{p}=\\frac{1}{2}\\vec{q}$ すなわち $\\vec{q}=2\\vec{p}$。",
+          "これを代入すると $|2\\vec{p}-\\vec{a}|=3$。両辺を $2$ で割って、点 $\\mathrm{P}$ が満たすベクトル方程式は $\\left|\\vec{p}-\\frac{\\vec{a}}{2}\\right|=\\frac{3}{2}$。",
+          "これは位置ベクトル $\\frac{\\vec{a}}{2}$ の点、すなわち $(0, 3, 0)$ を中心とする半径 $\\frac{3}{2}$ の球面を表す。",
+          "よって点 $\\mathrm{P}(x, y, z)$ が描く図形の方程式は $x^2+(y-3)^2+z^2=\\frac{9}{4}$。"
+        ],
+        "scoringCheckpoints": [
+          "$|2\\vec{p}-\\vec{a}|=3$ で止めず、$\\vec{p}$ の係数を $1$ にした標準形 $\\left|\\vec{p}-\\frac{\\vec{a}}{2}\\right|=\\frac{3}{2}$ まで整理できたか",
+          "図形の方程式の右辺を $\\left(\\frac{3}{2}\\right)^2=\\frac{9}{4}$ と正しく2乗したか"
+        ]
+      },
+      "alternativeApproaches": [
+        {
+          "id": "alt-1",
+          "title": "数学IIの軌跡の考え方（つなぎの文字 s, t, u の消去）で図形の方程式を求める別解",
+          "firstStep": "点 $\\mathrm{Q}(s, t, u)$ とおいて $s^2+(t-6)^2+u^2=3^2$ を立て、中点条件 $s=2x,\\ t=2y,\\ u=2z$ を代入して $s, t, u$ を消去する。",
+          "fullSteps": [
+            "$\\mathrm{Q}(s, t, u)$ は球面上の点より $s^2+(t-6)^2+u^2=9$ …… ①。",
+            "線分 $\\mathrm{OQ}$ の中点が $\\mathrm{P}(x, y, z)$ より $\\frac{s}{2}=x,\\ \\frac{t}{2}=y,\\ \\frac{u}{2}=z$ すなわち $s=2x,\\ t=2y,\\ u=2z$。",
+            "① に代入して $(2x)^2+(2y-6)^2+(2z)^2=9$、両辺を $4$ で割って $x^2+(y-3)^2+z^2=\\frac{9}{4}$。"
+          ],
+          "explanation": "ベクトル方程式を問われず「軌跡の方程式だけ」を求める問題であれば、つなぎの文字を消去する定番手法でも確実に解けます。"
+        }
+      ],
+      "tags": ["空間ベクトル", "球面のベクトル方程式", "軌跡", "中点"],
+      "interactiveVisual": {
+        "type": "vector_3d",
+        "title": "球面上を動く点 $\\mathrm{Q}$ と中点 $\\mathrm{P}$ が描く球面",
+        "description": "角度 $\\theta, \\phi$ を動かして点 $\\mathrm{Q}$ を元の球面（青：中心 $\\mathrm{A}(0,6,0)$・半径 $3$）上で動かしてみよう。線分 $\\mathrm{OQ}$ の中点 $\\mathrm{P}$ は常に中心 $\\mathrm{M}(0,3,0)$・半径 $\\frac{3}{2}$ の球面（赤）上を動くことがわかる。",
+        "params": [
+          { "name": "theta", "label": "$\\theta$", "min": 0, "max": 6.28, "step": 0.1, "value": 0.8 },
+          { "name": "phi", "label": "$\\phi$", "min": -1.5, "max": 1.5, "step": 0.1, "value": 0.5 }
+        ],
+        "vars": [
+          { "name": "qx", "expr": "3*cos(phi)*cos(theta)" },
+          { "name": "qy", "expr": "6 + 3*cos(phi)*sin(theta)" },
+          { "name": "qz", "expr": "3*sin(phi)" },
+          { "name": "px", "expr": "qx/2" },
+          { "name": "py", "expr": "qy/2" },
+          { "name": "pz", "expr": "qz/2" }
+        ],
+        "points": [
+          { "name": "O", "coord": ["0", "0", "0"], "color": "muted" },
+          { "name": "A", "coord": ["0", "6", "0"], "color": "primary" },
+          { "name": "M", "coord": ["0", "3", "0"], "color": "danger" },
+          { "name": "Q", "coord": ["qx", "qy", "qz"], "color": "accent" },
+          { "name": "P", "coord": ["px", "py", "pz"], "color": "danger" }
+        ],
+        "segments": [
+          { "from": "O", "to": "Q", "color": "muted" },
+          { "from": "A", "to": "Q", "dashed": true, "color": "primary" },
+          { "from": "M", "to": "P", "dashed": true, "color": "danger" }
+        ],
+        "spheres": [
+          { "center": ["0", "6", "0"], "radius": "3", "color": "primary" },
+          { "center": ["0", "3", "0"], "radius": "1.5", "color": "danger" }
+        ],
+        "showAxes": true,
+        "scale": 9,
+        "readouts": [
+          { "label": "$|\\vec{q}-\\vec{a}|$", "expr": "sqrt(qx^2 + (qy-6)^2 + qz^2)", "digits": 2 },
+          { "label": "$\\left|\\vec{p}-\\frac{\\vec{a}}{2}\\right|$", "expr": "sqrt(px^2 + (py-3)^2 + pz^2)", "digits": 2 }
+        ]
+      }
+    }
+  ]
+}

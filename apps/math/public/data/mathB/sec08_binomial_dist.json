@@ -1,0 +1,193 @@
+{
+  "unitId": "mathB-sec08",
+  "subjectId": "mathB",
+  "chapterNumber": 2,
+  "chapterTitle": "統計的な推測",
+  "sectionNumber": 8,
+  "sectionTitle": "確率変数の和と積, 二項分布",
+  "questions": [
+    {
+      "id": "mathB-ex076",
+      "exampleNumber": 76,
+      "category": "basic",
+      "title": "二項分布の平均, 分散",
+      "difficulty": 2,
+      "sourcePages": { "bookPages": [531], "pdfPages": [78] },
+      "problemStatement": "$\\boxed{1}$ のカード $5$ 枚、$\\boxed{2}$ のカード $3$ 枚、$\\boxed{3}$ のカード $2$ 枚が入っている箱から任意に $1$ 枚を取り出し、番号を調べてもとに戻す試行を $5$ 回繰り返す。このとき、$\\boxed{1}$ または $\\boxed{2}$ のカードが出る回数を $X$ とする。確率変数 $X$ の期待値、分散、標準偏差を求めよ。",
+      "focusPrompt": "「もとにもどす試行を $5$ 回繰り返す」ときの回数 $X$ の期待値・分散・標準偏差を求める最初の一手はどれか？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "$X=0, 1, 2, 3, 4, 5$ の各確率 $P(X=r)$ をすべて計算して確率分布表を作り、定義式 $\\sum rP(X=r)$ と $\\sum r^2P(X=r)-\\{E(X)\\}^2$ から求める。",
+          "isCorrect": false,
+          "trapType": "calculation_swamp",
+          "feedback": "定義通りに分布表を作っても答えは出ますが、$5^5=3125$ のような大きな分母の計算を $6$ 個分行うことになり大変非効率です。二項分布の公式を使えば数秒で求まります。"
+        },
+        {
+          "id": "b",
+          "text": "復元抽出の反復試行なので $X$ が二項分布 $B(n, p)$ に従うことを見抜き、$n=5$ と $1$ 回の確率 $p=\\frac{5+3}{10}=\\frac{4}{5}$ を確認して公式 $E(X)=np,\\ V(X)=npq,\\ \\sigma(X)=\\sqrt{npq}$ を適用する。",
+          "isCorrect": true,
+          "feedback": "正解です！「もとにもどす試行を $n$ 回繰り返す」は反復試行の合図であり、$X$ は二項分布 $B(n, p)$ に従います。まず $n$ と $p$ を正確に確認して公式にあてはめるのが鉄則です。"
+        },
+        {
+          "id": "c",
+          "text": "$\\boxed{1}$ が出る回数 $X_1$ と $\\boxed{2}$ が出る回数 $X_2$ に分けて $X=X_1+X_2$ とし、$E(X)=E(X_1)+E(X_2)$ および $V(X)=V(X_1)+V(X_2)$ で計算する。",
+          "isCorrect": false,
+          "trapType": "missing_condition",
+          "feedback": "青チャートの検討欄にある重要な落とし穴です！期待値の和 $E(X)=E(X_1)+E(X_2)$ は常に成り立ちますが、分散の和 $V(X)=V(X_1)+V(X_2)$ が成り立つのは $X_1, X_2$ が互いに独立なときだけです。本問では $X_1+X_2\\leqq 5$ の制約があり独立でないため分散は足せません。"
+        },
+        {
+          "id": "d",
+          "text": "$n=5,\\ p=\\frac{4}{5}$ を確認し、$E(X)=np=4$、$V(X)=np^2=\\frac{16}{5}$、$\\sigma(X)=\\sqrt{V(X)}$ として計算する。",
+          "isCorrect": false,
+          "trapType": "wrong_formula",
+          "feedback": "二項分布の分散公式は $np^2$ ではなく $V(X)=npq=np(1-p)$ です。$q=1-p=\\frac{1}{5}$ を掛けるのを忘れないようにしましょう。"
+        }
+      ],
+      "approachCore": {
+        "originalChart": "二項分布 B(n, p)　まず, n と p の確認",
+        "chartSummary": "もとに戻す反復試行 ➔ 二項分布 B(n, p) の n, p を確認し、E(X)=np, V(X)=npq, σ(X)=√npq を即適用",
+        "triggerSignals": [
+          "「1枚を取り出し、もとにもどす試行を5回繰り返す」（反復試行）",
+          "事象が起こる回数 X の期待値・分散・標準偏差を求めよ"
+        ],
+        "pointerDetail": "もとに戻す（復元抽出）反復試行で、$1$ 回の試行で事象が起こる確率が $p$ のとき、$n$ 回中その事象が起こる回数 $X$ は二項分布 $B(n, p)$ に従います。まず試行回数 $n$ と成功確率 $p$（および $q=1-p$）を確認すれば、公式 $E(X)=np,\\ V(X)=npq,\\ \\sigma(X)=\\sqrt{npq}$ で一挙に求まります。"
+      },
+      "practiceSolution": {
+        "finalAnswer": "期待値 $E(X)=4$、分散 $V(X)=\\frac{4}{5}$、標準偏差 $\\sigma(X)=\\frac{2}{\\sqrt{5}}$（$=\\frac{2\\sqrt{5}}{5}$）",
+        "solutionSteps": [
+          "カードは合計 $5+3+2=10$ 枚なので、$1$ 回の試行で $\\boxed{1}$ または $\\boxed{2}$ のカードが出る確率は $p=\\frac{5+3}{10}=\\frac{4}{5}$。",
+          "もとに戻す試行を $5$ 回繰り返す反復試行なので、$X=r$ となる確率は $P(X=r)={}_5\\mathrm{C}_r\\left(\\frac{4}{5}\\right)^r\\left(\\frac{1}{5}\\right)^{5-r}\\ (r=0, 1, \\dots, 5)$。",
+          "したがって、$X$ は二項分布 $B\\left(5, \\frac{4}{5}\\right)$ に従う（$n=5,\\ p=\\frac{4}{5},\\ q=1-p=\\frac{1}{5}$）。",
+          "公式より、$E(X)=5\\cdot\\frac{4}{5}=4$、$V(X)=5\\cdot\\frac{4}{5}\\cdot\\frac{1}{5}=\\frac{4}{5}$、$\\sigma(X)=\\sqrt{\\frac{4}{5}}=\\frac{2}{\\sqrt{5}}$。"
+        ],
+        "scoringCheckpoints": [
+          "$X$ が二項分布 $B\\left(5, \\frac{4}{5}\\right)$ に従うことを明記したか",
+          "分散で $q=1-p=\\frac{1}{5}$ を正しく掛け、標準偏差は分散の平方根をとったか"
+        ],
+        "reviewNotes": "$\\boxed{1}$ の回数 $X_1\\sim B\\left(5, \\frac{1}{2}\\right)$、$\\boxed{2}$ の回数 $X_2\\sim B\\left(5, \\frac{3}{10}\\right)$ とおくと $X=X_1+X_2$ であり、$E(X)=E(X_1)+E(X_2)=\\frac{5}{2}+\\frac{3}{2}=4$ は成り立ちます。しかし $X_1$ と $X_2$ は独立ではないため $V(X)\\neq V(X_1)+V(X_2)$ であることに十分注意しましょう。"
+      },
+      "alternativeApproaches": [],
+      "tags": ["二項分布", "期待値", "分散", "標準偏差", "反復試行"],
+      "interactiveVisual": {
+        "type": "normal_dist",
+        "title": "二項分布 $B(n, p)$ の山と平均 $np$・標準偏差 $\\sqrt{np(1-p)}$",
+        "description": "試行回数 $n$ と確率 $p$ を動かして、二項分布の棒グラフの山が平均 $np$ を中心にどう移動し、標準偏差 $\\sqrt{np(1-p)}$ によって広がり方がどう変わるか観察しよう。初期値 $n=5,\\ p=0.8$ が本問の分布である。",
+        "params": [
+          { "name": "n", "label": "試行回数 $n$", "min": 5, "max": 40, "step": 1, "value": 5 },
+          { "name": "p", "label": "成功確率 $p$", "min": 0.1, "max": 0.9, "step": 0.05, "value": 0.8 }
+        ],
+        "vars": [
+          { "name": "m", "expr": "n * p" },
+          { "name": "v", "expr": "n * p * (1 - p)" },
+          { "name": "s", "expr": "sqrt(v)" }
+        ],
+        "mean": "m",
+        "sd": "s",
+        "region": "between",
+        "lower": "m - s",
+        "upper": "m + s",
+        "xLabel": "X",
+        "binomial": { "n": "n", "p": "p" },
+        "readouts": [
+          { "label": "平均 $E(X)=np$", "expr": "m", "digits": 2 },
+          { "label": "分散 $V(X)=np(1-p)$", "expr": "v", "digits": 2 },
+          { "label": "標準偏差 $\\sigma(X)$", "expr": "s", "digits": 3 }
+        ]
+      }
+    },
+    {
+      "id": "mathB-ex077",
+      "exampleNumber": 77,
+      "category": "basic",
+      "title": "試行回数などの決定",
+      "difficulty": 3,
+      "sourcePages": { "bookPages": [532], "pdfPages": [79] },
+      "problemStatement": "赤球 $a$ 個、青球 $b$ 個、白球 $c$ 個合わせて $100$ 個入った袋がある。この袋から無作為に $1$ 個の球を取り出し、色を調べてからもとに戻す操作を $n$ 回繰り返す。このとき、赤球を取り出した回数を $X$ とする。$X$ の分布の平均が $\\frac{16}{5}$、分散が $\\frac{64}{25}$ であるとき、袋の中の赤球の個数 $a$ および回数 $n$ の値を求めよ。",
+      "focusPrompt": "二項分布の平均と分散が与えられているとき、未知の個数 $a$ と試行回数 $n$ を求める最初の方針はどれか？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "青球 $b$ 個と白球 $c$ 個の個数がわからないので、$a+b+c=100$ から $b, c$ の値も同時に決めるための3元連立方程式を立てる。",
+          "isCorrect": false,
+          "trapType": "calculation_swamp",
+          "feedback": "赤球が出る確率は $p=\\frac{a}{100}$ だけで決まり、青球・白球の内訳（$b, c$）は不要です。$b, c$ を残すと文字だけ増えて解けなくなります。"
+        },
+        {
+          "id": "b",
+          "text": "平均 $np=\\frac{16}{5}$ と標準偏差 $\\sqrt{npq}=\\frac{64}{25}$ の連立方程式を立てて $a, n$ を求める。",
+          "isCorrect": false,
+          "trapType": "common_mistake",
+          "feedback": "問題文で与えられている $\\frac{64}{25}$ は「標準偏差」ではなく「分散」です！$V(X)=np(1-p)=\\frac{64}{25}$ として立式します。"
+        },
+        {
+          "id": "c",
+          "text": "$X$ が二項分布 $B\\left(n, \\frac{a}{100}\\right)$ に従うことを確認し、$E(X)=n\\cdot\\frac{a}{100}=\\frac{16}{5}$ と $V(X)=n\\cdot\\frac{a}{100}\\left(1-\\frac{a}{100}\\right)=\\frac{64}{25}$ の連立方程式を立て、$0<a<100$ に注意して解く。",
+          "isCorrect": true,
+          "feedback": "正解です！二項分布の公式に $p=\\frac{a}{100}$ をあてはめれば、$E(X)$ の式を $V(X)$ の式に丸ごと代入（または辺々割る）することで $1-\\frac{a}{100}=\\frac{4}{5}$ が一瞬で求まり、$a=20,\\ n=16$ が鮮やかに出ます。"
+        },
+        {
+          "id": "d",
+          "text": "平均が $\\frac{16}{5}$ なので $n=16,\\ p=\\frac{1}{5}$ と決め打ちし、分数が一致することを確認して $a=20$ とする。",
+          "isCorrect": false,
+          "trapType": "missing_condition",
+          "feedback": "結果的に $n=16, p=\\frac{1}{5}$ になりますが、$np=\\frac{16}{5}$ を満たす $(n, p)$ の組は無数にあるため、分散の条件 $np(1-p)=\\frac{64}{25}$ と連立させて論理的に導く必要があります。"
+        }
+      ],
+      "approachCore": {
+        "originalChart": null,
+        "chartSummary": "平均・分散から n, p を逆算 ➔ B(n, a/100) を確認し、E(X)=np と V(X)=np(1-p) を連立（V/E = 1-p が最速）",
+        "triggerSignals": [
+          "もとに戻す操作を n 回繰り返す（試行回数 n が未知）",
+          "平均 E(X) と分散 V(X) の具体的な値が与えられている"
+        ],
+        "pointerDetail": "$1$ 回の操作で赤球を取り出す確率は $p=\\frac{a}{100}$ なので、$X$ は二項分布 $B\\left(n, \\frac{a}{100}\\right)$ に従います。公式 $E(X)=np,\\ V(X)=np(1-p)$ から $a, n$ の連立方程式を立て、$np$ の塊をそのまま $V(X)$ の式に代入すると $1-p$ が直ちに求まります。隠れた条件 $0<a<100$（$0<p<1$）の確認も忘れずに行います。"
+      },
+      "practiceSolution": {
+        "finalAnswer": "$a=20,\\ n=16$",
+        "solutionSteps": [
+          "$1$ 回の操作で赤球を取り出す確率は $p=\\frac{a}{100}$。もとに戻す反復試行なので、$X$ は二項分布 $B\\left(n, \\frac{a}{100}\\right)$ に従う。",
+          "平均が $\\frac{16}{5}$、分散が $\\frac{64}{25}$ であるから、$n\\cdot\\frac{a}{100}=\\frac{16}{5}$、$n\\cdot\\frac{a}{100}\\left(1-\\frac{a}{100}\\right)=\\frac{64}{25}$。",
+          "分母を払って整理すると $na=320$ …… ①、$na(100-a)=25600$ …… ②。また $0<\\frac{a}{100}<1$ より $0<a<100$ …… ③。",
+          "①を②に代入すると $320(100-a)=25600$、ゆえに $100-a=80$ より $a=20$（これは③を満たす）。",
+          "$a=20$ を①に代入して $20n=320$、よって $n=16$。"
+        ],
+        "scoringCheckpoints": [
+          "$X$ が二項分布 $B\\left(n, \\frac{a}{100}\\right)$ に従うことを明記したか",
+          "隠れた条件 $0<a<100$（確率 $0<p<1$）を確認し、連立方程式から $a=20,\\ n=16$ を正確に導いたか"
+        ],
+        "reviewNotes": "一般に二項分布 $B(n, p)$ では $\\frac{V(X)}{E(X)} = \\frac{np(1-p)}{np} = 1-p$ が成り立ちます。本問でも $\\frac{64/25}{16/5}=\\frac{4}{5}=1-p$ より $p=\\frac{1}{5}$ が暗算で検算できます。"
+      },
+      "alternativeApproaches": [],
+      "tags": ["二項分布", "試行回数の決定", "平均と分散", "連立方程式"],
+      "interactiveVisual": {
+        "type": "normal_dist",
+        "title": "試行回数 $n$ と赤球の個数 $a$ による二項分布 $B(n, a/100)$ の変化",
+        "description": "$n$ と赤球の個数 $a$ を動かして、平均 $E(X)$ と分散 $V(X)$ がどう変化するか確かめよう。$n=16,\\ a=20$ のとき平均 $3.20\\ (=\\frac{16}{5})$、分散 $2.56\\ (=\\frac{64}{25})$ に一致する。",
+        "params": [
+          { "name": "n", "label": "試行回数 $n$", "min": 5, "max": 40, "step": 1, "value": 16 },
+          { "name": "a", "label": "赤球の個数 $a$", "min": 5, "max": 95, "step": 1, "value": 20 }
+        ],
+        "vars": [
+          { "name": "p", "expr": "a / 100" },
+          { "name": "m", "expr": "n * p" },
+          { "name": "v", "expr": "n * p * (1 - p)" },
+          { "name": "s", "expr": "sqrt(v)" }
+        ],
+        "mean": "m",
+        "sd": "s",
+        "region": "between",
+        "lower": "m - s",
+        "upper": "m + s",
+        "xLabel": "X",
+        "binomial": { "n": "n", "p": "p" },
+        "readouts": [
+          { "label": "確率 $p=a/100$", "expr": "p", "digits": 2 },
+          { "label": "平均 $E(X)=np$", "expr": "m", "digits": 2 },
+          { "label": "分散 $V(X)=np(1-p)$", "expr": "v", "digits": 2 },
+          { "label": "標準偏差 $\\sigma(X)$", "expr": "s", "digits": 3 }
+        ]
+      }
+    }
+  ]
+}

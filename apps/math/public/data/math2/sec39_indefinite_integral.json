@@ -1,0 +1,262 @@
+{
+  "unitId": "math2-sec39",
+  "subjectId": "math2",
+  "chapterNumber": 7,
+  "chapterTitle": "積分法",
+  "sectionNumber": 39,
+  "sectionTitle": "不定積分",
+  "questions": [
+    {
+      "id": "math2-ex235",
+      "exampleNumber": 235,
+      "category": "basic",
+      "title": "不定積分の計算 (1) … 基本",
+      "difficulty": 2,
+      "sourcePages": { "bookPages": [371], "pdfPages": [38] },
+      "problemStatement": "次の不定積分を求めよ。ただし、(4) の $x$ は $t$ に無関係とする。\n(1) $\\int (8x^3+x^2-4x+2)dx$　　(2) $\\int (2t-1)(t+3)dt$\n(3) $\\int (x-1)^3dx - \\int (x+1)^3dx$　　(4) $\\int (t-x)(2t+x)dt$",
+      "focusPrompt": "多項式の不定積分をミスなく手際よく計算するための基本方針として最も適切なのはどれか？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "(2) や (4) のような積の形は、各因数をそれぞれ別々に積分してから掛け合わせる。",
+          "isCorrect": false,
+          "trapType": "wrong_formula",
+          "feedback": "$\\int f(x)g(x)dx = \\int f(x)dx \\cdot \\int g(x)dx$ は絶対に成り立ちません！多項式の積はまず展開して和・差の形にしてから項別に積分します。"
+        },
+        {
+          "id": "b",
+          "text": "(4) では $x$ も変数とみなして $t$ と $x$ の両方を同時に積分し、最後に積分定数 $C$ を付ける。",
+          "isCorrect": false,
+          "trapType": "common_mistake",
+          "feedback": "末尾に $dt$ とあるので積分変数は $t$ だけです！$t$ に無関係な $x$ は定数として扱い、$t$ の項だけを公式 $\\int t^n dt = \\frac{1}{n+1}t^{n+1}+C$ で積分します。"
+        },
+        {
+          "id": "c",
+          "text": "積分変数（$dx$ か $dt$ か）を確認し、積の形は展開して和・差に直してから $\\int x^n dx = \\frac{1}{n+1}x^{n+1}+C$ を適用する。(3) は1つのインテグラルにまとめて被積分関数を整理してから積分する。",
+          "isCorrect": true,
+          "feedback": "正解です！特に (3) で先に $(x-1)^3-(x+1)^3=-6x^2-2$ とまとめると $x^3$ や $x$ の項が消えて計算が大幅に楽になります。また (4) のように $dt$ なら $x$ を定数扱いするのがポイントです。"
+        },
+        {
+          "id": "d",
+          "text": "(3) は $\\int (x-1)^3dx$ と $\\int (x+1)^3dx$ を別々に展開して積分し、2つの積分定数 $C_1, C_2$ を残したまま答える。",
+          "isCorrect": false,
+          "trapType": "calculation_swamp",
+          "feedback": "別々に展開すると項数が増えてミスしやすくなり、しかも $C_1-C_2$ は1つの積分定数 $C$ にまとめる必要があります。線形性 $\\int f(x)dx - \\int g(x)dx = \\int \\{f(x)-g(x)\\}dx$ で先に引き算するのが定石です。"
+        }
+      ],
+      "approachCore": {
+        "originalChart": null,
+        "chartSummary": "基本の不定積分 ➔ ①積分変数($dx, dt$)を確認 ②積は展開・差は1つにまとめる ③$\\int x^n dx = \\frac{1}{n+1}x^{n+1}+C$（$C$ 忘れ注意）",
+        "triggerSignals": [
+          "多項式の積の不定積分 $\\int (2t-1)(t+3)dt$",
+          "同じ積分変数の不定積分の差 $\\int f(x)dx - \\int g(x)dx$",
+          "$x$ と $t$ が混在する $\\int \\cdots dt$"
+        ],
+        "pointerDetail": "不定積分の基本公式 $\\int x^n dx = \\frac{1}{n+1}x^{n+1}+C$ と線形性 $\\int \\{kf(x)+lg(x)\\}dx = k\\int f(x)dx + l\\int g(x)dx$ を使います。積は必ず展開し、(3) のような差は1つの積分にまとめてから計算します。(4) のように $dt$ とあれば $t$ が積分変数で $x$ は定数扱いです。"
+      },
+      "practiceSolution": {
+        "finalAnswer": "($C$ は積分定数)　(1) $2x^4+\\frac{x^3}{3}-2x^2+2x+C$　(2) $\\frac{2}{3}t^3+\\frac{5}{2}t^2-3t+C$　(3) $-2x^3-2x+C$　(4) $\\frac{2}{3}t^3-\\frac{1}{2}xt^2-x^2t+C$",
+        "solutionSteps": [
+          "$C$ は積分定数とする。",
+          "(1) $\\int (8x^3+x^2-4x+2)dx = 8\\cdot\\frac{x^4}{4}+\\frac{x^3}{3}-4\\cdot\\frac{x^2}{2}+2x+C = 2x^4+\\frac{x^3}{3}-2x^2+2x+C$。",
+          "(2) 積を展開して $\\int (2t-1)(t+3)dt = \\int (2t^2+5t-3)dt = \\frac{2}{3}t^3+\\frac{5}{2}t^2-3t+C$。",
+          "(3) 1つの積分にまとめて $\\int \\{(x-1)^3-(x+1)^3\\}dx = \\int (-6x^2-2)dx = -2x^3-2x+C$。",
+          "(4) $dt$ より $t$ が積分変数、$x$ は定数とみて展開すると $\\int (2t^2-xt-x^2)dt = 2\\int t^2dt - x\\int tdt - x^2\\int dt = \\frac{2}{3}t^3-\\frac{1}{2}xt^2-x^2t+C$。"
+        ],
+        "scoringCheckpoints": [
+          "すべての解答に積分定数 $+C$ を付け、「$C$ は積分定数とする」と明記したか",
+          "(4) で $dt$ を見て $x$ を定数として扱い、$-x^2$ の積分を $-x^2t$ とできたか"
+        ],
+        "reviewNotes": "検討欄「不定積分の検算」：積分は微分の逆演算なので、得られた結果を積分変数で微分して元の被積分関数と一致するかを必ず検算しましょう。例えば (1) は $\\left(2x^4+\\frac{x^3}{3}-2x^2+2x+C\\right)'=8x^3+x^2-4x+2$ となり正しいと確認できます。"
+      },
+      "alternativeApproaches": [],
+      "tags": ["積分法", "不定積分", "積分変数", "線形性"]
+    },
+    {
+      "id": "math2-ex236",
+      "exampleNumber": 236,
+      "category": "basic",
+      "title": "不定積分の計算 (2) … (ax+b)^n 型",
+      "difficulty": 3,
+      "sourcePages": { "bookPages": [372], "pdfPages": [39] },
+      "problemStatement": "次の不定積分を求めよ。\n(1) $\\int (3x+2)^4 dx$　　(2) $\\int (x+2)^2(x-1) dx$",
+      "focusPrompt": "$(ax+b)^n$ 型を含む不定積分を展開せずに効率よく求める方針として最も適切なのはどれか？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "公式 $\\int (ax+b)^n dx = \\frac{1}{a}\\cdot\\frac{(ax+b)^{n+1}}{n+1}+C$ を用い、(1) は係数 $\\frac{1}{3}$ を掛けて積分し、(2) は $x-1=(x+2)-3$ と変形して $(x+2)^3-3(x+2)^2$ の形に直してから公式を適用する。",
+          "isCorrect": true,
+          "feedback": "正解です！(1) では $(3x+2)$ を微分した係数 $3$ を打ち消すための $\\frac{1}{3}$ を忘れないことが急所です。(2) は $(x+2)$ をひとかたまりと見て $(x+2)^3-3(x+2)^2$ にすると展開の手間が省けます。"
+        },
+        {
+          "id": "b",
+          "text": "(1) はそのまま $\\frac{(3x+2)^5}{5}+C$ とし、(2) は各因数を別々に積分して $\\frac{(x+2)^3}{3}\\cdot\\frac{(x-1)^2}{2}+C$ とする。",
+          "isCorrect": false,
+          "trapType": "wrong_formula",
+          "feedback": "2つとも超定番の誤答です！(1) は微分すると $3(3x+2)^4$ となり $3$ 倍ずれてしまいます（$\\frac{1}{3}$ が必要）。(2) は青チャートの注意欄で強く警告されている通り、積をそのまま各因数ごとに積分する公式はありません。"
+        },
+        {
+          "id": "c",
+          "text": "(1) は $(3x+2)^4$ を二項定理で5項すべて展開してから項別に積分する。",
+          "isCorrect": false,
+          "trapType": "calculation_swamp",
+          "feedback": "展開しても理論上は計算できますが、$81x^4+216x^3+216x^2+96x+16$ の計算はミスを誘発しやすく、しかも答えもまとまらないため、$(ax+b)^n$ 型の公式を使う方が圧倒的に速く正確です。"
+        },
+        {
+          "id": "d",
+          "text": "(1) は $\\int (3x+2)^4 dx = 3\\cdot\\frac{(3x+2)^5}{5}+C$ のように $x$ の係数 $3$ を掛けて積分する。",
+          "isCorrect": false,
+          "trapType": "common_mistake",
+          "feedback": "微分（合成関数の微分で $\\times a$）と積分（逆演算で $\\times \\frac{1}{a}$）が逆になっています！不安なときは答えを微分して被積分関数に戻るか必ず検算しましょう。"
+        }
+      ],
+      "approachCore": {
+        "originalChart": null,
+        "chartSummary": "$(ax+b)^n$ 型の積分 ➔ $\\int (ax+b)^n dx = \\frac{1}{a}\\cdot\\frac{(ax+b)^{n+1}}{n+1}+C$（$\\frac{1}{a}$ を忘れない！）、$(x+2)^2(x-1)$ は $(x+2)$ に揃えて変形",
+        "triggerSignals": [
+          "1次式の累乗 $(3x+2)^4$ の不定積分",
+          "$(x+2)^2(x-1)$ のように累乗と1次式の積になっている形"
+        ],
+        "pointerDetail": "$\\{(ax+b)^{n+1}\\}'=(n+1)(ax+b)^n\\cdot a$ より、$a\\neq 0$ のとき $\\int (ax+b)^n dx = \\frac{1}{a}\\cdot\\frac{(ax+b)^{n+1}}{n+1}+C$ が成り立ちます。(2) では $x-1=(x+2)-3$ と書き換えることで $(x+2)^3-3(x+2)^2$ となり、$a=1$ の公式 $\\int (x+p)^n dx = \\frac{(x+p)^{n+1}}{n+1}+C$ がそのまま使えます。"
+      },
+      "practiceSolution": {
+        "finalAnswer": "($C$ は積分定数)　(1) $\\frac{(3x+2)^5}{15}+C$　　(2) $\\frac{(x+2)^3(x-2)}{4}+C$",
+        "solutionSteps": [
+          "$C$ は積分定数とする。",
+          "(1) $\\int (3x+2)^4 dx = \\frac{1}{3}\\cdot\\frac{(3x+2)^5}{5}+C = \\frac{(3x+2)^5}{15}+C$。",
+          "(2) $(x+2)^2(x-1) = (x+2)^2\\{(x+2)-3\\} = (x+2)^3-3(x+2)^2$ と変形する。",
+          "$\\int \\{(x+2)^3-3(x+2)^2\\}dx = \\frac{(x+2)^4}{4}-3\\cdot\\frac{(x+2)^3}{3}+C$。",
+          "$\\frac{(x+2)^3}{4}$ でくくると $\\frac{(x+2)^3}{4}\\{(x+2)-4\\}+C = \\frac{(x+2)^3(x-2)}{4}+C$。"
+        ],
+        "scoringCheckpoints": [
+          "(1) で $\\frac{1}{3}$ を掛け忘れず $\\frac{(3x+2)^5}{15}+C$ とできたか",
+          "(2) で $x-1=(x+2)-3$ の変形から正しく積分し、微分で検算して $(x+2)^2(x-1)$ に戻ることを確認したか"
+        ],
+        "reviewNotes": "注意欄：積の導関数の公式はありますが、積を各因数ごとに積分する公式はありません。なお (2) をそのまま展開して積分すると $\\frac{1}{4}x^4+x^3-4x+C'$ となりますが、$\\frac{(x+2)^3(x-2)}{4}=\\frac{1}{4}x^4+x^3-4x-4$ であり、定数項 $-4$ の違いは積分定数 $C$ に吸収されるためどちらも正解です。"
+      },
+      "alternativeApproaches": [
+        {
+          "id": "alt-1",
+          "title": "(2) を展開して項別に積分する別解",
+          "firstStep": "$(x+2)^2(x-1)=(x^2+4x+4)(x-1)=x^3+3x^2-4$ と展開してから項別に積分する。",
+          "fullSteps": [
+            "$\\int (x+2)^2(x-1)dx = \\int (x^3+3x^2-4)dx$",
+            "$= \\frac{1}{4}x^4+x^3-4x+C$（$C$ は積分定数）。"
+          ],
+          "explanation": "次数が低いときは展開しても簡潔に解けます。本解の $\\frac{(x+2)^3(x-2)}{4}+C$ とは定数項 $-4$ だけ異なりますが、不定積分では定数の差は積分定数に吸収されるため同じ関数族を表します。"
+        }
+      ],
+      "tags": ["積分法", "不定積分", "(ax+b)^n型", "式の変形"],
+      "interactiveVisual": {
+        "type": "function_graph",
+        "title": "2つの表現が積分定数 $C$ の違いだけで一致することを確認（(2)）",
+        "description": "本解の原始関数 $y=\\frac{(x+2)^3(x-2)}{4}+C$ の $C$ を動かしてみよう。$C=4$ にすると展開解の $y=\\frac{1}{4}x^4+x^3-4x$ に完全に重なり、定数の差が積分定数に吸収される意味が視覚的にわかる。",
+        "params": [
+          { "name": "C", "label": "積分定数 $C$", "min": -2, "max": 6, "step": 0.2, "value": 0 }
+        ],
+        "xRange": [-4, 2.5],
+        "yRange": [-8, 8],
+        "curves": [
+          { "expr": "(x+2)^3*(x-2)/4 + C", "label": "$y=\\frac{(x+2)^3(x-2)}{4}+C$", "color": "primary" },
+          { "expr": "x^4/4 + x^3 - 4*x", "label": "$y=\\frac{1}{4}x^4+x^3-4x$（展開形）", "color": "success", "dashed": true }
+        ],
+        "points": [
+          { "x": "0", "y": "-4 + C", "label": "y切片", "color": "danger" }
+        ],
+        "readouts": [
+          { "label": "積分定数 $C$", "expr": "C", "digits": 1 },
+          { "label": "展開形との差（$C-4$）", "expr": "C - 4", "digits": 1 }
+        ]
+      }
+    },
+    {
+      "id": "math2-ex237",
+      "exampleNumber": 237,
+      "category": "basic",
+      "title": "導関数, 接線の傾きから関数決定",
+      "difficulty": 2,
+      "sourcePages": { "bookPages": [373], "pdfPages": [40] },
+      "problemStatement": "(1) $f'(x)=3x^2-2x,\\ f(2)=0$ を満たす関数 $f(x)$ を求めよ。\n(2) 曲線 $y=f(x)$ が点 $(1, 0)$ を通り、更に点 $(x, f(x))$ における接線の傾きが $x^2-1$ であるとき、$f(x)$ を求めよ。",
+      "focusPrompt": "導関数や接線の傾きと通る1点（初期条件）から元の関数 $f(x)$ を決定する手順として最も適切なのはどれか？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "(2) の「接線の傾きが $x^2-1$」を $f(x)=x^2-1$ と読み替え、通る点 $(1, 0)$ を確認して答える。",
+          "isCorrect": false,
+          "trapType": "common_mistake",
+          "feedback": "点 $(x, f(x))$ における接線の傾きは $f(x)$ ではなく導関数 $f'(x)$ です！$f'(x)=x^2-1$ を積分して3次関数 $f(x)$ を求めます。"
+        },
+        {
+          "id": "b",
+          "text": "積分定数 $C$ を付けずに $f(x)=\\int f'(x)dx$ を計算し、そのまま答えとする。",
+          "isCorrect": false,
+          "trapType": "missing_condition",
+          "feedback": "積分定数 $C$ を省くと、初期条件 $f(2)=0$ や $f(1)=0$ を満たさなくなってしまいます！必ず $+C$ を付けてから条件を代入し $C$ を決定します。"
+        },
+        {
+          "id": "c",
+          "text": "$f'(x)$ をさらに微分して $f''(x)$ を求め、初期条件から連立方程式を立てる。",
+          "isCorrect": false,
+          "trapType": "wrong_formula",
+          "feedback": "導関数 $f'(x)$ から元の関数 $f(x)$ を復元する操作は微分ではなく「積分」です。"
+        },
+        {
+          "id": "d",
+          "text": "(2) の「点 $(x, f(x))$ における接線の傾き」を $f'(x)=x^2-1$ と翻訳し、いずれも $f(x)=\\int f'(x)dx$ で積分定数 $C$ を含めて求めてから、初期条件 $f(2)=0,\\ f(1)=0$ を代入して $C$ を決定する。",
+          "isCorrect": true,
+          "feedback": "正解です！導関数が与えられると曲線は上下の平行移動分（積分定数 $C$）だけの自由度を残して形が決まり、通る1点（初期条件）によってただ1つの曲線に定まります。"
+        }
+      ],
+      "approachCore": {
+        "originalChart": null,
+        "chartSummary": "導関数・接線の傾きから関数決定 ➔ $f'(x)$ を積分して $+C$ を付け、初期条件（通る点）を代入して $C$ を決定",
+        "triggerSignals": [
+          "$f'(x)$ と $f(a)=b$ が与えられて $f(x)$ を求める",
+          "点 $(x, f(x))$ における接線の傾きと通る1点が与えられている"
+        ],
+        "pointerDetail": "導関数がわかっているとき元の関数を求めるのが積分であり、$f(x)=\\int f'(x)dx$（積分定数 $C$ を含む）と表せます。また曲線 $y=f(x)$ 上の点 $(x, f(x))$ における接線の傾きは $f'(x)$ であり、点 $(1, 0)$ を通ることは $f(1)=0$ を意味します。このような $C$ を決める条件を初期条件といいます。"
+      },
+      "practiceSolution": {
+        "finalAnswer": "(1) $f(x)=x^3-x^2-4$　　(2) $f(x)=\\frac{x^3}{3}-x+\\frac{2}{3}$",
+        "solutionSteps": [
+          "(1) $f'(x)=3x^2-2x$ より $f(x)=\\int (3x^2-2x)dx = x^3-x^2+C$（$C$ は積分定数）。",
+          "$f(2)=0$ より $2^3-2^2+C=0$、すなわち $8-4+C=0$。これを解いて $C=-4$。",
+          "したがって $f(x)=x^3-x^2-4$。",
+          "(2) 点 $(x, f(x))$ における接線の傾きは $f'(x)$ だから $f'(x)=x^2-1$。",
+          "したがって $f(x)=\\int (x^2-1)dx = \\frac{x^3}{3}-x+C$（$C$ は積分定数）。",
+          "曲線 $y=f(x)$ は点 $(1, 0)$ を通るから $f(1)=0$。ゆえに $\\frac{1}{3}-1+C=0$ より $C=\\frac{2}{3}$。",
+          "したがって $f(x)=\\frac{x^3}{3}-x+\\frac{2}{3}$。"
+        ],
+        "scoringCheckpoints": [
+          "不定積分を計算した段階で「$C$ は積分定数」と断って $+C$ を書き、初期条件から $C$ を求めたか",
+          "(2) で「接線の傾きが $x^2-1$ $\\Rightarrow f'(x)=x^2-1$」「点 $(1, 0)$ を通る $\\Rightarrow f(1)=0$」と正確に立式できたか"
+        ],
+        "reviewNotes": "検討欄：一般に $f'(x)$ の不定積分は無数にありますが、定数 $C$（グラフの上下方向の平行移動）だけしか違いません。そのため通る1点などの初期条件が1つ与えられると、曲線はただ1つに定まります。"
+      },
+      "alternativeApproaches": [],
+      "tags": ["積分法", "不定積分", "初期条件", "接線の傾き"],
+      "interactiveVisual": {
+        "type": "function_graph",
+        "title": "積分定数 $C$ を動かして点 $(1, 0)$ を通る曲線を見つける（(2)）",
+        "description": "スライダーで積分定数 $C$ を動かしてみよう。$C$ が変わると曲線 $y=\\frac{x^3}{3}-x+C$ は形を変えずに上下に平行移動し、$C=\\frac{2}{3}\\approx 0.67$ のときだけ点 $(1, 0)$ を通る。",
+        "params": [
+          { "name": "C", "label": "積分定数 $C$", "min": -2, "max": 3, "step": 0.01, "value": 0 }
+        ],
+        "xRange": [-3, 3],
+        "yRange": [-3, 4],
+        "curves": [
+          { "expr": "x^3/3 - x + C", "label": "$y=\\frac{x^3}{3}-x+C$", "color": "primary" },
+          { "expr": "x^3/3 - x + 2/3", "label": "条件を満たす曲線（$C=\\frac{2}{3}$）", "color": "success", "dashed": true }
+        ],
+        "points": [
+          { "x": "1", "y": "0", "label": "通る点 (1, 0)", "color": "danger" },
+          { "x": "1", "y": "1/3 - 1 + C", "label": "(1, f(1))", "color": "accent" }
+        ],
+        "readouts": [
+          { "label": "積分定数 $C$", "expr": "C", "digits": 2 },
+          { "label": "$f(1)$ の値（$0$ で一致）", "expr": "1/3 - 1 + C", "digits": 2 }
+        ]
+      }
+    }
+  ]
+}

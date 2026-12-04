@@ -1,0 +1,413 @@
+{
+  "unitId": "mathB-sec09",
+  "subjectId": "mathB",
+  "chapterNumber": 2,
+  "chapterTitle": "統計的な推測",
+  "sectionNumber": 9,
+  "sectionTitle": "正規分布",
+  "questions": [
+    {
+      "id": "mathB-ex078",
+      "exampleNumber": 78,
+      "category": "basic",
+      "title": "確率密度関数と確率",
+      "difficulty": 2,
+      "sourcePages": { "bookPages": [536], "pdfPages": [83] },
+      "problemStatement": "(1) 確率変数 $X$ の確率密度関数 $f(x)$ が $f(x)=\\frac{1}{2}x\\ (0\\leqq x\\leqq 2)$ で与えられているとき、次の確率を求めよ。\n　(ア) $P(0\\leqq X\\leqq 2)$　　(イ) $P(0\\leqq X\\leqq 0.8)$　　(ウ) $P(0.5\\leqq X\\leqq 1.5)$\n(2) 確率変数 $X$ のとる値 $x$ の範囲が $0\\leqq x\\leqq 3$ で、その確率密度関数が $f(x)=k(4-x)$ で与えられている。このとき、正の定数 $k$ の値と確率 $P(1\\leqq X\\leqq 2)$ を求めよ。",
+      "focusPrompt": "連続型確率変数の定数決定および確率計算を進める「最初の一手」として最も適切な方針はどれか？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "「確率の総和 $=1 \\iff$ 全区間の面積 $=1$」より $\\int_0^3 k(4-x)dx=1$（または台形の面積 $=1$）から $k$ を決定し、各区間の確率もグラフと $x$ 軸の間の三角形・台形の面積として求める。",
+          "isCorrect": true,
+          "feedback": "正解です！連続型確率変数では「確率＝曲線 $y=f(x)$ と $x$ 軸で囲まれた面積」です。特に $f(x)$ が $1$ 次式のときは定積分よりも三角形・台形の面積公式を使うと計算ミスを大幅に減らせます。"
+        },
+        {
+          "id": "b",
+          "text": "離散型確率変数と同様に、整数値 $x=0, 1, 2, 3$ を $f(x)$ に代入し、$f(0)+f(1)+f(2)+f(3)=1$ から定数 $k$ を求める。",
+          "isCorrect": false,
+          "trapType": "wrong_formula",
+          "feedback": "連続型確率変数では特定の1点の値 $f(x)$ は「確率」ではなく「確率密度」です。とびとびの値を足し合わせても全体の確率にはなりません。"
+        },
+        {
+          "id": "c",
+          "text": "確率密度関数 $f(x)$ を微分して $f'(x)=0$ となる点を求め、最大値が $1$ になるように定数 $k$ を定める。",
+          "isCorrect": false,
+          "trapType": "common_mistake",
+          "feedback": "確率密度関数の最大値は $1$ である必要はありません（実際、区間幅が狭ければ $f(x)>1$ になることもあります）。常に成り立つ条件は $f(x)\\geqq 0$ と「全区間の面積 $=1$」です。"
+        },
+        {
+          "id": "d",
+          "text": "確率 $P(a\\leqq X\\leqq b)$ は端点の差 $f(b)-f(a)$ で与えられるため、(1)(ウ) は $f(1.5)-f(0.5)$ を計算する。",
+          "isCorrect": false,
+          "trapType": "wrong_formula",
+          "feedback": "$f(b)-f(a)$ は確率密度の差にすぎません。端点の差になるのは原始関数 $F(x)$（累積分布関数）を用いた $F(b)-F(a)=\\int_a^b f(x)dx$ のときです。"
+        }
+      ],
+      "approachCore": {
+        "originalChart": "確率密度関数と確率　(確率の総和)=1 ⇔ (全面積)=1",
+        "chartSummary": "確率密度関数 ➔ 全区間の面積 = 1 で定数決定、1次式なら三角形・台形の面積で即計算",
+        "triggerSignals": [
+          "確率密度関数 f(x) が与えられている",
+          "f(x) に未定の定数 k が含まれている"
+        ],
+        "pointerDetail": "連続型確率変数 $X$ において $P(a\\leqq X\\leqq b)=\\int_a^b f(x)dx$（グラフと $x$ 軸の間の面積）であり、定義域全体での定積分（全面積）は必ず $1$ になります。$f(x)$ が $1$ 次関数の場合は図をかいて三角形・台形の面積として処理するのが最速です。"
+      },
+      "practiceSolution": {
+        "finalAnswer": "(1) (ア) $1$　(イ) $0.16$　(ウ) $0.5$　　(2) $k=\\frac{2}{15},\\ P(1\\leqq X\\leqq 2)=\\frac{1}{3}$",
+        "solutionSteps": [
+          "(1)(ア) 全区間 $0\\leqq X\\leqq 2$ の確率なので $P(0\\leqq X\\leqq 2)=1$。",
+          "(1)(イ) 底辺 $0.8$、高さ $f(0.8)=0.4$ の直角三角形の面積より $\\frac{1}{2}\\cdot 0.8\\cdot 0.4=0.16$。",
+          "(1)(ウ) 台形の面積より $\\frac{1}{2}(f(0.5)+f(1.5))\\cdot(1.5-0.5)=\\frac{1}{2}\\left(\\frac{1}{4}+\\frac{3}{4}\\right)\\cdot 1=\\frac{1}{2}=0.5$。",
+          "(2) 全区間 $0\\leqq x\\leqq 3$ で $\\int_0^3 k(4-x)dx=1$。台形の面積とみて $\\frac{(4k+k)\\cdot 3}{2}=\\frac{15}{2}k=1$ より $k=\\frac{2}{15}$（$k>0$ を満たす）。",
+          "$P(1\\leqq X\\leqq 2)$ は上底 $2k$、下底 $3k$、高さ $1$ の台形の面積なので $\\frac{(3k+2k)\\cdot 1}{2}=\\frac{5}{2}k=\\frac{5}{2}\\cdot\\frac{2}{15}=\\frac{1}{3}$。"
+        ],
+        "scoringCheckpoints": [
+          "(2) で全区間の積分（または面積）$=1$ の条件式を明示したか",
+          "小数の計算や台形の上底・下底の代入ミスがないか"
+        ],
+        "reviewNotes": "(1)(ウ) は $P(0\\leqq X\\leqq 1.5)-P(0\\leqq X\\leqq 0.5)$ として原点からの相似な直角三角形の面積差で計算してもよいです。"
+      },
+      "alternativeApproaches": [
+        {
+          "id": "alt-1",
+          "title": "定積分をそのまま計算する基本方針",
+          "firstStep": "図形的な面積ではなく、定義通り $\\int_a^b f(x)dx$ の不定積分を計算して値を代入する。",
+          "fullSteps": [
+            "(2) $\\int_0^3 k(4-x)dx = k\\left[4x-\\frac{x^2}{2}\\right]_0^3 = \\frac{15}{2}k = 1$ より $k=\\frac{2}{15}$。",
+            "$P(1\\leqq X\\leqq 2) = \\frac{2}{15}\\left[4x-\\frac{x^2}{2}\\right]_1^2 = \\frac{2}{15}\\left\\{(8-2)-\\left(4-\\frac{1}{2}\\right)\\right\\} = \\frac{1}{3}$。"
+          ],
+          "explanation": "次問（例題79）のように $f(x)$ が $2$ 次式以上の曲線になるときは図形公式が使えないため、この定積分による計算が標準手法になります。"
+        }
+      ],
+      "tags": ["確率密度関数", "連続型確率変数", "全面積=1"]
+    },
+    {
+      "id": "mathB-ex079",
+      "exampleNumber": 79,
+      "category": "basic",
+      "title": "確率密度関数と期待値, 標準偏差",
+      "difficulty": 3,
+      "sourcePages": { "bookPages": [537], "pdfPages": [84] },
+      "problemStatement": "確率変数 $X$ が区間 $0\\leqq x\\leqq 6$ の任意の値をとることができ、その確率密度関数が $f(x)=kx(6-x)$（$k$ は定数）で与えられている。\nこのとき、$k=\\text{ア}$、確率 $P(2\\leqq X\\leqq 5)=\\text{イ}$ である。また、期待値は $\\text{ウ}$ で、標準偏差は $\\text{エ}$ である。",
+      "focusPrompt": "2次式の確率密度関数から定数 $k$・確率・期待値 $E(X)$・標準偏差 $\\sigma(X)$ を順に求める最初の方針はどれか？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "まず $\\int_0^6 kx(6-x)dx=1$（$1/6$ 公式も活用可）から $k$ を定め、定義式 $E(X)=\\int_0^6 xf(x)dx$ および $V(X)=\\int_0^6 (x-E(X))^2 f(x)dx$（または $E(X^2)-\\{E(X)\\}^2$）を積分計算する。",
+          "isCorrect": true,
+          "feedback": "正解です！放物線 $y=kx(6-x)$ は直線 $x=3$ に関して対称なので、実は計算する前から期待値 $E(X)=3$ も見通せます。$1/6$ 公式で $k=\\frac{1}{36}$ を素早く出すと後半の積分も楽になります。"
+        },
+        {
+          "id": "b",
+          "text": "$f(x)=kx(6-x)$ の最大値 $f(3)=9k$ が $1$ になると考えて $k=\\frac{1}{9}$ とおき、区間の中央値を期待値とする。",
+          "isCorrect": false,
+          "trapType": "common_mistake",
+          "feedback": "頂点の値 $f(3)$ は確率密度であり $1$ にはなりません。必ず全区間の定積分 $\\int_0^6 f(x)dx=1$ から $k$ を決定します。"
+        },
+        {
+          "id": "c",
+          "text": "期待値を $\\int_0^6 f(x)dx$、分散を $\\int_0^6 \\{f(x)\\}^2 dx$ として定積分を計算する。",
+          "isCorrect": false,
+          "trapType": "wrong_formula",
+          "feedback": "公式の混同に注意！期待値は確率密度 $f(x)$ に値 $x$ を掛けた $\\int_a^b x f(x)dx$ であり、$\\{f(x)\\}^2$ を積分するものではありません。"
+        },
+        {
+          "id": "d",
+          "text": "二項分布 $B(6, p)$ に従うとみなして $np$ と $\\sqrt{np(1-p)}$ の公式にあてはめる。",
+          "isCorrect": false,
+          "trapType": "wrong_formula",
+          "feedback": "$X$ は区間 $0\\leqq x\\leqq 6$ の任意の値をとる連続型確率変数であり、二項分布（離散型）ではありません。"
+        }
+      ],
+      "approachCore": {
+        "originalChart": null,
+        "chartSummary": "連続型の期待値・分散 ➔ 全面積=1 で k 決定後、E(X)=∫xf(x)dx, V(X)=∫(x-m)²f(x)dx",
+        "triggerSignals": [
+          "確率密度関数 f(x) が2次式で与えられている",
+          "期待値と標準偏差を求めよ"
+        ],
+        "pointerDetail": "まず $\\int_0^6 kx(6-x)dx=1$ から定数 $k$ を決定します（$\\int_0^6 x(6-x)dx = \\frac{1}{6}(6-0)^3 = 36$ を使うと一瞬です）。連続型確率変数の期待値は $E(X)=\\int_a^b xf(x)dx$、分散は $V(X)=\\int_a^b \\{x-E(X)\\}^2 f(x)dx$、標準偏差は $\\sigma(X)=\\sqrt{V(X)}$ で求めます。"
+      },
+      "practiceSolution": {
+        "finalAnswer": "ア：$\\frac{1}{36}$　イ：$\\frac{2}{3}$　ウ：$3$　エ：$\\frac{3\\sqrt{5}}{5}$",
+        "solutionSteps": [
+          "$\\int_0^6 f(x)dx = k\\int_0^6 (6x-x^2)dx = k\\left[3x^2-\\frac{x^3}{3}\\right]_0^6 = 36k = 1$ より $k=\\frac{1}{36}$。",
+          "$P(2\\leqq X\\leqq 5) = \\frac{1}{36}\\int_2^5 (6x-x^2)dx = \\frac{1}{36}\\left[3x^2-\\frac{x^3}{3}\\right]_2^5 = \\frac{1}{36}\\left(3\\cdot 21 - \\frac{117}{3}\\right) = \\frac{24}{36} = \\frac{2}{3}$。",
+          "期待値 $E(X)=\\frac{1}{36}\\int_0^6 x^2(6-x)dx = \\frac{1}{36}\\left[2x^3-\\frac{x^4}{4}\\right]_0^6 = \\frac{1}{36}(432-324)=3$。",
+          "分散 $V(X)=\\frac{1}{36}\\int_0^6 (x-3)^2 x(6-x)dx = \\frac{1}{36}\\int_0^6 (-x^4+12x^3-45x^2+54x)dx = \\frac{9}{5}$。",
+          "よって標準偏差 $\\sigma(X)=\\sqrt{\\frac{9}{5}}=\\frac{3\\sqrt{5}}{5}$。"
+        ],
+        "scoringCheckpoints": [
+          "$1/6$ 公式 $\\int_\\alpha^\\beta (x-\\alpha)(\\beta-x)dx=\\frac{1}{6}(\\beta-\\alpha)^3$ で積分計算を検算できたか",
+          "分散 $V(X)=\\frac{9}{5}$ の平方根をとって有理化し、標準偏差 $\\frac{3\\sqrt{5}}{5}$ まで求めたか"
+        ],
+        "reviewNotes": "$y=f(x)$ のグラフが直線 $x=3$ に関して対称であることから、穴埋め問題では計算する前から期待値 $E(X)=3$ を見抜くことができます。"
+      },
+      "alternativeApproaches": [
+        {
+          "id": "alt-1",
+          "title": "V(X) = E(X²) - {E(X)}² と対称変換 t = x - 3 の活用",
+          "firstStep": "分散の計算で $t=x-3$ と置換すると積分区間が $-3\\leqq t\\leqq 3$ の偶関数積分になり計算量が激減する。",
+          "fullSteps": [
+            "$x=t+3$ とおくと $x(6-x)=(3+t)(3-t)=9-t^2$。",
+            "$V(X)=\\frac{1}{36}\\int_{-3}^3 t^2(9-t^2)dt = \\frac{2}{36}\\int_0^3 (9t^2-t^4)dt = \\frac{1}{18}\\left[3t^3-\\frac{t^5}{5}\\right]_0^3 = \\frac{1}{18}\\left(81-\\frac{243}{5}\\right)=\\frac{9}{5}$。"
+          ],
+          "explanation": "そのまま $(x-3)^2 x(6-x)$ を展開して $0$ から $6$ まで代入すると $6^5$ などの巨大な数が登場しますが、$t=x-3$ と平行移動して偶関数を使えば暗算レベルで $\\frac{9}{5}$ が求まります。"
+        }
+      ],
+      "tags": ["確率密度関数", "期待値", "標準偏差", "1/6公式", "偶関数"]
+    },
+    {
+      "id": "mathB-ex080",
+      "exampleNumber": 80,
+      "category": "basic",
+      "title": "正規分布と確率",
+      "difficulty": 1,
+      "sourcePages": { "bookPages": [540], "pdfPages": [87] },
+      "problemStatement": "(1) 確率変数 $Z$ が標準正規分布 $N(0, 1)$ に従うとき、次の確率を求めよ。\n　(ア) $P(0.3\\leqq Z\\leqq 1.8)$　　(イ) $P(Z\\leqq -0.5)$\n(2) 確率変数 $X$ が正規分布 $N(36, 4^2)$ に従うとき、次の確率を求めよ。\n　(ア) $P(X\\geqq 42)$　　(イ) $P(30\\leqq X\\leqq 38)$",
+      "focusPrompt": "一般の正規分布 $N(36, 4^2)$ の確率を正規分布表で求めるための「最初の一手」はどれか？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "$Z=\\frac{X-36}{4}$ とおいて標準正規分布 $N(0, 1)$ へ標準化し、正規分布曲線の $z=0$ に関する対称性と $P(Z\\geqq 0)=0.5$ を用いて $p(u)=P(0\\leqq Z\\leqq u)$ の形に帰着させる。",
+          "isCorrect": true,
+          "feedback": "正解です！正規分布 $N(m, \\sigma^2)$ を見たら最優先で $Z=\\frac{X-m}{\\sigma}$ により標準化します。その上でベル型曲線の簡単な図をかき、面積の足し引きを視覚的に確認するのが鉄則です。"
+        },
+        {
+          "id": "b",
+          "text": "$N(36, 4^2)$ の第2成分 $16$ で割って $Z=\\frac{X-36}{16}$ と変換し、正規分布表の値を引く。",
+          "isCorrect": false,
+          "trapType": "common_mistake",
+          "feedback": "超頻出ミスです！標準化の分母は分散 $\\sigma^2=16$ ではなく標準偏差 $\\sigma=4$ です。$N(m, \\sigma^2)$ の表記では2乗の中身（$4$）で割ることに注意しましょう。"
+        },
+        {
+          "id": "c",
+          "text": "確率密度関数 $f(x)=\\frac{1}{\\sqrt{2\\pi}\\cdot 4}e^{-\\frac{(x-36)^2}{32}}$ の原始関数を求めて直接定積分を計算する。",
+          "isCorrect": false,
+          "trapType": "calculation_swamp",
+          "feedback": "$e^{-z^2/2}$ の不定積分は初等関数では表せないため、直接積分して数値を出すことは不可能です。必ず標準化して正規分布表を利用します。"
+        },
+        {
+          "id": "d",
+          "text": "正規分布表から負の値 $u=-0.5$ や $u=-1.5$ の欄をそのまま探し、引き算で求める。",
+          "isCorrect": false,
+          "trapType": "missing_condition",
+          "feedback": "巻末の正規分布表には $u\\geqq 0$ の値 $p(u)=P(0\\leqq Z\\leqq u)$ しか載っていません。負の範囲は対称性 $P(-u\\leqq Z\\leqq 0)=P(0\\leqq Z\\leqq u)$ で正の範囲に折り返して計算します。"
+        }
+      ],
+      "approachCore": {
+        "originalChart": null,
+        "chartSummary": "正規分布 N(m, σ²) ➔ Z = (X - m) / σ で N(0, 1) へ標準化し、対称図をかいて p(u) に帰着",
+        "triggerSignals": [
+          "確率変数 X が正規分布 N(m, σ²) に従う",
+          "P(a ≦ X ≦ b) や P(X ≧ a) の確率を求める"
+        ],
+        "pointerDetail": "$N(m, \\sigma^2)$ に従う $X$ は $Z=\\frac{X-m}{\\sigma}$ とおくと標準正規分布 $N(0, 1)$ に従います。正規分布表が与えるのは $p(u)=P(0\\leqq Z\\leqq u)\\ (u\\geqq 0)$ なので、常に簡単な正規分布曲線をかいて斜線部の面積を $0.5$ と $p(u)$ の和・差で表します。"
+      },
+      "practiceSolution": {
+        "finalAnswer": "(1)(ア) $0.3462$　(イ) $0.3085$　　(2)(ア) $0.0668$　(イ) $0.6247$",
+        "solutionSteps": [
+          "(1)(ア) $P(0.3\\leqq Z\\leqq 1.8)=p(1.8)-p(0.3)=0.4641-0.1179=0.3462$。",
+          "(1)(イ) 対称性より $P(Z\\leqq -0.5)=P(Z\\geqq 0.5)=0.5-p(0.5)=0.5-0.1915=0.3085$。",
+          "(2) $Z=\\frac{X-36}{4}$ とおくと $Z$ は $N(0, 1)$ に従う。",
+          "(2)(ア) $P(X\\geqq 42)=P\\left(Z\\geqq \\frac{42-36}{4}\\right)=P(Z\\geqq 1.5)=0.5-p(1.5)=0.5-0.4332=0.0668$。",
+          "(2)(イ) $P(30\\leqq X\\leqq 38)=P(-1.5\\leqq Z\\leqq 0.5)=p(1.5)+p(0.5)=0.4332+0.1915=0.6247$。"
+        ],
+        "scoringCheckpoints": [
+          "標準化の分母に分散 $16$ ではなく標準偏差 $4$ を使ったか",
+          "$0$ をまたぐ区間 $-1.5\\leqq Z\\leqq 0.5$ で引き算ではなく足し算 $p(1.5)+p(0.5)$ にしたか"
+        ],
+        "reviewNotes": "符号ミスを防ぐ最大のコツは、頭の中だけで処理せず必ず小さなベル型曲線と $z=0$ の縦線をかいて面積の位置関係を確かめることです。"
+      },
+      "alternativeApproaches": [],
+      "tags": ["正規分布", "標準化", "正規分布表"],
+      "interactiveVisual": {
+        "type": "normal_dist",
+        "title": "正規分布 $N(36, 4^2)$ と標準化 $Z=\\frac{X-36}{4}$",
+        "description": "下端 $a$・上端 $b$ を動かして、$X$ 軸の区間と $Z$ 軸の区間が対応し、$0$ をまたぐと面積が $p(|z_1|)+p(z_2)$ になることを確認しよう（(2)(イ) は $a=30,\\ b=38$）。",
+        "params": [
+          { "name": "lo", "label": "下端 $a$", "min": 24, "max": 36, "step": 1, "value": 30 },
+          { "name": "hi", "label": "上端 $b$", "min": 36, "max": 48, "step": 1, "value": 38 }
+        ],
+        "mean": "36",
+        "sd": "4",
+        "region": "between",
+        "lower": "lo",
+        "upper": "hi",
+        "showZAxis": true,
+        "xLabel": "X",
+        "readouts": [
+          { "label": "下端 $Z$", "expr": "(lo - 36) / 4", "digits": 2 },
+          { "label": "上端 $Z$", "expr": "(hi - 36) / 4", "digits": 2 }
+        ]
+      }
+    },
+    {
+      "id": "mathB-ex081",
+      "exampleNumber": 81,
+      "category": "basic",
+      "title": "正規分布の利用",
+      "difficulty": 2,
+      "sourcePages": { "bookPages": [541], "pdfPages": [88] },
+      "problemStatement": "ある高校における $3$ 年男子の身長 $X$ が、平均 $170.9\\,\\mathrm{cm}$、標準偏差 $5.4\\,\\mathrm{cm}$ の正規分布に従うものとする。このとき、次の問いに答えよ。ただし、小数第 $2$ 位を四捨五入して小数第 $1$ 位まで求めよ。\n(1) 身長 $175\\,\\mathrm{cm}$ 以上の生徒は約何 $\\%$ いるか。\n(2) 身長 $165\\,\\mathrm{cm}$ 以上 $174\\,\\mathrm{cm}$ 以下の生徒は約何 $\\%$ いるか。\n(3) 身長の高い方から $4\\%$ の中に入るのは、約何 $\\mathrm{cm}$ 以上の生徒か。",
+      "focusPrompt": "特に (3)「高い方から $4\\%$ に入る身長の境界値」を求めるための最初の方針はどれか？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "まず $Z=\\frac{X-170.9}{5.4}$ で標準化し、(3) では $P(Z\\geqq u)=0.04$ すなわち $p(u)=0.5-0.04=0.46$ となる $u$ を正規分布表から逆引きして $\\frac{X-170.9}{5.4}\\geqq u$ を $X$ について解く。",
+          "isCorrect": true,
+          "feedback": "正解です！割合（確率）から基準値を逆算する問題では、正規分布表の「中身の数値（面積）」から「見出しの値 $u$」を逆引きします。$p(u)=0.46$ に最も近い $u=1.75$ を見つければ一気に解決します。"
+        },
+        {
+          "id": "b",
+          "text": "(3) で正規分布表の見出しから $u=0.04$ の欄を引き、その値 $p(0.04)$ を用いて $X=170.9+5.4\\times p(0.04)$ を計算する。",
+          "isCorrect": false,
+          "trapType": "common_mistake",
+          "feedback": "$0.04$（$4\\%$）は $Z$ の値ではなく「確率（面積）」です！正規分布表の外側の見出しと内側の確率を取り違えないよう注意しましょう。"
+        },
+        {
+          "id": "c",
+          "text": "上位 $4\\%$ なので正規分布表の内部から $0.0400$ に最も近い値を直接探し、その $u$ を $170.9+5.4u$ に代入する。",
+          "isCorrect": false,
+          "trapType": "missing_condition",
+          "feedback": "惜しいですが要注意！正規分布表の内部の数値は中央からの面積 $P(0\\leqq Z\\leqq u)$ です。右端の上位面積が $0.04$ のとき、中央からの面積は $0.5-0.04=0.46$ になります。"
+        },
+        {
+          "id": "d",
+          "text": "平均 $170.9\\,\\mathrm{cm}$ の上位 $4\\%$ なので、単純に $170.9\\times(1+0.04)$ を計算する。",
+          "isCorrect": false,
+          "trapType": "wrong_formula",
+          "feedback": "データの散らばり具合（標準偏差 $5.4\\,\\mathrm{cm}$）が全く反映されていません。正規分布の上位割合は必ず標準偏差 $\\sigma$ を単位とする $Z$ 値で評価します。"
+        }
+      ],
+      "approachCore": {
+        "originalChart": "正規分布　N(m, σ²) は Z = (X - m)/σ で N(0, 1) へ [標準化]",
+        "chartSummary": "上位 α% の境界値 ➔ P(Z ≧ u) = α すなわち p(u) = 0.5 - α となる u を表から逆引き",
+        "triggerSignals": [
+          "平均 m, 標準偏差 σ の正規分布に従う文章題",
+          "「高い方から 4% に入るのは何 cm 以上か」（確率から変数の値を逆算）"
+        ],
+        "pointerDetail": "文章題から $X\\sim N(170.9, 5.4^2)$ を読み取り $Z=\\frac{X-170.9}{5.4}$ と標準化します。(3) の逆算では $P(Z\\geqq u)=0.04 \\iff p(u)=0.46$ となる $u\\fallingdotseq 1.75$ を表の内部から探し、$Z\\geqq 1.75$ を $X$ の不等式に戻します。"
+      },
+      "practiceSolution": {
+        "finalAnswer": "(1) 約 $22.4\\%$　(2) 約 $57.8\\%$　(3) 約 $180.4\\,\\mathrm{cm}$ 以上",
+        "solutionSteps": [
+          "$Z=\\frac{X-170.9}{5.4}$ とおくと $Z$ は $N(0, 1)$ に従う。",
+          "(1) $P(X\\geqq 175)=P\\left(Z\\geqq \\frac{4.1}{5.4}\\right)\\fallingdotseq P(Z\\geqq 0.76)=0.5-p(0.76)=0.5-0.2764=0.2236$ より約 $22.4\\%$。",
+          "(2) $P(165\\leqq X\\leqq 174)=P\\left(\\frac{-5.9}{5.4}\\leqq Z\\leqq \\frac{3.1}{5.4}\\right)\\fallingdotseq P(-1.09\\leqq Z\\leqq 0.57)=p(1.09)+p(0.57)=0.3621+0.2157=0.5778$ より約 $57.8\\%$。",
+          "(3) $P(Z\\geqq u)=0.04$ とすると $0.5-p(u)=0.04$ より $p(u)=0.46$。正規分布表より $u\\fallingdotseq 1.75$。",
+          "$\\frac{X-170.9}{5.4}\\geqq 1.75$ を解いて $X\\geqq 170.9+5.4\\times 1.75 = 180.35$。小数第 $2$ 位を四捨五入して約 $180.4\\,\\mathrm{cm}$ 以上。"
+        ],
+        "scoringCheckpoints": [
+          "確率（小数）からパーセント（$\\%$）への換算と四捨五入の桁指定を守ったか",
+          "(3) で $p(u)=0.04$ ではなく $p(u)=0.5-0.04=0.46$ を逆引きしたか"
+        ]
+      },
+      "alternativeApproaches": [],
+      "tags": ["正規分布", "標準化", "正規分布表の逆引き"],
+      "interactiveVisual": {
+        "type": "normal_dist",
+        "title": "身長分布 $N(170.9, 5.4^2)$ と上位割合の逆引き",
+        "description": "基準値 $c$ を動かして、$c=175.0$ で約 $22.4\\%$（(1)）、$c=180.4$ で上位約 $4\\%$（(3)）になることを確かめよう。",
+        "params": [
+          { "name": "c", "label": "基準身長 $c\\,(\\mathrm{cm})$", "min": 160, "max": 190, "step": 0.1, "value": 180.4 }
+        ],
+        "mean": "170.9",
+        "sd": "5.4",
+        "region": "upper",
+        "lower": "170.9",
+        "upper": "c",
+        "showZAxis": true,
+        "xLabel": "身長 X (cm)",
+        "readouts": [
+          { "label": "標準化 $Z$", "expr": "(c - 170.9) / 5.4", "digits": 2 }
+        ]
+      }
+    },
+    {
+      "id": "mathB-ex082",
+      "exampleNumber": 82,
+      "category": "basic",
+      "title": "二項分布の正規分布による近似",
+      "difficulty": 2,
+      "sourcePages": { "bookPages": [542], "pdfPages": [89] },
+      "problemStatement": "「次の $5$ つの文章のうち正しいもの $2$ つに $\\bigcirc$ をつけよ。」という問題がある。いま、解答者 $1600$ 人が各人考えることなくでたらめに $2$ つの文章を選んで $\\bigcirc$ をつけたとする。このとき、$1600$ 人中 $2$ つとも正しく $\\bigcirc$ をつけた者が $130$ 人以上 $175$ 人以下となる確率を、小数第 $3$ 位を四捨五入して小数第 $2$ 位まで求めよ。",
+      "focusPrompt": "試行回数 $1600$ の反復試行における人数範囲の確率を求める「最初の一手」はどれか？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "まず $1$ 人が正解する確率 $p=\\frac{{}_2\\mathrm{C}_2}{{}_5\\mathrm{C}_2}=\\frac{1}{10}$ を求めて $X\\sim B\\left(1600, \\frac{1}{10}\\right)$ をおさえ、$n=1600$ が十分大きいことから正規分布 $N(np, np(1-p))=N(160, 12^2)$ で近似して標準化する。",
+          "isCorrect": true,
+          "feedback": "正解です！「反復試行で $n$ が大きい（目安として $np\\geqq 5$ かつ $n(1-p)\\geqq 5$）」ときは、二項分布 $B(n, p)$ を平均 $m=np$、分散 $\\sigma^2=np(1-p)$ の正規分布で近似し、さらに標準化するという2段ロケットが定石です。"
+        },
+        {
+          "id": "b",
+          "text": "$1$ 人が正解する確率を $p=\\frac{2}{5}$ とし、二項分布 $B\\left(1600, \\frac{2}{5}\\right)$ を正規分布で近似する。",
+          "isCorrect": false,
+          "trapType": "common_mistake",
+          "feedback": "$5$ つから $2$ つ選ぶ組合せは ${}_5\\mathrm{C}_2=10$ 通りあり、$2$ つとも正解する選び方は $1$ 通りだけです。よって $p=\\frac{2}{5}$ ではなく $p=\\frac{1}{10}$ です！最初の確率 $p$ を誤ると以降の平均・分散がすべてずれます。"
+        },
+        {
+          "id": "c",
+          "text": "二項分布の確率の公式 $\\sum_{k=130}^{175} {}_{1600}\\mathrm{C}_k \\left(\\frac{1}{10}\\right)^k \\left(\\frac{9}{10}\\right)^{1600-k}$ を階乗の計算で直接求める。",
+          "isCorrect": false,
+          "trapType": "calculation_swamp",
+          "feedback": "厳密な式としては正しいですが、${}_{1600}\\mathrm{C}_k$ を手計算で $46$ 項足し合わせることは不可能です。そのために「正規分布による近似」が存在します。"
+        },
+        {
+          "id": "d",
+          "text": "平均 $m=np=160$、標準偏差 $\\sigma=np(1-p)=144$ として $Z=\\frac{X-160}{144}$ で標準化する。",
+          "isCorrect": false,
+          "trapType": "wrong_formula",
+          "feedback": "$np(1-p)=144$ は「分散 $\\sigma^2$」です！標準化の分母には必ず平方根をとった標準偏差 $\\sigma=\\sqrt{np(1-p)}=12$ を用います。"
+        }
+      ],
+      "approachCore": {
+        "originalChart": "二項分布 B(n, p)　[1] まず, n と p の確認　[2] n が大なら 正規分布 N(np, np(1-p)) で近似",
+        "chartSummary": "n が大きい二項分布 B(n, p) ➔ m = np, σ = √np(1-p) を計算し N(m, σ²) で近似・標準化",
+        "triggerSignals": [
+          "1600人など試行回数 n が大きい反復試行",
+          "「130人以上175人以下となる確率」＋ 四捨五入の指定"
+        ],
+        "pointerDetail": "$1$ 回あたりの成功確率 $p$ を正確に求めたら、正解者数 $X$ が二項分布 $B(n, p)$ に従うことを確認します。$n$ が十分大きいとき、$X$ は近似的に正規分布 $N(np, np(1-p))$ に従うため、$Z=\\frac{X-np}{\\sqrt{np(1-p)}}$ で $N(0, 1)$ に帰着させます。"
+      },
+      "practiceSolution": {
+        "finalAnswer": "$0.89$",
+        "solutionSteps": [
+          "$1$ 人がでたらめに $2$ つ選んで $2$ つとも正解する確率は $\\frac{{}_2\\mathrm{C}_2}{{}_5\\mathrm{C}_2}=\\frac{1}{10}$。",
+          "正解者数を $X$ とすると $X$ は二項分布 $B\\left(1600, \\frac{1}{10}\\right)$ に従い、平均 $m=1600\\cdot\\frac{1}{10}=160$、標準偏差 $\\sigma=\\sqrt{1600\\cdot\\frac{1}{10}\\cdot\\frac{9}{10}}=12$。",
+          "$n=1600$ は十分大きいので、$X$ は近似的に正規分布 $N(160, 12^2)$ に従い、$Z=\\frac{X-160}{12}$ は近似的に $N(0, 1)$ に従う。",
+          "$P(130\\leqq X\\leqq 175)=P\\left(\\frac{130-160}{12}\\leqq Z\\leqq \\frac{175-160}{12}\\right)=P(-2.5\\leqq Z\\leqq 1.25)=p(2.5)+p(1.25)=0.4938+0.3944=0.8882\\fallingdotseq 0.89$。"
+        ],
+        "scoringCheckpoints": [
+          "$1$ 人の正解確率 $p=\\frac{1}{{}_5\\mathrm{C}_2}=\\frac{1}{10}$ を正しく求めたか",
+          "「$n=1600$ は十分大きいので近似的に正規分布に従う」という断り書きを入れたか",
+          "標準偏差 $\\sigma=\\sqrt{144}=12$ を使って標準化したか"
+        ]
+      },
+      "alternativeApproaches": [],
+      "tags": ["二項分布", "正規近似", "標準化", "反復試行"],
+      "interactiveVisual": {
+        "type": "normal_dist",
+        "title": "二項分布 $B\\left(1600, \\frac{1}{10}\\right)$ の正規近似 $N(160, 12^2)$",
+        "description": "正解者数の範囲 $[a, b]$ を動かして、平均 $160$・標準偏差 $12$ の正規分布で $130\\leqq X\\leqq 175$ の確率が約 $0.89$ になることを確認しよう。",
+        "params": [
+          { "name": "lo", "label": "下限 $a$ (人)", "min": 120, "max": 160, "step": 1, "value": 130 },
+          { "name": "hi", "label": "上限 $b$ (人)", "min": 160, "max": 200, "step": 1, "value": 175 }
+        ],
+        "mean": "160",
+        "sd": "12",
+        "region": "between",
+        "lower": "lo",
+        "upper": "hi",
+        "showZAxis": true,
+        "xLabel": "正解者数 X (人)",
+        "readouts": [
+          { "label": "下限 $Z$", "expr": "(lo - 160) / 12", "digits": 2 },
+          { "label": "上限 $Z$", "expr": "(hi - 160) / 12", "digits": 2 }
+        ]
+      }
+    }
+  ]
+}

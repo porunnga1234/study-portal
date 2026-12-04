@@ -1,0 +1,808 @@
+{
+  "unitId": "math2-sec36",
+  "subjectId": "math2",
+  "chapterNumber": 6,
+  "chapterTitle": "微分法",
+  "sectionNumber": 36,
+  "sectionTitle": "関数の増減と極大・極小",
+  "questions": [
+    {
+      "id": "math2-ex209",
+      "exampleNumber": 209,
+      "category": "basic",
+      "title": "3次関数の増減, 極値",
+      "difficulty": 2,
+      "sourcePages": { "bookPages": [335], "pdfPages": [2] },
+      "problemStatement": "次の関数の増減を調べよ。また、極値を求めよ。\n(1) $y=x^3+3x^2-9x$　　(2) $y=-\\frac{1}{3}x^3+x^2-x+2$",
+      "focusPrompt": "3次関数の増減と極値を漏れ・誤りなく求めるための基本手順はどれか？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "導関数 $y'$ を求めて因数分解し、$y'=0$ となる $x$ の値の前後の $y'$ の符号変化を調べて増減表を作成してから極値の有無を判断する。",
+          "isCorrect": true,
+          "feedback": "正解です！特に (2) では $y'=-(x-1)^2$ となり、$x=1$ で $y'=0$ ですが前後で $y'\\leqq 0$ のまま符号が変わらないため極値をもちません。必ず増減表で符号変化を確認します。"
+        },
+        {
+          "id": "b",
+          "text": "導関数 $y'$ を求めて方程式 $y'=0$ を解き、得られた実数解 $x$ をすべて元の関数に代入した値を極値とする。",
+          "isCorrect": false,
+          "trapType": "missing_condition",
+          "feedback": "青チャートの検討欄で最重要注意とされている罠です！「極値をとる $\\Rightarrow y'=0$」は成り立ちますが、その逆は成り立ちません。(2) の $x=1$ のように $y'=0$ でも符号が変化しなければ極値ではありません。"
+        },
+        {
+          "id": "c",
+          "text": "元の関数を平方完成して頂点の座標を求め、それをそのまま極大値・極小値とする。",
+          "isCorrect": false,
+          "trapType": "wrong_formula",
+          "feedback": "平方完成で極値（頂点）が求まるのは $2$ 次関数だけです。$3$ 次以上の関数では微分して導関数 $y'$ の符号変化を調べる必要があります。"
+        },
+        {
+          "id": "d",
+          "text": "$y=0$ の実数解（$x$ 軸との交点）を求め、解と解の中点の $x$ 座標で極値をとると判断する。",
+          "isCorrect": false,
+          "trapType": "common_mistake",
+          "feedback": "$2$ 次関数とは異なり、$3$ 次関数は非対称なうねりをもつため、$x$ 軸との交点の中点で極値をとるとは限りません。"
+        }
+      ],
+      "approachCore": {
+        "originalChart": "増減・極値　y' の符号の変化を調べる　増減表の作成",
+        "chartSummary": "増減・極値 ➔ y'=0 を解くだけでなく、必ず y' の符号変化（放物線の概形）から増減表を作る",
+        "triggerSignals": [
+          "3次関数の増減を調べよ、極値を求めよ",
+          "(2) のように y' が (x-a)² の重解になるケース"
+        ],
+        "pointerDetail": "導関数 $y'$ は $2$ 次関数なので、簡単な放物線 $y'=f'(x)$ のグラフをかくと $x$ 軸との上下関係から $+, -$ の符号変化が一目で読み取れます。$y'=0$ でも前後で符号が変わらなければ極値はとりません。"
+      },
+      "practiceSolution": {
+        "finalAnswer": "(1) $x\\leqq -3, 1\\leqq x$ で単調に増加、$-3\\leqq x\\leqq 1$ で単調に減少；$x=-3$ で極大値 $27$、$x=1$ で極小値 $-5$　　(2) 常に単調に減少、極値なし",
+        "solutionSteps": [
+          "(1) $y'=3x^2+6x-9=3(x+3)(x-1)$。$y'=0$ とすると $x=-3, 1$。",
+          "増減表より $x\\leqq -3, 1\\leqq x$ で単調に増加、$-3\\leqq x\\leqq 1$ で単調に減少。$x=-3$ で極大値 $27$、$x=1$ で極小値 $-5$。",
+          "(2) $y'=-x^2+2x-1=-(x-1)^2\\leqq 0$。$y'=0$ となるのは $x=1$ のみで前後ともに $y'<0$。",
+          "よって常に単調に減少し、極値をもたない。"
+        ],
+        "scoringCheckpoints": [
+          "増減の区間に端点を含めて（$x\\leqq -3$ など）正しく記述し、極値をとる $x$ の値も併記したか",
+          "(2) で $x=1$ の値を極値と誤答せず「極値をもたない」と明記したか"
+        ],
+        "reviewNotes": "$f(x)$ が $x=a$ で極値をもつ $\\Rightarrow f'(a)=0$ は真ですが、逆は偽です。この必要条件と十分条件の区別は例題213でも決定的な役割を果たします。"
+      },
+      "alternativeApproaches": [],
+      "tags": ["微分法", "増減表", "極値", "重解"]
+    },
+    {
+      "id": "math2-ex210",
+      "exampleNumber": 210,
+      "category": "basic",
+      "title": "3次関数のグラフ",
+      "difficulty": 2,
+      "sourcePages": { "bookPages": [336], "pdfPages": [3] },
+      "problemStatement": "次の関数のグラフをかけ。\n(1) $y=-x^3+6x^2-9x+2$　　(2) $y=\\frac{1}{3}x^3+x^2+x+3$",
+      "focusPrompt": "3次関数のグラフを正確にかき上げるための手順として最も適切なものはどれか？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "まず $y'$ から増減表を作って極値の座標をおさえ、さらに $y$ 軸との交点（$x=0$）および因数分解で求まる範囲の $x$ 軸との共有点（$y=0$）をとって滑らかに結ぶ。",
+          "isCorrect": true,
+          "feedback": "正解です！3次関数のグラフでは「増減・極値」に加えて「$y$ 切片」と「求まる範囲での $x$ 切片」を図中に明記するのが採点基準の急所です。"
+        },
+        {
+          "id": "b",
+          "text": "$x=-2, -1, 0, 1, 2$ を代入した5点だけをプロットし、微分せずに折れ線または曲線で結ぶ。",
+          "isCorrect": false,
+          "trapType": "missing_condition",
+          "feedback": "適当な整数点の代入だけでは極大・極小の正確な位置や、(2) の $x=-1$ のような接線の傾きが $0$ になる変曲点の様子がわかりません。"
+        },
+        {
+          "id": "c",
+          "text": "(2) で $y'=(x+1)^2\\geqq 0$ となるため、傾き一定の直線としてグラフをかく。",
+          "isCorrect": false,
+          "trapType": "common_mistake",
+          "feedback": "単調に増加しますが直線ではありません！特に $x=-1$ で一時的に接線の傾き $y'$ が $0$（水平）になってから再び増加するS字状の曲線になります。"
+        },
+        {
+          "id": "d",
+          "text": "どんな3次関数でも必ず3次方程式の解の公式を使って無理数の $x$ 切片まで厳密に求めてからかく。",
+          "isCorrect": false,
+          "trapType": "calculation_swamp",
+          "feedback": "高校数学では因数定理で有理数解が見つからない場合の無理数切片まで求める必要はなく、極値と $y$ 切片の符号関係から通過象限を正しくかけば十分です。"
+        }
+      ],
+      "approachCore": {
+        "originalChart": "グラフの概形　増減表をもとにしてかく",
+        "chartSummary": "3次関数のグラフ ➔ ①増減表と極値 ②y切片 ③求まる範囲のx切片 をおさえて滑らかにかく",
+        "triggerSignals": [
+          "3次関数のグラフをかけ"
+        ],
+        "pointerDetail": "増減表で極大・極小（または $y'=0$ となる水平接線点）を特定したあと、座標軸との共有点（$x=0$ のときの $y$、および $y=0$ が因数分解で解けるときの $x$）を調べて図に書き込みます。"
+      },
+      "practiceSolution": {
+        "finalAnswer": "(1) 極小点 $(1, -2)$、極大点 $(3, 2)$、$y$ 切片 $(0, 2)$、$x$ 切片 $(2, 0), (2\\pm\\sqrt{3}, 0)$ を通るグラフ　(2) 点 $(-1, \\frac{8}{3})$ で接線が水平になり常に単調増加し、$(0, 3), (-3, 0)$ を通るグラフ",
+        "solutionSteps": [
+          "(1) $y'=-3x^2+12x-9=-3(x-1)(x-3)$。$x=1$ で極小値 $-2$、$x=3$ で極大値 $2$。",
+          "$x=0$ のとき $y=2$。また $y=0$ とすると $(x-2)(x^2-4x+1)=0$ より $x=2, 2\\pm\\sqrt{3}$。",
+          "(2) $y'=x^2+2x+1=(x+1)^2\\geqq 0$ より常に単調増加。$x=-1$ のとき $y=\\frac{8}{3}$（接線の傾き $0$）。",
+          "$x=0$ のとき $y=3$。$y=0$ とすると $(x+3)(x^2+3)=0$ より $x=-3$。"
+        ],
+        "scoringCheckpoints": [
+          "極大点・極小点・$y$ 切片・求まる $x$ 切片の座標をグラフに明記したか",
+          "(2) の点 $(-1, \\frac{8}{3})$ 付近で一瞬傾きが水平（$y'=0$）になる形を表現したか"
+        ]
+      },
+      "alternativeApproaches": [],
+      "tags": ["微分法", "3次関数のグラフ", "座標軸との共有点"]
+    },
+    {
+      "id": "math2-ex211",
+      "exampleNumber": 211,
+      "category": "basic",
+      "title": "4次関数の極値, グラフ",
+      "difficulty": 2,
+      "sourcePages": { "bookPages": [338], "pdfPages": [5] },
+      "problemStatement": "次の関数の極値を求め、そのグラフの概形をかけ。\n(1) $y=3x^4-16x^3+18x^2+5$　　(2) $y=x^4-8x^3+18x^2-11$",
+      "focusPrompt": "4次関数の極値とグラフの概形を正確に調べるための最初の方針はどれか？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "導関数 $y'$（3次式）を因数分解して $y'=0$ の解を求め、3次関数 $z=y'$ のグラフと $x$ 軸の交わり方（貫くか接するか）から $y'$ の符号変化を読み取って増減表を作る。",
+          "isCorrect": true,
+          "feedback": "正解です！4次関数の導関数 $y'$ は3次式になります。特に (2) の $y'=4x(x-3)^2$ では $x=3$ が2重解（$x$ 軸に接する）なので符号が変わらず、$x=3$ では極値をとらないことが $z=y'$ の略図から一目で分かります。"
+        },
+        {
+          "id": "b",
+          "text": "4次関数は常にW字型のグラフになると決めつけ、$y'=0$ の解を小さい順に極小・極大・極小と割り当てる。",
+          "isCorrect": false,
+          "trapType": "common_mistake",
+          "feedback": "危険な思い込みです！(2) のように $y'=0$ が重解をもつ場合、W字型ではなく「途中で一瞬水平になってまた上がる変形U字型」になり、極小値を1つしかもちません。"
+        },
+        {
+          "id": "c",
+          "text": "$x^2=t$ とおいて2次関数の最大・最小問題に帰着させる。",
+          "isCorrect": false,
+          "trapType": "wrong_formula",
+          "feedback": "$x^3$ の項（奇数次の項）が含まれているため、$x^2=t$ だけでは $x$ を消去できず2次関数には帰着できません。"
+        },
+        {
+          "id": "d",
+          "text": "元の4次式 $y=0$ を因数定理で解くことだけから始め、増減表を作らずにグラフをかく。",
+          "isCorrect": false,
+          "trapType": "calculation_swamp",
+          "feedback": "(1) は常に $y>0$ で $x$ 軸と交わらないため $y=0$ の実数解は存在しません。まず微分して増減表を作るのが大原則です。"
+        }
+      ],
+      "approachCore": {
+        "originalChart": "関数の極値・グラフ　y' の符号の変化を調べて, 増減表を作る",
+        "chartSummary": "4次関数の極値・グラフ ➔ 3次関数 z = y' の略図をかいて符号変化（特に2重解の非変化）を見抜く",
+        "triggerSignals": [
+          "4次関数の極値・グラフ",
+          "y' を因数分解したときに (x - α)² の2重解が現れる式"
+        ],
+        "pointerDetail": "4次関数でも基本方針は3次関数と同じです。$y'$ が3次式になるため、符号判定で迷わないよう $z=y'$ の簡単なグラフ（単解では $x$ 軸を貫き符号が変化、偶数重解では接して符号不変）を余白にかいて増減表を作ります。"
+      },
+      "practiceSolution": {
+        "finalAnswer": "(1) $x=0$ で極小値 $5$、$x=1$ で極大値 $10$、$x=3$ で極小値 $-22$　　(2) $x=0$ で極小値 $-11$（極大値なし）",
+        "solutionSteps": [
+          "(1) $y'=12x^3-48x^2+36x=12x(x-1)(x-3)$。$y'=0$ とすると $x=0, 1, 3$。",
+          "$y'$ の符号は $-, +, -, +$ と変化し、$x=0$ で極小値 $5$、$x=1$ で極大値 $10$、$x=3$ で極小値 $-22$。",
+          "(2) $y'=4x^3-24x^2+36x=4x(x-3)^2$。$y'=0$ とすると $x=0, 3$。",
+          "$(x-3)^2\\geqq 0$ より $x=3$ の前後で $y'$ は正から正へ変わらず、$x=0$ の前後でのみ負から正へ変化する。よって $x=0$ で極小値 $-11$ のみをとる（点 $(3, 16)$ では接線の傾きが $0$）。"
+        ],
+        "scoringCheckpoints": [
+          "(1) で2つの極小値（$5$ と $-22$）の高さの大小関係をグラフ上で正しく描き分けたか",
+          "(2) で $x=3$ を極値に含めず、かつ点 $(3, 16)$ で接線が水平になる様子を描いたか"
+        ]
+      },
+      "alternativeApproaches": [],
+      "tags": ["微分法", "4次関数のグラフ", "重解と極値"]
+    },
+    {
+      "id": "math2-ex212",
+      "exampleNumber": 212,
+      "category": "basic",
+      "title": "絶対値記号を含む関数のグラフ",
+      "difficulty": 3,
+      "sourcePages": { "bookPages": [339], "pdfPages": [6] },
+      "problemStatement": "関数 $y=|x^3-x^2|$ のグラフをかけ。",
+      "focusPrompt": "関数全体に絶対値記号がついた $y=|f(x)|$ のグラフを最も手早く正確にかく最初の方針はどれか？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "まず絶対値の中身の関数 $y=x^3-x^2$ のグラフを増減表と $x$ 軸との共有点からかき、そのうち $x$ 軸より下側（$y<0$）の部分を $x$ 軸に関して対称に折り返す。",
+          "isCorrect": true,
+          "feedback": "正解です！関数全体に絶対値がついた $y=|f(x)|$ 型は、場合分けして2回微分するよりも「中身をかいて $x$ 軸より下を折り返す」方が圧倒的に速く、折り返し点（尖点）も見落とさずにかけます。"
+        },
+        {
+          "id": "b",
+          "text": "絶対値記号をそのまま外した $y=x^3-x^2$ と $y=-(x^3-x^2)$ の両方を全区間で重ねて実線でかく。",
+          "isCorrect": false,
+          "trapType": "common_mistake",
+          "feedback": "$|f(x)|\\geqq 0$ なので、$y<0$ の領域に実線のグラフが残ることはありません。$f(x)\\geqq 0$ の区間はそのまま、$f(x)<0$ の区間だけを折り返した $y\\geqq 0$ の曲線になります。"
+        },
+        {
+          "id": "c",
+          "text": "絶対値をつけたまま機械的に $|3x^2-2x|$ を導関数として増減を調べる。",
+          "isCorrect": false,
+          "trapType": "wrong_formula",
+          "feedback": "$|f(x)|$ の導関数は $|f'(x)|$ ではありません！（もしそうなら常に $|f'(x)|\\geqq 0$ で単調増加になってしまいます。）微分する場合は必ず先に絶対値を外す必要があります。"
+        },
+        {
+          "id": "d",
+          "text": "両辺を2乗して $y^2=(x^3-x^2)^2$ の6次関数に変形してから全体を微分する。",
+          "isCorrect": false,
+          "trapType": "calculation_swamp",
+          "feedback": "次数が6次に跳ね上がり計算が煩雑になるうえ、$y\\geqq 0$ の条件管理も増えるため不適切です。"
+        }
+      ],
+      "approachCore": {
+        "originalChart": null,
+        "chartSummary": "全体絶対値 y = |f(x)| ➔ y = f(x) のグラフをかいて x 軸より下側を折り返す（一部絶対値なら場合分け）",
+        "triggerSignals": [
+          "右辺全体に絶対値がついた y = |f(x)| の形",
+          "グラフをかけ"
+        ],
+        "pointerDetail": "$y=|f(x)|$ は「① $y=f(x)$ を増減表と $x$ 切片をおさえてかく ➔ ② $y<0$ の部分を $x$ 軸で折り返す」の2ステップで処理します。なお、式の一部だけに絶対値がある場合（例：$y=x^3-3|x|$）は折り返しが使えないため、中身の符号で場合分けします。"
+      },
+      "practiceSolution": {
+        "finalAnswer": "$(0, 0)$ で $x$ 軸に接し、$\\left(\\frac{2}{3}, \\frac{4}{27}\\right)$ で極大、$(1, 0)$ で尖って折り返し $x>1$ で単調増加するグラフ",
+        "solutionSteps": [
+          "まず $y=x^3-x^2$ …… ① の増減を調べる。$y'=3x^2-2x=x(3x-2)$ より $x=0$ で極大値 $0$、$x=\\frac{2}{3}$ で極小値 $-\\frac{4}{27}$。",
+          "①と $x$ 軸の共有点は $x^2(x-1)=0$ より $x=0, 1$。",
+          "$y=|x^3-x^2|$ のグラフは、①のグラフの $y<0$ の部分（$x<1,\\ x\\neq 0$）を $x$ 軸に関して対称に折り返したものであり、点 $\\left(\\frac{2}{3}, \\frac{4}{27}\\right)$ が山、$(0, 0)$ と $(1, 0)$ で $x$ 軸に共有点をもつ実線部分となる。"
+        ],
+        "scoringCheckpoints": [
+          "$x$ 軸との共有点 $x=0, 1$ を求めて明記したか",
+          "折り返した後の極大点 $\\left(\\frac{2}{3}, \\frac{4}{27}\\right)$ の座標を記入し、$x=1$ で折れ曲がる（尖る）形状を正しく描いたか"
+        ],
+        "reviewNotes": "$x=1$ では左右で接線の傾きが異なるため微分係数 $y'$ は存在しませんが、周囲より値が小さいため定義上 $x=1$ でも極小値 $0$ をとります。"
+      },
+      "alternativeApproaches": [
+        {
+          "id": "alt-1",
+          "title": "絶対値の中身の符号で場合分けして増減表を作る方針",
+          "firstStep": "$x^3-x^2=x^2(x-1)$ の符号から、$[1]\\ x<1$ のとき $y=-(x^3-x^2)$、$[2]\\ x\\geqq 1$ のとき $y=x^3-x^2$ と場合分けしてそれぞれ微分する。",
+          "fullSteps": [
+            "$x<1$ では $y'=-3x^2+2x=-3x\\left(x-\\frac{2}{3}\\right)$、$x>1$ では $y'=3x^2-2x>0$。",
+            "これらを1つの増減表に統合してグラフをかく。"
+          ],
+          "explanation": "関数の一部だけに絶対値がついている問題にもそのまま通用する万能な定石です。"
+        }
+      ],
+      "tags": ["微分法", "絶対値とグラフ", "対称折り返し"],
+      "interactiveVisual": {
+        "type": "function_graph",
+        "title": "$x$ 軸より下側を折り返す操作を観察",
+        "description": "スライダー $t$ を $0$ から $1$ へ動かすと、$y=x^3-x^2$（破線）の $y<0$ の部分が $x$ 軸に関して対称に折り返され、$y=|x^3-x^2|$ のグラフになる様子がわかる。",
+        "params": [
+          { "name": "t", "label": "折り返し $t$", "min": 0, "max": 1, "step": 0.05, "value": 1 }
+        ],
+        "xRange": [-0.8, 1.5],
+        "yRange": [-0.4, 0.5],
+        "curves": [
+          { "expr": "x^3 - x^2", "label": "$y=x^3-x^2$", "color": "muted", "dashed": true },
+          { "expr": "(x^3 - x^2) * (1 - 2 * t * (x^3 - x^2 < 0))", "label": "折り返し後の曲線", "color": "primary" }
+        ],
+        "points": [
+          { "x": "0", "y": "0", "label": "(0, 0)", "color": "secondary" },
+          { "x": "2/3", "y": "(-4/27) * (1 - 2 * t)", "label": "極値点", "color": "accent" },
+          { "x": "1", "y": "0", "label": "尖点 (1, 0)", "color": "danger" }
+        ],
+        "readouts": [
+          { "label": "$x=\\frac{2}{3}$ の $y$ 座標", "expr": "(-4/27) * (1 - 2 * t)", "digits": 3 }
+        ]
+      }
+    },
+    {
+      "id": "math2-ex213",
+      "exampleNumber": 213,
+      "category": "basic",
+      "title": "3次関数の極値の条件から関数決定",
+      "difficulty": 2,
+      "sourcePages": { "bookPages": [340], "pdfPages": [7] },
+      "problemStatement": "$3$ 次関数 $f(x)=ax^3+bx^2+cx+d$ が $x=0$ で極大値 $2$ をとり、$x=2$ で極小値 $-6$ をとるとき、定数 $a, b, c, d$ の値を求めよ。",
+      "focusPrompt": "極値の条件から文字定数 $a, b, c, d$ を決定する際、減点を防ぐために不可欠な方針はどれか？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "必要条件 $f(0)=2,\\ f'(0)=0,\\ f(2)=-6,\\ f'(2)=0$ の連立方程式から $a, b, c, d$ を求め、最後にその値をもとの関数に代入して増減表をかき、実際に極大・極小の条件を満たすこと（十分性）を確認する。",
+          "isCorrect": true,
+          "feedback": "正解です！記述試験で最も差がつくポイントです。「極値をとる $\\Rightarrow f'(x)=0$」は必要条件にすぎないため、連立方程式を解いただけで終わると減点されます。必ず逆（増減表による十分性の確認）を行います。"
+        },
+        {
+          "id": "b",
+          "text": "$f(0)=2,\\ f'(0)=0,\\ f(2)=-6,\\ f'(2)=0$ を解いて $a, b, c, d$ の値が出た時点で、そのまま最終解答として終了する。",
+          "isCorrect": false,
+          "trapType": "missing_condition",
+          "feedback": "記述答案で最も多い減点パターンです！たとえば連立方程式の解として $a=b=c=0$ のような定数関数や、極大と極小が逆転する解が混入しないかを保証するため、必ず最後に増減表で十分条件を確認します。"
+        },
+        {
+          "id": "c",
+          "text": "$f(0)=2$ と $f(2)=-6$ の2式だけを立て、残りの文字は適当な整数を当てはめて探す。",
+          "isCorrect": false,
+          "trapType": "missing_condition",
+          "feedback": "未知数が $4$ 個（$a, b, c, d$）あるので条件式が $4$ 本必要です。「極値をとる $\\Rightarrow$ その点で導関数 $f'(x)=0$」から残りの $2$ 式を立てます。"
+        },
+        {
+          "id": "d",
+          "text": "$f(x)=a(x-0)^2(x-2)+2$ とおいて展開し、係数を比較する。",
+          "isCorrect": false,
+          "trapType": "wrong_formula",
+          "feedback": "$x=2$ のとき $f(2)=2$ となってしまい、$f(2)=-6$ と矛盾します。（※正しく塊でおくなら $f'(x)=3ax(x-2)$ から積分する手法を使います。）"
+        }
+      ],
+      "approachCore": {
+        "originalChart": null,
+        "chartSummary": "極値からの関数決定 ➔ f(α)=極値, f'(α)=0（必要条件）で係数を求め、必ず増減表で十分性を確認！",
+        "triggerSignals": [
+          "x = α で極大値 p、x = β で極小値 q をとるとき定数を求めよ"
+        ],
+        "pointerDetail": "$x=\\alpha$ で極値 $p$ をとるための必要条件は $f(\\alpha)=p$ かつ $f'(\\alpha)=0$ です。しかし逆は一般には成り立たないため、求めた係数をもとの関数に代入し、増減表によって実際に $x=0$ で極大、$x=2$ で極小となること（十分条件）を確かめて完結します。"
+      },
+      "practiceSolution": {
+        "finalAnswer": "$a=2,\\ b=-6,\\ c=0,\\ d=2$",
+        "solutionSteps": [
+          "$f'(x)=3ax^2+2bx+c$。題意より必要条件として $f(0)=2,\\ f'(0)=0,\\ f(2)=-6,\\ f'(2)=0$ が成り立つ。",
+          "これより $d=2,\\ c=0,\\ 8a+4b+2=-6,\\ 12a+4b=0$。解いて $a=2,\\ b=-6,\\ c=0,\\ d=2$。",
+          "逆にこのとき $f(x)=2x^3-6x^2+2$ であり、$f'(x)=6x^2-12x=6x(x-2)$。",
+          "増減表をかくと、確かに $x=0$ で極大値 $2$、$x=2$ で極小値 $-6$ をとり条件を満たす。よって $a=2, b=-6, c=0, d=2$。"
+        ],
+        "scoringCheckpoints": [
+          "$f(0)=2, f'(0)=0, f(2)=-6, f'(2)=0$ の4条件を正しく立てたか",
+          "「逆にこのとき…」と書き出し、増減表で十分条件を満たすことを確認したか"
+        ]
+      },
+      "alternativeApproaches": [
+        {
+          "id": "alt-1",
+          "title": "f'(x) = 3ax(x - 2) とおいて積分（または解と係数の関係）を利用する解法",
+          "firstStep": "$x=0, 2$ で極値をとることから $f'(x)=3ax(x-2)=3ax^2-6ax$ と表し、$b=-3a, c=0$ を即座に得る。",
+          "explanation": "4元連立方程式を解く手間が省け、未知数が実質 $a, d$ の2つになるため計算スピードと正確性が大幅に向上します（積分を学んだ後ならさらに強力です）。"
+        }
+      ],
+      "tags": ["微分法", "関数決定", "必要条件と十分条件"]
+    },
+    {
+      "id": "math2-ex214",
+      "exampleNumber": 214,
+      "category": "basic",
+      "title": "3次関数が極値をもつ条件, もたない条件",
+      "difficulty": 3,
+      "sourcePages": { "bookPages": [341], "pdfPages": [8] },
+      "problemStatement": "(1) 関数 $f(x)=x^3-6x^2+6ax$ が極大値と極小値をもつような定数 $a$ の値の範囲を求めよ。\n(2) 関数 $f(x)=x^3+ax^2+x+1$ が極値をもたないための必要十分条件を求めよ。ただし、$a$ は定数とする。",
+      "focusPrompt": "3次関数が「極値をもつ条件」と「極値をもたない条件」を導関数 $f'(x)$ の判別式 $D$ でどう言い換えるか？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "2次方程式 $f'(x)=0$ の判別式を $D$ とし、「極値をもつ $\\iff f'(x)$ の符号が変わる $\\iff D>0$」、「極値をもたない $\\iff$ 符号が変わらない $\\iff D\\leqq 0$（重解 $D=0$ を含む！）」として解く。",
+          "isCorrect": true,
+          "feedback": "正解です！最大の急所は (2) の「極値をもたない条件」に等号 $D=0$ が入る点です！$D=0$ のとき $f'(x)=0$ は重解をもちますが、放物線が $x$ 軸に接するだけで符号が変わらないため、極値はもちません。"
+        },
+        {
+          "id": "b",
+          "text": "(1) は $D\\geqq 0$、(2) は $f'(x)=0$ が実数解をもたない条件として $D<0$ を解く。",
+          "isCorrect": false,
+          "trapType": "common_mistake",
+          "feedback": "等号の付け方が真逆の超頻出ミスです！$D=0$（重解）のときは $f'(x)$ の符号が変化しないため「極値をもたない側（$D\\leqq 0$）」に入ります。"
+        },
+        {
+          "id": "c",
+          "text": "もとの3次方程式 $f(x)=0$ が異なる3つの実数解をもつ条件に言い換えて解く。",
+          "isCorrect": false,
+          "trapType": "common_mistake",
+          "feedback": "極値をもつかどうかはグラフの「山と谷の有無」であり、$x$ 軸と何回交わるか（$f(x)=0$ の解の個数）とは別問題です。上下に平行移動しても極値の有無は変わりません。"
+        },
+        {
+          "id": "d",
+          "text": "常に $x=0$ で極値をとると仮定して $f'(0)=0$ から $a$ を決定する。",
+          "isCorrect": false,
+          "trapType": "missing_condition",
+          "feedback": "極値をとる $x$ 座標は定数 $a$ の値に応じて変化するため、$x=0$ とは限りません。"
+        }
+      ],
+      "approachCore": {
+        "originalChart": null,
+        "chartSummary": "3次関数の極値の有無 ➔ 2次方程式 f'(x)=0 の判別式 D で「もつ ⇔ D > 0」「もたない ⇔ D ≦ 0」",
+        "triggerSignals": [
+          "3次関数が極値をもつ条件 / 極値をもたない条件",
+          "「常に単調に増加（減少）する条件」も同じ D ≦ 0"
+        ],
+        "pointerDetail": "3次関数 $f(x)$ の導関数 $f'(x)$ は2次関数です。$f'(x)$ の符号が変化するためには放物線 $y=f'(x)$ が $x$ 軸と異なる2点で交わる必要があり $D>0$。逆に極値をもたないのは $x$ 軸と接するか離れているときなので $D\\leqq 0$ です。"
+      },
+      "practiceSolution": {
+        "finalAnswer": "(1) $a<2$　　(2) $-\\sqrt{3}\\leqq a\\leqq \\sqrt{3}$",
+        "solutionSteps": [
+          "(1) $f'(x)=3x^2-12x+6a=3(x^2-4x+2a)$。極大値と極小値をもつ条件は2次方程式 $x^2-4x+2a=0$ の判別式 $D>0$。",
+          "$\\frac{D}{4}=(-2)^2-1\\cdot 2a=4-2a>0$ より $a<2$。",
+          "(2) $f'(x)=3x^2+2ax+1$。極値をもたないための必要十分条件は $f'(x)$ の符号が変わらないこと、すなわち $3x^2+2ax+1=0$ の判別式 $D\\leqq 0$。",
+          "$\\frac{D}{4}=a^2-3=(a+\\sqrt{3})(a-\\sqrt{3})\\leqq 0$ より $-\\sqrt{3}\\leqq a\\leqq \\sqrt{3}$。"
+        ],
+        "scoringCheckpoints": [
+          "(1) が $D>0$（等号なし）、(2) が $D\\leqq 0$（等号あり！）であることを正確に区別できたか",
+          "なぜ判別式の条件に言い換えられるかの理由（「$f'(x)=0$ が異なる2つの実数解をもつ」等）を一言添えたか"
+        ]
+      },
+      "alternativeApproaches": [],
+      "tags": ["微分法", "極値をもつ条件", "判別式"],
+      "interactiveVisual": {
+        "type": "function_graph",
+        "title": "定数 $a$ を動かして極値の有無と $f'(x)$ の符号変化を観察",
+        "description": "(1) の $f(x)=x^3-6x^2+6ax$（実線）と導関数 $f'(x)=3x^2-12x+6a$（破線）を表示。$a$ を動かすと、$a=2$（$D=0$）を境に $f'(x)$ が $x$ 軸と交わらなくなり、$f(x)$ の山・谷が消えることがわかる。",
+        "params": [
+          { "name": "a", "label": "$a$", "min": -2, "max": 5, "step": 0.1, "value": 1 }
+        ],
+        "xRange": [-2, 6],
+        "yRange": [-20, 25],
+        "curves": [
+          { "expr": "x^3 - 6*x^2 + 6*a*x", "label": "$y=f(x)$", "color": "primary" },
+          { "expr": "3*x^2 - 12*x + 6*a", "label": "$y=f'(x)$", "color": "accent", "dashed": true }
+        ],
+        "readouts": [
+          { "label": "定数 $a$", "expr": "a", "digits": 1 },
+          { "label": "$\\frac{D}{4}=4-2a$", "expr": "4 - 2*a", "digits": 2 }
+        ]
+      }
+    },
+    {
+      "id": "math2-ex215",
+      "exampleNumber": 215,
+      "category": "important",
+      "title": "3次関数のグラフの対称性",
+      "difficulty": 3,
+      "sourcePages": { "bookPages": [343], "pdfPages": [10] },
+      "problemStatement": "$f(x)=x^3-9x^2+15x+7$ とする。\n(1) 関数 $y=f(x)$ は $x=\\alpha$ で極大値、$x=\\beta$ で極小値をとる。$2$ 点 $(\\alpha, f(\\alpha)),\\ (\\beta, f(\\beta))$ を結ぶ線分の中点 $\\mathrm{M}$ は曲線 $y=f(x)$ 上にあることを示せ。\n(2) 曲線 $y=f(x)$ は、点 $\\mathrm{M}$ に関して対称であることを示せ。",
+      "focusPrompt": "特に (2)「曲線 $y=f(x)$ が点 $\\mathrm{M}(p, q)$ に関して点対称であること」を証明する最初の方針はどれか？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "曲線 $y=f(x)$ 上の任意の点 $\\mathrm{P}(x, y)$ に対し、点 $\\mathrm{M}$ に関して対称な点を $\\mathrm{P}'(X, Y)$ とおき、中点条件 $\\frac{x+X}{2}=p,\\ \\frac{y+Y}{2}=q$ から $x, y$ を $X, Y$ で表して $y=f(x)$ に代入し、$Y=f(X)$ が成り立つことを示す。",
+          "isCorrect": true,
+          "feedback": "正解です！軌跡・対称移動の王道アプローチです。「曲線上の任意の点 $\\mathrm{P}(x, y)$ を $\\mathrm{M}$ に関して対称移動した点 $\\mathrm{P}'(X, Y)$ が再び同じ曲線 $Y=f(X)$ 上にある」ことを示せば、曲線全体の点対称性が完全に証明されます。"
+        },
+        {
+          "id": "b",
+          "text": "極大点と極小点の2点だけが $\\mathrm{M}$ に関して対称であること（(1) の結果）をもって、曲線全体も対称であると結論づける。",
+          "isCorrect": false,
+          "trapType": "missing_condition",
+          "feedback": "特定の2点の中点が $\\mathrm{M}$ であるだけでは、曲線上の他の無数の点についても対称である保証にはなりません。任意の点 $(x, y)$ について示す必要があります。"
+        },
+        {
+          "id": "c",
+          "text": "$f(-x)=-f(x)$（奇関数の条件）が成り立つことを計算して示す。",
+          "isCorrect": false,
+          "trapType": "wrong_formula",
+          "feedback": "$f(-x)=-f(x)$ は「原点 $(0, 0)$ に関して対称」である条件です。本問の対称中心は原点ではなく点 $\\mathrm{M}(3, -2)$ です！"
+        },
+        {
+          "id": "d",
+          "text": "導関数 $f'(x)$ が直線 $x=3$ に関して対称であることだけを示して証明終わりとする。",
+          "isCorrect": false,
+          "trapType": "missing_condition",
+          "feedback": "$f'(x)$ の線対称性は対称性の本質的な背景ですが、それだけでは $y$ 座標側の中心が $-2$ であることまで含めた記述証明としては不十分です。"
+        }
+      ],
+      "approachCore": {
+        "originalChart": null,
+        "chartSummary": "点 A(p, q) に関して点対称の証明 ➔ 曲線上の点 (x, y) の対称点 (X, Y) について x=2p-X, y=2q-Y を代入し Y=f(X) を示す",
+        "triggerSignals": [
+          "曲線 y = f(x) が点 M に関して対称であることを示せ"
+        ],
+        "pointerDetail": "すべての3次関数のグラフは変曲点（極大点と極小点の中点）に関して点対称です。証明では、曲線上の任意の点 $(x, y)$ の対称点 $(X, Y)$ が $\\frac{x+X}{2}=3,\\ \\frac{y+Y}{2}=-2$ を満たすことから $x=6-X,\\ y=-4-Y$ を $y=f(x)$ に代入し、整理して $Y=f(X)$ を導きます。"
+      },
+      "practiceSolution": {
+        "finalAnswer": "(1) $\\mathrm{M}(3, -2)$ に対し $f(3)=-2$ となり曲線上に存在する（証明）　(2) 対称点 $(X, Y)$ が $Y=X^3-9X^2+15X+7$ を満たす（証明）",
+        "solutionSteps": [
+          "(1) $f'(x)=3x^2-18x+15=3(x-1)(x-5)$ より $x=1$ で極大値 $14$、$x=5$ で極小値 $-18$。",
+          "中点 $\\mathrm{M}$ の座標は $\\left(\\frac{1+5}{2}, \\frac{14+(-18)}{2}\\right)=(3, -2)$。一方 $f(3)=27-81+45+7=-2$ より点 $\\mathrm{M}$ は曲線 $y=f(x)$ 上にある。",
+          "(2) 曲線上の任意の点 $(x, y)$ と点 $\\mathrm{M}(3, -2)$ に関して対称な点を $(X, Y)$ とすると $\\frac{x+X}{2}=3,\\ \\frac{y+Y}{2}=-2$ より $x=6-X,\\ y=-4-Y$。",
+          "点 $(x, y)$ は曲線上にあるから $-4-Y=(6-X)^3-9(6-X)^2+15(6-X)+7$。右辺を展開整理すると $-4-Y=-X^3+9X^2-15X-11$ すなわち $Y=X^3-9X^2+15X+7$。",
+          "これは点 $(X, Y)$ が曲線 $y=f(x)$ 上にあることを示すから、曲線 $y=f(x)$ は点 $\\mathrm{M}$ に関して対称である。"
+        ],
+        "scoringCheckpoints": [
+          "対称移動の式 $x=6-X,\\ y=-4-Y$ を中点公式から正確に導いたか",
+          "$(6-X)^3$ などの展開で符号ミスをせず $Y=X^3-9X^2+15X+7$ を導けたか"
+        ]
+      },
+      "alternativeApproaches": [
+        {
+          "id": "alt-1",
+          "title": "点 M(3, -2) が原点に移るよう平行移動して奇関数であることを示す別解",
+          "firstStep": "曲線を $x$ 軸方向に $-3$、$y$ 軸方向に $+2$ 平行移動した関数 $g(t)=f(t+3)+2$ を計算し、$g(-t)=-g(t)$（原点対称）を示す。",
+          "fullSteps": [
+            "$g(t)=(t+3)^3-9(t+3)^2+15(t+3)+7+2 = t^3-12t$。",
+            "$g(-t)=(-t)^3-12(-t)=-(t^3-12t)=-g(t)$ より $y=g(t)$ は原点に関して対称。",
+            "よって元の曲線 $y=f(x)$ は点 $(3, -2)$ に関して対称である。"
+          ],
+          "explanation": "$(6-X)^3$ を展開するよりも $(t+3)^3$ の方が圧倒的に計算しやすく、2次の項と定数項が綺麗に消えて $t^3-12t$（奇数次のみ）になるため検算も一瞬です！"
+        }
+      ],
+      "tags": ["微分法", "3次関数の対称性", "変曲点", "軌跡・移動"],
+      "interactiveVisual": {
+        "type": "function_graph",
+        "title": "点 $\\mathrm{M}(3,-2)$ に関する点対称性を観察",
+        "description": "スライダー $t$ を動かすと、曲線上の点 $\\mathrm{P}(3+t, f(3+t))$ と点 $\\mathrm{P}'(3-t, f(3-t))$ が中点 $\\mathrm{M}(3,-2)$ を挟んで常に対称な位置を動くことがわかる。",
+        "params": [
+          { "name": "t", "label": "$t$", "min": -3.2, "max": 3.2, "step": 0.1, "value": 2 }
+        ],
+        "vars": [
+          { "name": "x1", "expr": "3 + t" },
+          { "name": "y1", "expr": "(3+t)^3 - 9*(3+t)^2 + 15*(3+t) + 7" },
+          { "name": "x2", "expr": "3 - t" },
+          { "name": "y2", "expr": "(3-t)^3 - 9*(3-t)^2 + 15*(3-t) + 7" }
+        ],
+        "xRange": [-1, 7],
+        "yRange": [-25, 22],
+        "curves": [
+          { "expr": "x^3 - 9*x^2 + 15*x + 7", "label": "$y=f(x)$", "color": "primary" }
+        ],
+        "points": [
+          { "x": "3", "y": "-2", "label": "M(3, -2)", "color": "danger" },
+          { "x": "x1", "y": "y1", "label": "P", "color": "accent" },
+          { "x": "x2", "y": "y2", "label": "P'", "color": "secondary" }
+        ],
+        "readouts": [
+          { "label": "中点の $x$ 座標", "expr": "(x1 + x2)/2", "digits": 2 },
+          { "label": "中点の $y$ 座標", "expr": "(y1 + y2)/2", "digits": 2 }
+        ]
+      }
+    },
+    {
+      "id": "math2-ex216",
+      "exampleNumber": 216,
+      "category": "basic",
+      "title": "3次関数の極大値と極小値の和",
+      "difficulty": 3,
+      "sourcePages": { "bookPages": [345], "pdfPages": [12] },
+      "problemStatement": "$a$ は定数とする。$f(x)=x^3+ax^2+ax+1$ が $x=\\alpha, \\beta\\ (\\alpha<\\beta)$ で極値をとるとき、$f(\\alpha)+f(\\beta)=2$ ならば $a=\\square$ である。",
+      "focusPrompt": "$f'(x)=0$ の解 $\\alpha, \\beta$ にルートが含まれるとき、極値の和 $f(\\alpha)+f(\\beta)=2$ から $a$ を求める最初の方針はどれか？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "まず $f'(x)=0$ が異なる2つの実数解をもつ条件 $D>0$ から $a$ の範囲をおさえ、解と係数の関係 $\\alpha+\\beta=-\\frac{2}{3}a,\\ \\alpha\\beta=\\frac{1}{3}a$ を用いて対称式 $f(\\alpha)+f(\\beta)$ を $a$ の式で表す。",
+          "isCorrect": true,
+          "feedback": "正解です！$f'(x)=0$ を解の公式で無理やり解いて代入すると根号まみれで計算が破綻します。「極値の存在条件 $D>0$ の先行チェック」＋「解と係数の関係と基本対称式」のコンビネーションが王道です！"
+        },
+        {
+          "id": "b",
+          "text": "解と係数の関係だけで $f(\\alpha)+f(\\beta)=2$ の3次方程式を解き、出てきた実数解 $a=0, \\frac{9}{2}$ をすべて答えとする。",
+          "isCorrect": false,
+          "trapType": "missing_condition",
+          "feedback": "超危険な落とし穴です！$a=0$ のとき $f(x)=x^3+1$ となり極値をもちません！最初に極値をもつ条件 $D>0$（$a<0, 3<a$）を確認しておくことで不適解 $a=0$ を確実に排除できます。"
+        },
+        {
+          "id": "c",
+          "text": "$2$ 次方程式 $3x^2+2ax+a=0$ を解の公式で解いて $\\alpha, \\beta$ を求め、そのまま $x^3+ax^2+ax+1$ に代入して展開する。",
+          "isCorrect": false,
+          "trapType": "calculation_swamp",
+          "feedback": "$\\frac{-a\\pm\\sqrt{a^2-3a}}{3}$ を3乗することになり、膨大な計算時間と計算ミスを招きます。"
+        },
+        {
+          "id": "d",
+          "text": "$f(\\alpha)+f(\\beta)=f(\\alpha+\\beta)$ が成り立つとして $f\\left(-\\frac{2}{3}a\\right)=2$ を解く。",
+          "isCorrect": false,
+          "trapType": "wrong_formula",
+          "feedback": "一般の関数で $f(\\alpha)+f(\\beta)$ と $f(\\alpha+\\beta)$ は全く一致しません！項ごとに $(\\alpha^3+\\beta^3)+a(\\alpha^2+\\beta^2)+a(\\alpha+\\beta)+2$ と整理します。"
+        }
+      ],
+      "approachCore": {
+        "originalChart": "α, β の対称式　基本対称式 α+β, αβ で表される",
+        "chartSummary": "極値の和 f(α)+f(β) ➔ ①まず D > 0 で範囲限定 ②解と係数の関係で α+β, αβ に帰着",
+        "triggerSignals": [
+          "x = α, β で極値をとるとき",
+          "極大値と極小値の和 f(α) + f(β) が与えられている"
+        ],
+        "pointerDetail": "極値をとる前提条件 $D>0$ を必ず真っ先に確認します。その後、$f'(x)=0$ の解と係数の関係から $\\alpha+\\beta, \\alpha\\beta$ を求め、$\\alpha^3+\\beta^3=(\\alpha+\\beta)^3-3\\alpha\\beta(\\alpha+\\beta)$ などを利用して $a$ の方程式を解きます。"
+      },
+      "practiceSolution": {
+        "finalAnswer": "$a=\\frac{9}{2}$",
+        "solutionSteps": [
+          "$f'(x)=3x^2+2ax+a$。極値をとるから $3x^2+2ax+a=0$ …… ① の判別式 $D>0$。$\\frac{D}{4}=a(a-3)>0$ より $a<0,\\ 3<a$ …… ②。",
+          "① の解と係数の関係より $\\alpha+\\beta=-\\frac{2}{3}a,\\ \\alpha\\beta=\\frac{1}{3}a$。",
+          "$f(\\alpha)+f(\\beta)=(\\alpha^3+\\beta^3)+a(\\alpha^2+\\beta^2)+a(\\alpha+\\beta)+2 = (\\alpha+\\beta)^3-3\\alpha\\beta(\\alpha+\\beta)+a\\{(\\alpha+\\beta)^2-2\\alpha\\beta\\}+a(\\alpha+\\beta)+2 = \\frac{4}{27}a^3-\\frac{2}{3}a^2+2$。",
+          "$f(\\alpha)+f(\\beta)=2$ より $\\frac{4}{27}a^3-\\frac{2}{3}a^2=0$ すなわち $2a^2(2a-9)=0$。",
+          "② を満たすのは $a=\\frac{9}{2}$。"
+        ],
+        "scoringCheckpoints": [
+          "最初に判別式 $D>0$ から $a<0, 3<a$ を出し、$a=0$ を不適として除外できたか",
+          "$\\alpha^3+\\beta^3$ の対称式変形をミスなく計算できたか"
+        ]
+      },
+      "alternativeApproaches": [
+        {
+          "id": "alt-1",
+          "title": "3次関数の対称中心（変曲点）が曲線上にある性質を使う高速解法",
+          "firstStep": "例題215の性質より、極大点と極小点の中点 $\\left(\\frac{\\alpha+\\beta}{2}, \\frac{f(\\alpha)+f(\\beta)}{2}\\right)=\\left(-\\frac{a}{3}, 1\\right)$ が曲線 $y=f(x)$ 上にあることを利用する。",
+          "fullSteps": [
+            "$D>0$ より $a<0, 3<a$。",
+            "$f\\left(-\\frac{a}{3}\\right)=1$ に代入すると $-\\frac{a^3}{27}+\\frac{a^3}{9}-\\frac{a^2}{3}+1=1$ すなわち $\\frac{2}{27}a^3-\\frac{1}{3}a^2=0$。",
+            "$a\\neq 0$ より $a=\\frac{9}{2}$。"
+          ],
+          "explanation": "対称式変形の計算を丸ごとスキップできる超強力な時短テクニックです！特に本問のような穴埋め形式や検算で絶大な威力を発揮します。"
+        }
+      ],
+      "tags": ["微分法", "極値の和", "解と係数の関係", "対称式"],
+      "interactiveVisual": {
+        "type": "function_graph",
+        "title": "定数 $a$ と極大値・極小値の和（対称中心の高さ）",
+        "description": "スライダー $a$ を動かしてみよう。$0\\leqq a\\leqq 3$ では極値をもたず（$a=0$ は不適！）、$a=4.5$ のとき極大点と極小点の中点（変曲点）が直線 $y=1$ 上にのって $f(\\alpha)+f(\\beta)=2$ になる。",
+        "params": [
+          { "name": "a", "label": "$a$", "min": -2, "max": 6, "step": 0.1, "value": 4.5 }
+        ],
+        "vars": [
+          { "name": "xm", "expr": "-a/3" },
+          { "name": "ym", "expr": "(-a/3)^3 + a*(-a/3)^2 + a*(-a/3) + 1" }
+        ],
+        "xRange": [-5, 3],
+        "yRange": [-10, 12],
+        "curves": [
+          { "expr": "x^3 + a*x^2 + a*x + 1", "label": "$y=f(x)$", "color": "primary" },
+          { "expr": "1", "label": "$y=1$", "color": "accent", "dashed": true }
+        ],
+        "points": [
+          { "x": "xm", "y": "ym", "label": "対称中心", "color": "danger" }
+        ],
+        "readouts": [
+          { "label": "$\\frac{D}{4}=a(a-3)$", "expr": "a*(a-3)", "digits": 2 },
+          { "label": "$2f(-\\frac{a}{3})$", "expr": "2*ym", "digits": 2 }
+        ]
+      }
+    },
+    {
+      "id": "math2-ex217",
+      "exampleNumber": 217,
+      "category": "important",
+      "title": "3次関数の極大値と極小値の差",
+      "difficulty": 3,
+      "sourcePages": { "bookPages": [346], "pdfPages": [13] },
+      "problemStatement": "関数 $f(x)=x^3-6x^2+3ax-4$ の極大値と極小値の差が $4$ となるとき、定数 $a$ の値を求めよ。",
+      "focusPrompt": "極大値と極小値の「差」$f(\\alpha)-f(\\beta)=4\\ (\\alpha<\\beta)$ を解と係数の関係で処理する際の急所はどれか？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "$D>0$（$a<4$）を確認し、$x^3$ の係数が正かつ $\\alpha<\\beta$ より $f(\\alpha)$ が極大・$f(\\beta)$ が極小とおさえ、$f(\\alpha)-f(\\beta)$ を $(\\alpha-\\beta)$ で括り、$\\alpha-\\beta<0$ から $\\alpha-\\beta=-\\sqrt{(\\alpha+\\beta)^2-4\\alpha\\beta}$ として $a$ で表す。",
+          "isCorrect": true,
+          "feedback": "正解です！和と違って「差 $f(\\alpha)-f(\\beta)$」は交代式になるため $(\\alpha-\\beta)$ が因数として現れます。$\\alpha<\\beta$ と定めたときに $\\alpha-\\beta$ の符号がマイナス（$-2\\sqrt{4-a}$）になる点に注意して式を立てます。"
+        },
+        {
+          "id": "b",
+          "text": "$\\alpha<\\beta$ とおいたまま $(\\alpha-\\beta)^2=4(4-a)$ の正の平方根をとって $\\alpha-\\beta=2\\sqrt{4-a}$ として $f(\\alpha)-f(\\beta)=4$ に代入する。",
+          "isCorrect": false,
+          "trapType": "common_mistake",
+          "feedback": "符号ミスで右辺が負になり解なしになってしまいます！$\\alpha<\\beta$ ならば $\\alpha-\\beta<0$ なので $\\alpha-\\beta=-2\\sqrt{4-a}$ です（あるいは $|f(\\alpha)-f(\\beta)|=4$ として絶対値や2乗で扱う手もあります）。"
+        },
+        {
+          "id": "c",
+          "text": "$x^3$ の係数の正負を確認せず、常に大きい解 $\\beta$ で極大値、小さい解 $\\alpha$ で極小値をとるとして $f(\\beta)-f(\\alpha)=4$ とおく。",
+          "isCorrect": false,
+          "trapType": "common_mistake",
+          "feedback": "$x^3$ の係数が正の3次関数は「上がって $\\to$ 下がって $\\to$ 上がる」形なので、左側の $x=\\alpha$ で極大、右側の $x=\\beta$ で極小をとります！"
+        },
+        {
+          "id": "d",
+          "text": "定数項 $-4$ が邪魔なので $f(0)=-4$ を極小値と決めつけて計算する。",
+          "isCorrect": false,
+          "trapType": "wrong_formula",
+          "feedback": "$f'(0)=3a$ であり $a\\neq 0$ のとき $x=0$ では極値をとりません。ちなみに極値の「差」では定数項 $-4$ は引き算で自然に消えます。"
+        }
+      ],
+      "approachCore": {
+        "originalChart": null,
+        "chartSummary": "極値の差 f(α)-f(β) ➔ D>0 確認後、(α-β) で因数分解し (α-β)²=(α+β)²-4αβ（符号に注意！）を利用",
+        "triggerSignals": [
+          "3次関数の極大値と極小値の差が与えられている"
+        ],
+        "pointerDetail": "$x^3$ の係数が正で $\\alpha<\\beta$ のとき、極大値は $f(\\alpha)$、極小値は $f(\\beta)$ です。$f(\\alpha)-f(\\beta)$ は必ず $(\\alpha-\\beta)$ で因数分解でき、残りは基本対称式になります。$\\alpha<\\beta$ より $\\alpha-\\beta=-\\sqrt{(\\alpha+\\beta)^2-4\\alpha\\beta}$ として代入します。"
+      },
+      "practiceSolution": {
+        "finalAnswer": "$a=3$",
+        "solutionSteps": [
+          "$f'(x)=3(x^2-4x+a)$。極値をもつ条件は $x^2-4x+a=0$ …… ① の判別式 $D/4=4-a>0$ より $a<4$ …… ②。",
+          "① の2解を $\\alpha<\\beta$ とすると、$x^3$ の係数が正より $x=\\alpha$ で極大、$x=\\beta$ で極小をとる。解と係数の関係より $\\alpha+\\beta=4,\\ \\alpha\\beta=a$。",
+          "$\\alpha<\\beta$ より $\\alpha-\\beta=-\\sqrt{(\\alpha+\\beta)^2-4\\alpha\\beta}=-2\\sqrt{4-a}$。",
+          "$f(\\alpha)-f(\\beta)=(\\alpha-\\beta)\\{(\\alpha+\\beta)^2-\\alpha\\beta-6(\\alpha+\\beta)+3a\\}=(-2\\sqrt{4-a})(2a-8)=4(4-a)\\sqrt{4-a}=4(\\sqrt{4-a})^3$。",
+          "$4(\\sqrt{4-a})^3=4$ より $\\sqrt{4-a}=1$ すなわち $4-a=1$。よって $a=3$（② を満たす）。"
+        ],
+        "scoringCheckpoints": [
+          "$D>0$ から $a<4$ を確認したか",
+          "$x^3$ の係数が正かつ $\\alpha<\\beta$ から $f(\\alpha)$ が極大、$f(\\beta)$ が極小であることを明記し、$\\alpha-\\beta<0$ の符号を正しく処理したか"
+        ]
+      },
+      "alternativeApproaches": [
+        {
+          "id": "alt-1",
+          "title": "定積分の 1/6 公式を用いた極値差の高速公式（第7章連携）",
+          "firstStep": "$f(\\alpha)-f(\\beta)=-\\int_\\alpha^\\beta f'(x)dx = -\\int_\\alpha^\\beta 3(x-\\alpha)(x-\\beta)dx = \\frac{1}{2}(\\beta-\\alpha)^3$ を利用する。",
+          "fullSteps": [
+            "$\\beta-\\alpha=\\sqrt{(\\alpha+\\beta)^2-4\\alpha\\beta}=2\\sqrt{4-a}$。",
+            "極値の差は $\\frac{1}{2}(\\beta-\\alpha)^3 = \\frac{1}{2}\\cdot 8(\\sqrt{4-a})^3 = 4(\\sqrt{4-a})^3 = 4$ より $a=3$。"
+          ],
+          "explanation": "一般に3次関数 $f(x)=px^3+\\cdots$ の極大値と極小値の差は $\\frac{|p|}{2}(\\beta-\\alpha)^3$ になるという有名な事実（$1/6$ 公式から1行で導出可能）を使うと、因数分解の計算ミスがゼロになります！"
+        }
+      ],
+      "tags": ["微分法", "極値の差", "解と係数の関係", "1/6公式"]
+    },
+    {
+      "id": "math2-ex218",
+      "exampleNumber": 218,
+      "category": "important",
+      "title": "4次関数が極大値をもたない条件",
+      "difficulty": 4,
+      "sourcePages": { "bookPages": [347], "pdfPages": [14] },
+      "problemStatement": "関数 $f(x)=x^4-8x^3+18kx^2$ が極大値をもたないとき、定数 $k$ の値の範囲を求めよ。",
+      "focusPrompt": "$x^4$ の係数が正である4次関数が「極大値をもたない」条件を、3次方程式 $f'(x)=0$ の解の条件にどう言い換えるか？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "$x^4$ の係数が正なので「極大値をもつ $\\iff 3$ 次方程式 $f'(x)=0$ が異なる $3$ つの実数解をもつ」ことをおさえ、その否定として $f'(x)=4x(x^2-6x+9k)=0$ が「異なる $3$ つの実数解をもたない条件（$2$ 次側が $D\\leqq 0$ または $x=0$ を解にもつ）」を求める。",
+          "isCorrect": true,
+          "feedback": "正解です！最高難度の重要定石です！$x^2-6x+9k=0$ の判別式 $D\\leqq 0$（$k\\geqq 1$）だけでなく、「$x^2-6x+9k=0$ が $x=0$ を解にもつとき（$k=0$）」も $f'(x)=4x^2(x-6)$ となって $x=0$ が2重解になるため極大値をもたなくなります！この孤立解 $k=0$ の見落としを防ぐのが最大の勝負所です。"
+        },
+        {
+          "id": "b",
+          "text": "$f'(x)=4x(x^2-6x+9k)$ の2次因子 $x^2-6x+9k=0$ の判別式 $D\\leqq 0$ だけを解いて $k\\geqq 1$ と答える。",
+          "isCorrect": false,
+          "trapType": "missing_condition",
+          "feedback": "入試で受験生の半数以上が引っかかる超有名トラップです！$k=0$ のとき $x^2-6x=0$ は $D>0$ ですが、解が $x=0, 6$ となって手前の因子 $x$ と重なり $f'(x)=4x^2(x-6)$（2重解と単解）になるため極大値をもちません！よって $k=0$ も答えに含まれます。"
+        },
+        {
+          "id": "c",
+          "text": "4次関数が極値そのものを一切もたない条件として $f'(x)\\geqq 0$ が常に成り立つ範囲を求める。",
+          "isCorrect": false,
+          "trapType": "wrong_formula",
+          "feedback": "$x^4$ の係数が正の4次関数は、$x\\to\\pm\\infty$ でともに $+\\infty$ になるため、必ず少なくとも1つの「極小値」はもちます。問われているのは「極大値をもたない条件」です。"
+        },
+        {
+          "id": "d",
+          "text": "もとの式 $x^2(x^2-8x+18k)=0$ の判別式 $D\\leqq 0$ を計算する。",
+          "isCorrect": false,
+          "trapType": "common_mistake",
+          "feedback": "極大・極小は元の式 $f(x)$ ではなく導関数 $f'(x)$ の符号変化（正から負へ変わる点があるか）で決まります。"
+        }
+      ],
+      "approachCore": {
+        "originalChart": null,
+        "chartSummary": "4次関数(最高次正)が極大値をもたない ➔ f'(x)=0 が「異なる3実数解をもたない」！（重解の2パターンに注意）",
+        "triggerSignals": [
+          "4次関数が極大値をもたない条件（または極値を1つだけもつ条件）",
+          "f'(x) が x(2次式) のように因数分解できる"
+        ],
+        "pointerDetail": "$x^4$ の係数が正の4次関数が極大値をもつ必要十分条件は、3次方程式 $f'(x)=0$ が「異なる3つの実数解」をもつことです。よって極大値をもたない条件はその否定であり、$f'(x)=4x(x^2-6x+9k)=0$ において **[1] $x^2-6x+9k=0$ が重解または虚数解をもつ（$D\\leqq 0$）** または **[2] $x^2-6x+9k=0$ が $x=0$ を解にもつ** の2ケースを漏れなく拾います。"
+      },
+      "practiceSolution": {
+        "finalAnswer": "$k=0,\\ k\\geqq 1$",
+        "solutionSteps": [
+          "$f'(x)=4x^3-24x^2+36kx=4x(x^2-6x+9k)$。",
+          "$x^4$ の係数が正であるから、$f(x)$ が極大値をもたない条件は、$3$ 次方程式 $f'(x)=0$ が異なる $3$ つの実数解をもたないことと同値である。",
+          "$f'(x)=0$ より $x=0$ または $x^2-6x+9k=0$ …… ①。求める条件は次の [1] または [2] である。",
+          "[1] ① が重解または虚数解をもつとき：判別式 $D/4=9-9k\\leqq 0$ より $k\\geqq 1$。",
+          "[2] ① が $x=0$ を解にもつとき：① に $x=0$ を代入して $9k=0$ より $k=0$（このとき $f'(x)=4x^2(x-6)$ となり確かに $x=0$ の前後で符号が変わらず極大値をもたない）。",
+          "[1], [2] より $k=0,\\ k\\geqq 1$。"
+        ],
+        "scoringCheckpoints": [
+          "「極大値をもたない $\\iff f'(x)=0$ が異なる3つの実数解をもたない」という同値関係を明記したか",
+          "$D\\leqq 0$（$k\\geqq 1$）だけでなく、共通解 $x=0$ をもつ場合（$k=0$）を落とさず場合分けできたか"
+        ]
+      },
+      "alternativeApproaches": [],
+      "tags": ["微分法", "4次関数の極値条件", "重解の見落とし注意", "頻出難問"],
+      "interactiveVisual": {
+        "type": "function_graph",
+        "title": "定数 $k$ を動かして4次関数の極大値が消える瞬間を観察",
+        "description": "スライダー $k$ を動かしてみよう。$0<k<1$ ではW字型で極大値をもつが、$k\\geqq 1$（$D\\leqq 0$）だけでなく $k=0$（$x=0$ が2重解）でもちょうど極大値が消えることがわかる。",
+        "params": [
+          { "name": "k", "label": "$k$", "min": -0.5, "max": 2, "step": 0.05, "value": 0.5 }
+        ],
+        "xRange": [-2, 6.5],
+        "yRange": [-200, 100],
+        "curves": [
+          { "expr": "x^4 - 8*x^3 + 18*k*x^2", "label": "$y=f(x)$", "color": "primary" }
+        ],
+        "points": [
+          { "x": "0", "y": "0", "label": "(0, 0)", "color": "danger" }
+        ],
+        "readouts": [
+          { "label": "定数 $k$", "expr": "k", "digits": 2 },
+          { "label": "$\\frac{D}{4}=9-9k$", "expr": "9 - 9*k", "digits": 2 }
+        ]
+      }
+    }
+  ]
+}

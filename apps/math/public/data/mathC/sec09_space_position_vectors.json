@@ -1,0 +1,798 @@
+{
+  "unitId": "mathC-sec09",
+  "subjectId": "mathC",
+  "chapterNumber": 2,
+  "chapterTitle": "空間のベクトル",
+  "sectionNumber": 9,
+  "sectionTitle": "位置ベクトル, ベクトルと図形",
+  "questions": [
+    {
+      "id": "mathC-ex066",
+      "exampleNumber": 66,
+      "category": "basic",
+      "title": "2直線の交点の位置ベクトル",
+      "difficulty": 3,
+      "sourcePages": { "bookPages": [686], "pdfPages": [119] },
+      "problemStatement": "四面体 $\\mathrm{OABC}$ の辺 $\\mathrm{OA}$ の中点を $\\mathrm{P}$、辺 $\\mathrm{BC}$ を $2:1$ に内分する点を $\\mathrm{Q}$、辺 $\\mathrm{OC}$ を $1:3$ に内分する点を $\\mathrm{R}$、辺 $\\mathrm{AB}$ を $1:6$ に内分する点を $\\mathrm{S}$ とする。$\\overrightarrow{\\mathrm{OA}}=\\vec{a},\\ \\overrightarrow{\\mathrm{OB}}=\\vec{b},\\ \\overrightarrow{\\mathrm{OC}}=\\vec{c}$ とするとき\n(1) $\\overrightarrow{\\mathrm{OQ}},\\ \\overrightarrow{\\mathrm{OS}}$ をそれぞれ $\\vec{a}, \\vec{b}, \\vec{c}$ で表せ。\n(2) 直線 $\\mathrm{PQ}$ と直線 $\\mathrm{RS}$ が交わるとき、その交点を $\\mathrm{T}$ とする。このとき、$\\overrightarrow{\\mathrm{OT}}$ を $\\vec{a}, \\vec{b}, \\vec{c}$ で表せ。",
+      "focusPrompt": "空間内の2直線 $\\mathrm{PQ}, \\mathrm{RS}$ の交点 $\\mathrm{T}$ の位置ベクトルを求める「最初の一手」はどれか？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "点 $\\mathrm{T}$ が線分 $\\mathrm{PQ}$ を $s:(1-s)$、線分 $\\mathrm{SR}$ を $t:(1-t)$ に分けるとおいて $\\overrightarrow{\\mathrm{OT}}$ を $\\vec{a}, \\vec{b}, \\vec{c}$ で $2$ 通りに表し、$4$ 点 $\\mathrm{O, A, B, C}$ が同一平面上にないことから各係数を比較する。",
+          "isCorrect": true,
+          "feedback": "正解です！平面ベクトルの交点と全く同じ「2通りに表して係数比較」で解けます。空間では未知数 $2$ 個（$s, t$）に対して係数比較の式が $3$ 本立つため、2式から求めた $s, t$ が残りの1式も満たすことを確認します。"
+        },
+        {
+          "id": "b",
+          "text": "同じ文字 $s$ を使って $\\mathrm{PT}:\\mathrm{TQ}=s:(1-s)$ かつ $\\mathrm{ST}:\\mathrm{TR}=s:(1-s)$ とおいて係数比較する。",
+          "isCorrect": false,
+          "trapType": "common_mistake",
+          "feedback": "2つの線分における内分比が同じである保証はどこにもありません！必ず異なる2つの文字 $s, t$ を用意して立式します。"
+        },
+        {
+          "id": "c",
+          "text": "空間なので $\\overrightarrow{\\mathrm{OT}}=s\\overrightarrow{\\mathrm{OP}}+t\\overrightarrow{\\mathrm{OQ}}+u\\overrightarrow{\\mathrm{OR}}\\ (s+t+u=1)$ と1通りだけおいて解こうとする。",
+          "isCorrect": false,
+          "trapType": "missing_condition",
+          "feedback": "それは「3点を通る平面上の点」の表し方です。点 $\\mathrm{T}$ は「直線 $\\mathrm{PQ}$ 上」かつ「直線 $\\mathrm{RS}$ 上」にあるため、各直線の条件をそれぞれ立てて連立する必要があります。"
+        },
+        {
+          "id": "d",
+          "text": "四面体 $\\mathrm{OABC}$ にそのまま平面図形のメネラウスの定理を適用して比を求める。",
+          "isCorrect": false,
+          "trapType": "wrong_formula",
+          "feedback": "4点 $\\mathrm{P, Q, R, S}$ を含む同一平面上の三角形を先に見つけ出さない限り、立体全体に直接メネラウスの定理を適用することはできません。"
+        }
+      ],
+      "approachCore": {
+        "originalChart": "交点の位置ベクトル　2通りに表し, 係数比較",
+        "chartSummary": "空間の2直線の交点 ➔ 異なる文字 s, t で2通りに表し、1次独立を断って係数比較",
+        "triggerSignals": [
+          "空間内で2直線 PQ と RS が交わり、その交点 T の位置ベクトルを求める"
+        ],
+        "pointerDetail": "$\\mathrm{PT}:\\mathrm{TQ}=s:(1-s),\\ \\mathrm{ST}:\\mathrm{TR}=t:(1-t)$ とおいて $\\overrightarrow{\\mathrm{OT}}$ を $\\vec{a}, \\vec{b}, \\vec{c}$ の1次結合で2通りに表します。「$4$ 点 $\\mathrm{O, A, B, C}$ は同じ平面上にないから」と断ってから3つの係数を比較します。"
+      },
+      "practiceSolution": {
+        "finalAnswer": "(1) $\\overrightarrow{\\mathrm{OQ}}=\\frac{1}{3}\\vec{b}+\\frac{2}{3}\\vec{c},\\ \\overrightarrow{\\mathrm{OS}}=\\frac{6}{7}\\vec{a}+\\frac{1}{7}\\vec{b}$　　(2) $\\overrightarrow{\\mathrm{OT}}=\\frac{2}{5}\\vec{a}+\\frac{1}{15}\\vec{b}+\\frac{2}{15}\\vec{c}$",
+        "solutionSteps": [
+          "(1) 内分公式より $\\overrightarrow{\\mathrm{OQ}}=\\frac{1\\cdot\\vec{b}+2\\cdot\\vec{c}}{2+1}=\\frac{1}{3}\\vec{b}+\\frac{2}{3}\\vec{c}$、$\\overrightarrow{\\mathrm{OS}}=\\frac{6\\vec{a}+\\vec{b}}{1+6}=\\frac{6}{7}\\vec{a}+\\frac{1}{7}\\vec{b}$。また $\\overrightarrow{\\mathrm{OP}}=\\frac{1}{2}\\vec{a},\\ \\overrightarrow{\\mathrm{OR}}=\\frac{1}{4}\\vec{c}$。",
+          "(2) $\\mathrm{PT}:\\mathrm{TQ}=s:(1-s)$ とおくと $\\overrightarrow{\\mathrm{OT}}=(1-s)\\overrightarrow{\\mathrm{OP}}+s\\overrightarrow{\\mathrm{OQ}}=\\frac{1}{2}(1-s)\\vec{a}+\\frac{1}{3}s\\vec{b}+\\frac{2}{3}s\\vec{c}$ …… ①。",
+          "$\\mathrm{ST}:\\mathrm{TR}=t:(1-t)$ とおくと $\\overrightarrow{\\mathrm{OT}}=(1-t)\\overrightarrow{\\mathrm{OS}}+t\\overrightarrow{\\mathrm{OR}}=\\frac{6}{7}(1-t)\\vec{a}+\\frac{1}{7}(1-t)\\vec{b}+\\frac{1}{4}t\\vec{c}$ …… ②。",
+          "$4$ 点 $\\mathrm{O, A, B, C}$ は同じ平面上にないから、①, ② より $\\frac{1}{2}(1-s)=\\frac{6}{7}(1-t),\\ \\frac{1}{3}s=\\frac{1}{7}(1-t),\\ \\frac{2}{3}s=\\frac{1}{4}t$。",
+          "第2・第3式から $s=\\frac{1}{5},\\ t=\\frac{8}{15}$ を得て、これは第1式も満たす。① に代入して $\\overrightarrow{\\mathrm{OT}}=\\frac{2}{5}\\vec{a}+\\frac{1}{15}\\vec{b}+\\frac{2}{15}\\vec{c}$。"
+        ],
+        "scoringCheckpoints": [
+          "係数比較の直前に「$4$ 点 $\\mathrm{O, A, B, C}$ は同じ平面上にないから」の断り書きを入れたか",
+          "2式から求めた $s, t$ が残りの第1式も満たすことを確認したか"
+        ]
+      },
+      "alternativeApproaches": [],
+      "tags": ["空間ベクトル", "2直線の交点", "係数比較", "1次独立"],
+      "interactiveVisual": {
+        "type": "vector_3d",
+        "title": "空間の2直線 $\\mathrm{PQ},\\ \\mathrm{RS}$ の交点 $\\mathrm{T}$",
+        "description": "線分 $\\mathrm{PQ}$ 上の点 $\\mathrm{T}_1$（比 $s$）と線分 $\\mathrm{SR}$ 上の点 $\\mathrm{T}_2$（比 $t$）を動かしてみよう。$s=\\frac{1}{5}=0.20,\\ t=\\frac{8}{15}\\approx 0.53$ のとき2点が一致し、交点 $\\mathrm{T}$ になる。",
+        "params": [
+          { "name": "s", "label": "$s$（$\\mathrm{PQ}$ 上）", "min": 0, "max": 1, "step": 0.02, "value": 0.2 },
+          { "name": "t", "label": "$t$（$\\mathrm{SR}$ 上）", "min": 0, "max": 1, "step": 0.02, "value": 0.54 }
+        ],
+        "vars": [
+          { "name": "t1x", "expr": "(1-s)*1.5 + s*(0.6/3 + 2*0.9/3)" },
+          { "name": "t1y", "expr": "s*(2.8/3 + 2*0.9/3)" },
+          { "name": "t1z", "expr": "s*(2*2.7/3)" },
+          { "name": "t2x", "expr": "(1-t)*(6*3/7 + 0.6/7) + t*(0.9/4)" },
+          { "name": "t2y", "expr": "(1-t)*(2.8/7) + t*(0.9/4)" },
+          { "name": "t2z", "expr": "t*(2.7/4)" }
+        ],
+        "points": [
+          { "name": "O", "coord": ["0", "0", "0"], "color": "muted" },
+          { "name": "A", "coord": ["3", "0", "0"], "color": "primary" },
+          { "name": "B", "coord": ["0.6", "2.8", "0"], "color": "primary" },
+          { "name": "C", "coord": ["0.9", "0.9", "2.7"], "color": "primary" },
+          { "name": "P", "coord": ["1.5", "0", "0"], "color": "secondary" },
+          { "name": "Q", "coord": ["0.8", "1.5333", "1.8"], "color": "secondary" },
+          { "name": "R", "coord": ["0.225", "0.225", "0.675"], "color": "accent" },
+          { "name": "S", "coord": ["2.6571", "0.4", "0"], "color": "accent" },
+          { "name": "T1", "coord": ["t1x", "t1y", "t1z"], "color": "danger" },
+          { "name": "T2", "coord": ["t2x", "t2y", "t2z"], "color": "success" }
+        ],
+        "segments": [
+          { "from": "O", "to": "A", "color": "muted" },
+          { "from": "O", "to": "B", "color": "muted" },
+          { "from": "O", "to": "C", "color": "muted" },
+          { "from": "A", "to": "B", "color": "muted" },
+          { "from": "B", "to": "C", "color": "muted" },
+          { "from": "C", "to": "A", "color": "muted" },
+          { "from": "P", "to": "Q", "color": "secondary" },
+          { "from": "R", "to": "S", "color": "accent" }
+        ],
+        "showAxes": false,
+        "scale": 3.5,
+        "readouts": [
+          { "label": "2点間の距離 $\\mathrm{T}_1\\mathrm{T}_2$", "expr": "sqrt((t1x-t2x)^2 + (t1y-t2y)^2 + (t1z-t2z)^2)", "digits": 3 }
+        ]
+      }
+    },
+    {
+      "id": "mathC-ex067",
+      "exampleNumber": 67,
+      "category": "basic",
+      "title": "共面条件",
+      "difficulty": 3,
+      "sourcePages": { "bookPages": [688], "pdfPages": [121] },
+      "problemStatement": "次の $4$ 点が同じ平面上にあるように、$x$ の値を定めよ。\n$\\mathrm{A}(1, 1, 0),\\ \\mathrm{B}(3, 4, 5),\\ \\mathrm{C}(1, 3, 6),\\ \\mathrm{P}(4, 5, x)$",
+      "focusPrompt": "座標が与えられた空間の $4$ 点 $\\mathrm{A, B, C, P}$ が同一平面上にある条件（共面条件）を最も計算少なく立式する方針はどれか？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "点 $\\mathrm{A}$ を始点にそろえて成分ベクトル $\\overrightarrow{\\mathrm{AB}}, \\overrightarrow{\\mathrm{AC}}, \\overrightarrow{\\mathrm{AP}}$ を求め、$3$ 点 $\\mathrm{A, B, C}$ が一直線上にないことを確認した上で $\\overrightarrow{\\mathrm{AP}}=s\\overrightarrow{\\mathrm{AB}}+t\\overrightarrow{\\mathrm{AC}}$ となる実数 $s, t$ が存在する条件から $x$ を求める。",
+          "isCorrect": true,
+          "feedback": "正解です！原点 $\\mathrm{O}$ を始点にする方法（未知数 $s, t, u$ の3個）よりも、平面上の1点 $\\mathrm{A}$ を始点にした $\\overrightarrow{\\mathrm{AP}}=s\\overrightarrow{\\mathrm{AB}}+t\\overrightarrow{\\mathrm{AC}}$ を使う方が未知数が $s, t$ の2個だけで済み計算が圧倒的に楽です。"
+        },
+        {
+          "id": "b",
+          "text": "$\\overrightarrow{\\mathrm{OP}}=s\\overrightarrow{\\mathrm{OA}}+t\\overrightarrow{\\mathrm{OB}}+u\\overrightarrow{\\mathrm{OC}}$ とだけおいて（$s+t+u=1$ なしで）成分の連立方程式を解く。",
+          "isCorrect": false,
+          "trapType": "missing_condition",
+          "feedback": "$s+t+u=1$ がないと、任意の空間の点 $\\mathrm{P}$ が $\\overrightarrow{\\mathrm{OA}}, \\overrightarrow{\\mathrm{OB}}, \\overrightarrow{\\mathrm{OC}}$ で表せてしまうため $x$ が何であっても成り立ち、値が定まりません！"
+        },
+        {
+          "id": "c",
+          "text": "$\\overrightarrow{\\mathrm{AB}}\\cdot\\overrightarrow{\\mathrm{AC}}=0$ かつ $\\overrightarrow{\\mathrm{AB}}\\cdot\\overrightarrow{\\mathrm{AP}}=0$ として内積 $=0$ の式から $x$ を求める。",
+          "isCorrect": false,
+          "trapType": "wrong_formula",
+          "feedback": "同一平面上にあるベクトル同士が垂直である必要はありません（内積 $=0$ は垂直条件です。もし平面に垂直な法線ベクトル $\\vec{n}$ を別途求めて $\\vec{n}\\cdot\\overrightarrow{\\mathrm{AP}}=0$ とするなら別解として有効です）。"
+        },
+        {
+          "id": "d",
+          "text": "$x$ 座標と $y$ 座標の差だけを見て比例配分し、$z$ 座標を1つの比だけで決める。",
+          "isCorrect": false,
+          "trapType": "common_mistake",
+          "feedback": "それは4点が「同一直線上」にある場合の条件です。同一平面上では $\\overrightarrow{\\mathrm{AB}}$ 方向と $\\overrightarrow{\\mathrm{AC}}$ 方向の2つの独立な移動の組み合わせになります。"
+        }
+      ],
+      "approachCore": {
+        "originalChart": null,
+        "chartSummary": "4点の共面条件 ➔ 点 A を始点にして AP = sAB + tAC（または OP = sOA + tOB + uOC, s+t+u=1）",
+        "triggerSignals": [
+          "4点 A, B, C, P が同じ平面上にあるように定数を定めよ"
+        ],
+        "pointerDetail": "一直線上にない $3$ 点 $\\mathrm{A, B, C}$ の定める平面上に点 $\\mathrm{P}$ がある条件は **[1] $\\overrightarrow{\\mathrm{AP}}=s\\overrightarrow{\\mathrm{AB}}+t\\overrightarrow{\\mathrm{AC}}$** または **[2] $\\overrightarrow{\\mathrm{OP}}=s\\overrightarrow{\\mathrm{OA}}+t\\overrightarrow{\\mathrm{OB}}+u\\overrightarrow{\\mathrm{OC}}\\ (s+t+u=1)$** です。座標成分が与えられている問題では未知数が2個で済む [1] が最速です。"
+      },
+      "practiceSolution": {
+        "finalAnswer": "$x=6$",
+        "solutionSteps": [
+          "成分を求めると $\\overrightarrow{\\mathrm{AB}}=(2, 3, 5),\\ \\overrightarrow{\\mathrm{AC}}=(0, 2, 6),\\ \\overrightarrow{\\mathrm{AP}}=(3, 4, x)$。",
+          "$\\overrightarrow{\\mathrm{AB}}=k\\overrightarrow{\\mathrm{AC}}$ を満たす実数 $k$ は存在しないから、$3$ 点 $\\mathrm{A, B, C}$ は一直線上にない。",
+          "点 $\\mathrm{P}$ が平面 $\\mathrm{ABC}$ 上にある条件は $\\overrightarrow{\\mathrm{AP}}=s\\overrightarrow{\\mathrm{AB}}+t\\overrightarrow{\\mathrm{AC}}$ となる実数 $s, t$ が存在することである。",
+          "$(3, 4, x)=(2s, 3s+2t, 5s+6t)$ より $2s=3,\\ 3s+2t=4,\\ 5s+6t=x$。",
+          "第1・第2式より $s=\\frac{3}{2},\\ t=-\\frac{1}{4}$。第3式に代入して $x=5\\cdot\\frac{3}{2}+6\\cdot\\left(-\\frac{1}{4}\\right)=6$。"
+        ],
+        "scoringCheckpoints": [
+          "共面条件を使う前提として「$3$ 点 $\\mathrm{A, B, C}$ は一直線上にない」ことを確認・記述したか",
+          "引き算（終点$-$始点）の成分計算ミスがないか"
+        ]
+      },
+      "alternativeApproaches": [
+        {
+          "id": "alt-1",
+          "title": "原点始点の共面条件 OP = sOA + tOB + uOC (s+t+u=1) を使う解法",
+          "firstStep": "$(4, 5, x)=s(1,1,0)+t(3,4,5)+u(1,3,6)$ かつ $s+t+u=1$ の4元連立方程式を解く。",
+          "explanation": "$\\overrightarrow{\\mathrm{AB}}$ などの差を計算せずに座標をそのまま代入できるメリットがありますが、連立方程式の文字が4個になります（結果は $s=-1/4, t=3/2, u=-1/4$ から $x=6$）。"
+        },
+        {
+          "id": "alt-2",
+          "title": "平面の方程式 ax + by + cz + d = 0（第11節 発展）を用いる解法",
+          "firstStep": "$3$ 点 $\\mathrm{A, B, C}$ を通る平面の方程式 $2x-3y+z+1=0$ を求め、点 $\\mathrm{P}(4, 5, x)$ を代入する。",
+          "fullSteps": [
+            "平面 $\\mathrm{ABC}$ の方程式は $2x-3y+z+1=0$。",
+            "これに $(4, 5, x)$ を代入して $2\\cdot 4 - 3\\cdot 5 + x + 1 = 0$ より $x=6$。"
+          ],
+          "explanation": "第11節で学ぶ平面の方程式（または外積による法線ベクトル）を習得した後は、検算やマーク試験で絶大なスピードを発揮します。"
+        }
+      ],
+      "tags": ["空間ベクトル", "共面条件", "成分計算", "平面の方程式"],
+      "interactiveVisual": {
+        "type": "vector_3d",
+        "title": "点 $\\mathrm{P}(4, 5, x)$ の $z$ 座標を動かして共面条件を確認",
+        "description": "スライダーで $x$ を動かすと点 $\\mathrm{P}$ が上下に動く。$x=6$ のとき点 $\\mathrm{P}$ が平面 $\\mathrm{ABC}$（青）上に乗ることを3Dで確かめよう。",
+        "params": [
+          { "name": "x", "label": "$x$（$\\mathrm{P}$ の $z$ 座標）", "min": 0, "max": 10, "step": 0.2, "value": 6 }
+        ],
+        "points": [
+          { "name": "A", "coord": ["1", "1", "0"], "color": "primary" },
+          { "name": "B", "coord": ["3", "4", "5"], "color": "primary" },
+          { "name": "C", "coord": ["1", "3", "6"], "color": "primary" },
+          { "name": "P0", "coord": ["4", "5", "6"], "hidden": true },
+          { "name": "P", "coord": ["4", "5", "x"], "color": "danger" }
+        ],
+        "segments": [
+          { "from": "A", "to": "B", "color": "primary" },
+          { "from": "A", "to": "C", "color": "primary" },
+          { "from": "B", "to": "C", "color": "primary" },
+          { "from": "P0", "to": "P", "dashed": true, "color": "danger" }
+        ],
+        "polygons": [
+          { "vertices": ["A", "B", "P0", "C"], "color": "primary", "opacity": 0.18 }
+        ],
+        "showAxes": true,
+        "scale": 8,
+        "readouts": [
+          { "label": "$x$ の値", "expr": "x", "digits": 1 },
+          { "label": "平面からのずれ $x-6$", "expr": "x - 6", "digits": 1 }
+        ]
+      }
+    },
+    {
+      "id": "mathC-ex068",
+      "exampleNumber": 68,
+      "category": "basic",
+      "title": "同じ平面上にあることの証明",
+      "difficulty": 3,
+      "sourcePages": { "bookPages": [689], "pdfPages": [122] },
+      "problemStatement": "四面体 $\\mathrm{OABC}$ の辺 $\\mathrm{OA, AB, BC}$ を $1:2$ に内分する点をそれぞれ $\\mathrm{P, Q, R}$ とし、辺 $\\mathrm{OC}$ を $1:8$ に内分する点を $\\mathrm{S}$ とする。このとき、$4$ 点 $\\mathrm{P, Q, R, S}$ は同じ平面上にあることを示せ。",
+      "focusPrompt": "四面体の辺上の4点 $\\mathrm{P, Q, R, S}$ が同一平面上にあることを証明する「最初の一手」はどれか？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "$\\overrightarrow{\\mathrm{OA}}=\\vec{a}, \\overrightarrow{\\mathrm{OB}}=\\vec{b}, \\overrightarrow{\\mathrm{OC}}=\\vec{c}$ を基準にして各点を表し、$\\overrightarrow{\\mathrm{PS}}=s\\overrightarrow{\\mathrm{PQ}}+t\\overrightarrow{\\mathrm{PR}}$（または $\\overrightarrow{\\mathrm{OS}}=s\\overrightarrow{\\mathrm{OP}}+t\\overrightarrow{\\mathrm{OQ}}+u\\overrightarrow{\\mathrm{OR}},\\ s+t+u=1$）を満たす実数 $s, t$ が実際に存在することを計算して示す。",
+          "isCorrect": true,
+          "feedback": "正解です！「共面であることを示せ」は「$\\overrightarrow{\\mathrm{PS}}=s\\overrightarrow{\\mathrm{PQ}}+t\\overrightarrow{\\mathrm{PR}}$ を満たす実数 $s, t$ の組を1組見つけてみせる」ことに帰着します。係数比較で3本の式から $s, t$ が矛盾なく定まれば証明完了です！"
+        },
+        {
+          "id": "b",
+          "text": "$4$ 点 $\\mathrm{P, Q, R, S}$ はすでに同じ平面上にあるから $\\overrightarrow{\\mathrm{PS}}=s\\overrightarrow{\\mathrm{PQ}}+t\\overrightarrow{\\mathrm{PR}}$ とおけると宣言して終了する。",
+          "isCorrect": false,
+          "trapType": "common_mistake",
+          "feedback": "結論を仮定に使ってしまう循環論法です！任意に置いた4点では3本の係数比較方程式を同時に満たす $s, t$ は存在しません。実際に計算して解 $(s, t)=(-2/3, 1/3)$ が存在することを示す必要があります。"
+        },
+        {
+          "id": "c",
+          "text": "$|\\overrightarrow{\\mathrm{PQ}}|=|\\overrightarrow{\\mathrm{SR}}|$ かつ $|\\overrightarrow{\\mathrm{PS}}|=|\\overrightarrow{\\mathrm{QR}}|$ を計算して平行四辺形であることを示そうとする。",
+          "isCorrect": false,
+          "trapType": "wrong_formula",
+          "feedback": "本問の四角形 $\\mathrm{PQRS}$ は平行四辺形ではないため不成立ですし、そもそも辺の長さ情報も与えられていません。"
+        },
+        {
+          "id": "d",
+          "text": "内分比の数値をすべて掛け合わせた $\\frac{1}{2}\\cdot\\frac{1}{2}\\cdot\\frac{1}{2}=\\frac{1}{8}$ だけを根拠に、チェバの定理の逆から同一平面上にあると主張する。",
+          "isCorrect": false,
+          "trapType": "missing_condition",
+          "feedback": "空間版のメネラウス・チェバ的な比の関係が背景にはありますが、高校数学の記述答案としては根拠不十分になるため、必ず位置ベクトルの共面条件で証明します。"
+        }
+      ],
+      "approachCore": {
+        "originalChart": null,
+        "chartSummary": "4点共面の証明 ➔ PS = sPQ + tPR を仮定し、3本の係数比較を同時に満たす実数 s, t の存在を示す",
+        "triggerSignals": [
+          "4点 P, Q, R, S が同じ平面上にあることを示せ"
+        ],
+        "pointerDetail": "基準ベクトル $\\vec{a}, \\vec{b}, \\vec{c}$ で $\\overrightarrow{\\mathrm{PQ}}, \\overrightarrow{\\mathrm{PR}}, \\overrightarrow{\\mathrm{PS}}$ を表し、$\\overrightarrow{\\mathrm{PS}}=s\\overrightarrow{\\mathrm{PQ}}+t\\overrightarrow{\\mathrm{PR}}$ とおいて係数を比較します。2式から求めた $s, t$ が残る第3式も満たすことを示せば、「満たす実数 $s, t$ が存在する $\\Rightarrow$ 同一平面上にある」が証明されます。"
+      },
+      "practiceSolution": {
+        "finalAnswer": "$s=-\\frac{2}{3},\\ t=\\frac{1}{3}$ のとき $\\overrightarrow{\\mathrm{PS}}=s\\overrightarrow{\\mathrm{PQ}}+t\\overrightarrow{\\mathrm{PR}}$ が成り立つため同一平面上にある（証明）",
+        "solutionSteps": [
+          "$\\overrightarrow{\\mathrm{OA}}=\\vec{a},\\ \\overrightarrow{\\mathrm{OB}}=\\vec{b},\\ \\overrightarrow{\\mathrm{OC}}=\\vec{c}$ とすると、$\\overrightarrow{\\mathrm{OP}}=\\frac{1}{3}\\vec{a},\\ \\overrightarrow{\\mathrm{OQ}}=\\frac{2\\vec{a}+\\vec{b}}{3},\\ \\overrightarrow{\\mathrm{OR}}=\\frac{2\\vec{b}+\\vec{c}}{3},\\ \\overrightarrow{\\mathrm{OS}}=\\frac{1}{9}\\vec{c}$。",
+          "よって $\\overrightarrow{\\mathrm{PQ}}=\\frac{1}{3}\\vec{a}+\\frac{1}{3}\\vec{b},\\ \\overrightarrow{\\mathrm{PR}}=-\\frac{1}{3}\\vec{a}+\\frac{2}{3}\\vec{b}+\\frac{1}{3}\\vec{c},\\ \\overrightarrow{\\mathrm{PS}}=-\\frac{1}{3}\\vec{a}+\\frac{1}{9}\\vec{c}$。",
+          "$\\overrightarrow{\\mathrm{PS}}=s\\overrightarrow{\\mathrm{PQ}}+t\\overrightarrow{\\mathrm{PR}}$ とすると $-\\frac{1}{3}\\vec{a}+\\frac{1}{9}\\vec{c}=\\frac{s-t}{3}\\vec{a}+\\frac{s+2t}{3}\\vec{b}+\\frac{t}{3}\\vec{c}$。",
+          "$4$ 点 $\\mathrm{O, A, B, C}$ は同じ平面上にないから $\\frac{s-t}{3}=-\\frac{1}{3}$ …… ①、$\\frac{s+2t}{3}=0$ …… ②、$\\frac{t}{3}=\\frac{1}{9}$ …… ③。",
+          "②, ③ から $t=\\frac{1}{3},\\ s=-\\frac{2}{3}$ であり、これは $\\frac{-2/3-1/3}{3}=-\\frac{1}{3}$ となって ① も満たす。ゆえに実数 $s, t$ が存在するから $4$ 点 $\\mathrm{P, Q, R, S}$ は同じ平面上にある。"
+        ],
+        "scoringCheckpoints": [
+          "②, ③ から求めた $s, t$ が残りの ① 式も確かに満たすことを明記したか",
+          "「$4$ 点 $\\mathrm{O, A, B, C}$ は同じ平面上にないから」の断り書きを入れたか"
+        ]
+      },
+      "alternativeApproaches": [
+        {
+          "id": "alt-1",
+          "title": "OS = sOP + tOQ + uOR かつ s + t + u = 1 を満たす s, t, u を示す別解",
+          "firstStep": "$\\overrightarrow{\\mathrm{PQ}}$ などの差を作らず、$\\frac{1}{9}\\vec{c}=s\\cdot\\frac{1}{3}\\vec{a}+t\\cdot\\frac{2\\vec{a}+\\vec{b}}{3}+u\\cdot\\frac{2\\vec{b}+\\vec{c}}{3}$ の係数比較から求めた $s, t, u$ が $s+t+u=1$ を満たすことを示す。",
+          "fullSteps": [
+            "係数比較より $\\frac{1}{3}s+\\frac{2}{3}t=0,\\ \\frac{1}{3}t+\\frac{2}{3}u=0,\\ \\frac{1}{3}u=\\frac{1}{9}$。",
+            "解くと $u=\\frac{1}{3},\\ t=-\\frac{2}{3},\\ s=\\frac{4}{3}$。",
+            "このとき $s+t+u=\\frac{4}{3}-\\frac{2}{3}+\\frac{1}{3}=1$ を満たすから、$4$ 点は同じ平面上にある。"
+          ],
+          "explanation": "差のベクトルを作る引き算ミスを防げるうえ、後ろから芋づる式に $u \\to t \\to s$ と一瞬で求まって最後に和 $=1$ を検算するだけなので、本問では非常に見通しの良い解法です！"
+        }
+      ],
+      "tags": ["空間ベクトル", "共面条件の証明", "1次独立"]
+    },
+    {
+      "id": "mathC-ex069",
+      "exampleNumber": 69,
+      "category": "basic",
+      "title": "直線と平面の交点の位置ベクトル (1)",
+      "difficulty": 3,
+      "sourcePages": { "bookPages": [690, 691], "pdfPages": [123, 124] },
+      "problemStatement": "四面体 $\\mathrm{OABC}$ を考える。辺 $\\mathrm{OA}$ の中点を $\\mathrm{P}$ とする。また辺 $\\mathrm{OB}$ を $2:1$ に内分する点を $\\mathrm{Q}$ として、辺 $\\mathrm{OC}$ を $3:1$ に内分する点を $\\mathrm{R}$ とする。更に三角形 $\\mathrm{ABC}$ の重心を $\\mathrm{G}$ とする。\n$3$ 点 $\\mathrm{P, Q, R}$ を通る平面と直線 $\\mathrm{OG}$ の交点を $\\mathrm{K}$ とするとき、$\\overrightarrow{\\mathrm{OK}}$ を $\\overrightarrow{\\mathrm{OA}}, \\overrightarrow{\\mathrm{OB}}, \\overrightarrow{\\mathrm{OC}}$ を用いて表せ。",
+      "focusPrompt": "3点 $\\mathrm{P, Q, R}$ を通る平面と直線 $\\mathrm{OG}$ の交点 $\\mathrm{K}$ の位置ベクトルを求める最初の方針はどれか？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "点 $\\mathrm{K}$ が「平面 $\\mathrm{PQR}$ 上」と「直線 $\\mathrm{OG}$ 上」の両方にあることから、$\\overrightarrow{\\mathrm{OK}}=s\\overrightarrow{\\mathrm{OP}}+t\\overrightarrow{\\mathrm{OQ}}+u\\overrightarrow{\\mathrm{OR}}\\ (s+t+u=1)$ と $\\overrightarrow{\\mathrm{OK}}=k\\overrightarrow{\\mathrm{OG}}$ の $2$ 通りに表して係数を比較する。",
+          "isCorrect": true,
+          "feedback": "正解です！空間における「直線と平面の交点」の最重要王道パターンです。$4$ 点 $\\mathrm{O, A, B, C}$ が同一平面上にないことを断って係数を比較し、$s, t, u$ をすべて $k$ で表してから $s+t+u=1$ に代入します。"
+        },
+        {
+          "id": "b",
+          "text": "$\\overrightarrow{\\mathrm{OK}}=s\\overrightarrow{\\mathrm{OP}}+t\\overrightarrow{\\mathrm{OQ}}+u\\overrightarrow{\\mathrm{OR}}$ と $\\overrightarrow{\\mathrm{OK}}=k\\overrightarrow{\\mathrm{OG}}$ だけを連立し、$s+t+u=1$ を使わずに解こうとする。",
+          "isCorrect": false,
+          "trapType": "missing_condition",
+          "feedback": "$s+t+u=1$ を忘れると未知数 $4$ 個（$s, t, u, k$）に対して式が $3$ 本しか立たず $k$ の値が定まりません。始点 $\\mathrm{O}$ が平面 $\\mathrm{PQR}$ の外にあるため係数の和 $=1$ が必須です。"
+        },
+        {
+          "id": "c",
+          "text": "直線 $\\mathrm{OG}$ と平面 $\\mathrm{PQR}$ が垂直であるとみなして $\\overrightarrow{\\mathrm{OG}}\\cdot\\overrightarrow{\\mathrm{PQ}}=0,\\ \\overrightarrow{\\mathrm{OG}}\\cdot\\overrightarrow{\\mathrm{PR}}=0$ を立てる。",
+          "isCorrect": false,
+          "trapType": "common_mistake",
+          "feedback": "一般の四面体なので直線 $\\mathrm{OG}$ と平面 $\\mathrm{PQR}$ は垂直ではありません（垂線の足を求める例題72, 73と混同しないよう注意！）。"
+        },
+        {
+          "id": "d",
+          "text": "点 $\\mathrm{K}$ は三角形 $\\mathrm{PQR}$ の重心に一致すると決めつけて $\\overrightarrow{\\mathrm{OK}}=\\frac{\\overrightarrow{\\mathrm{OP}}+\\overrightarrow{\\mathrm{OQ}}+\\overrightarrow{\\mathrm{OR}}}{3}$ とする。",
+          "isCorrect": false,
+          "trapType": "common_mistake",
+          "feedback": "各辺の内分比がすべて異なっている（$1:1, 2:1, 3:1$）ため、直線 $\\mathrm{OG}$ との交点 $\\mathrm{K}$ は $\\triangle\\mathrm{PQR}$ の重心にはなりません。"
+        }
+      ],
+      "approachCore": {
+        "originalChart": null,
+        "chartSummary": "直線と平面の交点 ➔ 「平面上 (s+t+u=1)」と「直線上 (実数倍)」の2通りで表して係数比較",
+        "triggerSignals": [
+          "3点 P, Q, R を通る平面と直線の交点 K",
+          "辺の長さや角度（内積）が一切与えられていない"
+        ],
+        "pointerDetail": "点 $\\mathrm{K}$ が平面 $\\mathrm{PQR}$ 上にある条件 $\\overrightarrow{\\mathrm{OK}}=s\\overrightarrow{\\mathrm{OP}}+t\\overrightarrow{\\mathrm{OQ}}+u\\overrightarrow{\\mathrm{OR}}\\ (s+t+u=1)$ と、直線 $\\mathrm{OG}$ 上にある条件 $\\overrightarrow{\\mathrm{OK}}=k\\overrightarrow{\\mathrm{OG}}$ をともに $\\overrightarrow{\\mathrm{OA}}, \\overrightarrow{\\mathrm{OB}}, \\overrightarrow{\\mathrm{OC}}$ の式に直して係数比較します。"
+      },
+      "practiceSolution": {
+        "finalAnswer": "$\\overrightarrow{\\mathrm{OK}}=\\frac{6}{29}\\overrightarrow{\\mathrm{OA}}+\\frac{6}{29}\\overrightarrow{\\mathrm{OB}}+\\frac{6}{29}\\overrightarrow{\\mathrm{OC}}$",
+        "solutionSteps": [
+          "点 $\\mathrm{K}$ は平面 $\\mathrm{PQR}$ 上にあるから $\\overrightarrow{\\mathrm{OK}}=s\\overrightarrow{\\mathrm{OP}}+t\\overrightarrow{\\mathrm{OQ}}+u\\overrightarrow{\\mathrm{OR}}\\ (s+t+u=1)$。",
+          "$\\overrightarrow{\\mathrm{OP}}=\\frac{1}{2}\\overrightarrow{\\mathrm{OA}},\\ \\overrightarrow{\\mathrm{OQ}}=\\frac{2}{3}\\overrightarrow{\\mathrm{OB}},\\ \\overrightarrow{\\mathrm{OR}}=\\frac{3}{4}\\overrightarrow{\\mathrm{OC}}$ を代入すると $\\overrightarrow{\\mathrm{OK}}=\\frac{s}{2}\\overrightarrow{\\mathrm{OA}}+\\frac{2}{3}t\\overrightarrow{\\mathrm{OB}}+\\frac{3}{4}u\\overrightarrow{\\mathrm{OC}}$ …… ①。",
+          "また点 $\\mathrm{K}$ は直線 $\\mathrm{OG}$ 上にあるから $\\overrightarrow{\\mathrm{OK}}=k\\overrightarrow{\\mathrm{OG}}=\\frac{k}{3}\\overrightarrow{\\mathrm{OA}}+\\frac{k}{3}\\overrightarrow{\\mathrm{OB}}+\\frac{k}{3}\\overrightarrow{\\mathrm{OC}}$ …… ②。",
+          "$4$ 点 $\\mathrm{O, A, B, C}$ は同じ平面上にないから ①, ② より $\\frac{s}{2}=\\frac{k}{3},\\ \\frac{2}{3}t=\\frac{k}{3},\\ \\frac{3}{4}u=\\frac{k}{3}$ すなわち $s=\\frac{2}{3}k,\\ t=\\frac{1}{2}k,\\ u=\\frac{4}{9}k$。",
+          "$s+t+u=1$ に代入して $\\left(\\frac{2}{3}+\\frac{1}{2}+\\frac{4}{9}\\right)k=\\frac{29}{18}k=1$ より $k=\\frac{18}{29}$。② に代入して $\\overrightarrow{\\mathrm{OK}}=\\frac{6}{29}\\overrightarrow{\\mathrm{OA}}+\\frac{6}{29}\\overrightarrow{\\mathrm{OB}}+\\frac{6}{29}\\overrightarrow{\\mathrm{OC}}$。"
+        ],
+        "scoringCheckpoints": [
+          "$s+t+u=1$ の条件を忘れずに明記したか",
+          "$4$ 点 $\\mathrm{O, A, B, C}$ が同一平面上にないことの断り書きを入れたか",
+          "最後に $s, t, u$ を求める手間をかけず、② の $k$ の式に代入して素早く答えを出せたか"
+        ]
+      },
+      "alternativeApproaches": [
+        {
+          "id": "alt-1",
+          "title": "文字を k の1文字だけにして「係数の和 = 1」に直結させる高速別解",
+          "firstStep": "$\\overrightarrow{\\mathrm{OK}}=\\frac{k}{3}\\overrightarrow{\\mathrm{OA}}+\\frac{k}{3}\\overrightarrow{\\mathrm{OB}}+\\frac{k}{3}\\overrightarrow{\\mathrm{OC}}$ に $\\overrightarrow{\\mathrm{OA}}=2\\overrightarrow{\\mathrm{OP}},\\ \\overrightarrow{\\mathrm{OB}}=\\frac{3}{2}\\overrightarrow{\\mathrm{OQ}},\\ \\overrightarrow{\\mathrm{OC}}=\\frac{4}{3}\\overrightarrow{\\mathrm{OR}}$ を代入し、$\\overrightarrow{\\mathrm{OP}}, \\overrightarrow{\\mathrm{OQ}}, \\overrightarrow{\\mathrm{OR}}$ の係数和 $=1$ を使う。",
+          "fullSteps": [
+            "$\\overrightarrow{\\mathrm{OK}}=\\frac{2}{3}k\\overrightarrow{\\mathrm{OP}}+\\frac{1}{2}k\\overrightarrow{\\mathrm{OQ}}+\\frac{4}{9}k\\overrightarrow{\\mathrm{OR}}$。",
+            "点 $\\mathrm{K}$ は平面 $\\mathrm{PQR}$ 上にあるから $\\frac{2}{3}k+\\frac{1}{2}k+\\frac{4}{9}k=1$ より $k=\\frac{18}{29}$。"
+          ],
+          "explanation": "点 $\\mathrm{P, Q, R}$ がそれぞれ辺 $\\mathrm{OA, OB, OC}$ 上にある問題では、逆向きに代入するだけで未知数が $k$ の1文字になり、30秒で完答できる最強のテクニックです！"
+        }
+      ],
+      "tags": ["空間ベクトル", "直線と平面の交点", "共面条件", "高速別解"],
+      "interactiveVisual": {
+        "type": "vector_3d",
+        "title": "平面 $\\mathrm{PQR}$ と直線 $\\mathrm{OG}$ の交点 $\\mathrm{K}$",
+        "description": "スライダーで $k$（$\\overrightarrow{\\mathrm{OK}}=k\\overrightarrow{\\mathrm{OG}}$）を動かすと、点 $\\mathrm{K}$ が直線 $\\mathrm{OG}$ 上を動く。$k=\\frac{18}{29}\\approx 0.62$ で係数和 $s+t+u=1$ となり平面 $\\mathrm{PQR}$ を貫くことを確認しよう。",
+        "params": [
+          { "name": "k", "label": "$k$", "min": 0, "max": 1.2, "step": 0.02, "value": 0.62 }
+        ],
+        "vars": [
+          { "name": "gx", "expr": "(3 + 0.6 + 0.8)/3" },
+          { "name": "gy", "expr": "(2.8 + 0.8)/3" },
+          { "name": "gz", "expr": "2.6/3" }
+        ],
+        "points": [
+          { "name": "O", "coord": ["0", "0", "0"], "color": "muted" },
+          { "name": "A", "coord": ["3", "0", "0"], "color": "muted" },
+          { "name": "B", "coord": ["0.6", "2.8", "0"], "color": "muted" },
+          { "name": "C", "coord": ["0.8", "0.8", "2.6"], "color": "muted" },
+          { "name": "P", "coord": ["1.5", "0", "0"], "color": "primary" },
+          { "name": "Q", "coord": ["0.4", "1.8667", "0"], "color": "primary" },
+          { "name": "R", "coord": ["0.6", "0.6", "1.95"], "color": "primary" },
+          { "name": "G", "coord": ["gx", "gy", "gz"], "color": "accent" },
+          { "name": "K", "coord": ["k*gx", "k*gy", "k*gz"], "color": "danger" }
+        ],
+        "segments": [
+          { "from": "O", "to": "A", "color": "muted" },
+          { "from": "O", "to": "B", "color": "muted" },
+          { "from": "O", "to": "C", "color": "muted" },
+          { "from": "A", "to": "B", "color": "muted" },
+          { "from": "B", "to": "C", "color": "muted" },
+          { "from": "C", "to": "A", "color": "muted" },
+          { "from": "O", "to": "G", "dashed": true, "color": "accent" },
+          { "from": "O", "to": "K", "color": "danger" }
+        ],
+        "polygons": [
+          { "vertices": ["P", "Q", "R"], "color": "primary", "opacity": 0.25 }
+        ],
+        "showAxes": false,
+        "scale": 3.5,
+        "readouts": [
+          { "label": "$k$", "expr": "k", "digits": 2 },
+          { "label": "係数和 $s+t+u=\\frac{29}{18}k$", "expr": "29*k/18", "digits": 2 }
+        ]
+      }
+    },
+    {
+      "id": "mathC-ex070",
+      "exampleNumber": 70,
+      "category": "basic",
+      "title": "直線と平面の交点の位置ベクトル (2)",
+      "difficulty": 3,
+      "sourcePages": { "bookPages": [692], "pdfPages": [125] },
+      "problemStatement": "四面体 $\\mathrm{OABC}$ において、$\\mathrm{P}$ を辺 $\\mathrm{OA}$ の中点、$\\mathrm{Q}$ を辺 $\\mathrm{OB}$ を $2:1$ に内分する点、$\\mathrm{R}$ を辺 $\\mathrm{BC}$ の中点とする。$\\mathrm{P, Q, R}$ を通る平面と辺 $\\mathrm{AC}$ の交点を $\\mathrm{S}$ とする。$\\overrightarrow{\\mathrm{OA}}=\\vec{a},\\ \\overrightarrow{\\mathrm{OB}}=\\vec{b},\\ \\overrightarrow{\\mathrm{OC}}=\\vec{c}$ とおく。\n(1) $\\overrightarrow{\\mathrm{PQ}},\\ \\overrightarrow{\\mathrm{PR}}$ をそれぞれ $\\vec{a}, \\vec{b}, \\vec{c}$ を用いて表せ。\n(2) 比 $|\\overrightarrow{\\mathrm{AS}}|:|\\overrightarrow{\\mathrm{SC}}|$ を求めよ。",
+      "focusPrompt": "(1) の誘導 $\\overrightarrow{\\mathrm{PQ}}, \\overrightarrow{\\mathrm{PR}}$ を活かして、平面 $\\mathrm{PQR}$ と辺 $\\mathrm{AC}$ の交点 $\\mathrm{S}$ の位置を求める最初の方針はどれか？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "点 $\\mathrm{S}$ が平面 $\\mathrm{PQR}$ 上にあることから $\\overrightarrow{\\mathrm{PS}}=s\\overrightarrow{\\mathrm{PQ}}+t\\overrightarrow{\\mathrm{PR}}$ より $\\overrightarrow{\\mathrm{OS}}=\\overrightarrow{\\mathrm{OP}}+s\\overrightarrow{\\mathrm{PQ}}+t\\overrightarrow{\\mathrm{PR}}$ を作り、一方「辺 $\\mathrm{AC}$ 上にある」ことから $\\overrightarrow{\\mathrm{OS}}=(1-u)\\vec{a}+u\\vec{c}$ とおいて係数比較する。",
+          "isCorrect": true,
+          "feedback": "正解です！例題69と異なり点 $\\mathrm{R}$ が辺 $\\mathrm{OC}$ 上ではなく辺 $\\mathrm{BC}$ 上にあるため、(1) の誘導通りに $\\overrightarrow{\\mathrm{PS}}=s\\overrightarrow{\\mathrm{PQ}}+t\\overrightarrow{\\mathrm{PR}}$ を使うと文字が増えずスムーズに処理できます！"
+        },
+        {
+          "id": "b",
+          "text": "例題69の別解をそのまま真似して $\\vec{c}=2\\overrightarrow{\\mathrm{OR}}$ と書き換えて解こうとする。",
+          "isCorrect": false,
+          "trapType": "common_mistake",
+          "feedback": "点 $\\mathrm{R}$ は辺 $\\mathrm{OC}$ の中点ではなく辺 $\\mathrm{BC}$ の中点（$\\overrightarrow{\\mathrm{OR}}=\\frac{\\vec{b}+\\vec{c}}{2}$）なので、$\\vec{c}=2\\overrightarrow{\\mathrm{OR}}$ とはなりません！点の位置関係を正確に把握しましょう。"
+        },
+        {
+          "id": "c",
+          "text": "点 $\\mathrm{S}$ は辺 $\\mathrm{AC}$ 上にあるので $\\overrightarrow{\\mathrm{OS}}=u\\overrightarrow{\\mathrm{AC}}$ とおいて係数比較する。",
+          "isCorrect": false,
+          "trapType": "wrong_formula",
+          "feedback": "$\\overrightarrow{\\mathrm{OS}}=u\\overrightarrow{\\mathrm{AC}}$ は「点 $\\mathrm{O}$ を通り辺 $\\mathrm{AC}$ に平行な直線」を表してしまいます！辺 $\\mathrm{AC}$ 上の点は $\\overrightarrow{\\mathrm{AS}}=u\\overrightarrow{\\mathrm{AC}}$ すなわち $\\overrightarrow{\\mathrm{OS}}=(1-u)\\vec{a}+u\\vec{c}$ です。"
+        },
+        {
+          "id": "d",
+          "text": "空間図形なのに四角形 $\\mathrm{OABC}$ を1つの平面とみなして座標を設定する。",
+          "isCorrect": false,
+          "trapType": "missing_condition",
+          "feedback": "四面体 $\\mathrm{OABC}$ は3次元立体であり、4頂点は同一平面上にはありません。"
+        }
+      ],
+      "approachCore": {
+        "originalChart": null,
+        "chartSummary": "(1) で PQ, PR の誘導がある交点問題 ➔ OS = OP + sPQ + tPR と辺 AC 上の条件で2通り比較",
+        "triggerSignals": [
+          "(1) で PQ, PR を表させる誘導がついている",
+          "(2) 平面 PQR と辺 AC の交点 S の内分比を求める"
+        ],
+        "pointerDetail": "(1) の結果を活かすため、平面 $\\mathrm{PQR}$ 上の条件を $\\overrightarrow{\\mathrm{PS}}=s\\overrightarrow{\\mathrm{PQ}}+t\\overrightarrow{\\mathrm{PR}} \\iff \\overrightarrow{\\mathrm{OS}}=\\overrightarrow{\\mathrm{OP}}+s\\overrightarrow{\\mathrm{PQ}}+t\\overrightarrow{\\mathrm{PR}}$ で表し、辺 $\\mathrm{AC}$ 上の条件 $\\overrightarrow{\\mathrm{OS}}=(1-u)\\vec{a}+u\\vec{c}$ と係数比較します。"
+      },
+      "practiceSolution": {
+        "finalAnswer": "(1) $\\overrightarrow{\\mathrm{PQ}}=-\\frac{1}{2}\\vec{a}+\\frac{2}{3}\\vec{b},\\ \\overrightarrow{\\mathrm{PR}}=-\\frac{1}{2}\\vec{a}+\\frac{1}{2}\\vec{b}+\\frac{1}{2}\\vec{c}$　　(2) $|\\overrightarrow{\\mathrm{AS}}|:|\\overrightarrow{\\mathrm{SC}}|=2:1$",
+        "solutionSteps": [
+          "(1) $\\overrightarrow{\\mathrm{OP}}=\\frac{1}{2}\\vec{a},\\ \\overrightarrow{\\mathrm{OQ}}=\\frac{2}{3}\\vec{b},\\ \\overrightarrow{\\mathrm{OR}}=\\frac{1}{2}\\vec{b}+\\frac{1}{2}\\vec{c}$ より $\\overrightarrow{\\mathrm{PQ}}=\\overrightarrow{\\mathrm{OQ}}-\\overrightarrow{\\mathrm{OP}}=-\\frac{1}{2}\\vec{a}+\\frac{2}{3}\\vec{b}$、$\\overrightarrow{\\mathrm{PR}}=\\overrightarrow{\\mathrm{OR}}-\\overrightarrow{\\mathrm{OP}}=-\\frac{1}{2}\\vec{a}+\\frac{1}{2}\\vec{b}+\\frac{1}{2}\\vec{c}$。",
+          "(2) 点 $\\mathrm{S}$ は平面 $\\mathrm{PQR}$ 上にあるから $\\overrightarrow{\\mathrm{PS}}=s\\overrightarrow{\\mathrm{PQ}}+t\\overrightarrow{\\mathrm{PR}}$ より $\\overrightarrow{\\mathrm{OS}}=\\frac{1-s-t}{2}\\vec{a}+\\left(\\frac{2}{3}s+\\frac{1}{2}t\\right)\\vec{b}+\\frac{1}{2}t\\vec{c}$ …… ①。",
+          "また点 $\\mathrm{S}$ は辺 $\\mathrm{AC}$ 上にあるから $\\mathrm{AS}:\\mathrm{SC}=u:(1-u)$ とおくと $\\overrightarrow{\\mathrm{OS}}=(1-u)\\vec{a}+u\\vec{c}$ …… ②。",
+          "$4$ 点 $\\mathrm{O, A, B, C}$ は同じ平面上にないから $\\frac{1-s-t}{2}=1-u,\\ \\frac{2}{3}s+\\frac{1}{2}t=0,\\ \\frac{1}{2}t=u$。",
+          "解くと $s=-1,\\ t=\\frac{4}{3},\\ u=\\frac{2}{3}$。よって $|\\overrightarrow{\\mathrm{AS}}|:|\\overrightarrow{\\mathrm{SC}}|=u:(1-u)=\\frac{2}{3}:\\frac{1}{3}=2:1$。"
+        ],
+        "scoringCheckpoints": [
+          "辺 $\\mathrm{AC}$ 上の条件を $\\overrightarrow{\\mathrm{OS}}=(1-u)\\vec{a}+u\\vec{c}$（$\\vec{b}$ の係数が $0$）と正しく置けたか",
+          "$u=\\frac{2}{3}$ から比 $u:(1-u)=2:1$ を逆転させずに答えたか"
+        ]
+      },
+      "alternativeApproaches": [
+        {
+          "id": "alt-1",
+          "title": "文字 u を置かずに「辺 AC 上 ⇔ a, c の係数和 = 1 かつ b の係数 = 0」で即解く方法",
+          "firstStep": "① の式 $\\overrightarrow{\\mathrm{OS}}=\\frac{1-s-t}{2}\\vec{a}+\\left(\\frac{2}{3}s+\\frac{1}{2}t\\right)\\vec{b}+\\frac{1}{2}t\\vec{c}$ が直線 $\\mathrm{AC}$ 上の点を表す条件を直接立てる。",
+          "fullSteps": [
+            "$\\vec{a}, \\vec{c}$ の係数の和 $=1$ かつ $\\vec{b}$ の係数 $=0$ より $\\frac{1-s-t}{2}+\\frac{1}{2}t=1$ かつ $\\frac{2}{3}s+\\frac{1}{2}t=0$。",
+            "第1式から直ちに $1-s=2 \\iff s=-1$！第2式より $t=\\frac{4}{3}$。",
+            "よって $\\overrightarrow{\\mathrm{OS}}=\\frac{1}{3}\\vec{a}+\\frac{2}{3}\\vec{c}$ となり $|\\overrightarrow{\\mathrm{AS}}|:|\\overrightarrow{\\mathrm{SC}}|=2:1$。"
+          ],
+          "explanation": "文字 $u$ を導入する必要すらなく、第1式で $t$ が綺麗に消えて $s=-1$ が暗算で出るため非常に爽快な解法です。"
+        }
+      ],
+      "tags": ["空間ベクトル", "直線と平面の交点", "内分比"],
+      "interactiveVisual": {
+        "type": "vector_3d",
+        "title": "平面 $\\mathrm{PQR}$ と辺 $\\mathrm{AC}$ の交点 $\\mathrm{S}$",
+        "description": "スライダーで辺 $\\mathrm{AC}$ 上の内分比 $u$（$\\overrightarrow{\\mathrm{OS}}=(1-u)\\vec{a}+u\\vec{c}$）を動かしてみよう。$u=\\frac{2}{3}\\approx 0.67$（$\\mathrm{AS}:\\mathrm{SC}=2:1$）で平面 $\\mathrm{PQR}$ 上の交点と一致する。",
+        "params": [
+          { "name": "u", "label": "$u$（$\\mathrm{AC}$ 上の比）", "min": 0, "max": 1, "step": 0.02, "value": 0.66 }
+        ],
+        "points": [
+          { "name": "O", "coord": ["0", "0", "0"], "color": "muted" },
+          { "name": "A", "coord": ["3", "0", "0"], "color": "muted" },
+          { "name": "B", "coord": ["0.6", "2.8", "0"], "color": "muted" },
+          { "name": "C", "coord": ["0.8", "0.8", "2.6"], "color": "muted" },
+          { "name": "P", "coord": ["1.5", "0", "0"], "color": "primary" },
+          { "name": "Q", "coord": ["0.4", "1.8667", "0"], "color": "primary" },
+          { "name": "R", "coord": ["0.7", "1.8", "1.3"], "color": "primary" },
+          { "name": "S0", "coord": ["(3 + 2*0.8)/3", "(2*0.8)/3", "(2*2.6)/3"], "hidden": true },
+          { "name": "S", "coord": ["(1-u)*3 + u*0.8", "u*0.8", "u*2.6"], "color": "danger" }
+        ],
+        "segments": [
+          { "from": "O", "to": "A", "color": "muted" },
+          { "from": "O", "to": "B", "color": "muted" },
+          { "from": "O", "to": "C", "color": "muted" },
+          { "from": "A", "to": "B", "color": "muted" },
+          { "from": "B", "to": "C", "color": "muted" },
+          { "from": "C", "to": "A", "color": "accent" }
+        ],
+        "polygons": [
+          { "vertices": ["P", "Q", "R", "S0"], "color": "primary", "opacity": 0.22 }
+        ],
+        "showAxes": false,
+        "scale": 3.5,
+        "readouts": [
+          { "label": "$u$（$\\mathrm{AS}/\\mathrm{AC}$）", "expr": "u", "digits": 2 },
+          { "label": "$1-u$（$\\mathrm{SC}/\\mathrm{AC}$）", "expr": "1 - u", "digits": 2 }
+        ]
+      }
+    },
+    {
+      "id": "mathC-ex071",
+      "exampleNumber": 71,
+      "category": "basic",
+      "title": "垂直, 線分の長さの平方に関する証明問題",
+      "difficulty": 3,
+      "sourcePages": { "bookPages": [693], "pdfPages": [126] },
+      "problemStatement": "四面体 $\\mathrm{OABC}$ において、$\\mathrm{OA}=\\mathrm{AB},\\ \\mathrm{BC}=\\mathrm{OC},\\ \\mathrm{OA}\\perp\\mathrm{BC}$ とするとき、次のことを証明せよ。\n(1) $\\mathrm{OB}\\perp\\mathrm{AC}$　　(2) $\\mathrm{OA}^2+\\mathrm{BC}^2=\\mathrm{OB}^2+\\mathrm{AC}^2$",
+      "focusPrompt": "空間図形の「垂直の証明」と「辺の長さの2乗の等式証明」を統一的に処理する最初の一手はどれか？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "始点を $\\mathrm{O}$ に統一して $\\overrightarrow{\\mathrm{OA}}=\\vec{a}, \\overrightarrow{\\mathrm{OB}}=\\vec{b}, \\overrightarrow{\\mathrm{OC}}=\\vec{c}$ とおき、長さの条件を $|\\vec{b}-\\vec{a}|^2=|\\vec{a}|^2$ 等に、垂直条件を内積 $\\vec{a}\\cdot(\\vec{c}-\\vec{b})=0$ に翻訳して内積の等式から結論 $\\vec{b}\\cdot(\\vec{c}-\\vec{a})=0$ と(左辺)$-$(右辺)$=0$ を導く。",
+          "isCorrect": true,
+          "feedback": "正解です！「垂直 $\\iff$ 内積 $=0$」「線分の長さの2乗 $\\iff |\\text{終点}-\\text{始点}|^2$ の展開」により、空間図形の複雑な位置関係をすべて機械的な内積の代数計算へと変換できます！"
+        },
+        {
+          "id": "b",
+          "text": "$\\mathrm{OA}=\\mathrm{AB}$ の両辺をベクトルにして $\\vec{a}=\\vec{b}-\\vec{a}$ より $\\vec{b}=2\\vec{a}$ と変形する。",
+          "isCorrect": false,
+          "trapType": "common_mistake",
+          "feedback": "長さが等しい（$|\\overrightarrow{\\mathrm{OA}}|=|\\overrightarrow{\\mathrm{AB}}|$）ことと、向きまで含めたベクトルが等しい（$\\overrightarrow{\\mathrm{OA}}=\\overrightarrow{\\mathrm{AB}}$）ことは全く別物です！必ず絶対値の2乗 $|\\vec{b}-\\vec{a}|^2=|\\vec{a}|^2$ として展開します。"
+        },
+        {
+          "id": "c",
+          "text": "$\\mathrm{OA}\\perp\\mathrm{BC}$ から、線分 $\\mathrm{OA}$ と線分 $\\mathrm{BC}$ の交点を $\\mathrm{H}$ とおいて直角三角形の三平方の定理を使う。",
+          "isCorrect": false,
+          "trapType": "common_mistake",
+          "feedback": "空間においてねじれの位置にある対辺 $\\mathrm{OA}$ と $\\mathrm{BC}$ は直交（なす角 $90^\\circ$）していても交わりません！平面図形の感覚で交点を作らないよう注意しましょう。"
+        },
+        {
+          "id": "d",
+          "text": "(1) で $\\overrightarrow{\\mathrm{OB}}\\cdot\\overrightarrow{\\mathrm{AC}}=0$ を示した際、$\\overrightarrow{\\mathrm{OB}}\\neq\\vec{0},\\ \\overrightarrow{\\mathrm{AC}}\\neq\\vec{0}$ の確認なしに零ベクトルでも垂直が成り立つとする。",
+          "isCorrect": false,
+          "trapType": "missing_condition",
+          "feedback": "四面体の辺なので非零ベクトルですが、記述答案で「内積 $=0 \\Rightarrow$ 垂直」を結論づける際は一言「$\\overrightarrow{\\mathrm{OB}}\\neq\\vec{0},\\ \\overrightarrow{\\mathrm{AC}}\\neq\\vec{0}$ であるから $\\mathrm{OB}\\perp\\mathrm{AC}$」と添えるのが減点ゼロの鉄則です。"
+        }
+      ],
+      "approachCore": {
+        "originalChart": "垂直・(線分)²　内積を利用",
+        "chartSummary": "空間の垂直・長さの2乗の証明 ➔ 始点 O に統一し「垂直 ⇔ 内積=0」「AB² = |b-a|²」で内積計算へ帰着",
+        "triggerSignals": [
+          "四面体における対辺の垂直 OB ⊥ AC の証明",
+          "辺の長さの2乗の和に関する等式の証明"
+        ],
+        "pointerDetail": "結論から逆算（お迎え）すると、(1) のゴールは $\\overrightarrow{\\mathrm{OB}}\\cdot\\overrightarrow{\\mathrm{AC}}=\\vec{b}\\cdot(\\vec{c}-\\vec{a})=0 \\iff \\vec{b}\\cdot\\vec{c}=\\vec{a}\\cdot\\vec{b}$ を示すことです。仮定 $|\\vec{b}-\\vec{a}|^2=|\\vec{a}|^2$ と $|\\vec{c}-\\vec{b}|^2=|\\vec{c}|^2$ を展開すれば直ちにこれが得られます。"
+      },
+      "practiceSolution": {
+        "finalAnswer": "(1) $\\overrightarrow{\\mathrm{OB}}\\cdot\\overrightarrow{\\mathrm{AC}}=0$ かつ非零より $\\mathrm{OB}\\perp\\mathrm{AC}$（証明）　(2) $(\\mathrm{OA}^2+\\mathrm{BC}^2)-(\\mathrm{OB}^2+\\mathrm{AC}^2)=0$（証明）",
+        "solutionSteps": [
+          "$\\overrightarrow{\\mathrm{OA}}=\\vec{a},\\ \\overrightarrow{\\mathrm{OB}}=\\vec{b},\\ \\overrightarrow{\\mathrm{OC}}=\\vec{c}$ とする。(1) $\\mathrm{OA}=\\mathrm{AB}$ より $|\\vec{a}|^2=|\\vec{b}-\\vec{a}|^2$ を展開して $|\\vec{b}|^2=2\\vec{a}\\cdot\\vec{b}$ …… ①。",
+          "同様に $\\mathrm{BC}=\\mathrm{OC}$ より $|\\vec{c}-\\vec{b}|^2=|\\vec{c}|^2$ を展開して $|\\vec{b}|^2=2\\vec{b}\\cdot\\vec{c}$ …… ②。",
+          "①, ② より $\\vec{a}\\cdot\\vec{b}=\\vec{b}\\cdot\\vec{c}$ …… ③。よって $\\overrightarrow{\\mathrm{OB}}\\cdot\\overrightarrow{\\mathrm{AC}}=\\vec{b}\\cdot(\\vec{c}-\\vec{a})=\\vec{b}\\cdot\\vec{c}-\\vec{a}\\cdot\\vec{b}=0$。$\\overrightarrow{\\mathrm{OB}}\\neq\\vec{0},\\ \\overrightarrow{\\mathrm{AC}}\\neq\\vec{0}$ より $\\mathrm{OB}\\perp\\mathrm{AC}$。",
+          "(2) $\\mathrm{OA}\\perp\\mathrm{BC}$ より $\\vec{a}\\cdot(\\vec{c}-\\vec{b})=0 \\iff \\vec{a}\\cdot\\vec{c}=\\vec{a}\\cdot\\vec{b}$。③ と合わせて $\\vec{a}\\cdot\\vec{c}=\\vec{b}\\cdot\\vec{c}$。",
+          "$(\\mathrm{OA}^2+\\mathrm{BC}^2)-(\\mathrm{OB}^2+\\mathrm{AC}^2)=|\\vec{a}|^2+|\\vec{c}-\\vec{b}|^2-|\\vec{b}|^2-|\\vec{c}-\\vec{a}|^2 = -2\\vec{b}\\cdot\\vec{c}+2\\vec{a}\\cdot\\vec{c}=0$。ゆえに $\\mathrm{OA}^2+\\mathrm{BC}^2=\\mathrm{OB}^2+\\mathrm{AC}^2$。"
+        ],
+        "scoringCheckpoints": [
+          "(1) で $\\overrightarrow{\\mathrm{OB}}\\neq\\vec{0},\\ \\overrightarrow{\\mathrm{AC}}\\neq\\vec{0}$ を断ってから $\\mathrm{OB}\\perp\\mathrm{AC}$ を結論づけたか",
+          "(2) で仮定 $\\mathrm{OA}\\perp\\mathrm{BC}$ をどの段階で使ったかが明確に書かれているか"
+        ]
+      },
+      "alternativeApproaches": [
+        {
+          "id": "alt-1",
+          "title": "(1) を辺 OB の中点 M と「直線と平面の垂直」で瞬殺する初等幾何の別解",
+          "firstStep": "二等辺三角形 $\\triangle\\mathrm{OAB}, \\triangle\\mathrm{COB}$ に注目し、底辺 $\\mathrm{OB}$ の中点 $\\mathrm{M}$ をとる。",
+          "fullSteps": [
+            "$\\mathrm{OA}=\\mathrm{AB}$ より二等辺三角形の性質から $\\mathrm{AM}\\perp\\mathrm{OB}$。同様に $\\mathrm{OC}=\\mathrm{BC}$ より $\\mathrm{CM}\\perp\\mathrm{OB}$。",
+            "$\\mathrm{OB}$ は平面 $\\mathrm{ACM}$ 上の交わる2直線 $\\mathrm{AM}, \\mathrm{CM}$ に垂直であるから、$\\mathrm{OB}\\perp(\\text{平面 }\\mathrm{ACM})$。",
+            "直線 $\\mathrm{AC}$ は平面 $\\mathrm{ACM}$ 上にあるから $\\mathrm{OB}\\perp\\mathrm{AC}$。"
+          ],
+          "explanation": "計算ゼロ・わずか3行で空間の直交性が鮮やかに見える幾何学的別解です！（ちなみに(2)も実は $\\mathrm{OB}\\perp\\mathrm{AC}$ が言えれば任意の四面体で成り立つ性質です。）"
+        }
+      ],
+      "tags": ["空間ベクトル", "垂直の証明", "内積", "直線と平面の垂直"]
+    },
+    {
+      "id": "mathC-ex072",
+      "exampleNumber": 72,
+      "category": "basic",
+      "title": "平面に下ろした垂線 (1)",
+      "difficulty": 3,
+      "sourcePages": { "bookPages": [696], "pdfPages": [129] },
+      "problemStatement": "$3$ 点 $\\mathrm{A}(1, 0, 0),\\ \\mathrm{B}(0, 2, 0),\\ \\mathrm{C}(0, 0, 3)$ を通る平面を $\\alpha$ とし、原点 $\\mathrm{O}$ から平面 $\\alpha$ に下ろした垂線の足を $\\mathrm{H}$ とする。\n(1) 点 $\\mathrm{H}$ の座標を求めよ。　　(2) $\\triangle\\mathrm{ABC}$ の面積 $S$ を求めよ。",
+      "focusPrompt": "(1)「平面 $\\alpha$ に下ろした垂線の足 $\\mathrm{H}$ の座標」と (2)「$\\triangle\\mathrm{ABC}$ の面積 $S$」を求める方針の組み合わせとして最も適切なものはどれか？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "(1) は「$\\mathrm{H}$ が平面 $\\mathrm{ABC}$ 上にある（$\\overrightarrow{\\mathrm{OH}}=s\\overrightarrow{\\mathrm{OA}}+t\\overrightarrow{\\mathrm{OB}}+u\\overrightarrow{\\mathrm{OC}},\\ s+t+u=1$）」と「$\\mathrm{OH}\\perp\\mathrm{AB}$ かつ $\\mathrm{OH}\\perp\\mathrm{AC}$」から求め、(2) は四面体の体積 $V$ を $2$ 通りに表す式 $\\frac{1}{3}\\triangle\\mathrm{OAB}\\cdot\\mathrm{OC}=\\frac{1}{3}S\\cdot\\mathrm{OH}$ から逆算する。",
+          "isCorrect": true,
+          "feedback": "正解です！「平面に垂直 $\\iff$ 平面上の平行でない2直線 $\\mathrm{AB}, \\mathrm{AC}$ に垂直」が(1)の核心です。そして(2)では、$\\angle\\mathrm{AOB}=\\angle\\mathrm{BOC}=\\angle\\mathrm{COA}=90^\\circ$ を活かして体積を2通りに表すと、内積の面積公式よりもはるかに楽に $S$ が求まります！"
+        },
+        {
+          "id": "b",
+          "text": "(1) で $\\mathrm{OH}\\perp(\\text{平面 }\\alpha)$ の条件として $\\overrightarrow{\\mathrm{OH}}\\cdot\\overrightarrow{\\mathrm{OA}}=0,\\ \\overrightarrow{\\mathrm{OH}}\\cdot\\overrightarrow{\\mathrm{OB}}=0,\\ \\overrightarrow{\\mathrm{OH}}\\cdot\\overrightarrow{\\mathrm{OC}}=0$ とおく。",
+          "isCorrect": false,
+          "trapType": "common_mistake",
+          "feedback": "超頻出ミスです！$\\overrightarrow{\\mathrm{OA}}, \\overrightarrow{\\mathrm{OB}}, \\overrightarrow{\\mathrm{OC}}$ は平面 $\\alpha$ 上のベクトルではなく原点から伸びるベクトルです！$\\mathrm{OH}$ と垂直なのは平面 $\\alpha$ 上のベクトル $\\overrightarrow{\\mathrm{AB}}, \\overrightarrow{\\mathrm{AC}}$ です。"
+        },
+        {
+          "id": "c",
+          "text": "(1) で $\\overrightarrow{\\mathrm{OH}}\\cdot\\overrightarrow{\\mathrm{AB}}=0$ の1式だけを立てて $s, t, u$ を決定しようとする。",
+          "isCorrect": false,
+          "trapType": "missing_condition",
+          "feedback": "空間で平面に垂直であることを言うには、平面上の1直線と垂直なだけでは不十分であり、交わる2直線（$\\overrightarrow{\\mathrm{AB}}$ と $\\overrightarrow{\\mathrm{AC}}$）の両方と内積 $=0$ にする必要があります。"
+        },
+        {
+          "id": "d",
+          "text": "点 $\\mathrm{H}$ は $\\triangle\\mathrm{ABC}$ の重心に一致するとして $\\mathrm{H}\\left(\\frac{1}{3}, \\frac{2}{3}, 1\\right)$ と答える。",
+          "isCorrect": false,
+          "trapType": "common_mistake",
+          "feedback": "$\\mathrm{OA}=1, \\mathrm{OB}=2, \\mathrm{OC}=3$ と各辺の長さが異なるため、垂線の足 $\\mathrm{H}$ は重心には一致しません（ちなみに $\\mathrm{H}$ は $\\triangle\\mathrm{ABC}$ の垂心になります）。"
+        }
+      ],
+      "approachCore": {
+        "originalChart": null,
+        "chartSummary": "平面への垂線の足 H ➔ ① H は平面 ABC 上 ② OH ⊥ AB かつ OH ⊥ AC の3式連立！",
+        "triggerSignals": [
+          "点 O から平面 ABC に下ろした垂線の足 H",
+          "3辺 OA, OB, OC が互いに直交している四面体（体積2通り・四平方の定理のシグナル！）"
+        ],
+        "pointerDetail": "垂線の足 $\\mathrm{H}$ は **① 平面 $\\mathrm{ABC}$ 上にある**（$\\overrightarrow{\\mathrm{OH}}=s\\overrightarrow{\\mathrm{OA}}+t\\overrightarrow{\\mathrm{OB}}+u\\overrightarrow{\\mathrm{OC}},\\ s+t+u=1$）と **② 直線 $\\mathrm{OH}$ が平面上の2ベクトルに垂直**（$\\overrightarrow{\\mathrm{OH}}\\cdot\\overrightarrow{\\mathrm{AB}}=0,\\ \\overrightarrow{\\mathrm{OH}}\\cdot\\overrightarrow{\\mathrm{AC}}=0$）の連立で必ず求まります。"
+      },
+      "practiceSolution": {
+        "finalAnswer": "(1) $\\mathrm{H}\\left(\\frac{36}{49}, \\frac{18}{49}, \\frac{12}{49}\\right)$　　(2) $S=\\frac{7}{2}$",
+        "solutionSteps": [
+          "(1) 点 $\\mathrm{H}$ は平面 $\\alpha$ 上にあるから $s+t+u=1$ を満たす実数 $s, t, u$ により $\\overrightarrow{\\mathrm{OH}}=s\\overrightarrow{\\mathrm{OA}}+t\\overrightarrow{\\mathrm{OB}}+u\\overrightarrow{\\mathrm{OC}}=(s, 2t, 3u)$ と表される。",
+          "$\\overrightarrow{\\mathrm{AB}}=(-1, 2, 0),\\ \\overrightarrow{\\mathrm{AC}}=(-1, 0, 3)$。$\\mathrm{OH}\\perp\\alpha$ より $\\overrightarrow{\\mathrm{OH}}\\cdot\\overrightarrow{\\mathrm{AB}}=-s+4t=0$、$\\overrightarrow{\\mathrm{OH}}\\cdot\\overrightarrow{\\mathrm{AC}}=-s+9u=0$。",
+          "$t=\\frac{1}{4}s,\\ u=\\frac{1}{9}s$ を $s+t+u=1$ に代入して $\\frac{49}{36}s=1 \\iff s=\\frac{36}{49}$。よって $t=\\frac{9}{49},\\ u=\\frac{4}{49}$ より $\\mathrm{H}\\left(\\frac{36}{49}, \\frac{18}{49}, \\frac{12}{49}\\right)$。",
+          "(2) 四面体 $\\mathrm{OABC}$ の体積 $V=\\frac{1}{3}\\triangle\\mathrm{OAB}\\cdot\\mathrm{OC}=\\frac{1}{3}\\cdot\\left(\\frac{1}{2}\\cdot 1\\cdot 2\\right)\\cdot 3=1$。",
+          "一方 $\\mathrm{OH}=\\frac{6}{49}\\sqrt{6^2+3^2+2^2}=\\frac{6}{49}\\cdot 7=\\frac{6}{7}$。$V=\\frac{1}{3}S\\cdot\\mathrm{OH}$ より $S=\\frac{3V}{\\mathrm{OH}}=3\\cdot 1\\cdot\\frac{7}{6}=\\frac{7}{2}$。"
+        ],
+        "scoringCheckpoints": [
+          "$\\overrightarrow{\\mathrm{OH}}=(s, 2t, 3u)$ の長さを求めるとき、共通因数 $\\frac{6}{49}$ をくくり出してルート計算を楽にミスなくできたか",
+          "体積の $\\frac{1}{3}$ や三角形の面積の $\\frac{1}{2}$ を掛け忘れていないか"
+        ]
+      },
+      "alternativeApproaches": [
+        {
+          "id": "alt-1",
+          "title": "(2) を「四平方の定理」またはベクトル面積公式で直接求める別解",
+          "firstStep": "原点で3辺が直交する四面体で成り立つ四平方の定理 $S^2=(\\triangle\\mathrm{OAB})^2+(\\triangle\\mathrm{OBC})^2+(\\triangle\\mathrm{OCA})^2$（または $S=\\frac{1}{2}\\sqrt{|\\overrightarrow{\\mathrm{AB}}|^2|\\overrightarrow{\\mathrm{AC}}|^2-(\\overrightarrow{\\mathrm{AB}}\\cdot\\overrightarrow{\\mathrm{AC}})^2}$）を使う。",
+          "fullSteps": [
+            "$\\triangle\\mathrm{OAB}=1,\\ \\triangle\\mathrm{OBC}=3,\\ \\triangle\\mathrm{OCA}=\\frac{3}{2}$。",
+            "$S^2=1^2+3^2+\\left(\\frac{3}{2}\\right)^2=\\frac{49}{4}$ より $S=\\frac{7}{2}$。"
+          ],
+          "explanation": "もし (1) の計算でミスをしていても独立に (2) の正解・検算が一瞬で出せる知識として知っておくと非常に頼もしい定理です！"
+        }
+      ],
+      "tags": ["空間ベクトル", "平面に下ろした垂線", "体積2通り", "四平方の定理"],
+      "interactiveVisual": {
+        "type": "vector_3d",
+        "title": "平面 $\\mathrm{ABC}$ 上の点 $\\mathrm{P}$ と垂線の足 $\\mathrm{H}$",
+        "description": "平面 $\\mathrm{ABC}$ 上の点 $\\mathrm{P}(s, 2t, 3(1-s-t))$ を動かしてみよう。$s=\\frac{36}{49}\\approx 0.73,\\ t=\\frac{9}{49}\\approx 0.18$ で内積 $\\overrightarrow{\\mathrm{OP}}\\cdot\\overrightarrow{\\mathrm{AB}},\\ \\overrightarrow{\\mathrm{OP}}\\cdot\\overrightarrow{\\mathrm{AC}}$ がともに $0$ となり、距離 $\\mathrm{OP}$ が最小値 $\\frac{6}{7}\\approx 0.86$（垂線の足 $\\mathrm{H}$）をとる。",
+        "params": [
+          { "name": "s", "label": "$s$", "min": 0, "max": 1, "step": 0.02, "value": 0.74 },
+          { "name": "t", "label": "$t$", "min": 0, "max": 1, "step": 0.02, "value": 0.18 }
+        ],
+        "vars": [
+          { "name": "u", "expr": "1 - s - t" },
+          { "name": "px", "expr": "s" },
+          { "name": "py", "expr": "2*t" },
+          { "name": "pz", "expr": "3*u" }
+        ],
+        "points": [
+          { "name": "O", "coord": ["0", "0", "0"], "color": "muted" },
+          { "name": "A", "coord": ["1", "0", "0"], "color": "primary" },
+          { "name": "B", "coord": ["0", "2", "0"], "color": "primary" },
+          { "name": "C", "coord": ["0", "0", "3"], "color": "primary" },
+          { "name": "H", "coord": ["36/49", "18/49", "12/49"], "color": "success" },
+          { "name": "P", "coord": ["px", "py", "pz"], "color": "danger" }
+        ],
+        "segments": [
+          { "from": "O", "to": "A", "color": "muted" },
+          { "from": "O", "to": "B", "color": "muted" },
+          { "from": "O", "to": "C", "color": "muted" },
+          { "from": "A", "to": "B", "color": "primary" },
+          { "from": "B", "to": "C", "color": "primary" },
+          { "from": "C", "to": "A", "color": "primary" },
+          { "from": "O", "to": "H", "dashed": true, "color": "success" },
+          { "from": "O", "to": "P", "color": "danger" }
+        ],
+        "polygons": [
+          { "vertices": ["A", "B", "C"], "color": "primary", "opacity": 0.2 }
+        ],
+        "showAxes": true,
+        "scale": 3.5,
+        "readouts": [
+          { "label": "$\\overrightarrow{\\mathrm{OP}}\\cdot\\overrightarrow{\\mathrm{AB}}$", "expr": "-px + 2*py", "digits": 2 },
+          { "label": "$\\overrightarrow{\\mathrm{OP}}\\cdot\\overrightarrow{\\mathrm{AC}}$", "expr": "-px + 3*pz", "digits": 2 },
+          { "label": "距離 $\\mathrm{OP}$", "expr": "sqrt(px^2 + py^2 + pz^2)", "digits": 2 }
+        ]
+      }
+    },
+    {
+      "id": "mathC-ex073",
+      "exampleNumber": 73,
+      "category": "important",
+      "title": "平面に下ろした垂線 (2)",
+      "difficulty": 4,
+      "sourcePages": { "bookPages": [697], "pdfPages": [130] },
+      "problemStatement": "四面体 $\\mathrm{OABC}$ の $4$ つの面はすべて合同で、$\\mathrm{OA}=\\sqrt{10},\\ \\mathrm{OB}=2,\\ \\mathrm{OC}=3$ であるとする。このとき、$\\overrightarrow{\\mathrm{AB}}\\cdot\\overrightarrow{\\mathrm{AC}}=\\text{ア}$ であり、三角形 $\\mathrm{ABC}$ の面積は $\\text{イ}$ である。また、$3$ 点 $\\mathrm{A, B, C}$ を通る平面を $\\alpha$ とし、点 $\\mathrm{O}$ から平面 $\\alpha$ に垂線 $\\mathrm{OH}$ を下ろすと、$\\overrightarrow{\\mathrm{AH}}$ は $\\overrightarrow{\\mathrm{AB}}$ と $\\overrightarrow{\\mathrm{AC}}$ を用いて $\\overrightarrow{\\mathrm{AH}}=\\text{ウ}$ と表される。",
+      "focusPrompt": "「4つの面がすべて合同な四面体（等面四面体）」において、まず各辺の長さと垂線 $\\overrightarrow{\\mathrm{AH}}$ を求める最初の方針はどれか？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "4つの三角形が合同であることから対辺の長さが等しい（$\\mathrm{BC}=\\mathrm{OA}=\\sqrt{10},\\ \\mathrm{CA}=\\mathrm{OB}=2,\\ \\mathrm{AB}=\\mathrm{OC}=3$）ことを見抜いて $|\\overrightarrow{\\mathrm{BC}}|^2=|\\overrightarrow{\\mathrm{AC}}-\\overrightarrow{\\mathrm{AB}}|^2$ 等から必要な内積をすべて求め、$\\overrightarrow{\\mathrm{AH}}=s\\overrightarrow{\\mathrm{AB}}+t\\overrightarrow{\\mathrm{AC}}$ として $\\overrightarrow{\\mathrm{OH}}\\cdot\\overrightarrow{\\mathrm{AB}}=0,\\ \\overrightarrow{\\mathrm{OH}}\\cdot\\overrightarrow{\\mathrm{AC}}=0$ を解く。",
+          "isCorrect": true,
+          "feedback": "正解です！最難関大でも頻出の「等面四面体」です！最初の突破口は「4面すべて合同 $\\Rightarrow$ ねじれの対辺の長さがそれぞれ等しい」と気づくことです。また求めるのが $\\overrightarrow{\\mathrm{AH}}$ なので、始点を $\\mathrm{A}$ にして $\\overrightarrow{\\mathrm{AH}}=s\\overrightarrow{\\mathrm{AB}}+t\\overrightarrow{\\mathrm{AC}},\\ \\overrightarrow{\\mathrm{OH}}=-\\overrightarrow{\\mathrm{AO}}+\\overrightarrow{\\mathrm{AH}}$ とおくと文字が2個で済みます！"
+        },
+        {
+          "id": "b",
+          "text": "4つの面が合同だから正四面体であると決めつけ、すべての角を $60^\\circ$ として内積を計算する。",
+          "isCorrect": false,
+          "trapType": "common_mistake",
+          "feedback": "$\\mathrm{OA}=\\sqrt{10}, \\mathrm{OB}=2, \\mathrm{OC}=3$ と3辺の長さが異なるため正四面体ではありません！（直方体から4つの角を切り落としてできる等面四面体です。）"
+        },
+        {
+          "id": "c",
+          "text": "4面合同の対応を誤り、$\\mathrm{AB}=\\mathrm{OA}=\\sqrt{10},\\ \\mathrm{BC}=\\mathrm{OB}=2$ のように隣り合う辺同士が等しいとおく。",
+          "isCorrect": false,
+          "trapType": "common_mistake",
+          "feedback": "たとえば $\\triangle\\mathrm{OAB}$ の3辺は $\\sqrt{10}, 2, \\mathrm{AB}$ であり、残りの面と3辺の組が一致するためには $\\mathrm{AB}=3$、同様に $\\mathrm{BC}=\\sqrt{10}, \\mathrm{CA}=2$（向かい合う対辺が等しい）とならなければなりません！"
+        },
+        {
+          "id": "d",
+          "text": "$\\overrightarrow{\\mathrm{AH}}\\cdot\\overrightarrow{\\mathrm{AB}}=0$ かつ $\\overrightarrow{\\mathrm{AH}}\\cdot\\overrightarrow{\\mathrm{AC}}=0$ として $s, t$ の連立方程式を立てる。",
+          "isCorrect": false,
+          "trapType": "common_mistake",
+          "feedback": "平面 $\\alpha$ に垂直なのは $\\overrightarrow{\\mathrm{AH}}$ ではなく $\\overrightarrow{\\mathrm{OH}}$ です！$\\overrightarrow{\\mathrm{AH}}$ は平面 $\\alpha$ 上のベクトルなので、もし $\\overrightarrow{\\mathrm{AB}}, \\overrightarrow{\\mathrm{AC}}$ の両方と垂直なら $\\overrightarrow{\\mathrm{AH}}=\\vec{0}$ になってしまいます。"
+        }
+      ],
+      "approachCore": {
+        "originalChart": null,
+        "chartSummary": "4面合同な四面体 ➔ 対辺が等しい（AB=OC, BC=OA, CA=OB）！差の2乗から内積を出し OH⊥AB, OH⊥AC へ",
+        "triggerSignals": [
+          "四面体 OABC の4つの面はすべて合同（等面四面体）",
+          "AH を AB と AC を用いて表せ（始点 A の設定シグナル！）"
+        ],
+        "pointerDetail": "4面合同から $\\mathrm{AB}=3, \\mathrm{BC}=\\sqrt{10}, \\mathrm{CA}=2$ を確定させ、$|\\overrightarrow{\\mathrm{BC}}|^2=|\\overrightarrow{\\mathrm{AC}}-\\overrightarrow{\\mathrm{AB}}|^2$ など3本の式から $\\overrightarrow{\\mathrm{AB}}\\cdot\\overrightarrow{\\mathrm{AC}},\\ \\overrightarrow{\\mathrm{AB}}\\cdot\\overrightarrow{\\mathrm{AO}},\\ \\overrightarrow{\\mathrm{AC}}\\cdot\\overrightarrow{\\mathrm{AO}}$ を準備します。次に $\\overrightarrow{\\mathrm{AH}}=s\\overrightarrow{\\mathrm{AB}}+t\\overrightarrow{\\mathrm{AC}}$ とおき、$\\overrightarrow{\\mathrm{OH}}=-\\overrightarrow{\\mathrm{AO}}+s\\overrightarrow{\\mathrm{AB}}+t\\overrightarrow{\\mathrm{AC}}$ と $\\overrightarrow{\\mathrm{AB}}, \\overrightarrow{\\mathrm{AC}}$ の内積 $=0$ を解きます。"
+      },
+      "practiceSolution": {
+        "finalAnswer": "ア：$\\frac{3}{2}$　　イ：$\\frac{3\\sqrt{15}}{4}$　　ウ：$\\frac{7}{9}\\overrightarrow{\\mathrm{AB}}+\\frac{1}{3}\\overrightarrow{\\mathrm{AC}}$",
+        "solutionSteps": [
+          "$4$ つの面がすべて合同であるから、対辺が等しく $\\mathrm{AB}=\\mathrm{OC}=3,\\ \\mathrm{BC}=\\mathrm{OA}=\\sqrt{10},\\ \\mathrm{CA}=\\mathrm{OB}=2$。",
+          "$|\\overrightarrow{\\mathrm{BC}}|^2=|\\overrightarrow{\\mathrm{AC}}-\\overrightarrow{\\mathrm{AB}}|^2$ より $\\overrightarrow{\\mathrm{AB}}\\cdot\\overrightarrow{\\mathrm{AC}}=\\frac{3^2+2^2-(\\sqrt{10})^2}{2}=\\frac{3}{2}$（ア）。同様に $\\overrightarrow{\\mathrm{AB}}\\cdot\\overrightarrow{\\mathrm{AO}}=\\frac{15}{2},\\ \\overrightarrow{\\mathrm{AC}}\\cdot\\overrightarrow{\\mathrm{AO}}=\\frac{5}{2}$。",
+          "$\\triangle\\mathrm{ABC}=\\frac{1}{2}\\sqrt{|\\overrightarrow{\\mathrm{AB}}|^2|\\overrightarrow{\\mathrm{AC}}|^2-(\\overrightarrow{\\mathrm{AB}}\\cdot\\overrightarrow{\\mathrm{AC}})^2}=\\frac{1}{2}\\sqrt{9\\cdot 4-\\frac{9}{4}}=\\frac{3\\sqrt{15}}{4}$（イ）。",
+          "点 $\\mathrm{H}$ は平面 $\\mathrm{ABC}$ 上にあるから $\\overrightarrow{\\mathrm{AH}}=s\\overrightarrow{\\mathrm{AB}}+t\\overrightarrow{\\mathrm{AC}}$ とおくと $\\overrightarrow{\\mathrm{OH}}=-\\overrightarrow{\\mathrm{AO}}+s\\overrightarrow{\\mathrm{AB}}+t\\overrightarrow{\\mathrm{AC}}$。",
+          "$\\overrightarrow{\\mathrm{OH}}\\cdot\\overrightarrow{\\mathrm{AB}}=-\\frac{15}{2}+9s+\\frac{3}{2}t=0$、$\\overrightarrow{\\mathrm{OH}}\\cdot\\overrightarrow{\\mathrm{AC}}=-\\frac{5}{2}+\\frac{3}{2}s+4t=0$。これを解いて $s=\\frac{7}{9},\\ t=\\frac{1}{3}$ より $\\overrightarrow{\\mathrm{AH}}=\\frac{7}{9}\\overrightarrow{\\mathrm{AB}}+\\frac{1}{3}\\overrightarrow{\\mathrm{AC}}$（ウ）。"
+        ],
+        "scoringCheckpoints": [
+          "4面合同から $\\mathrm{AB}=3, \\mathrm{BC}=\\sqrt{10}, \\mathrm{CA}=2$ をミスなく対応づけられたか",
+          "$\\overrightarrow{\\mathrm{OA}}$ ではなく始点を $\\mathrm{A}$ にそろえた $\\overrightarrow{\\mathrm{AO}}$ の内積符号（$-\\overrightarrow{\\mathrm{AO}}\\cdot\\overrightarrow{\\mathrm{AB}}=-\\frac{15}{2}$）を間違えなかったか"
+        ]
+      },
+      "alternativeApproaches": [
+        {
+          "id": "alt-1",
+          "title": "等面四面体を「直方体」に埋め込んで座標で検算・瞬殺する発展知識",
+          "firstStep": "$x^2+y^2=10,\\ y^2+z^2=4,\\ z^2+x^2=9$ を満たす直方体（$x=\\frac{\\sqrt{15}}{\\sqrt{2}}, y=\\frac{\\sqrt{5}}{\\sqrt{2}}, z=\\frac{\\sqrt{3}}{\\sqrt{2}}$）の4頂点に $\\mathrm{O, A, B, C}$ を配置する。",
+          "explanation": "「4つの面がすべて合同な四面体は、必ずある直方体の4頂点を結んで作られる」という有名事実を知っていると、空間的な対称性や体積・外接球半径までも一瞬で見通すことができます。"
+        }
+      ],
+      "tags": ["空間ベクトル", "等面四面体", "平面に下ろした垂線", "三角形の面積公式"]
+    }
+  ]
+}

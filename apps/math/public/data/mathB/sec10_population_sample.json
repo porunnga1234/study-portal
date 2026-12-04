@@ -1,0 +1,525 @@
+{
+  "unitId": "mathB-sec10",
+  "subjectId": "mathB",
+  "chapterNumber": 2,
+  "chapterTitle": "統計的な推測",
+  "sectionNumber": 10,
+  "sectionTitle": "母集団と標本",
+  "questions": [
+    {
+      "id": "mathB-ex083",
+      "exampleNumber": 83,
+      "category": "basic",
+      "title": "母平均, 母標準偏差",
+      "difficulty": 2,
+      "sourcePages": { "bookPages": [550], "pdfPages": [97] },
+      "problemStatement": "$1, 2, 3, 4, 5$ の数字が書かれている札が、それぞれ $1$ 枚、$2$ 枚、$3$ 枚、$4$ 枚、$5$ 枚ずつある。これを母集団とし、札の数字を変量 $X$ とするとき、母集団分布、母平均 $m$、母標準偏差 $\\sigma$ を求めよ。",
+      "focusPrompt": "母集団分布・母平均 $m$・母標準偏差 $\\sigma$ を求めるための「最初の一手」として最も適切な方針はどれか？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "札に書かれた数字は $1, 2, 3, 4, 5$ の $5$ 種類なので、それぞれの確率を等しく $\\frac{1}{5}$ として期待値と標準偏差を計算する。",
+          "isCorrect": false,
+          "trapType": "common_mistake",
+          "feedback": "各数字の枚数が異なる（$1$ 枚〜$5$ 枚）ため、それぞれの確率は等しくありません。全体の枚数 $1+2+3+4+5=15$ 枚に対する割合（$\\frac{k}{15}$）を確率とします。"
+        },
+        {
+          "id": "b",
+          "text": "母集団分布を「大きさ $1$ の無作為標本（札 $1$ 枚を取り出すとき）の確率分布」と一致するとみて、総枚数 $15$ 枚に対する確率分布表を作り、$m=E(X)$、$\\sigma=\\sqrt{E(X^2)-\\{E(X)\\}^2}$ を計算する。",
+          "isCorrect": true,
+          "feedback": "正解です！母集団分布＝「$1$ 個を無作為抽出したときの確率分布」と捉えれば、通常の確率変数の期待値・分散・標準偏差の計算と全く同じになります。確率は分母 $15$ のまま約分せずに計算すると通分の手間が省けます。"
+        },
+        {
+          "id": "c",
+          "text": "母平均 $m=\\frac{11}{3}$ を求めたあと、母標準偏差の定義通りに $5$ つの値すべてについて $\\left(k-\\frac{11}{3}\\right)^2\\cdot\\frac{k}{15}$ を展開して足し合わせる。",
+          "isCorrect": false,
+          "trapType": "calculation_swamp",
+          "feedback": "理論的には正しいですが、平均 $m=\\frac{11}{3}$ が分数のときに $(x_k-m)^2$ を直接計算すると分数の $2$ 乗の足し算で計算ミスが激増します。$V(X)=E(X^2)-\\{E(X)\\}^2$ を使うのが定石です。"
+        },
+        {
+          "id": "d",
+          "text": "分散の公式で $E(X^2)-E(X)$ を計算し、その平方根をとって母標準偏差 $\\sigma$ とする。",
+          "isCorrect": false,
+          "trapType": "wrong_formula",
+          "feedback": "公式のうっかりミスです！引くのは $E(X)$ ではなく「期待値の $2$ 乗」$\\{E(X)\\}^2$ です。$V(X)=E(X^2)-\\{E(X)\\}^2$ を正確に覚えましょう。"
+        }
+      ],
+      "approachCore": {
+        "originalChart": null,
+        "chartSummary": "母集団分布 ➔ 大きさ1の無作為標本の確率分布とみなし、m=E(X), σ=√(E(X²)-{E(X)}²) で計算",
+        "triggerSignals": [
+          "「これを母集団とし、母集団分布、母平均 m、母標準偏差 σ を求めよ」",
+          "各値の個数（度数）が与えられている有限母集団"
+        ],
+        "pointerDetail": "母集団分布は、母集団から大きさ $1$ の無作為標本（本問では札 $1$ 枚）を取り出すときの確率分布と一致します。全体の枚数 $15$ 枚から $P(X=k)=\\frac{k}{15}$ の分布表を作り、$E(X)$ と $E(X^2)$（$3$ 乗の和 $\\sum_{k=1}^5 k^3$ が使える）から $\\sigma=\\sqrt{E(X^2)-\\{E(X)\\}^2}$ を求めます。"
+      },
+      "practiceSolution": {
+        "finalAnswer": "母集団分布：$P(X=k)=\\frac{k}{15}\\ (k=1,2,3,4,5)$　　母平均 $m=\\frac{11}{3}$　　母標準偏差 $\\sigma=\\frac{\\sqrt{14}}{3}$",
+        "solutionSteps": [
+          "札は全部で $1+2+3+4+5=15$ 枚ある。$1$ 枚を無作為に抽出するとき、数字 $X$ の母集団分布は $P(X=1)=\\frac{1}{15},\\ P(X=2)=\\frac{2}{15},\\ P(X=3)=\\frac{3}{15},\\ P(X=4)=\\frac{4}{15},\\ P(X=5)=\\frac{5}{15}$（計 $1$）。",
+          "母平均 $m=E(X)=1\\cdot\\frac{1}{15}+2\\cdot\\frac{2}{15}+3\\cdot\\frac{3}{15}+4\\cdot\\frac{4}{15}+5\\cdot\\frac{5}{15}=\\frac{1+4+9+16+25}{15}=\\frac{55}{15}=\\frac{11}{3}$。",
+          "$E(X^2)=1^2\\cdot\\frac{1}{15}+2^2\\cdot\\frac{2}{15}+3^2\\cdot\\frac{3}{15}+4^2\\cdot\\frac{4}{15}+5^2\\cdot\\frac{5}{15}=\\frac{1}{15}\\sum_{k=1}^5 k^3=\\frac{1}{15}\\left(\\frac{1}{2}\\cdot 5\\cdot 6\\right)^2=\\frac{225}{15}=15$。",
+          "よって母標準偏差 $\\sigma=\\sqrt{E(X^2)-\\{E(X)\\}^2}=\\sqrt{15-\\left(\\frac{11}{3}\\right)^2}=\\sqrt{\\frac{135-121}{9}}=\\frac{\\sqrt{14}}{3}$。"
+        ],
+        "scoringCheckpoints": [
+          "確率の総和が $1$ であることを確認し、約分せずに分母 $15$ のまま $E(X), E(X^2)$ を計算したか",
+          "分散 $V(X)=\\frac{14}{9}$ で止めず、平方根をとって母標準偏差 $\\sigma=\\frac{\\sqrt{14}}{3}$ まで求めたか"
+        ],
+        "reviewNotes": "確率分布表の確率 $P$ は、$\\frac{3}{15}=\\frac{1}{5}$ のように約分せず分母を揃えたままにしておくと、期待値や $E(X^2)$ の計算が圧倒的に速くなります。"
+      },
+      "alternativeApproaches": [],
+      "tags": ["母集団分布", "母平均", "母標準偏差", "期待値", "分散公式"]
+    },
+    {
+      "id": "mathB-ex084",
+      "exampleNumber": 84,
+      "category": "basic",
+      "title": "標本平均の期待値, 標準偏差 (1)",
+      "difficulty": 2,
+      "sourcePages": { "bookPages": [551], "pdfPages": [98] },
+      "problemStatement": "(1) 母集団 $\\{1, 2, 3, 3\\}$ から復元抽出された大きさ $2$ の標本 $(X_1, X_2)$ について、その標本平均 $\\overline{X}$ の確率分布を求めよ。\n(2) 母集団の変量 $x$ が下の表の分布をなしている。この母集団から復元抽出によって得られた大きさ $16$ の無作為標本を $X_1, X_2, \\cdots, X_{16}$ とするとき、その標本平均 $\\overline{X}$ の期待値 $E(\\overline{X})$ と標準偏差 $\\sigma(\\overline{X})$ を求めよ。",
+      "problemSupplement": {
+        "markdownTable": "| $x$ | $1$ | $2$ | $3$ | 計 |\n|---|---|---|---|---|\n| 度数 | $11$ | $8$ | $6$ | $25$ |"
+      },
+      "focusPrompt": "(1) で $\\overline{X}$ の分布を求め、(2) で大きさ $16$ の標本平均の期待値・標準偏差を求めるための最も適切な方針はどれか？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "(1) で母集団に含まれる $2$ つの $3$ は同じ値なので $\\{1, 2, 3\\}$ の $3\\times 3=9$ 通りとして表を作る。",
+          "isCorrect": false,
+          "trapType": "common_mistake",
+          "feedback": "母集団 $\\{1, 2, 3, 3\\}$ では $3$ が $2$ 個あるため、$3$ が出る確率は $\\frac{2}{4}=\\frac{1}{2}$ です。$2$ つの $3$ を区別して $4\\times 4=16$ 通り（同様に確からしい）で表を作るのが鉄則です。"
+        },
+        {
+          "id": "b",
+          "text": "(2) で大きさ $16$ のすべての標本 $(X_1, \\cdots, X_{16})$ について $\\overline{X}$ の確率分布表を作成し、定義通りに期待値と標準偏差を計算する。",
+          "isCorrect": false,
+          "trapType": "calculation_swamp",
+          "feedback": "$n=16$ では標本の組合せが膨大になり分布表を作ることは現実的ではありません。公式 $E(\\overline{X})=m,\\ \\sigma(\\overline{X})=\\frac{\\sigma}{\\sqrt{n}}$ を活用しましょう。"
+        },
+        {
+          "id": "c",
+          "text": "(1) は $2$ つの $3$ を区別して $4\\times 4=16$ マスの表で $\\overline{X}=\\frac{X_1+X_2}{2}$ の値を調べ、(2) はまず母平均 $m$・母標準偏差 $\\sigma$ を求めて公式 $E(\\overline{X})=m,\\ \\sigma(\\overline{X})=\\frac{\\sigma}{\\sqrt{n}}$ に代入する。",
+          "isCorrect": true,
+          "feedback": "正解です！(1) では同様に確からしい $16$ 通りを丁寧に数え、(2) では母集団の $m, \\sigma$ から一瞬で $E(\\overline{X}), \\sigma(\\overline{X})$ を導くのが王道です。"
+        },
+        {
+          "id": "d",
+          "text": "(2) で母平均 $m$ と母標準偏差 $\\sigma$ を求めたあと、標本の大きさ $n=16$ で割って $E(\\overline{X})=m,\\ \\sigma(\\overline{X})=\\frac{\\sigma}{16}$ とする。",
+          "isCorrect": false,
+          "trapType": "wrong_formula",
+          "feedback": "$n$ で割るのは「分散」$V(\\overline{X})=\\frac{\\sigma^2}{n}$ です。標準偏差はその平方根をとるので、分母は $n=16$ ではなく $\\sqrt{n}=\\sqrt{16}=4$ になります。"
+        }
+      ],
+      "approachCore": {
+        "originalChart": null,
+        "chartSummary": "標本平均 X̄ の期待値・標準偏差 ➔ 母平均 m, 母標準偏差 σ を求め、E(X̄)=m, σ(X̄)=σ/√n",
+        "triggerSignals": [
+          "「復元抽出された大きさ n の無作為標本」",
+          "「標本平均 X̄ の期待値 E(X̄) と標準偏差 σ(X̄) を求めよ」"
+        ],
+        "pointerDetail": "(1) は母集団に同じ値 $3$ が $2$ つあるため、区別して $4\\times 4=16$ 通りの表を作ると確実に確率分布が求まります。(2) はまず母集団の度数分布から $m=E(X)$ と $\\sigma=\\sqrt{E(X^2)-m^2}$ を求め、公式 $E(\\overline{X})=m,\\ \\sigma(\\overline{X})=\\frac{\\sigma}{\\sqrt{n}}$ に適用します。"
+      },
+      "practiceSolution": {
+        "finalAnswer": "(1) $P(\\overline{X}=1)=\\frac{1}{16},\\ P\\left(\\overline{X}=\\frac{3}{2}\\right)=\\frac{2}{16},\\ P(\\overline{X}=2)=\\frac{5}{16},\\ P\\left(\\overline{X}=\\frac{5}{2}\\right)=\\frac{4}{16},\\ P(\\overline{X}=3)=\\frac{4}{16}$\n(2) $E(\\overline{X})=\\frac{9}{5},\\ \\sigma(\\overline{X})=\\frac{1}{5}$",
+        "solutionSteps": [
+          "(1) 母集団 $\\{1, 2, 3, 3\\}$ の $2$ つの $3$ を区別して $(X_1, X_2)$ の全 $4\\times 4=16$ 通りについて $\\overline{X}=\\frac{X_1+X_2}{2}$ を調べる。",
+          "各値の個数を数えると、$\\overline{X}=1$ が $1$ 個、$\\frac{3}{2}$ が $2$ 個、$2$ が $5$ 個、$\\frac{5}{2}$ が $4$ 個、$3$ が $4$ 個（計 $16$ 個）。よって確率は順に $\\frac{1}{16},\\ \\frac{2}{16},\\ \\frac{5}{16},\\ \\frac{4}{16},\\ \\frac{4}{16}$。",
+          "(2) 母平均は $m=1\\cdot\\frac{11}{25}+2\\cdot\\frac{8}{25}+3\\cdot\\frac{6}{25}=\\frac{45}{25}=\\frac{9}{5}$。",
+          "母標準偏差は $\\sigma=\\sqrt{1^2\\cdot\\frac{11}{25}+2^2\\cdot\\frac{8}{25}+3^2\\cdot\\frac{6}{25}-\\left(\\frac{9}{5}\\right)^2}=\\sqrt{\\frac{97}{25}-\\frac{81}{25}}=\\sqrt{\\frac{16}{25}}=\\frac{4}{5}$。",
+          "大きさ $n=16$ の無作為標本の標本平均 $\\overline{X}$ について、$E(\\overline{X})=m=\\frac{9}{5}$、$\\sigma(\\overline{X})=\\frac{\\sigma}{\\sqrt{16}}=\\frac{4/5}{4}=\\frac{1}{5}$。"
+        ],
+        "scoringCheckpoints": [
+          "(1) で $2$ つの $3$ を区別して分母 $16$ の同様に確からしい表を作れたか",
+          "(2) で $\\sigma(\\overline{X})$ の分母を $16$ ではなく $\\sqrt{16}=4$ にしたか"
+        ],
+        "reviewNotes": "標本サイズ $n$ を大きくしても標本平均の期待値 $E(\\overline{X})=m$ は変わりませんが、標準偏差 $\\sigma(\\overline{X})=\\frac{\\sigma}{\\sqrt{n}}$ は $\\frac{1}{\\sqrt{n}}$ 倍に小さくなり、母平均の近くに集中していきます。"
+      },
+      "alternativeApproaches": [],
+      "tags": ["標本平均", "復元抽出", "期待値", "標準偏差", "σ/√n"],
+      "interactiveVisual": {
+        "type": "normal_dist",
+        "title": "標本の大きさ $n$ と標本平均 $\\overline{X}$ の散らばり",
+        "description": "スライダーで標本の大きさ $n$ を増やすと、期待値 $E(\\overline{X})=1.8$ は変わらずに標準偏差 $\\sigma(\\overline{X})=\\frac{0.8}{\\sqrt{n}}$ が小さくなり、分布の山が母平均のまわりに鋭く集中していく様子を確認しよう（(2) は $n=16$）。",
+        "params": [
+          { "name": "n", "label": "標本の大きさ $n$", "min": 1, "max": 64, "step": 1, "value": 16 }
+        ],
+        "vars": [
+          { "name": "se", "expr": "0.8 / sqrt(n)" }
+        ],
+        "mean": "1.8",
+        "sd": "se",
+        "region": "between",
+        "lower": "1.8 - se",
+        "upper": "1.8 + se",
+        "showZAxis": true,
+        "xLabel": "標本平均 X̄",
+        "readouts": [
+          { "label": "$E(\\overline{X})=m$", "expr": "1.8", "digits": 2 },
+          { "label": "$\\sigma(\\overline{X})=\\frac{0.8}{\\sqrt{n}}$", "expr": "se", "digits": 3 }
+        ]
+      }
+    },
+    {
+      "id": "mathB-ex085",
+      "exampleNumber": 85,
+      "category": "basic",
+      "title": "標本平均の期待値, 標準偏差 (2)",
+      "difficulty": 3,
+      "sourcePages": { "bookPages": [552], "pdfPages": [99] },
+      "problemStatement": "ある県において、参議院議員選挙における有権者の A 政党支持率は $30\\%$ であるという。この県の有権者の中から、無作為に $n$ 人を抽出するとき、$k$ 番目に抽出された人が A 政党支持なら $1$、不支持なら $0$ の値を対応させる確率変数を $X_k$ とする。\n(1) 標本平均 $\\overline{X}=\\frac{X_1+X_2+\\cdots+X_n}{n}$ について、期待値 $E(\\overline{X})$ を求めよ。\n(2) 標本平均 $\\overline{X}$ の標準偏差 $\\sigma(\\overline{X})$ を $0.02$ 以下にするためには、抽出される標本の大きさは、少なくとも何人以上必要であるか。",
+      "focusPrompt": "支持なら $1$・不支持なら $0$ を対応させた標本平均 $\\overline{X}$ について、$\\sigma(\\overline{X})\\leqq 0.02$ となる最小の $n$ を求める最初の一手はどれか？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "母集団の変量が「値 $1$（確率 $0.3$）、値 $0$（確率 $0.7$）」の $2$ 値分布であることから母平均 $m=0.3$・母標準偏差 $\\sigma=\\sqrt{0.21}$ を求め、$\\frac{\\sigma}{\\sqrt{n}}\\leqq 0.02$ を $n$ について解く。",
+          "isCorrect": true,
+          "feedback": "正解です！$1$ と $0$ の $2$ 値変数では $m=p=0.3$、$\\sigma=\\sqrt{p(1-p)}=\\sqrt{0.3\\cdot 0.7}=\\sqrt{0.21}$ となり、$\\sigma(\\overline{X})=\\frac{\\sqrt{0.21}}{\\sqrt{n}}\\leqq 0.02$ の両辺を $2$ 乗すれば一発で $n\\geqq 525$ が得られます。"
+        },
+        {
+          "id": "b",
+          "text": "母標準偏差を $\\sigma=0.3\\times 0.7=0.21$ として、$\\frac{0.21}{\\sqrt{n}}\\leqq 0.02$ を解く。",
+          "isCorrect": false,
+          "trapType": "common_mistake",
+          "feedback": "$0.21$ は母分散 $\\sigma^2$ であり、母標準偏差ではありません！平方根をとって $\\sigma=\\sqrt{0.21}$ としないと、必要な標本サイズが大きくずれてしまいます。"
+        },
+        {
+          "id": "c",
+          "text": "二項分布 $B(n, 0.3)$ の標準偏差 $\\sqrt{n\\cdot 0.3\\cdot 0.7}$ が $0.02$ 以下になる条件 $\\sqrt{0.21n}\\leqq 0.02$ を解く。",
+          "isCorrect": false,
+          "trapType": "wrong_formula",
+          "feedback": "$\\sqrt{0.21n}$ は「支持者の合計人数 $X_1+\\cdots+X_n$」の標準偏差です。本問は人数を $n$ で割った「標本平均 $\\overline{X}$」の標準偏差なので、$n$ で割って $\\frac{\\sqrt{0.21}}{\\sqrt{n}}$ とします。"
+        },
+        {
+          "id": "d",
+          "text": "正規分布の $95\\%$ 信頼区間の公式 $1.96\\cdot\\frac{\\sqrt{0.21}}{\\sqrt{n}}\\leqq 0.02$ を立てて $n$ を求める。",
+          "isCorrect": false,
+          "trapType": "missing_condition",
+          "feedback": "本問は「信頼区間の幅」ではなく「標準偏差 $\\sigma(\\overline{X})$ そのものが $0.02$ 以下」という条件です。$1.96$ を掛ける必要はありません。"
+        }
+      ],
+      "approachCore": {
+        "originalChart": null,
+        "chartSummary": "0/1 変量の標本平均 ➔ 母平均 m=p, 母標準偏差 σ=√(p(1-p)) を求め、σ/√n ≦ 0.02 を両辺2乗して解く",
+        "triggerSignals": [
+          "「支持なら 1、不支持なら 0 を対応させる確率変数 X_k」",
+          "「標準偏差 σ(X̄) を 0.02 以下にするには、少なくとも何人以上必要か」"
+        ],
+        "pointerDetail": "母集団の変量は $1$（確率 $0.3$）と $0$（確率 $0.7$）の $2$ 値をとります。よって母平均 $m=0.3$、母標準偏差 $\\sigma=\\sqrt{(1^2\\cdot 0.3+0^2\\cdot 0.7)-0.3^2}=\\sqrt{0.21}$ となります。あとは $\\sigma(\\overline{X})=\\frac{\\sqrt{0.21}}{\\sqrt{n}}\\leqq 0.02$ の両辺を $2$ 乗して最小の自然数 $n$ を求めます。"
+      },
+      "practiceSolution": {
+        "finalAnswer": "(1) $E(\\overline{X})=0.3$　　(2) 少なくとも $525$ 人以上",
+        "solutionSteps": [
+          "(1) 母集団の変量は、確率 $0.3$ で $1$、確率 $0.7$ で $0$ をとる。よって母平均は $m=1\\cdot 0.3+0\\cdot 0.7=0.3$。したがって $E(\\overline{X})=m=0.3$。",
+          "(2) 母標準偏差は $\\sigma=\\sqrt{(1^2\\cdot 0.3+0^2\\cdot 0.7)-0.3^2}=\\sqrt{0.3-0.09}=\\sqrt{0.21}$。",
+          "よって $\\sigma(\\overline{X})=\\frac{\\sigma}{\\sqrt{n}}=\\frac{\\sqrt{0.21}}{\\sqrt{n}}$。",
+          "$\\frac{\\sqrt{0.21}}{\\sqrt{n}}\\leqq 0.02$ の両辺は正なので $2$ 乗すると $\\frac{0.21}{n}\\leqq 0.0004$。",
+          "これを解いて $n\\geqq \\frac{0.21}{0.0004}=\\frac{2100}{4}=525$。この不等式を満たす最小の自然数は $n=525$。したがって、少なくとも $525$ 人以上必要である。"
+        ],
+        "scoringCheckpoints": [
+          "母標準偏差 $\\sigma=\\sqrt{0.21}$ を正しく計算したか",
+          "小数の割り算 $\\frac{0.21}{0.0004}=\\frac{2100}{4}=525$ の桁ずれがないか"
+        ],
+        "reviewNotes": "小数の計算ミスを防ぐには、最初から分数に直して $\\frac{\\sqrt{21}}{10\\sqrt{n}}\\leqq \\frac{2}{100}$ すなわち $\\frac{\\sqrt{21}}{\\sqrt{n}}\\leqq \\frac{1}{5}$ から $\\frac{21}{n}\\leqq \\frac{1}{25} \\iff n\\geqq 525$ と処理するのも有効です。"
+      },
+      "alternativeApproaches": [
+        {
+          "id": "alt-1",
+          "title": "小数を分数に直して不等式を解く方法",
+          "firstStep": "$\\frac{\\sqrt{0.21}}{\\sqrt{n}}\\leqq 0.02$ の両辺を $10$ 倍して分数の形に整理する。",
+          "fullSteps": [
+            "$\\frac{\\sqrt{0.21}}{\\sqrt{n}}\\leqq 0.02$ より $\\frac{\\sqrt{21}}{\\sqrt{n}}\\leqq \\frac{1}{5}$。",
+            "両辺を $2$ 乗して $\\frac{21}{n}\\leqq \\frac{1}{25}$、ゆえに $n\\geqq 21\\times 25=525$。"
+          ],
+          "explanation": "$0.0004$ のような細かい小数の割り算を避けられるため、暗算でも確実に $525$ を導けます。"
+        }
+      ],
+      "tags": ["標本平均", "標準偏差", "標本サイズ", "0-1変数"],
+      "interactiveVisual": {
+        "type": "normal_dist",
+        "title": "標本サイズ $n$ と標準偏差 $\\sigma(\\overline{X})=\\frac{\\sqrt{0.21}}{\\sqrt{n}}$",
+        "description": "スライダーで $n$ を動かして、標準偏差 $\\sigma(\\overline{X})$ が $n=525$ でちょうど $0.0200$ になることを確かめよう。",
+        "params": [
+          { "name": "n", "label": "標本の大きさ $n$", "min": 50, "max": 1000, "step": 5, "value": 525 }
+        ],
+        "vars": [
+          { "name": "se", "expr": "sqrt(0.21 / n)" }
+        ],
+        "mean": "0.3",
+        "sd": "se",
+        "region": "between",
+        "lower": "0.3 - se",
+        "upper": "0.3 + se",
+        "showZAxis": true,
+        "xLabel": "標本平均 X̄",
+        "readouts": [
+          { "label": "$\\sigma(\\overline{X})$", "expr": "se", "digits": 4 },
+          { "label": "目標値 $0.02$ との差", "expr": "se - 0.02", "digits": 4 }
+        ]
+      }
+    },
+    {
+      "id": "mathB-ex086",
+      "exampleNumber": 86,
+      "category": "basic",
+      "title": "標本比率と正規分布",
+      "difficulty": 2,
+      "sourcePages": { "bookPages": [553], "pdfPages": [100] },
+      "problemStatement": "A 市の新生児の男子と女子の割合は等しいことがわかっている。ある年の A 市の新生児の中から $100$ 人を無作為抽出したときの女子の割合を $R$ とする。\n(1) 標本比率 $R$ の期待値 $E(R)$ と標準偏差 $\\sigma(R)$ を求めよ。\n(2) 標本比率 $R$ が $50\\%$ 以上 $57\\%$ 以下である確率を求めよ。",
+      "focusPrompt": "標本比率 $R$ が指定された範囲に入る確率を求めるための「最初の一手」はどれか？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "女子の人数 $X$ が二項分布 $B(100, 0.5)$ に従うので、$\\sum_{k=50}^{57} {}_{100}\\mathrm{C}_k (0.5)^{100}$ を直接計算する。",
+          "isCorrect": false,
+          "trapType": "calculation_swamp",
+          "feedback": "$n=100$ で二項係数を $8$ 項分計算するのは非現実的です。$n=100$ が十分大きいことを利用して正規分布で近似しましょう。"
+        },
+        {
+          "id": "b",
+          "text": "標本比率の標準偏差を $\\sigma(R)=\\sqrt{np(1-p)}=\\sqrt{100\\cdot 0.5\\cdot 0.5}=5$ として、$N(0.5, 5^2)$ で近似する。",
+          "isCorrect": false,
+          "trapType": "wrong_formula",
+          "feedback": "$\\sqrt{np(1-p)}$ は「人数 $X$」の標準偏差です。「比率 $R=\\frac{X}{n}$」の標準偏差は $n$ で割った $\\sigma(R)=\\sqrt{\\frac{p(1-p)}{n}}=0.05$ です。"
+        },
+        {
+          "id": "c",
+          "text": "$R$ は $N(0.5, 0.05^2)$ に従うとして、パーセントの数値をそのまま代入し $Z=\\frac{57-50}{0.05}$ を計算する。",
+          "isCorrect": false,
+          "trapType": "common_mistake",
+          "feedback": "単位の混在ミスです！平均 $0.5$・標準偏差 $0.05$ は小数（割合）なので、$50\\%, 57\\%$ も必ず小数 $0.50, 0.57$ に揃えて標準化します。"
+        },
+        {
+          "id": "d",
+          "text": "母比率 $p=0.5$、$n=100$ より $E(R)=p=0.5$、$\\sigma(R)=\\sqrt{\\frac{p(1-p)}{n}}=0.05$ を求め、$n=100$ は十分大きいので $R\\sim N(0.5, 0.05^2)$ で近似し、$Z=\\frac{R-0.5}{0.05}$ で標準化して正規分布表を用いる。",
+          "isCorrect": true,
+          "feedback": "正解です！標本比率 $R$ は $n$ が大きいとき近似的に正規分布 $N\\left(p, \\frac{p(1-p)}{n}\\right)$ に従います。$50\\%=0.50,\\ 57\\%=0.57$ と小数に揃えて標準化すれば $P(0\\leqq Z\\leqq 1.4)=p(1.4)=0.4192$ が即座に求まります。"
+        }
+      ],
+      "approachCore": {
+        "originalChart": "正規分布　N(m, σ²) は Z = (X - m)/σ で N(0, 1) へ [標準化]",
+        "chartSummary": "標本比率 R（n が大）➔ N(p, p(1-p)/n) で近似し、Z = (R - p) / √(p(1-p)/n) へ標準化",
+        "triggerSignals": [
+          "「100 人を無作為抽出したときの割合を R とする」（標本比率）",
+          "「R が 50% 以上 57% 以下である確率を求めよ」"
+        ],
+        "pointerDetail": "母比率 $p$、大きさ $n$ の無作為標本の標本比率 $R$ について、$E(R)=p$、$\\sigma(R)=\\sqrt{\\frac{p(1-p)}{n}}$ です。$n=100$ は十分大きいため、$R$ は近似的に正規分布 $N\\left(p, \\frac{p(1-p)}{n}\\right)$ に従います。これを $Z=\\frac{R-0.5}{0.05}$ で標準化し、正規分布表から $p(1.4)$ を読み取ります。"
+      },
+      "practiceSolution": {
+        "finalAnswer": "(1) $E(R)=0.5,\\ \\sigma(R)=0.05$　　(2) $0.4192$",
+        "solutionSteps": [
+          "(1) 男子と女子の割合は等しいので母比率は $p=0.5$、標本の大きさは $n=100$。",
+          "よって $E(R)=p=0.5$、$\\sigma(R)=\\sqrt{\\frac{p(1-p)}{n}}=\\sqrt{\\frac{0.5\\cdot 0.5}{100}}=\\frac{0.5}{10}=0.05$。",
+          "(2) $n=100$ は十分大きいので、$R$ は近似的に正規分布 $N(0.5, 0.05^2)$ に従う。$Z=\\frac{R-0.5}{0.05}$ とおくと、$Z$ は近似的に $N(0, 1)$ に従う。",
+          "$P(0.50\\leqq R\\leqq 0.57)=P\\left(\\frac{0.50-0.5}{0.05}\\leqq Z\\leqq \\frac{0.57-0.5}{0.05}\\right)=P(0\\leqq Z\\leqq 1.4)=p(1.4)=0.4192$。"
+        ],
+        "scoringCheckpoints": [
+          "標本比率の標準偏差 $\\sigma(R)=\\sqrt{\\frac{p(1-p)}{n}}$ を正確に適用したか",
+          "「$n=100$ は十分大きいので近似的に正規分布に従う」旨を明記し、$50\\%, 57\\%$ を小数 $0.50, 0.57$ に換算して標準化したか"
+        ],
+        "reviewNotes": "人数 $X=100R$ について $X\\sim B(100, 0.5) \\approx N(50, 5^2)$ として $P(50\\leqq X\\leqq 57)$ を計算しても全く同じ $Z=1.4$ が得られます。"
+      },
+      "alternativeApproaches": [],
+      "tags": ["標本比率", "正規分布", "標準化", "正規近似"],
+      "interactiveVisual": {
+        "type": "normal_dist",
+        "title": "標本比率 $R$ の正規近似 $N\\left(0.5, \\frac{0.25}{n}\\right)$",
+        "description": "標本の大きさ $n$ や上限 $r$ を動かして、標本比率 $R$ の分布と確率 $P(0.50\\leqq R\\leqq r)$ の変化を観察しよう（本問は $n=100,\\ r=0.57$）。",
+        "params": [
+          { "name": "n", "label": "標本の大きさ $n$", "min": 25, "max": 400, "step": 25, "value": 100 },
+          { "name": "rhi", "label": "上限 $r$", "min": 0.5, "max": 0.7, "step": 0.01, "value": 0.57 }
+        ],
+        "vars": [
+          { "name": "se", "expr": "sqrt(0.25 / n)" },
+          { "name": "zVal", "expr": "(rhi - 0.5) / se" }
+        ],
+        "mean": "0.5",
+        "sd": "se",
+        "region": "between",
+        "lower": "0.5",
+        "upper": "rhi",
+        "showZAxis": true,
+        "xLabel": "標本比率 R",
+        "readouts": [
+          { "label": "$\\sigma(R)$", "expr": "se", "digits": 4 },
+          { "label": "標準化 $Z$", "expr": "zVal", "digits": 2 }
+        ]
+      }
+    },
+    {
+      "id": "mathB-ex087",
+      "exampleNumber": 87,
+      "category": "basic",
+      "title": "標本平均と正規分布",
+      "difficulty": 2,
+      "sourcePages": { "bookPages": [554], "pdfPages": [101] },
+      "problemStatement": "体長が平均 $50\\,\\mathrm{cm}$、標準偏差 $3\\,\\mathrm{cm}$ の正規分布に従う生物集団があるとする。\n(1) 体長が $47\\,\\mathrm{cm}$ から $56\\,\\mathrm{cm}$ までのものは全体の何 $\\%$ であるか。\n(2) $4$ つの個体を無作為に取り出したとき、体長の標本平均が $53\\,\\mathrm{cm}$ 以上となる確率を求めよ。",
+      "focusPrompt": "(2) の「$4$ つの個体の標本平均が $53\\,\\mathrm{cm}$ 以上となる確率」を求めるための正しい方針はどれか？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "標本の大きさ $n=4$ は小さすぎるため正規分布は使えず、チェビシェフの不等式などで上界だけを求める。",
+          "isCorrect": false,
+          "trapType": "missing_condition",
+          "feedback": "重要な定理の勘違いです！母集団そのものが正規分布 $N(m, \\sigma^2)$ に従うときは、$n$ が小さくても（たとえ $n=4$ でも）標本平均 $\\overline{X}$ は厳密に正規分布 $N\\left(m, \\frac{\\sigma^2}{n}\\right)$ に従います。"
+        },
+        {
+          "id": "b",
+          "text": "母集団が正規分布 $N(50, 3^2)$ に従うので、大きさ $4$ の標本平均 $\\overline{X}$ は $N\\left(50, \\frac{3^2}{4}\\right)=N(50, 1.5^2)$ に従い、$Z=\\frac{\\overline{X}-50}{1.5}$ で標準化して $P(Z\\geqq 2)$ を求める。",
+          "isCorrect": true,
+          "feedback": "正解です！母集団が正規分布に従うなら $n=4$ でも $\\overline{X}\\sim N\\left(50, \\left(\\frac{3}{2}\\right)^2\\right)$ が成り立ちます。標準偏差が $3$ から $\\frac{3}{\\sqrt{4}}=1.5$ に半分になるのが最大のポイントです！"
+        },
+        {
+          "id": "c",
+          "text": "標本平均 $\\overline{X}$ も母集団と同じ $N(50, 3^2)$ に従うので、$Z=\\frac{\\overline{X}-50}{3}$ で標準化して $P(Z\\geqq 1)$ を求める。",
+          "isCorrect": false,
+          "trapType": "common_mistake",
+          "feedback": "$1$ 個体の体長 $X$ と $4$ 個体の平均 $\\overline{X}$ を混同しています！平均をとることでばらつきが小さくなり、標準偏差は $\\frac{3}{\\sqrt{4}}=1.5$ になります。"
+        },
+        {
+          "id": "d",
+          "text": "$1$ 個体が $53\\,\\mathrm{cm}$ 以上になる確率 $P(X\\geqq 53)=0.1587$ を求め、$4$ つ取り出すので $0.1587^4$ を計算する。",
+          "isCorrect": false,
+          "trapType": "wrong_formula",
+          "feedback": "$0.1587^4$ は「$4$ 個体すべてが $53\\,\\mathrm{cm}$ 以上になる確率」です。平均が $53\\,\\mathrm{cm}$ 以上なら $52\\,\\mathrm{cm}$ の個体が含まれてもよいため、必ず $\\overline{X}$ の分布で計算します。"
+        }
+      ],
+      "approachCore": {
+        "originalChart": "正規分布　N(m, σ²) は Z = (X - m)/σ で N(0, 1) へ [標準化]",
+        "chartSummary": "母集団が N(m, σ²) ➔ 標本平均 X̄ は n の大小によらず N(m, σ²/n) に従う！σ/√n で標準化",
+        "triggerSignals": [
+          "「平均 50 cm、標準偏差 3 cm の正規分布に従う集団」",
+          "「4 つの個体を無作為に取り出したとき、標本平均が 53 cm 以上となる確率」"
+        ],
+        "pointerDetail": "(1) は個体 $X\\sim N(50, 3^2)$ の確率なので $Z=\\frac{X-50}{3}$ で標準化します。(2) は母集団が正規分布に従うため、標本の大きさ $n=4$ が小さくても標本平均 $\\overline{X}$ は正確に $N\\left(50, \\frac{3^2}{4}\\right)$ すなわち $N\\left(50, \\left(\\frac{3}{2}\\right)^2\\right)$ に従います。標準偏差 $\\frac{3}{2}$ で割って標準化しましょう。"
+      },
+      "practiceSolution": {
+        "finalAnswer": "(1) $81.85\\%$　　(2) $0.0228$",
+        "solutionSteps": [
+          "(1) 生物集団の体長を $X\\,\\mathrm{cm}$ とすると $X\\sim N(50, 3^2)$。$Z=\\frac{X-50}{3}$ は $N(0, 1)$ に従う。",
+          "$P(47\\leqq X\\leqq 56)=P\\left(\\frac{47-50}{3}\\leqq Z\\leqq \\frac{56-50}{3}\\right)=P(-1\\leqq Z\\leqq 2)=p(1)+p(2)=0.3413+0.4772=0.8185$。ゆえに $81.85\\%$。",
+          "(2) 母集団が $N(50, 3^2)$ に従うので、大きさ $4$ の標本平均 $\\overline{X}$ は正規分布 $N\\left(50, \\frac{3^2}{4}\\right)$ すなわち $N\\left(50, \\left(\\frac{3}{2}\\right)^2\\right)$ に従う。",
+          "$Z=\\frac{\\overline{X}-50}{3/2}$ とおくと $Z$ は $N(0, 1)$ に従う。",
+          "$P(\\overline{X}\\geqq 53)=P\\left(Z\\geqq \\frac{2}{3}(53-50)\\right)=P(Z\\geqq 2)=0.5-p(2)=0.5-0.4772=0.0228$。"
+        ],
+        "scoringCheckpoints": [
+          "(1) で $-1\\leqq Z\\leqq 2$ の面積を $p(1)+p(2)$ と足し算し、パーセント表示 $81.85\\%$ に直したか",
+          "(2) で $\\overline{X}$ の標準偏差を $\\frac{3}{\\sqrt{4}}=\\frac{3}{2}$ として正しく標準化したか"
+        ],
+        "reviewNotes": "$1$ 個体が $53\\,\\mathrm{cm}$ 以上となる確率は $P(Z\\geqq 1)=0.1587$（約 $16\\%$）ですが、$4$ 個体の平均が $53\\,\\mathrm{cm}$ 以上となる確率は $0.0228$（約 $2.3\\%$）まで激減します。"
+      },
+      "alternativeApproaches": [],
+      "tags": ["標本平均", "正規分布", "標準化", "母集団が正規分布"],
+      "interactiveVisual": {
+        "type": "normal_dist",
+        "title": "個体数 $n$ を変えたときの $P(\\overline{X}\\geqq 53)$ の変化",
+        "description": "$n=1$（$1$ 個体）から $n=4$（本問 (2)）、さらに大きな $n$ へ動かすと、山が鋭くなり $53\\,\\mathrm{cm}$ 以上の裾の確率が急速に小さくなることを確認しよう。",
+        "params": [
+          { "name": "n", "label": "取り出す個体数 $n$", "min": 1, "max": 16, "step": 1, "value": 4 }
+        ],
+        "vars": [
+          { "name": "se", "expr": "3 / sqrt(n)" },
+          { "name": "zVal", "expr": "(53 - 50) / se" }
+        ],
+        "mean": "50",
+        "sd": "se",
+        "region": "upper",
+        "lower": "50",
+        "upper": "53",
+        "showZAxis": true,
+        "xLabel": "標本平均 X̄ (cm)",
+        "readouts": [
+          { "label": "$\\sigma(\\overline{X})=\\frac{3}{\\sqrt{n}}$", "expr": "se", "digits": 2 },
+          { "label": "$53\\,\\mathrm{cm}$ の $Z$ 値", "expr": "zVal", "digits": 2 }
+        ]
+      }
+    },
+    {
+      "id": "mathB-ex088",
+      "exampleNumber": 88,
+      "category": "basic",
+      "title": "大数の法則",
+      "difficulty": 3,
+      "sourcePages": { "bookPages": [555], "pdfPages": [102] },
+      "problemStatement": "母平均 $0$、母標準偏差 $1$ をもつ母集団から抽出した大きさ $n$ の標本の標本平均 $\\overline{X}$ が $-0.1$ 以上 $0.1$ 以下である確率 $P(|\\overline{X}|\\leqq 0.1)$ を、$n=100, 400, 900$ の各場合について求めよ。",
+      "focusPrompt": "母集団の分布が明示されていない状態で、大きさ $n=100, 400, 900$ の標本平均に対する確率 $P(|\\overline{X}|\\leqq 0.1)$ を求める最初の方針はどれか？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "母集団が正規分布に従うと書かれていないため、$P(|\\overline{X}|\\leqq 0.1)$ は計算できない。",
+          "isCorrect": false,
+          "trapType": "missing_condition",
+          "feedback": "中心極限定理により、母集団の分布が何であっても標本の大きさ $n$ が十分大きければ、標本平均 $\\overline{X}$ は近似的に正規分布 $N\\left(m, \\frac{\\sigma^2}{n}\\right)$ に従います！"
+        },
+        {
+          "id": "b",
+          "text": "いずれの $n$ でも母平均 $0$、母標準偏差 $1$ なので $Z=\\overline{X}$ として $P(|\\overline{X}|\\leqq 0.1)=2p(0.1)$ を求める。",
+          "isCorrect": false,
+          "trapType": "common_mistake",
+          "feedback": "標本平均 $\\overline{X}$ の標準偏差は $1$ ではなく $\\frac{1}{\\sqrt{n}}$ です。$n$ が大きくなるほど標準偏差が小さくなり、確率は $1$ に近づきます。"
+        },
+        {
+          "id": "c",
+          "text": "$n=100, 400, 900$ は十分大きいので $\\overline{X}$ は近似的に正規分布 $N\\left(0, \\frac{1}{n}\\right)$ に従うとみなし、$Z=\\sqrt{n}\\,\\overline{X}$ で標準化して $2p(0.1\\sqrt{n})$ を計算する。",
+          "isCorrect": true,
+          "feedback": "正解です！$Z=\\frac{\\overline{X}}{1/\\sqrt{n}}=\\sqrt{n}\\,\\overline{X}$ と標準化すると、$n=100, 400, 900$ でそれぞれ $P(|Z|\\leqq 1),\\ P(|Z|\\leqq 2),\\ P(|Z|\\leqq 3)$ となり、確率が $0.6826 \\to 0.9544 \\to 0.9973$ と $1$ に近づく「大数の法則」が実感できます。"
+        },
+        {
+          "id": "d",
+          "text": "$P(|\\overline{X}|\\leqq 0.1)=p(0.1\\sqrt{n})$ として、正規分布表の値をそのまま答えにする。",
+          "isCorrect": false,
+          "trapType": "common_mistake",
+          "feedback": "$|\\overline{X}|\\leqq 0.1$ は $-0.1\\leqq \\overline{X}\\leqq 0.1$ の両側区間です！$p(u)=P(0\\leqq Z\\leqq u)$ は右半分だけなので、必ず $2$ 倍して $2p(0.1\\sqrt{n})$ とします。"
+        }
+      ],
+      "approachCore": {
+        "originalChart": "正規分布　N(m, σ²) は Z = (X - m)/σ で N(0, 1) へ [標準化]",
+        "chartSummary": "大数の法則の確認 ➔ n が大なら X̄ ~ N(m, σ²/n) で標準化。P(|X̄| ≦ 0.1) = 2p(0.1√n) → 1",
+        "triggerSignals": [
+          "「大きさ n の標本の標本平均 X̄」（n = 100, 400, 900 と増加）",
+          "「P(|X̄| ≦ 0.1) を各場合について求めよ」（母平均からの誤差が一定範囲に収まる確率）"
+        ],
+        "pointerDetail": "$n=100, 400, 900$ は十分大きいため、標本平均 $\\overline{X}$ は近似的に正規分布 $N\\left(0, \\frac{1^2}{n}\\right)$ に従います。$Z=\\frac{\\overline{X}}{1/\\sqrt{n}}$ で標準化すると $P(|\\overline{X}|\\leqq 0.1)=P(|Z|\\leqq 0.1\\sqrt{n})=2p(0.1\\sqrt{n})$ となり、$n$ が増えるにつれて確率が $1$ に近づくこと（大数の法則）が確認できます。"
+      },
+      "practiceSolution": {
+        "finalAnswer": "$n=100$ のとき $0.6826$、$n=400$ のとき $0.9544$、$n=900$ のとき $0.9973$",
+        "solutionSteps": [
+          "$n=100, 400, 900$ は十分大きいと考えられるので、$\\overline{X}$ は近似的に正規分布 $N\\left(0, \\frac{1}{n}\\right)$ に従う。",
+          "$n=100$ のとき、$\\overline{X}$ は近似的に $N\\left(0, \\frac{1}{100}\\right)$ に従うから、$Z=\\frac{\\overline{X}}{1/10}$ は近似的に $N(0, 1)$ に従う。よって $P(|\\overline{X}|\\leqq 0.1)=P(|Z|\\leqq 1)=2p(1)=2\\cdot 0.3413=0.6826$。",
+          "$n=400$ のとき、$\\overline{X}$ は近似的に $N\\left(0, \\frac{1}{400}\\right)$ に従うから、$Z=\\frac{\\overline{X}}{1/20}$ は近似的に $N(0, 1)$ に従う。よって $P(|\\overline{X}|\\leqq 0.1)=P(|Z|\\leqq 2)=2p(2)=2\\cdot 0.4772=0.9544$。",
+          "$n=900$ のとき、$\\overline{X}$ は近似的に $N\\left(0, \\frac{1}{900}\\right)$ に従うから、$Z=\\frac{\\overline{X}}{1/30}$ は近似的に $N(0, 1)$ に従う。よって $P(|\\overline{X}|\\leqq 0.1)=P(|Z|\\leqq 3)=2p(3)=2\\cdot 0.49865=0.9973$。"
+        ],
+        "scoringCheckpoints": [
+          "「$n$ は十分大きいので近似的に正規分布 $N\\left(0, \\frac{1}{n}\\right)$ に従う」ことを明示したか",
+          "両側区間 $|Z|\\leqq u$ の確率を $2p(u)$ と $2$ 倍し、$p(3)=0.49865$ を正確に読み取ったか"
+        ],
+        "reviewNotes": "$n=100 \\to 400 \\to 900$ と大きくなるにつれて $P(|\\overline{X}|\\leqq 0.1)$ は $0.6826 \\to 0.9544 \\to 0.9973$ と $1$ に近づきます。これが「標本平均 $\\overline{X}$ が母平均 $m$ に近い値をとる確率は $n\\to\\infty$ で $1$ に近づく」という大数の法則の具体的な姿です。"
+      },
+      "alternativeApproaches": [],
+      "tags": ["大数の法則", "標本平均", "正規分布", "標準化"],
+      "interactiveVisual": {
+        "type": "normal_dist",
+        "title": "大数の法則：$n$ を増やすと $P(|\\overline{X}|\\leqq 0.1) \\to 1$",
+        "description": "$n$ を $100 \\to 400 \\to 900$ と動かしてみよう。標準偏差 $\\frac{1}{\\sqrt{n}}$ が小さくなり、$-0.1\\leqq \\overline{X}\\leqq 0.1$ の塗りつぶし面積（確率）が $0.6826 \\to 0.9544 \\to 0.9973$ と $1$ に近づいていく様子が見える。",
+        "params": [
+          { "name": "n", "label": "標本の大きさ $n$", "min": 25, "max": 1000, "step": 25, "value": 100 }
+        ],
+        "vars": [
+          { "name": "se", "expr": "1 / sqrt(n)" },
+          { "name": "zBound", "expr": "0.1 * sqrt(n)" }
+        ],
+        "mean": "0",
+        "sd": "se",
+        "region": "between",
+        "lower": "-0.1",
+        "upper": "0.1",
+        "showZAxis": true,
+        "xLabel": "標本平均 X̄",
+        "readouts": [
+          { "label": "$\\sigma(\\overline{X})=\\frac{1}{\\sqrt{n}}$", "expr": "se", "digits": 4 },
+          { "label": "標準化境界 $0.1\\sqrt{n}$", "expr": "zBound", "digits": 2 }
+        ]
+      }
+    }
+  ]
+}

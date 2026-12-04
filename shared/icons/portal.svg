@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="bg-portal" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E293B"/>
+      <stop offset="100%" stop-color="#334155"/>
+    </linearGradient>
+    <linearGradient id="accent-portal" x1="14" y1="16" x2="50" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#60A5FA"/>
+      <stop offset="50%" stop-color="#A78BFA"/>
+      <stop offset="100%" stop-color="#34D399"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#bg-portal)"/>
+  <path d="M32 14L52 24L32 34L12 24L32 14Z" fill="url(#accent-portal)"/>
+  <path d="M18 30V41C18 45.4 24.3 49 32 49C39.7 49 46 45.4 46 41V30" stroke="#F8FAFC" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M52 24V38" stroke="#93C5FD" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="52" cy="40.5" r="2.8" fill="#FDE047"/>
+</svg>

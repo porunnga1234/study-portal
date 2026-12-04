@@ -1,0 +1,277 @@
+{
+  "unitId": "mathB-sec12",
+  "subjectId": "mathB",
+  "chapterNumber": 2,
+  "chapterTitle": "統計的な推測",
+  "sectionNumber": 12,
+  "sectionTitle": "仮説検定",
+  "questions": [
+    {
+      "id": "mathB-ex092",
+      "exampleNumber": 92,
+      "category": "basic",
+      "title": "母比率の検定 (1) …… 両側検定",
+      "difficulty": 2,
+      "sourcePages": { "bookPages": [566], "pdfPages": [111] },
+      "problemStatement": "ある $1$ 個のさいころを $720$ 回投げたところ、$1$ の目が $95$ 回出た。このさいころは、$1$ の目の出る確率が $\\frac{1}{6}$ ではないと判断してよいか。有意水準 $5\\%$ で検定せよ。",
+      "focusPrompt": "「確率が $\\frac{1}{6}$ ではないと判断してよいか」を有意水準 $5\\%$ で検定する最初の方針はどれか？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "帰無仮説 $H_0: p=\\frac{1}{6}$（対立仮説 $H_1: p\\neq\\frac{1}{6}$）を立て、$H_0$ のもとで回数 $X\\sim B\\left(720, \\frac{1}{6}\\right)$ を正規近似・標準化し、両側検定の棄却域（$Z\\leqq -1.96,\\ 1.96\\leqq Z$）に入るか調べる。",
+          "isCorrect": true,
+          "feedback": "正解です！主張したい対立仮説が「$p\\neq\\frac{1}{6}$（大きい場合も小さい場合も含む）」なので両側検定を行います。両側合わせて $5\\%$（片側 $2.5\\%$ ずつ）となる境界値 $\\pm 1.96$ を棄却域に用いるのがポイントです。"
+        },
+        {
+          "id": "b",
+          "text": "帰無仮説を $H_0: p\\neq\\frac{1}{6}$ と立て、標本の比率 $\\frac{95}{720}$ を母比率とみなして標準偏差を計算する。",
+          "isCorrect": false,
+          "trapType": "common_mistake",
+          "feedback": "2つの典型ミスがあります！まず帰無仮説 $H_0$ は「差がない（$p=\\frac{1}{6}$ である）」と等号で立てます。また検定では仮説 $H_0$ が正しいと仮定するため、標準偏差には標本比率ではなく $p=\\frac{1}{6}$ を使います。"
+        },
+        {
+          "id": "c",
+          "text": "実際に出た回数 $95$ が期待値 $120$ より少ないため、片側検定として棄却域 $Z\\leqq -1.64$ に入るかを調べる。",
+          "isCorrect": false,
+          "trapType": "common_mistake",
+          "feedback": "実験結果を見てから片側検定に変えるのはルール違反です！問題文の問いが「$\\frac{1}{6}$ ではないと判断してよいか（$p\\neq\\frac{1}{6}$）」なので、必ず両側検定（$\\pm 1.96$）を行います。"
+        },
+        {
+          "id": "d",
+          "text": "$\\frac{95}{720}\\fallingdotseq 0.132$ と $\\frac{1}{6}\\fallingdotseq 0.167$ の差が $0.05$（$5\\%$）未満なので、有意水準 $5\\%$ では棄却できないと結論づける。",
+          "isCorrect": false,
+          "trapType": "wrong_formula",
+          "feedback": "有意水準 $5\\%$ とは「確率の差が $0.05$」という意味ではなく、「帰無仮説が正しいのに偶然これほど極端な値が出る確率が $5\\%$ 以下」という基準です。"
+        }
+      ],
+      "approachCore": {
+        "originalChart": null,
+        "chartSummary": "「p ≠ p₀ か」の検定 ➔ 帰無仮説 H₀: p = p₀ を立て、二項分布の正規近似で両側棄却域（±1.96）を判定",
+        "triggerSignals": [
+          "「確率が 1/6 ではないと判断してよいか」（≠ なので両側検定）",
+          "「有意水準 5% で検定せよ」"
+        ],
+        "pointerDetail": "仮説検定は ① 帰無仮説 $H_0: p=\\frac{1}{6}$（対立仮説 $H_1: p\\neq\\frac{1}{6}$）を立てる、② $H_0$ のもとで $X\\sim B\\left(720, \\frac{1}{6}\\right)$ を正規分布 $N(120, 10^2)$ で近似し、有意水準 $5\\%$ の両側棄却域を求める、③ 観測値 $X=95$ に対する $Z$ 値が棄却域に入るかで結論を下す、の3ステップで進めます。"
+      },
+      "practiceSolution": {
+        "finalAnswer": "$1$ の目の出る確率が $\\frac{1}{6}$ ではないと判断してよい（帰無仮説 $H_0$ を棄却する）。",
+        "solutionSteps": [
+          "$1$ の目の出る確率を $p$ とし、帰無仮説 $H_0: p=\\frac{1}{6}$（対立仮説 $H_1: p\\neq\\frac{1}{6}$、両側検定）を立てる。",
+          "$H_0$ が正しいとすると、$720$ 回中 $1$ の目が出る回数 $X$ は二項分布 $B\\left(720, \\frac{1}{6}\\right)$ に従い、期待値 $m=720\\cdot\\frac{1}{6}=120$、標準偏差 $\\sigma=\\sqrt{720\\cdot\\frac{1}{6}\\cdot\\frac{5}{6}}=10$。",
+          "$n=720$ は十分大きいので $Z=\\frac{X-120}{10}$ は近似的に $N(0, 1)$ に従う。正規分布表より $P(-1.96\\leqq Z\\leqq 1.96)\\fallingdotseq 0.95$ であるから、有意水準 $5\\%$ の棄却域は $Z\\leqq -1.96,\\ 1.96\\leqq Z$。",
+          "$X=95$ のとき $Z=\\frac{95-120}{10}=-2.5$ であり、これは棄却域に入る。",
+          "ゆえに仮説 $H_0$ は棄却され、$1$ の目の出る確率が $\\frac{1}{6}$ ではないと判断してよい。"
+        ],
+        "scoringCheckpoints": [
+          "帰無仮説 $H_0: p=\\frac{1}{6}$ を明確に宣言したか",
+          "両側検定であるため棄却域を $Z\\leqq -1.96,\\ 1.96\\leqq Z$ と両側に設定したか",
+          "計算した $Z=-2.5$ が棄却域に入ることを示し、問題文の問いに対応する結論を書いたか"
+        ]
+      },
+      "alternativeApproaches": [],
+      "tags": ["仮説検定", "母比率の検定", "両側検定"],
+      "interactiveVisual": {
+        "type": "normal_dist",
+        "title": "両側検定の棄却域と観測値 $Z$",
+        "description": "境界 $z_0$（$5\\%: 1.96$、$1\\%: 2.58$）や $1$ の目の回数 $X$ を動かして、$X=95$（$Z=-2.50$）が両側棄却域に入ることを視覚的に確認しよう。",
+        "params": [
+          { "name": "z0", "label": "境界 $z_0$", "min": 1.0, "max": 3.0, "step": 0.01, "value": 1.96 },
+          { "name": "obs", "label": "観測値 $X$", "min": 80, "max": 160, "step": 1, "value": 95 }
+        ],
+        "vars": [
+          { "name": "zObs", "expr": "(obs - 120) / 10" }
+        ],
+        "mean": "0",
+        "sd": "1",
+        "region": "tails",
+        "lower": "-z0",
+        "upper": "z0",
+        "showZAxis": true,
+        "xLabel": "Z",
+        "marker": { "x": "zObs", "label": "観測値 Z" },
+        "readouts": [
+          { "label": "検定統計量 $Z$", "expr": "zObs", "digits": 2 }
+        ]
+      }
+    },
+    {
+      "id": "mathB-ex093",
+      "exampleNumber": 93,
+      "category": "basic",
+      "title": "母比率の検定 (2) …… 片側検定",
+      "difficulty": 3,
+      "sourcePages": { "bookPages": [568], "pdfPages": [113] },
+      "problemStatement": "ある種子の発芽率は、従来 $80\\%$ であったが、発芽しやすいように品種改良した。品種改良した種子から無作為に $400$ 個抽出して種をまいたところ $334$ 個が発芽した。品種改良によって発芽率が上がったと判断してよいか。\n(1) 有意水準 $5\\%$ で検定せよ。\n(2) 有意水準 $1\\%$ で検定せよ。",
+      "focusPrompt": "「品種改良によって発芽率が上がったと判断してよいか」を検定する際の方針として正しいものはどれか？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "対立仮説が $H_1: p>0.8$（上がったか）であるため片側検定とし、帰無仮説 $H_0: p=0.8$ のもとで $Z=\\frac{X-320}{8}$ を計算して右片側の棄却域（$5\\%$ なら $Z\\geqq 1.64$、$1\\%$ なら $Z\\geqq 2.33$）に入るか調べる。",
+          "isCorrect": true,
+          "feedback": "正解です！「上がったと判断してよいか（$p>0.8$）」のように方向が一方に定まっている場合は片側検定を行います。有意水準 $5\\%$ なら $p(u)=0.45$ に対応する $Z\\geqq 1.64$、$1\\%$ なら $p(u)=0.49$ に対応する $Z\\geqq 2.33$ が棄却域になります。"
+        },
+        {
+          "id": "b",
+          "text": "有意水準 $5\\%$ では $Z\\geqq 1.96$、有意水準 $1\\%$ では $Z\\geqq 2.58$ を棄却域として判定する。",
+          "isCorrect": false,
+          "trapType": "common_mistake",
+          "feedback": "$1.96$ や $2.58$ は「両側検定」の境界値です！本問は「発芽率が上がったか（$p>0.8$）」を問う片側検定なので、右端だけで $0.05$（または $0.01$）になる $1.64$（または $2.33$）を使います。"
+        },
+        {
+          "id": "c",
+          "text": "(2) で帰無仮説 $H_0: p=0.8$ が棄却できなかった場合、「発芽率は $80\\%$ のままであり全く上がっていないことが証明された」と結論づける。",
+          "isCorrect": false,
+          "trapType": "common_mistake",
+          "feedback": "仮説検定の最重要注意点です！$H_0$ が棄却できないときは「上がったとは積極的には断定できない（証拠不十分）」と言えるだけで、「$p=0.8$ であることが証明された」わけではありません。"
+        },
+        {
+          "id": "d",
+          "text": "標本の発芽率 $\\frac{334}{400}=0.835$ を用いて標準偏差を $\\sqrt{400\\times 0.835\\times 0.165}$ で計算する。",
+          "isCorrect": false,
+          "trapType": "wrong_formula",
+          "feedback": "検定では帰無仮説 $H_0: p=0.8$ が正しいと仮定した分布のもとで棄却域を作るため、標準偏差は $\\sqrt{400\\times 0.8\\times 0.2}=8$ を用います（推定の信頼区間公式との混同に注意）。"
+        }
+      ],
+      "approachCore": {
+        "originalChart": null,
+        "chartSummary": "「上がったか (p > p₀)」の検定 ➔ 片側検定！棄却域を分布の片側だけにとる（5%: 1.64, 1%: 2.33）",
+        "triggerSignals": [
+          "「発芽率が上がったと判断してよいか」（方向性のある問い ➔ 片側検定）",
+          "有意水準 5% と 1% の比較"
+        ],
+        "pointerDetail": "判断したい仮説（対立仮説）が $H_1: p>0.8$ なので、帰無仮説 $H_0: p=0.8$ に対し右片側にのみ棄却域をとります。$P(Z\\geqq u)=0.05 \\iff p(u)=0.45$ より $u\\fallingdotseq 1.64$、$P(Z\\geqq u)=0.01 \\iff p(u)=0.49$ より $u\\fallingdotseq 2.33$ となります。"
+      },
+      "practiceSolution": {
+        "finalAnswer": "(1) 発芽率が上がったと判断してよい。　(2) 発芽率が上がったとは判断できない。",
+        "solutionSteps": [
+          "改良後の発芽率を $p$ とし、帰無仮説 $H_0: p=0.8$（対立仮説 $H_1: p>0.8$、右片側検定）を立てる。",
+          "$H_0$ のもとで発芽数 $X$ は $B(400, 0.8)$ に従い、$m=400\\cdot 0.8=320$、$\\sigma=\\sqrt{400\\cdot 0.8\\cdot 0.2}=8$。$Z=\\frac{X-320}{8}$ は近似的に $N(0, 1)$ に従う。",
+          "$X=334$ のとき $Z=\\frac{334-320}{8}=1.75$。",
+          "(1) 正規分布表より $P(Z\\geqq 1.64)\\fallingdotseq 0.05$ だから有意水準 $5\\%$ の棄却域は $Z\\geqq 1.64$。$Z=1.75$ はこれに入るため $H_0$ を棄却し、発芽率が上がったと判断してよい。",
+          "(2) 正規分布表より $P(Z\\geqq 2.33)\\fallingdotseq 0.01$ だから有意水準 $1\\%$ の棄却域は $Z\\geqq 2.33$。$Z=1.75$ はこれに入らないため $H_0$ を棄却できず、発芽率が上がったとは判断できない。"
+        ],
+        "scoringCheckpoints": [
+          "片側検定であることを見抜き、棄却域を $Z\\geqq 1.64$（$5\\%$）、$Z\\geqq 2.33$（$1\\%$）としたか",
+          "(2) の結論を「上がっていないと判断できる」ではなく「上がったとは判断できない」と正確に表現したか"
+        ]
+      },
+      "alternativeApproaches": [],
+      "tags": ["仮説検定", "母比率の検定", "片側検定"],
+      "interactiveVisual": {
+        "type": "normal_dist",
+        "title": "右片側検定の棄却域と有意水準（$5\\%$ vs $1\\%$）",
+        "description": "境界 $z_0$ を $1.64$（有意水準 $5\\%$）から $2.33$（有意水準 $1\\%$）へ動かすと、観測値 $Z=1.75$（$X=334$）が棄却域の内から外へ移る様子を確認しよう。",
+        "params": [
+          { "name": "z0", "label": "境界 $z_0$", "min": 1.0, "max": 3.0, "step": 0.01, "value": 1.64 },
+          { "name": "obs", "label": "発芽数 $X$", "min": 300, "max": 350, "step": 1, "value": 334 }
+        ],
+        "vars": [
+          { "name": "zObs", "expr": "(obs - 320) / 8" }
+        ],
+        "mean": "0",
+        "sd": "1",
+        "region": "upper",
+        "lower": "0",
+        "upper": "z0",
+        "showZAxis": true,
+        "xLabel": "Z",
+        "marker": { "x": "zObs", "label": "観測値 Z" },
+        "readouts": [
+          { "label": "検定統計量 $Z$", "expr": "zObs", "digits": 2 }
+        ]
+      }
+    },
+    {
+      "id": "mathB-ex094",
+      "exampleNumber": 94,
+      "category": "basic",
+      "title": "母平均の検定",
+      "difficulty": 3,
+      "sourcePages": { "bookPages": [569], "pdfPages": [114] },
+      "problemStatement": "内容量が $255\\,\\mathrm{g}$ と表示されている大量の缶詰から、無作為に $64$ 個を抽出して内容量を調べたところ、平均値が $252\\,\\mathrm{g}$ であった。母標準偏差が $9.6\\,\\mathrm{g}$ であるとき、$1$ 缶あたりの内容量は表示通りでないと判断してよいか。有意水準 $5\\%$ で検定せよ。",
+      "focusPrompt": "母平均 $m$ に関する仮説検定を行うための「最初の一手（標準化の式と検定の種類）」として正しいものはどれか？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "帰無仮説 $H_0: m=255$（両側検定）を立て、標本平均 $\\overline{X}$ が近似的に正規分布 $N\\left(255, \\frac{9.6^2}{64}\\right)$ に従うことから $Z=\\frac{\\overline{X}-255}{9.6/\\sqrt{64}}=\\frac{\\overline{X}-255}{1.2}$ で標準化し、棄却域 $|Z|\\geqq 1.96$ で判定する。",
+          "isCorrect": true,
+          "feedback": "正解です！母平均の検定で最も重要な急所は、個々のデータ $X$ ではなく「標本平均 $\\overline{X}$ の分布」を考える点です。$\\overline{X}$ の標準偏差は $\\frac{\\sigma}{\\sqrt{n}}=\\frac{9.6}{8}=1.2$ になります！"
+        },
+        {
+          "id": "b",
+          "text": "帰無仮説 $H_0: m=255$ を立て、母標準偏差 $9.6$ で直接割った $Z=\\frac{\\overline{X}-255}{9.6}=\\frac{252-255}{9.6}$ を計算して $|Z|\\geqq 1.96$ と比較する。",
+          "isCorrect": false,
+          "trapType": "common_mistake",
+          "feedback": "青チャートの注意書きでも強調されている最大級の頻出ミスです！$9.6$ は $1$ 個あたりの母標準偏差 $\\sigma$ であり、大きさ $64$ の標本平均 $\\overline{X}$ の標準偏差は $\\frac{\\sigma}{\\sqrt{64}}=1.2$ です。$\\sqrt{n}$ で割り忘れないようにしましょう。"
+        },
+        {
+          "id": "c",
+          "text": "標本平均が $252\\,\\mathrm{g}$ で表示より少ないため、左片側検定（$Z\\leqq -1.64$）を用いて判定する。",
+          "isCorrect": false,
+          "trapType": "common_mistake",
+          "feedback": "問題文は「表示通りでないと判断してよいか（$m\\neq 255$）」と問うているため、多すぎる場合も少なすぎる場合も棄却対象となる両側検定（$\\pm 1.96$）を行います。"
+        },
+        {
+          "id": "d",
+          "text": "$Z=\\frac{\\overline{X}-255}{9.6/64}$ のように、母標準偏差を $\\sqrt{n}$ ではなく標本サイズ $n=64$ そのもので割って標準化する。",
+          "isCorrect": false,
+          "trapType": "wrong_formula",
+          "feedback": "$n$ で割るのは標本平均の「分散 $\\frac{\\sigma^2}{n}$」です。標準偏差はその平方根なので $\\frac{\\sigma}{\\sqrt{n}}$ で割ります。"
+        }
+      ],
+      "approachCore": {
+        "originalChart": null,
+        "chartSummary": "母平均の検定 ➔ 標本平均 X̄ は N(m, σ²/n) に従う！分母は σ / √n で標準化",
+        "triggerSignals": [
+          "「無作為に n 個抽出して平均値が … であった」",
+          "「表示通りでないと判断してよいか」（母平均 m の両側検定）"
+        ],
+        "pointerDetail": "母平均 $m$、母標準偏差 $\\sigma$ の母集団から大きさ $n$ の無作為標本を抽出するとき、$n$ が大きければ標本平均 $\\overline{X}$ は近似的に正規分布 $N\\left(m, \\frac{\\sigma^2}{n}\\right)$ に従います。帰無仮説 $H_0: m=255$ のもとで $Z=\\frac{\\overline{X}-255}{\\sigma/\\sqrt{n}}$ を作り、両側棄却域 $|Z|\\geqq 1.96$ で判定します。"
+      },
+      "practiceSolution": {
+        "finalAnswer": "$1$ 缶あたりの内容量は表示通りでないと判断してよい。",
+        "solutionSteps": [
+          "母平均 $m$ について、帰無仮説 $H_0: m=255$（対立仮説 $H_1: m\\neq 255$、両側検定）を立てる。",
+          "標本の大きさ $n=64$ は十分大きいので、$H_0$ のもとで標本平均 $\\overline{X}$ は近似的に正規分布 $N\\left(255, \\frac{9.6^2}{64}\\right)$ すなわち $N(255, 1.2^2)$ に従う。",
+          "よって $Z=\\frac{\\overline{X}-255}{1.2}$ は近似的に $N(0, 1)$ に従い、有意水準 $5\\%$ の両側棄却域は $Z\\leqq -1.96,\\ 1.96\\leqq Z$。",
+          "$\\overline{X}=252$ を代入すると $Z=\\frac{252-255}{1.2}=-2.5$ となり、棄却域に入る。",
+          "したがって仮説 $H_0$ を棄却でき、内容量は表示通りでないと判断してよい。"
+        ],
+        "scoringCheckpoints": [
+          "標本平均 $\\overline{X}$ の標準偏差を $\\frac{9.6}{\\sqrt{64}}=1.2$ と正しく計算したか",
+          "両側検定の棄却域 $Z\\leqq -1.96,\\ 1.96\\leqq Z$ を用いたか"
+        ],
+        "reviewNotes": "母標準偏差 $\\sigma$ が未知の場合でも、標本サイズ $n$ が十分大きければ $\\sigma$ の代わりに標本標準偏差 $s$ を用いて同様に検定できます。"
+      },
+      "alternativeApproaches": [],
+      "tags": ["仮説検定", "母平均の検定", "標本平均の分布", "両側検定"],
+      "interactiveVisual": {
+        "type": "normal_dist",
+        "title": "母平均の両側検定（標本平均 $\\overline{X}$ の分布と観測値）",
+        "description": "標本平均 $\\overline{X}$ や標本サイズ $n$ を動かして、$n=64$ で標準誤差 $\\frac{9.6}{\\sqrt{64}}=1.2$ となり観測値 $252\\,\\mathrm{g}$（$Z=-2.50$）が両側 $5\\%$ 棄却域に入ることを確認しよう。",
+        "params": [
+          { "name": "xbar", "label": "標本平均 $\\overline{X}\\,(\\mathrm{g})$", "min": 248, "max": 262, "step": 0.5, "value": 252 },
+          { "name": "n", "label": "標本の大きさ $n$", "min": 16, "max": 144, "step": 16, "value": 64 }
+        ],
+        "vars": [
+          { "name": "se", "expr": "9.6 / sqrt(n)" },
+          { "name": "lo", "expr": "255 - 1.96 * se" },
+          { "name": "hi", "expr": "255 + 1.96 * se" },
+          { "name": "zObs", "expr": "(xbar - 255) / se" }
+        ],
+        "mean": "255",
+        "sd": "se",
+        "region": "tails",
+        "lower": "lo",
+        "upper": "hi",
+        "showZAxis": true,
+        "xLabel": "標本平均 X̄ (g)",
+        "marker": { "x": "xbar", "label": "観測値 X̄" },
+        "readouts": [
+          { "label": "標準誤差 $\\frac{\\sigma}{\\sqrt{n}}$", "expr": "se", "digits": 2 },
+          { "label": "検定統計量 $Z$", "expr": "zObs", "digits": 2 }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,1041 @@
+{
+  "unitId": "mathC-sec11",
+  "subjectId": "mathC",
+  "chapterNumber": 2,
+  "chapterTitle": "空間のベクトル",
+  "sectionNumber": 11,
+  "sectionTitle": "[発展] 平面の方程式, 直線の方程式",
+  "questions": [
+    {
+      "id": "mathC-ex080",
+      "exampleNumber": 80,
+      "category": "exercise",
+      "title": "平面の方程式",
+      "difficulty": 2,
+      "sourcePages": { "bookPages": [711], "pdfPages": [142] },
+      "problemStatement": "$3$ 点 $\\mathrm{A}(0, 1, 1),\\ \\mathrm{B}(6, -1, -1),\\ \\mathrm{C}(-3, -1, 1)$ を通る平面の方程式を求めよ。",
+      "focusPrompt": "空間内の $3$ 点 $\\mathrm{A, B, C}$ を通る平面の方程式を求める「最初の一手」として最も適切なのはどれか？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "法線ベクトルを $\\vec{n}=(a, b, c)$ とおき、$\\vec{n}\\cdot\\overrightarrow{\\mathrm{OA}}=0$ かつ $\\vec{n}\\cdot\\overrightarrow{\\mathrm{OB}}=0$ から $\\vec{n}$ を定める。",
+          "isCorrect": false,
+          "trapType": "common_mistake",
+          "feedback": "$\\overrightarrow{\\mathrm{OA}}, \\overrightarrow{\\mathrm{OB}}$ は原点から伸びる位置ベクトルであり、平面 $\\mathrm{ABC}$ 上のベクトルではありません。平面に垂直な法線ベクトルは、平面上の2つのベクトル $\\overrightarrow{\\mathrm{AB}}, \\overrightarrow{\\mathrm{AC}}$ と垂直（内積 $=0$）にします。"
+        },
+        {
+          "id": "b",
+          "text": "平面の法線ベクトルを $\\vec{n}=(a, b, c)\\ (\\vec{n}\\neq\\vec{0})$ とおき、$\\vec{n}\\perp\\overrightarrow{\\mathrm{AB}},\\ \\vec{n}\\perp\\overrightarrow{\\mathrm{AC}}$（内積 $=0$）から $\\vec{n}$ を具体的に1つ定め、通る1点 $\\mathrm{A}$ と合わせて $\\vec{n}\\cdot(\\vec{p}-\\vec{a})=0$ にあてはめる。",
+          "isCorrect": true,
+          "feedback": "正解です！平面の方程式は「通る1点と法線ベクトル」で一意に決まります。内積 $=0$ の2式から $b, c$ を $a$ で表し、分数が出ないように $a$ を1つ選んで $\\vec{n}$ を決めれば、すぐ方程式が立ちます。"
+        },
+        {
+          "id": "c",
+          "text": "直線の方程式と同様に、通る1点 $\\mathrm{A}$ と方向ベクトル $\\overrightarrow{\\mathrm{AB}}$ だけを使って $\\frac{x-0}{6}=\\frac{y-1}{-2}=\\frac{z-1}{-2}$ と立式する。",
+          "isCorrect": false,
+          "trapType": "wrong_formula",
+          "feedback": "それは $2$ 点 $\\mathrm{A, B}$ を通る「直線の方程式」です。空間内の平面は $1$ 次方程式 $a(x-x_1)+b(y-y_1)+c(z-z_1)=0$ で表されます。"
+        },
+        {
+          "id": "d",
+          "text": "平面の方程式を $ax+by+cz+1=0$ と決め打ちして、$3$ 点の座標を代入し $a, b, c$ を求める。",
+          "isCorrect": false,
+          "trapType": "missing_condition",
+          "feedback": "定数項を $1$ に固定すると、原点 $(0, 0, 0)$ を通る平面（$d=0$）を表せなくなってしまいます。一般形を使う場合は必ず $ax+by+cz+d=0$ と4文字でおく必要があります。"
+        }
+      ],
+      "approachCore": {
+        "originalChart": "平面の方程式　通る1点 と 法線ベクトル で決定",
+        "chartSummary": "3点を通る平面の方程式 ➔ 法線ベクトル n ⊥ AB, n ⊥ AC から n を1つ定め、n・(p - a) = 0",
+        "triggerSignals": [
+          "3点 A, B, C を通る平面の方程式を求めよ",
+          "平面上の2つの方向（AB, AC）がすぐ成分で出せる"
+        ],
+        "pointerDetail": "平面は「**通る1点**」と「**法線ベクトル $\\vec{n}=(a, b, c)$**」が決まると $a(x-x_1)+b(y-y_1)+c(z-z_1)=0$ と定まります。$\\vec{n}\\cdot\\overrightarrow{\\mathrm{AB}}=0$、$\\vec{n}\\cdot\\overrightarrow{\\mathrm{AC}}=0$ から比 $a:b:c$ を求め、分数にならない簡単な整数比を1つ採用します（$\\vec{n}\\neq\\vec{0}$ の確認も忘れずに）。"
+      },
+      "practiceSolution": {
+        "finalAnswer": "$2x-3y+9z-6=0$",
+        "solutionSteps": [
+          "平面の法線ベクトルを $\\vec{n}=(a, b, c)\\ (\\vec{n}\\neq\\vec{0})$ とする。$\\overrightarrow{\\mathrm{AB}}=(6, -2, -2),\\ \\overrightarrow{\\mathrm{AC}}=(-3, -2, 0)$。",
+          "$\\vec{n}\\perp\\overrightarrow{\\mathrm{AB}}$ より $\\vec{n}\\cdot\\overrightarrow{\\mathrm{AB}}=0$、すなわち $6a-2b-2c=0$ …… ①。",
+          "$\\vec{n}\\perp\\overrightarrow{\\mathrm{AC}}$ より $\\vec{n}\\cdot\\overrightarrow{\\mathrm{AC}}=0$、すなわち $-3a-2b=0$ …… ②。",
+          "①, ② から $b=-\\frac{3}{2}a,\\ c=\\frac{9}{2}a$。ゆえに $\\vec{n}=\\frac{a}{2}(2, -3, 9)$。",
+          "$\\vec{n}\\neq\\vec{0}$ より $a\\neq 0$ であるから、分数を避けて $a=2$ とし $\\vec{n}=(2, -3, 9)$ とする。",
+          "求める平面は点 $\\mathrm{A}(0, 1, 1)$ を通り $\\vec{n}=(2, -3, 9)$ に垂直であるから、$2x-3(y-1)+9(z-1)=0$、すなわち $2x-3y+9z-6=0$。"
+        ],
+        "scoringCheckpoints": [
+          "$\\vec{n}\\neq\\vec{0}$ から $a\\neq 0$ であることを断って具体的な $\\vec{n}=(2, -3, 9)$ を定めたか",
+          "得られた方程式 $2x-3y+9z-6=0$ に $3$ 点 $\\mathrm{A, B, C}$ を代入してすべて成り立つことを検算したか"
+        ],
+        "reviewNotes": "1つの平面の法線ベクトルは無数にある（実数倍しても同じ平面）ため、分数が出ない最も簡単な整数成分を選ぶと計算ミスを防げます。外積 $\\overrightarrow{\\mathrm{AB}}\\times\\overrightarrow{\\mathrm{AC}}=(-4, 6, -18)=-2(2, -3, 9)$ を知っていれば一瞬で検算できます。"
+      },
+      "alternativeApproaches": [
+        {
+          "id": "alt-1",
+          "title": "一般形 ax + by + cz + d = 0 に3点の座標を代入する解法（解答2）",
+          "firstStep": "求める平面の方程式を $ax+by+cz+d=0$ とおき、$3$ 点 $\\mathrm{A, B, C}$ の座標を代入して3本の連立方程式を立てる。",
+          "fullSteps": [
+            "$\\mathrm{A}(0, 1, 1)$ を通るから $b+c+d=0$ …… ①。",
+            "$\\mathrm{B}(6, -1, -1)$ を通るから $6a-b-c+d=0$ …… ②。",
+            "$\\mathrm{C}(-3, -1, 1)$ を通るから $-3a-b+c+d=0$ …… ③。",
+            "①$-$③ から $b=-\\frac{3}{2}a$、②$-$③ から $c=\\frac{9}{2}a$、①$+$② から $d=-3a$。",
+            "よって $ax-\\frac{3}{2}ay+\\frac{9}{2}az-3a=0$。$a=0$ のときは平面の方程式にならないから $a\\neq 0$ であり、両辺を $\\frac{a}{2}$ で割って $2x-3y+9z-6=0$。"
+          ],
+          "explanation": "ベクトルを経由せず機械的に連立方程式で解ける方法です。最後に $a\\neq 0$ を確認してから割るのを忘れないようにしましょう。"
+        }
+      ],
+      "tags": ["平面の方程式", "法線ベクトル", "空間座標", "内積"],
+      "interactiveVisual": {
+        "type": "vector_3d",
+        "title": "3点 A, B, C を通る平面と法線ベクトル $\\vec{n}$",
+        "description": "$s, t$ を動かして平面上の点 $\\mathrm{P}$ を移動させ、どんな位置でも $\\vec{n}\\cdot\\overrightarrow{\\mathrm{AP}}=0$ かつ $2x-3y+9z-6=0$ が成り立つことを確認しよう。",
+        "params": [
+          { "name": "s", "label": "$s$", "min": -0.4, "max": 1.1, "step": 0.05, "value": 0.35 },
+          { "name": "t", "label": "$t$", "min": -0.4, "max": 1.1, "step": 0.05, "value": 0.35 }
+        ],
+        "vars": [
+          { "name": "px", "expr": "6*s - 3*t" },
+          { "name": "py", "expr": "1 - 2*s - 2*t" },
+          { "name": "pz", "expr": "1 - 2*s" }
+        ],
+        "points": [
+          { "name": "A", "coord": ["0", "1", "1"], "color": "primary" },
+          { "name": "B", "coord": ["6", "-1", "-1"], "color": "primary" },
+          { "name": "C", "coord": ["-3", "-1", "1"], "color": "primary" },
+          { "name": "P", "coord": ["px", "py", "pz"], "color": "danger" },
+          { "name": "N", "coord": ["0.8", "-0.2", "4.6"], "color": "accent" },
+          { "name": "Q1", "coord": ["-4", "-3", "5/9"], "hidden": true },
+          { "name": "Q2", "coord": ["7", "-3", "-17/9"], "hidden": true },
+          { "name": "Q3", "coord": ["7", "3", "1/9"], "hidden": true },
+          { "name": "Q4", "coord": ["-4", "3", "23/9"], "hidden": true }
+        ],
+        "segments": [
+          { "from": "A", "to": "B", "color": "primary" },
+          { "from": "A", "to": "C", "color": "primary" },
+          { "from": "A", "to": "N", "color": "accent" },
+          { "from": "A", "to": "P", "color": "danger", "dashed": true }
+        ],
+        "polygons": [
+          { "vertices": ["Q1", "Q2", "Q3", "Q4"], "color": "primary", "opacity": 0.16 }
+        ],
+        "showAxes": true,
+        "scale": 7,
+        "readouts": [
+          { "label": "$\\vec{n}\\cdot\\overrightarrow{\\mathrm{AP}}$", "expr": "2*px - 3*(py - 1) + 9*(pz - 1)", "digits": 2 },
+          { "label": "$2x-3y+9z-6$", "expr": "2*px - 3*py + 9*pz - 6", "digits": 2 }
+        ]
+      }
+    },
+    {
+      "id": "mathC-ex081",
+      "exampleNumber": 81,
+      "category": "exercise",
+      "title": "平面の方程式の利用",
+      "difficulty": 3,
+      "sourcePages": { "bookPages": [712], "pdfPages": [143] },
+      "problemStatement": "座標空間に $4$ 点 $\\mathrm{A}(2, 1, 0),\\ \\mathrm{B}(1, 0, 1),\\ \\mathrm{C}(0, 1, 2),\\ \\mathrm{D}(1, 3, 7)$ がある。$3$ 点 $\\mathrm{A, B, C}$ を通る平面に関して点 $\\mathrm{D}$ と対称な点を $\\mathrm{E}$ とするとき、点 $\\mathrm{E}$ の座標を求めよ。",
+      "focusPrompt": "平面 $\\mathrm{ABC}$ に関して点 $\\mathrm{D}$ と対称な点 $\\mathrm{E}$ の座標を、平面の方程式を利用して最も効率よく求める方針はどれか？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "点 $\\mathrm{E}$ の座標を $(s, t, u)$ とおき、$\\mathrm{DA}=\\mathrm{EA},\\ \\mathrm{DB}=\\mathrm{EB},\\ \\mathrm{DC}=\\mathrm{EC}$ の距離の等式を $3$ 本立てて連立する。",
+          "isCorrect": false,
+          "trapType": "calculation_swamp",
+          "feedback": "2乗を展開して差をとれば解けなくはないですが、計算量が膨大になりミスを誘発します。平面の方程式と法線ベクトルを使えば1文字 $k$ の1次方程式で瞬殺できます。"
+        },
+        {
+          "id": "b",
+          "text": "線分 $\\mathrm{DE}$ の中点が $\\triangle\\mathrm{ABC}$ の重心 $\\mathrm{G}$ に一致すると考えて $\\frac{\\overrightarrow{\\mathrm{OD}}+\\overrightarrow{\\mathrm{OE}}}{2}=\\overrightarrow{\\mathrm{OG}}$ から求める。",
+          "isCorrect": false,
+          "trapType": "common_mistake",
+          "feedback": "点 $\\mathrm{D}$ から平面 $\\mathrm{ABC}$ に下ろした垂線の足が $\\triangle\\mathrm{ABC}$ の重心に一致するとは限りません。中点は「平面 $\\mathrm{ABC}$ 上のどこか」にあることしか言えません。"
+        },
+        {
+          "id": "c",
+          "text": "まず平面 $\\mathrm{ABC}$ の方程式と法線ベクトル $\\vec{n}$ を求め、「$[1]\\ \\overrightarrow{\\mathrm{DE}}=k\\vec{n}$（垂直条件）」と「$[2]$ 線分 $\\mathrm{DE}$ の中点が平面 $\\mathrm{ABC}$ 上にある（中点条件）」を連立して $k$ を定める。",
+          "isCorrect": true,
+          "feedback": "正解です！平面に関する対称点の2大条件「垂直（法線ベクトルと平行）」と「中点が平面上」を使えば、$\\mathrm{E}$ を $k$ の1変数で表して平面の方程式に代入するだけで一気に求まります！"
+        },
+        {
+          "id": "d",
+          "text": "平面 $\\mathrm{ABC}$ の方程式 $x+z-2=0$ を求めた後、点 $\\mathrm{E}(s, t, u)$ がこの平面上にあるとして $s+u-2=0$ を解く。",
+          "isCorrect": false,
+          "trapType": "missing_condition",
+          "feedback": "平面 $\\mathrm{ABC}$ 上にあるのは点 $\\mathrm{E}$ ではなく「線分 $\\mathrm{DE}$ の中点」です！点 $\\mathrm{E}$ は平面を挟んで $\\mathrm{D}$ の反対側にあります。"
+        }
+      ],
+      "approachCore": {
+        "originalChart": null,
+        "chartSummary": "平面に関する対称点 E ➔ 平面の方程式と法線 n を求め、① DE = kn ② DE の中点が平面上",
+        "triggerSignals": [
+          "3点 A, B, C を通る平面に関して点 D と対称な点 E の座標",
+          "対称移動の2条件（垂直＋中点が対称面上）"
+        ],
+        "pointerDetail": "まず例題80と同様に平面 $\\mathrm{ABC}$ の法線ベクトル $\\vec{n}$ と方程式を求めます。次に $2$ 点 $\\mathrm{D, E}$ が平面 $\\mathrm{ABC}$ に関して対称である条件 **$[1]\\ \\mathrm{DE}\\perp(\\text{平面 }\\mathrm{ABC}) \\iff \\overrightarrow{\\mathrm{DE}}=k\\vec{n}$** と **$[2]$ 線分 $\\mathrm{DE}$ の中点が平面 $\\mathrm{ABC}$ 上にある** を組み合わせると、実数 $k$ の1次方程式に帰着します。"
+      },
+      "practiceSolution": {
+        "finalAnswer": "$\\mathrm{E}(-5, 3, 1)$",
+        "solutionSteps": [
+          "平面 $\\mathrm{ABC}$ の法線ベクトルを $\\vec{n}=(a, b, c)$ とする。$\\overrightarrow{\\mathrm{AB}}=(-1, -1, 1),\\ \\overrightarrow{\\mathrm{AC}}=(-2, 0, 2)$ より、$\\vec{n}\\cdot\\overrightarrow{\\mathrm{AB}}=0,\\ \\vec{n}\\cdot\\overrightarrow{\\mathrm{AC}}=0$ から $-a-b+c=0,\\ -2a+2c=0$。",
+          "よって $b=0,\\ c=a$。$a\\neq 0$ より $\\vec{n}=(1, 0, 1)$ とすると、平面 $\\mathrm{ABC}$ の方程式は $1\\cdot(x-2)+0\\cdot(y-1)+1\\cdot(z-0)=0$、すなわち $x+z-2=0$ …… ①。",
+          "$\\mathrm{E}(s, t, u)$ とする。$\\mathrm{DE}\\perp(\\text{平面 }\\mathrm{ABC})$ より $\\overrightarrow{\\mathrm{DE}}\\parallel\\vec{n}$ であるから、$\\overrightarrow{\\mathrm{DE}}=k\\vec{n}$（$k$ は実数）とおける。",
+          "$(s-1, t-3, u-7)=k(1, 0, 1)$ より $s=k+1,\\ t=3,\\ u=k+7$ …… ②。",
+          "線分 $\\mathrm{DE}$ の中点 $\\left(\\frac{s+1}{2}, \\frac{t+3}{2}, \\frac{u+7}{2}\\right)$ が平面 $\\mathrm{ABC}$ 上にあるから、① に代入して $\\frac{s+1}{2}+\\frac{u+7}{2}-2=0$、すなわち $s+u+4=0$ …… ③。",
+          "② を ③ に代入して $(k+1)+(k+7)+4=0$ より $k=-6$。よって $s=-5,\\ t=3,\\ u=1$ となり、$\\mathrm{E}(-5, 3, 1)$。"
+        ],
+        "scoringCheckpoints": [
+          "平面 $\\mathrm{ABC}$ の法線ベクトル $\\vec{n}=(1, 0, 1)$ と方程式 $x+z-2=0$ を正しく求められたか",
+          "「中点」を平面の方程式に代入する際、$2$ で割った形 $\\frac{s+1}{2}+\\frac{u+7}{2}-2=0$ の定数項 $-2$ の処理を間違えなかったか"
+        ],
+        "reviewNotes": "垂線の足 $\\mathrm{H}$ を先に求めたいときは、$\\overrightarrow{\\mathrm{DH}}=m\\vec{n}$ とおいて $\\mathrm{H}$ を平面の方程式に代入すれば $m=-3$ が求まり、$\\overrightarrow{\\mathrm{OE}}=\\overrightarrow{\\mathrm{OD}}+2\\overrightarrow{\\mathrm{DH}}$ でも同じ答えが得られます。"
+      },
+      "alternativeApproaches": [
+        {
+          "id": "alt-1",
+          "title": "平面の方程式を用いず、共面条件と垂直条件だけで解く解法（別解）",
+          "firstStep": "点 $\\mathrm{D}$ から平面 $\\mathrm{ABC}$ に垂線 $\\mathrm{DH}$ を下ろし、$\\overrightarrow{\\mathrm{DH}}=s\\overrightarrow{\\mathrm{DA}}+t\\overrightarrow{\\mathrm{DB}}+u\\overrightarrow{\\mathrm{DC}}\\ (s+t+u=1)$ とおく。",
+          "fullSteps": [
+            "成分表示すると $\\overrightarrow{\\mathrm{DH}}=(s-u, -2s-3t-2u, -7s-6t-5u)$。",
+            "$\\overrightarrow{\\mathrm{DH}}\\cdot\\overrightarrow{\\mathrm{AB}}=0,\\ \\overrightarrow{\\mathrm{DH}}\\cdot\\overrightarrow{\\mathrm{AC}}=0$ より $6s+3t+2u=0,\\ 4s+3t+2u=0$。",
+            "$s+t+u=1$ と連立して解くと $s=0,\\ t=-2,\\ u=3$。",
+            "よって $\\overrightarrow{\\mathrm{DH}}=(-3, 0, -3)$ であり、$\\overrightarrow{\\mathrm{OE}}=\\overrightarrow{\\mathrm{OD}}+2\\overrightarrow{\\mathrm{DH}}=(-5, 3, 1)$。"
+          ],
+          "explanation": "第9節の共面条件だけで解く標準解法ですが、3元連立方程式を解く手間がかかります。平面の方程式が使える場面では法線ベクトル経由の方が圧倒的に高速です。"
+        }
+      ],
+      "tags": ["平面の方程式", "対称点", "法線ベクトル", "中点条件"],
+      "interactiveVisual": {
+        "type": "vector_3d",
+        "title": "法線方向に点 $\\mathrm{P}$ を動かして対称点 $\\mathrm{E}$ を見つける",
+        "description": "点 $\\mathrm{D}$ から法線 $\\vec{n}=(1, 0, 1)$ 方向に $k$ 倍進んだ点 $\\mathrm{P}=\\mathrm{D}+k\\vec{n}$ を動かそう。線分 $\\mathrm{DP}$ の中点 $\\mathrm{M}$ が平面 $\\mathrm{ABC}$ ($x+z-2=0$) 上に乗る $k=-6$ のとき、$\\mathrm{P}$ が対称点 $\\mathrm{E}(-5, 3, 1)$ に一致する。",
+        "params": [
+          { "name": "k", "label": "$k$", "min": -8, "max": 0, "step": 0.2, "value": -6 }
+        ],
+        "vars": [
+          { "name": "px", "expr": "1 + k" },
+          { "name": "py", "expr": "3" },
+          { "name": "pz", "expr": "7 + k" },
+          { "name": "mx", "expr": "1 + k/2" },
+          { "name": "mz", "expr": "7 + k/2" }
+        ],
+        "points": [
+          { "name": "A", "coord": ["2", "1", "0"], "color": "primary" },
+          { "name": "B", "coord": ["1", "0", "1"], "color": "primary" },
+          { "name": "C", "coord": ["0", "1", "2"], "color": "primary" },
+          { "name": "D", "coord": ["1", "3", "7"], "color": "secondary" },
+          { "name": "P", "coord": ["px", "py", "pz"], "color": "danger" },
+          { "name": "M", "coord": ["mx", "3", "mz"], "color": "accent" },
+          { "name": "Q1", "coord": ["-5", "-1", "7"], "hidden": true },
+          { "name": "Q2", "coord": ["4", "-1", "-2"], "hidden": true },
+          { "name": "Q3", "coord": ["4", "5", "-2"], "hidden": true },
+          { "name": "Q4", "coord": ["-5", "5", "7"], "hidden": true }
+        ],
+        "segments": [
+          { "from": "D", "to": "P", "color": "danger", "dashed": true },
+          { "from": "A", "to": "B", "color": "primary" },
+          { "from": "B", "to": "C", "color": "primary" },
+          { "from": "C", "to": "A", "color": "primary" }
+        ],
+        "polygons": [
+          { "vertices": ["Q1", "Q2", "Q3", "Q4"], "color": "primary", "opacity": 0.16 }
+        ],
+        "showAxes": true,
+        "scale": 8,
+        "readouts": [
+          { "label": "中点 $\\mathrm{M}$ での $x+z-2$", "expr": "mx + mz - 2", "digits": 2 },
+          { "label": "$\\mathrm{P}$ の $x$ 座標", "expr": "px", "digits": 2 },
+          { "label": "$\\mathrm{P}$ の $z$ 座標", "expr": "pz", "digits": 2 }
+        ]
+      }
+    },
+    {
+      "id": "mathC-ex082",
+      "exampleNumber": 82,
+      "category": "exercise",
+      "title": "2平面のなす角",
+      "difficulty": 2,
+      "sourcePages": { "bookPages": [714], "pdfPages": [145] },
+      "problemStatement": "$2$ 平面 $\\alpha: x-2y+z=7,\\ \\beta: x+y-2z=14$ について\n(1) $2$ 平面 $\\alpha, \\beta$ のなす角 $\\theta$ を求めよ。ただし、$0^\\circ \\leqq \\theta \\leqq 90^\\circ$ とする。\n(2) 点 $\\mathrm{A}(3, -4, 2)$ を通り、$2$ 平面 $\\alpha, \\beta$ のどちらにも垂直である平面 $\\gamma$ の方程式を求めよ。",
+      "focusPrompt": "(1)「$2$ 平面のなす角 $\\theta$」と (2)「$2$ 平面のどちらにも垂直な平面 $\\gamma$」を求める方針の組み合わせとして最も適切なのはどれか？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "平面 $\\alpha, \\beta$ の法線ベクトル $\\vec{m}=(1, -2, 1),\\ \\vec{n}=(1, 1, -2)$ を読み取り、(1) は $\\vec{m}, \\vec{n}$ のなす角 $\\theta_1$ を内積から求めて $0^\\circ\\leqq\\theta\\leqq 90^\\circ$ に調整し、(2) は $\\gamma$ の法線ベクトル $\\vec{l}$ が $\\vec{l}\\perp\\vec{m}$ かつ $\\vec{l}\\perp\\vec{n}$ を満たすことから定める。",
+          "isCorrect": true,
+          "feedback": "正解です！平面 $ax+by+cz+d=0$ の係数 $(a, b, c)$ がそのまま法線ベクトルです。2平面のなす角も垂直条件も、すべて「法線ベクトル同士のなす角・垂直条件」に翻訳できます！"
+        },
+        {
+          "id": "b",
+          "text": "(1) で $\\vec{m}=(1, -2, 1),\\ \\vec{n}=(1, 1, -2)$ のなす角 $\\theta_1$ を $\\cos\\theta_1=-\\frac{1}{2}$ から $\\theta_1=120^\\circ$ と求め、そのまま $\\theta=120^\\circ$ と答える。",
+          "isCorrect": false,
+          "trapType": "missing_condition",
+          "feedback": "2つのベクトルのなす角 $\\theta_1$ は $0^\\circ\\leqq\\theta_1\\leqq 180^\\circ$ ですが、2平面のなす角 $\\theta$ は $0^\\circ\\leqq\\theta\\leqq 90^\\circ$ です！$\\theta_1>90^\\circ$ のときは必ず $180^\\circ-\\theta_1$ をとります。"
+        },
+        {
+          "id": "c",
+          "text": "(1) で2平面の交線 $\\ell$ の方程式を求め、$\\ell$ に垂直な平面上の2直線を具体的に作ってからなす角を計算する。",
+          "isCorrect": false,
+          "trapType": "calculation_swamp",
+          "feedback": "定義に忠実ではありますが遠回りすぎます。2平面のなす角は、それぞれの法線ベクトルのなす角（またはその補角）に等しいので、係数から直接内積を計算すれば一瞬です。"
+        },
+        {
+          "id": "d",
+          "text": "(2) で平面 $\\gamma$ の法線ベクトルは $\\vec{m}+\\vec{n}=(2, -1, -1)$ であると考える。",
+          "isCorrect": false,
+          "trapType": "wrong_formula",
+          "feedback": "$\\vec{m}+\\vec{n}$ は $\\vec{m}, \\vec{n}$ の二等分線方向であり、どちらにも垂直ではありません。「平面 $\\gamma$ が $\\alpha, \\beta$ に垂直 $\\iff$ 法線 $\\vec{l}$ が $\\vec{m}, \\vec{n}$ の両方に垂直」です。"
+        }
+      ],
+      "approachCore": {
+        "originalChart": null,
+        "chartSummary": "2平面のなす角・垂直 ➔ 法線ベクトル (a, b, c) を読み取り、なす角は鋭角化（|cos θ|）、垂直は l ⊥ m, l ⊥ n",
+        "triggerSignals": [
+          "2平面 α, β のなす角 θ（0° ≦ θ ≦ 90°）",
+          "2平面 α, β のどちらにも垂直である平面 γ の方程式"
+        ],
+        "pointerDetail": "平面 $ax+by+cz+d=0$ の法線ベクトルの1つは $(a, b, c)$ です。(1) 2平面のなす角 $\\theta$ は、法線ベクトル $\\vec{m}, \\vec{n}$ のなす角 $\\theta_1\\ (0^\\circ\\leqq\\theta_1\\leqq 180^\\circ)$ に対し、$\\theta_1\\leqq 90^\\circ$ なら $\\theta=\\theta_1$、$\\theta_1>90^\\circ$ なら $\\theta=180^\\circ-\\theta_1$（つまり $\\cos\\theta=\\frac{|\\vec{m}\\cdot\\vec{n}|}{|\\vec{m}||\\vec{n}|}$）。(2) 2平面に垂直な平面 $\\gamma$ の法線 $\\vec{l}$ は $\\vec{l}\\cdot\\vec{m}=0,\\ \\vec{l}\\cdot\\vec{n}=0$ から決まります。"
+      },
+      "practiceSolution": {
+        "finalAnswer": "(1) $\\theta=60^\\circ$　　(2) $x+y+z-1=0$",
+        "solutionSteps": [
+          "$2$ 平面 $\\alpha, \\beta$ の法線ベクトルをそれぞれ $\\vec{m}=(1, -2, 1),\\ \\vec{n}=(1, 1, -2)$ とする。",
+          "(1) $\\vec{m}, \\vec{n}$ のなす角を $\\theta_1\\ (0^\\circ\\leqq\\theta_1\\leqq 180^\\circ)$ とすると、$\\cos\\theta_1=\\frac{\\vec{m}\\cdot\\vec{n}}{|\\vec{m}||\\vec{n}|}=\\frac{1\\cdot 1+(-2)\\cdot 1+1\\cdot(-2)}{\\sqrt{1^2+(-2)^2+1^2}\\sqrt{1^2+1^2+(-2)^2}}=\\frac{-3}{\\sqrt{6}\\sqrt{6}}=-\\frac{1}{2}$。",
+          "$0^\\circ\\leqq\\theta_1\\leqq 180^\\circ$ より $\\theta_1=120^\\circ$。よって $2$ 平面 $\\alpha, \\beta$ のなす角は $\\theta=180^\\circ-120^\\circ=60^\\circ$。",
+          "(2) 平面 $\\gamma$ の法線ベクトルを $\\vec{l}=(a, b, c)\\ (\\vec{l}\\neq\\vec{0})$ とする。$\\vec{l}\\perp\\vec{m},\\ \\vec{l}\\perp\\vec{n}$ より $\\vec{l}\\cdot\\vec{m}=0,\\ \\vec{l}\\cdot\\vec{n}=0$、すなわち $a-2b+c=0$ …… ①、$a+b-2c=0$ …… ②。",
+          "①, ② から $b=a,\\ c=a$。ゆえに $\\vec{l}=a(1, 1, 1)$。$\\vec{l}\\neq\\vec{0}$ より $\\vec{l}=(1, 1, 1)$ とする。",
+          "平面 $\\gamma$ は点 $\\mathrm{A}(3, -4, 2)$ を通るから、$1\\cdot(x-3)+1\\cdot(y+4)+1\\cdot(z-2)=0$、すなわち $x+y+z-1=0$。"
+        ],
+        "scoringCheckpoints": [
+          "(1) で $\\theta_1=120^\\circ$ をそのまま答えにせず、$0^\\circ\\leqq\\theta\\leqq 90^\\circ$ より $180^\\circ-120^\\circ=60^\\circ$ としたか",
+          "(2) で求めた $x+y+z-1=0$ が点 $\\mathrm{A}(3, -4, 2)$ を通るか検算したか"
+        ],
+        "reviewNotes": "外積 $\\vec{m}\\times\\vec{n}$ を知っていると、(2) の法線ベクトルが連立方程式なしで求まります。"
+      },
+      "alternativeApproaches": [
+        {
+          "id": "alt-1",
+          "title": "(2) を外積 m × n で法線ベクトルを直接求める解法（検討）",
+          "firstStep": "$2$ つの法線ベクトル $\\vec{m}=(1, -2, 1),\\ \\vec{n}=(1, 1, -2)$ の両方に垂直なベクトルとして外積 $\\vec{m}\\times\\vec{n}$ を計算する。",
+          "fullSteps": [
+            "$\\vec{m}\\times\\vec{n}=((-2)(-2)-1\\cdot 1,\\ 1\\cdot 1-1\\cdot(-2),\\ 1\\cdot 1-(-2)\\cdot 1)=(3, 3, 3)=3(1, 1, 1)$。",
+            "よって $\\vec{l}=(1, 1, 1)$ とでき、点 $\\mathrm{A}(3, -4, 2)$ を通る平面 $\\gamma$ は $(x-3)+(y+4)+(z-2)=0$ すなわち $x+y+z-1=0$。"
+          ],
+          "explanation": "外積を使うと連立方程式を解く手間が省け、検算としても非常に強力です。"
+        }
+      ],
+      "tags": ["2平面のなす角", "法線ベクトル", "平面の垂直条件", "外積"],
+      "interactiveVisual": {
+        "type": "vector_3d",
+        "title": "2平面 $\\alpha, \\beta$ とその法線ベクトル $\\vec{m}, \\vec{n}$ および垂直平面 $\\gamma$",
+        "description": "スライダー $k$ で法線ベクトルの長さを調整しながら図を回転させ、$\\vec{m}$ と $\\vec{n}$ のなす角が $120^\\circ$（平面のなす角は $60^\\circ$）であること、および法線 $\\vec{l}=(1,1,1)$ が交線方向（両法線に垂直）であることを確認しよう。",
+        "params": [
+          { "name": "k", "label": "法線表示倍率 $k$", "min": 0.4, "max": 1.6, "step": 0.1, "value": 1.0 }
+        ],
+        "vars": [
+          { "name": "qx", "expr": "22/3" },
+          { "name": "qy", "expr": "-2" },
+          { "name": "qz", "expr": "-13/3" }
+        ],
+        "points": [
+          { "name": "Q", "coord": ["qx", "qy", "qz"], "color": "muted" },
+          { "name": "A", "coord": ["3", "-4", "2"], "color": "success" },
+          { "name": "M", "coord": ["qx + k", "qy - 2*k", "qz + k"], "color": "primary" },
+          { "name": "N", "coord": ["qx + k", "qy + k", "qz - 2*k"], "color": "secondary" },
+          { "name": "L", "coord": ["qx + k", "qy + k", "qz + k"], "color": "danger" },
+          { "name": "A1", "coord": ["qx + 2 + 3", "qy + 2", "qz + 2 - 3"], "hidden": true },
+          { "name": "A2", "coord": ["qx + 2 - 3", "qy + 2", "qz + 2 + 3"], "hidden": true },
+          { "name": "A3", "coord": ["qx - 2 - 3", "qy - 2", "qz - 2 + 3"], "hidden": true },
+          { "name": "A4", "coord": ["qx - 2 + 3", "qy - 2", "qz - 2 - 3"], "hidden": true },
+          { "name": "B1", "coord": ["qx + 2 - 3", "qy + 2 + 3", "qz + 2"], "hidden": true },
+          { "name": "B2", "coord": ["qx + 2 + 3", "qy + 2 - 3", "qz + 2"], "hidden": true },
+          { "name": "B3", "coord": ["qx - 2 + 3", "qy - 2 - 3", "qz - 2"], "hidden": true },
+          { "name": "B4", "coord": ["qx - 2 - 3", "qy - 2 + 3", "qz - 2"], "hidden": true },
+          { "name": "G1", "coord": ["qx + 3 - 3", "qy + 3", "qz - 3"], "hidden": true },
+          { "name": "G2", "coord": ["qx - 3 - 3", "qy + 3", "qz + 3"], "hidden": true },
+          { "name": "G3", "coord": ["qx - 3 + 3", "qy - 3", "qz + 3"], "hidden": true },
+          { "name": "G4", "coord": ["qx + 3 + 3", "qy - 3", "qz - 3"], "hidden": true }
+        ],
+        "segments": [
+          { "from": "Q", "to": "M", "color": "primary" },
+          { "from": "Q", "to": "N", "color": "secondary" },
+          { "from": "Q", "to": "L", "color": "danger" }
+        ],
+        "polygons": [
+          { "vertices": ["A1", "A2", "A3", "A4"], "color": "primary", "opacity": 0.16 },
+          { "vertices": ["B1", "B2", "B3", "B4"], "color": "secondary", "opacity": 0.16 },
+          { "vertices": ["G1", "G2", "G3", "G4"], "color": "success", "opacity": 0.14 }
+        ],
+        "showAxes": true,
+        "scale": 10,
+        "readouts": [
+          { "label": "$\\cos\\theta_1$", "expr": "-0.5", "digits": 2 },
+          { "label": "2平面のなす角 $\\theta\\ (^\\circ)$", "expr": "60", "digits": 0 }
+        ]
+      }
+    },
+    {
+      "id": "mathC-ex083",
+      "exampleNumber": 83,
+      "category": "exercise",
+      "title": "直線の方程式",
+      "difficulty": 2,
+      "sourcePages": { "bookPages": [715], "pdfPages": [146] },
+      "problemStatement": "(1) 次の直線のベクトル方程式を求めよ。\n　(ア) 点 $\\mathrm{A}(1, 2, 3)$ を通り、$\\vec{d}=(2, 3, -4)$ に平行。\n　(イ) $2$ 点 $\\mathrm{A}(2, -1, 1),\\ \\mathrm{B}(-1, 3, 1)$ を通る。\n(2) 点 $(1, 2, -3)$ を通り、ベクトル $\\vec{d}=(3, -1, 2)$ に平行な直線の方程式を求めよ。\n(3) 点 $\\mathrm{A}(-3, 5, 2)$ を通り、$\\vec{d}=(0, 0, 1)$ に平行な直線の方程式を求めよ。",
+      "focusPrompt": "空間の直線の方程式を求める際、特に (3) のように方向ベクトルに $0$ の成分が含まれる場合の正しい扱い方はどれか？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "(2) と同じ公式にそのまま代入して $\\frac{x+3}{0}=\\frac{y-5}{0}=\\frac{z-2}{1}$ と答える。",
+          "isCorrect": false,
+          "trapType": "wrong_formula",
+          "feedback": "分母に $0$ は絶対に書いてはいけません！$\\frac{x-x_1}{l}=\\frac{y-y_1}{m}=\\frac{z-z_1}{n}$ の形が使えるのは $lmn\\neq 0$ のときだけです。"
+        },
+        {
+          "id": "b",
+          "text": "方向ベクトルに $0$ が含まれるので、$x=-3,\\ y=5,\\ z=2$ と $3$ つの等式すべてを並べて答える。",
+          "isCorrect": false,
+          "trapType": "common_mistake",
+          "feedback": "$x=-3,\\ y=5,\\ z=2$ は直線ではなく、ただの「1点 $(-3, 5, 2)$」になってしまいます！$z=2+t$ は任意の実数をとるため、$z$ の制限は書かないのが正解です。"
+        },
+        {
+          "id": "c",
+          "text": "方向ベクトル $\\vec{d}=(0, 0, 1)$ を法線ベクトルとみなして $0(x+3)+0(y-5)+1(z-2)=0$、すなわち $z=2$ と答える。",
+          "isCorrect": false,
+          "trapType": "wrong_formula",
+          "feedback": "$z=2$ は空間では「直線」ではなく「$xy$ 平面に平行な平面」を表します。直線は2つの平面の交線として $x=-3,\\ y=5$ のように2式で表されます。"
+        },
+        {
+          "id": "d",
+          "text": "ベクトル方程式 $(x, y, z)=(-3, 5, 2)+t(0, 0, 1)$ に立ち返って成分ごとに $x=-3,\\ y=5,\\ z=2+t$ と書き、$z$ は任意の値をとることから $x=-3,\\ y=5$ と表す。",
+          "isCorrect": true,
+          "feedback": "正解です！分数形 $\\frac{x-x_1}{l}=\\frac{y-y_1}{m}=\\frac{z-z_1}{n}$ が使えない $lmn=0$ のときこそ、基本の媒介変数表示（ベクトル方程式）に戻れば迷わず正しく立式できます！"
+        }
+      ],
+      "approachCore": {
+        "originalChart": "直線の方程式　通る1点 と 方向ベクトル で決定",
+        "chartSummary": "空間の直線 ➔ ベクトル方程式 p = a + td が基本！lmn ≠ 0 なら分数形、0 を含むなら媒介変数から処理",
+        "triggerSignals": [
+          "点 A を通り、ベクトル d に平行な直線の方程式",
+          "方向ベクトル d の成分に 0 が含まれる（分母 0 に注意！）"
+        ],
+        "pointerDetail": "空間の直線は「通る1点 $\\mathrm{A}$」と「方向ベクトル $\\vec{d}=(l, m, n)$」で決まります。ベクトル方程式は $\\vec{p}=\\vec{a}+t\\vec{d}$（$2$ 点 $\\mathrm{A, B}$ を通るなら $\\vec{p}=(1-t)\\vec{a}+t\\vec{b}$）。$lmn\\neq 0$ のときは $t$ を消去して $\\frac{x-x_1}{l}=\\frac{y-y_1}{m}=\\frac{z-z_1}{n}$、$0$ の成分を含むときはベクトル方程式から各成分を書き出して不要な変数を省きます。"
+      },
+      "practiceSolution": {
+        "finalAnswer": "(1) (ア) $(x, y, z)=(1, 2, 3)+t(2, 3, -4)$（$t$ は実数）　(イ) $(x, y, z)=(2, -1, 1)+t(-3, 4, 0)$（$t$ は実数）　(2) $\\frac{x-1}{3}=\\frac{y-2}{-1}=\\frac{z+3}{2}$　(3) $x=-3,\\ y=5$",
+        "solutionSteps": [
+          "$\\mathrm{O}$ を原点、$\\mathrm{P}(x, y, z)$ を直線上の点とする。",
+          "(1) (ア) $\\overrightarrow{\\mathrm{OP}}=\\overrightarrow{\\mathrm{OA}}+t\\vec{d}$ より $(x, y, z)=(1, 2, 3)+t(2, 3, -4)$（$t$ は実数）。",
+          "(1) (イ) $\\overrightarrow{\\mathrm{OP}}=(1-t)\\overrightarrow{\\mathrm{OA}}+t\\overrightarrow{\\mathrm{OB}}$ より $(x, y, z)=(1-t)(2, -1, 1)+t(-1, 3, 1)=(2, -1, 1)+t(-3, 4, 0)$（$t$ は実数）。",
+          "(2) 方向ベクトル $\\vec{d}=(3, -1, 2)$ は $3\\cdot(-1)\\cdot 2\\neq 0$ なので、$\\frac{x-1}{3}=\\frac{y-2}{-1}=\\frac{z+3}{2}$。",
+          "(3) $0\\cdot 0\\cdot 1=0$ のため分数形は使えない。$\\overrightarrow{\\mathrm{OP}}=\\overrightarrow{\\mathrm{OA}}+t\\vec{d}$ より $(x, y, z)=(-3, 5, 2)+t(0, 0, 1)$（$t$ は実数）。",
+          "よって $x=-3,\\ y=5,\\ z=2+t$。$z$ は任意の実数をとるから、求める直線の方程式は $x=-3,\\ y=5$。"
+        ],
+        "scoringCheckpoints": [
+          "(1) で「$t$ は実数」の断りを忘れずに書いたか",
+          "(3) で分母 $0$ の式を書かず、$z$ の条件を省いて $x=-3,\\ y=5$ と表せたか"
+        ],
+        "reviewNotes": "空間における直線の方程式の表し方は1通りではありません。例えば (1)(イ) で通る1点を $\\mathrm{B}$、方向ベクトルを $\\overrightarrow{\\mathrm{BA}}=(3, -4, 0)$ として $(x, y, z)=(-1, 3, 1)+t(3, -4, 0)$ と答えても正解です。"
+      },
+      "alternativeApproaches": [],
+      "tags": ["直線の方程式", "ベクトル方程式", "方向ベクトル", "媒介変数表示"],
+      "interactiveVisual": {
+        "type": "vector_3d",
+        "title": "媒介変数 $t$ を動かして直線上の点 $\\mathrm{P}$ の動きを観察",
+        "description": "スライダー $t$ を動かすと、点 $\\mathrm{P}_1$ は (1)(ア) の直線上を、点 $\\mathrm{P}_3$ は (3) の直線 $x=-3, y=5$（$z$ 軸に平行）上を動く。$z$ だけが自由に変化するため (3) は $x=-3, y=5$ で表されることがわかる。",
+        "params": [
+          { "name": "t", "label": "$t$", "min": -1.5, "max": 1.5, "step": 0.05, "value": 0.5 }
+        ],
+        "points": [
+          { "name": "A1", "coord": ["1", "2", "3"], "color": "primary" },
+          { "name": "P1", "coord": ["1 + 2*t", "2 + 3*t", "3 - 4*t"], "color": "danger" },
+          { "name": "L1a", "coord": ["-2", "-2.5", "9"], "hidden": true },
+          { "name": "L1b", "coord": ["4", "6.5", "-3"], "hidden": true },
+          { "name": "A3", "coord": ["-3", "5", "2"], "color": "secondary" },
+          { "name": "P3", "coord": ["-3", "5", "2 + 2*t"], "color": "accent" },
+          { "name": "L3a", "coord": ["-3", "5", "-2"], "hidden": true },
+          { "name": "L3b", "coord": ["-3", "5", "6"], "hidden": true }
+        ],
+        "segments": [
+          { "from": "L1a", "to": "L1b", "color": "primary" },
+          { "from": "L3a", "to": "L3b", "color": "secondary" }
+        ],
+        "showAxes": true,
+        "scale": 8,
+        "readouts": [
+          { "label": "$\\mathrm{P}_1$ の $x$", "expr": "1 + 2*t", "digits": 2 },
+          { "label": "$\\mathrm{P}_1$ の $y$", "expr": "2 + 3*t", "digits": 2 },
+          { "label": "$\\mathrm{P}_1$ の $z$", "expr": "3 - 4*t", "digits": 2 }
+        ]
+      }
+    },
+    {
+      "id": "mathC-ex084",
+      "exampleNumber": 84,
+      "category": "exercise",
+      "title": "直線の方程式の利用",
+      "difficulty": 3,
+      "sourcePages": { "bookPages": [716], "pdfPages": [147] },
+      "problemStatement": "$2$ 点 $\\mathrm{A}(1, 3, 0),\\ \\mathrm{B}(0, 4, -1)$ を通る直線を $\\ell$ とし、点 $\\mathrm{C}(-1, 3, 2)$ を通り、$\\vec{d}=(-1, 2, 0)$ に平行な直線を $m$ とする。\n$\\ell$ 上に点 $\\mathrm{P}$、$m$ 上に点 $\\mathrm{Q}$ をとる。距離 $\\mathrm{PQ}$ の最小値と、そのときの $2$ 点 $\\mathrm{P, Q}$ の座標を求めよ。",
+      "focusPrompt": "空間内の2直線 $\\ell, m$ 上を動く2点 $\\mathrm{P, Q}$ の距離 $\\mathrm{PQ}$ の最小値を求める「最初の一手」として最も適切なのはどれか？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "2直線 $\\ell, m$ の式を連立して交点を求め、交点が存在すれば距離の最小値は $0$ と答える。",
+          "isCorrect": false,
+          "trapType": "common_mistake",
+          "feedback": "空間内の2直線は平行でなくても交わらない（ねじれの位置にある）ことが普通にあります。実際に本問の $\\ell, m$ はねじれの位置にあり交点は存在しません。"
+        },
+        {
+          "id": "b",
+          "text": "$\\ell$ 上の点 $\\mathrm{P}$ を媒介変数 $s$、$m$ 上の点 $\\mathrm{Q}$ を媒介変数 $t$ で表し、2乗した距離 $\\mathrm{PQ}^2$ を $s, t$ の2次式として一方の文字について順に平方完成する。",
+          "isCorrect": true,
+          "feedback": "正解です！直線上の点の座標を扱う問題は「媒介変数表示」が鉄則です。$\\mathrm{PQ}^2$ を $s, t$ の2変数2次式にして $s\\to t$ の順に平方完成すれば、最小値とそのときの $(s, t)$ が一気に求まります！"
+        },
+        {
+          "id": "c",
+          "text": "$\\ell$ 上の点 $\\mathrm{P}$ と $m$ 上の点 $\\mathrm{Q}$ を同じ媒介変数 $t$ で表し、$\\mathrm{PQ}^2$ を $t$ の1変数2次関数として平方完成する。",
+          "isCorrect": false,
+          "trapType": "missing_condition",
+          "feedback": "$\\mathrm{P}$ と $\\mathrm{Q}$ はそれぞれの直線上を独立に動くため、必ず異なる2つの媒介変数 $s, t$ を用意しなければなりません！（本問はたまたま最小時に $s=t=-1$ となりますが、一般には $s\\neq t$ です。）"
+        },
+        {
+          "id": "d",
+          "text": "点 $\\mathrm{C}$ から直線 $\\ell$ に下ろした垂線の長さを求め、それを $\\mathrm{PQ}$ の最小値とする。",
+          "isCorrect": false,
+          "trapType": "common_mistake",
+          "feedback": "点 $\\mathrm{Q}$ は点 $\\mathrm{C}$ に固定されているわけではなく直線 $m$ 上を動けます。したがって $\\mathrm{C}$ と $\\ell$ の距離は真の最小値より大きくなってしまいます。"
+        }
+      ],
+      "approachCore": {
+        "originalChart": "直線上の点の座標に関する問題　媒介変数表示利用",
+        "chartSummary": "ねじれ2直線間の最短距離 ➔ 2点を別々の媒介変数 s, t で表し、PQ² を2段階で平方完成（または共通垂線）",
+        "triggerSignals": [
+          "直線 l 上に点 P、直線 m 上に点 Q をとる（独立に動く2点）",
+          "距離 PQ の最小値とそのときの P, Q の座標"
+        ],
+        "pointerDetail": "直線上の点の座標は媒介変数で表すと扱いやすくなります。$\\mathrm{P}$ を $s$、$\\mathrm{Q}$ を $t$ で表し、根号を避けるために $\\mathrm{PQ}^2$ を計算すると $s, t$ の2次式になります。まず $s$ に着目して平方完成し、残った $t$ の2次式も平方完成すると、$3(s-t)^2+2(t+1)^2+6$ のように「平方の和＋定数」の形になり最小値が確定します。"
+      },
+      "practiceSolution": {
+        "finalAnswer": "$\\mathrm{P}(2, 2, 1),\\ \\mathrm{Q}(0, 1, 2)$ のとき最小値 $\\sqrt{6}$",
+        "solutionSteps": [
+          "$\\ell$ の方程式は $(x, y, z)=(1-s)(1, 3, 0)+s(0, 4, -1)$ より $x=1-s,\\ y=3+s,\\ z=-s$（$s$ は実数）。",
+          "$m$ の方程式は $(x, y, z)=(-1, 3, 2)+t(-1, 2, 0)$ より $x=-1-t,\\ y=3+2t,\\ z=2$（$t$ は実数）。",
+          "よって $\\mathrm{P}(1-s, 3+s, -s),\\ \\mathrm{Q}(-1-t, 3+2t, 2)$ とおける。",
+          "$\\mathrm{PQ}^2=(-2-t+s)^2+(2t-s)^2+(2+s)^2=3s^2-6st+5t^2+4t+8$。",
+          "$s \\to t$ の順に平方完成すると $\\mathrm{PQ}^2=3(s-t)^2+2t^2+4t+8=3(s-t)^2+2(t+1)^2+6$。",
+          "ゆえに $\\mathrm{PQ}^2$ は $s=t$ かつ $t=-1$ すなわち $s=t=-1$ のとき最小値 $6$ をとる。$\\mathrm{PQ}>0$ より、このとき $\\mathrm{P}(2, 2, 1),\\ \\mathrm{Q}(0, 1, 2)$ で最小値 $\\sqrt{6}$。"
+        ],
+        "scoringCheckpoints": [
+          "2つの直線に異なる媒介変数 $s, t$ を用いたか",
+          "$\\mathrm{PQ}^2$ の最小値 $6$ からルートをとって $\\mathrm{PQ}=\\sqrt{6}$ と答えたか（$\\mathrm{PQ}>0$ の明記）"
+        ],
+        "reviewNotes": "本問の2直線 $\\ell, m$ は交わらず平行でもない「ねじれの位置」にあります。距離 $\\mathrm{PQ}$ が最小となるとき、直線 $\\mathrm{PQ}$ は $\\ell, m$ の両方に垂直（共通垂線）になります。"
+      },
+      "alternativeApproaches": [
+        {
+          "id": "alt-1",
+          "title": "共通垂線の条件（PQ ⊥ l かつ PQ ⊥ m）から s, t を求める別解",
+          "firstStep": "距離 $\\mathrm{PQ}$ が最小のとき $\\overrightarrow{\\mathrm{PQ}}$ は両方の方向ベクトル $\\overrightarrow{\\mathrm{AB}}=(-1, 1, -1)$ と $\\vec{d}=(-1, 2, 0)$ に垂直であることを使う。",
+          "fullSteps": [
+            "$\\overrightarrow{\\mathrm{PQ}}=(s-t-2, 2t-s, s+2)$。",
+            "$\\overrightarrow{\\mathrm{PQ}}\\cdot\\overrightarrow{\\mathrm{AB}}=0$ より $-(s-t-2)+(2t-s)-(s+2)=0 \\iff -3s+3t=0 \\iff s=t$。",
+            "$\\overrightarrow{\\mathrm{PQ}}\\cdot\\vec{d}=0$ より $-(s-t-2)+2(2t-s)=0 \\iff -3s+5t+2=0$。",
+            "連立して $s=t=-1$。よって $\\mathrm{P}(2, 2, 1),\\ \\mathrm{Q}(0, 1, 2)$、$\\mathrm{PQ}=\\sqrt{(-2)^2+(-1)^2+1^2}=\\sqrt{6}$。"
+          ],
+          "explanation": "2次式の平方完成をせずに1次連立方程式だけで $(s, t)$ を求められる強力な別解です（最小であることの幾何学的理由も「共通垂線」として一言添えると完璧です）。"
+        }
+      ],
+      "tags": ["直線の方程式", "媒介変数表示", "2直線の最短距離", "共通垂線", "平方完成"],
+      "interactiveVisual": {
+        "type": "vector_3d",
+        "title": "ねじれ2直線 $\\ell, m$ 上の点 $\\mathrm{P, Q}$ と距離 $\\mathrm{PQ}$",
+        "description": "スライダー $s, t$ を動かして $\\mathrm{P, Q}$ をそれぞれの直線上で動かしてみよう。$s=-1, t=-1$ のとき $\\mathrm{PQ}$ が最小値 $\\sqrt{6}\\approx 2.45$ となり、線分 $\\mathrm{PQ}$ が両直線に垂直（共通垂線）になる。",
+        "params": [
+          { "name": "s", "label": "$s$（$\\ell$ 上）", "min": -2.5, "max": 1.5, "step": 0.1, "value": -1.0 },
+          { "name": "t", "label": "$t$（$m$ 上）", "min": -2.5, "max": 1.5, "step": 0.1, "value": -1.0 }
+        ],
+        "vars": [
+          { "name": "px", "expr": "1 - s" },
+          { "name": "py", "expr": "3 + s" },
+          { "name": "pz", "expr": "-s" },
+          { "name": "qx", "expr": "-1 - t" },
+          { "name": "qy", "expr": "3 + 2*t" },
+          { "name": "qz", "expr": "2" },
+          { "name": "d2", "expr": "(qx-px)^2 + (qy-py)^2 + (qz-pz)^2" }
+        ],
+        "points": [
+          { "name": "La", "coord": ["3.5", "0.5", "2.5"], "hidden": true },
+          { "name": "Lb", "coord": ["-0.5", "4.5", "-1.5"], "hidden": true },
+          { "name": "Ma", "coord": ["1.5", "-2", "2"], "hidden": true },
+          { "name": "Mb", "coord": ["-2.5", "6", "2"], "hidden": true },
+          { "name": "P", "coord": ["px", "py", "pz"], "color": "primary" },
+          { "name": "Q", "coord": ["qx", "qy", "qz"], "color": "secondary" }
+        ],
+        "segments": [
+          { "from": "La", "to": "Lb", "color": "primary" },
+          { "from": "Ma", "to": "Mb", "color": "secondary" },
+          { "from": "P", "to": "Q", "color": "danger", "dashed": true }
+        ],
+        "showAxes": true,
+        "scale": 6,
+        "readouts": [
+          { "label": "$\\mathrm{PQ}^2$", "expr": "d2", "digits": 2 },
+          { "label": "距離 $\\mathrm{PQ}$", "expr": "sqrt(d2)", "digits": 3 }
+        ]
+      }
+    },
+    {
+      "id": "mathC-ex085",
+      "exampleNumber": 85,
+      "category": "exercise",
+      "title": "直線と平面の交点，直線と球面が接する条件",
+      "difficulty": 4,
+      "sourcePages": { "bookPages": [717], "pdfPages": [148] },
+      "problemStatement": "(1) 点 $(2, 4, -1)$ を通り、ベクトル $(3, -1, 2)$ に平行な直線 $\\ell$ と、平面 $\\alpha: 2x+3y-z=16$ との交点の座標を求めよ。\n(2) $k>0$ とする。点 $(-3, -1, 0)$ を通り、ベクトル $(1, 1, k)$ に平行な直線 $m$ が、点 $(0, 2, 3)$ を中心とする半径 $3$ の球面に接するように、定数 $k$ の値を定め、接点の座標を求めよ。",
+      "focusPrompt": "(1)「直線と平面の交点」および (2)「直線と球面が接する条件」を扱うための共通の最初の一手はどれか？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "直線の方程式を分数形 $\\frac{x-x_1}{l}=\\frac{y-y_1}{m}=\\frac{z-z_1}{n}$ で表し、$y, z$ をすべて $x$ の分数式にして平面や球面の方程式に代入する。",
+          "isCorrect": false,
+          "trapType": "calculation_swamp",
+          "feedback": "分数式を球面の2乗に代入すると通分や符号ミスが多発します。媒介変数 $t$ で表せば分数なしでスムーズに $t$ の方程式に持ち込めます。"
+        },
+        {
+          "id": "b",
+          "text": "(2) で球面の中心 $(0, 2, 3)$ を直線 $m$ の方程式に代入して $k$ を求める。",
+          "isCorrect": false,
+          "trapType": "wrong_formula",
+          "feedback": "直線が球面の「中心」を通れば接するのではなく2点で貫通してしまいます！接する条件は「共有点がただ1つ（代入した $t$ の2次方程式が重解をもつ）」です。"
+        },
+        {
+          "id": "c",
+          "text": "直線上の点の座標を媒介変数 $t$ で表して (1) は平面の方程式、(2) は球面の方程式に代入し、$t$ の方程式に帰着させる（(2) では $t$ の2次方程式の判別式 $D=0$ を使う）。",
+          "isCorrect": true,
+          "feedback": "正解です！空間の直線を平面や球面と連立するときは「媒介変数表示にして代入」が王道です。(1) は $t$ の1次方程式、(2) は $t$ の2次方程式になり、「接する $\\iff$ 重解（$D=0$）」で $k$ と接点が一気に求まります！"
+        },
+        {
+          "id": "d",
+          "text": "(2) で球面の中心 $(0, 2, 3)$ と定点 $(-3, -1, 0)$ の距離が半径 $3$ に等しくなるように $k$ を定める。",
+          "isCorrect": false,
+          "trapType": "missing_condition",
+          "feedback": "定点 $(-3, -1, 0)$ は接点とは限らず、そもそもこの2点間の距離には $k$ が含まれません（実際距離は $\\sqrt{27}=3\\sqrt{3}>3$ で球の外の点です）。"
+        }
+      ],
+      "approachCore": {
+        "originalChart": null,
+        "chartSummary": "直線と平面・球面の共有点 ➔ 直線を媒介変数 t で表して代入！球面に接する ⇔ t の2次方程式で D = 0",
+        "triggerSignals": [
+          "直線 l と平面 α の交点の座標",
+          "直線 m が球面に接するように定数 k を定め、接点の座標を求めよ"
+        ],
+        "pointerDetail": "例題84と同じく「直線上の点は媒介変数 $t$ で表す」が鉄則です。$(x, y, z)$ をすべて $t$ の1次式にして平面・球面の方程式に代入すると、空間図形の問題が一気に $t$ の1変数方程式になります。(2) では $t^2$ の係数 $k^2+2\\neq 0$ を確認した上で判別式 $D=0$ を使い、重解の公式 $t=-\\frac{b'}{a}$ から接点も即座に求められます。"
+      },
+      "practiceSolution": {
+        "finalAnswer": "(1) $(-1, 5, -3)$　　(2) $k=4$、接点の座標 $(-2, 0, 4)$",
+        "solutionSteps": [
+          "(1) $\\ell$ の方程式は $(x, y, z)=(2, 4, -1)+t(3, -1, 2)$ より $x=2+3t,\\ y=4-t,\\ z=-1+2t$（$t$ は実数）。",
+          "これを平面 $\\alpha: 2x+3y-z=16$ に代入して $2(2+3t)+3(4-t)-(-1+2t)=16$。解くと $t=-1$。よって交点は $(-1, 5, -3)$。",
+          "(2) $m$ の方程式は $(x, y, z)=(-3, -1, 0)+t(1, 1, k)$ より $x=-3+t,\\ y=-1+t,\\ z=kt$（$t$ は実数）…… ①。",
+          "球面の方程式は $x^2+(y-2)^2+(z-3)^2=9$。① を代入して $(-3+t)^2+(-3+t)^2+(kt-3)^2=9$、整理すると $(k^2+2)t^2-6(k+2)t+18=0$ …… ②。",
+          "$k^2+2\\neq 0$ より ② は $t$ の2次方程式であり、接する条件は判別式 $D=0$。$\\frac{D}{4}=\\{-3(k+2)\\}^2-18(k^2+2)=-9k^2+36k=-9k(k-4)=0$。",
+          "$k>0$ より $k=4$。このとき ② の重解は $t=-\\frac{-3(4+2)}{4^2+2}=1$。① に代入して接点は $(-2, 0, 4)$。"
+        ],
+        "scoringCheckpoints": [
+          "(2) で $k^2+2\\neq 0$（2次方程式であること）と $k>0$ による $k=0$ の除外を正しく行ったか",
+          "重解 $t=1$ を求めた後、① に代入して接点の座標 $(-2, 0, 4)$ まで求め切ったか"
+        ],
+        "reviewNotes": "重解は $t=-\\frac{b'}{a}$ で一発で出るので、$k=4$ を②に戻してわざわざ因数分解し直す手間を省けます。"
+      },
+      "alternativeApproaches": [],
+      "tags": ["直線と平面の交点", "直線と球面の接点", "媒介変数表示", "判別式"],
+      "interactiveVisual": {
+        "type": "vector_3d",
+        "title": "定数 $k$ を動かして直線 $m$ と球面が接する瞬間を観察",
+        "description": "スライダー $k$ を動かすと直線 $m$ の傾きが変化する。$0<k<4$ では球面を2点で貫通し、$k=4$ のとき中心からの距離が半径 $3$ に一致して点 $\\mathrm{H}(-2, 0, 4)$ で接する（$D/4=0$）。",
+        "params": [
+          { "name": "k", "label": "$k$", "min": 0, "max": 6, "step": 0.1, "value": 4 }
+        ],
+        "vars": [
+          { "name": "len", "expr": "sqrt(2 + k^2)" },
+          { "name": "th", "expr": "3*(k + 2)/(k^2 + 2)" },
+          { "name": "hx", "expr": "-3 + th" },
+          { "name": "hy", "expr": "-1 + th" },
+          { "name": "hz", "expr": "k*th" },
+          { "name": "dist", "expr": "sqrt(hx^2 + (hy - 2)^2 + (hz - 3)^2)" }
+        ],
+        "points": [
+          { "name": "C", "coord": ["0", "2", "3"], "color": "secondary" },
+          { "name": "A", "coord": ["-3", "-1", "0"], "color": "primary" },
+          { "name": "H", "coord": ["hx", "hy", "hz"], "color": "danger" },
+          { "name": "M1", "coord": ["-3 - 1.5/len", "-1 - 1.5/len", "-1.5*k/len"], "hidden": true },
+          { "name": "M2", "coord": ["-3 + 9/len", "-1 + 9/len", "9*k/len"], "hidden": true }
+        ],
+        "segments": [
+          { "from": "M1", "to": "M2", "color": "primary" },
+          { "from": "C", "to": "H", "color": "danger", "dashed": true }
+        ],
+        "spheres": [
+          { "center": ["0", "2", "3"], "radius": "3", "color": "secondary" }
+        ],
+        "showAxes": true,
+        "scale": 7,
+        "readouts": [
+          { "label": "中心と直線の距離（半径 $3$）", "expr": "dist", "digits": 2 },
+          { "label": "判別式 $D/4$", "expr": "-9*k*(k - 4)", "digits": 1 }
+        ]
+      }
+    },
+    {
+      "id": "mathC-ex087",
+      "exampleNumber": 87,
+      "category": "exercise",
+      "title": "2つの球面の交わり",
+      "difficulty": 4,
+      "sourcePages": { "bookPages": [720, 721], "pdfPages": [149, 150] },
+      "problemStatement": "$2$ つの球面 $S_1: (x-1)^2+(y-2)^2+(z+3)^2=5,\\ S_2: (x-2)^2+y^2+(z+1)^2=8$ がある。球面 $S_1, S_2$ の交わりの円を $C$ とするとき、次のものを求めよ。\n(1) 円 $C$ の中心 $\\mathrm{P}$ の座標と半径 $r$　　(2) 円 $C$ を含む平面 $\\alpha$ の方程式",
+      "focusPrompt": "2つの球面 $S_1, S_2$ の交わりの円 $C$ の中心 $\\mathrm{P}$・半径 $r$ および円 $C$ を含む平面 $\\alpha$ の方程式を求める方針として最も適切なのはどれか？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "2球面の中心 $\\mathrm{O}_1, \\mathrm{O}_2$ と半径 $r_1, r_2$ から $|r_2-r_1|<\\mathrm{O}_1\\mathrm{O}_2<r_1+r_2$ を確認し、円 $C$ 上の点 $\\mathrm{A}$ を含む平面 $\\mathrm{AO}_1\\mathrm{O}_2$ の切断面で三平方の定理を使って $r$ と内分比 $\\mathrm{O}_1\\mathrm{P}:\\mathrm{PO}_2$ を求め、(2) は法線ベクトル $\\overrightarrow{\\mathrm{O}_1\\mathrm{O}_2}$ と点 $\\mathrm{P}$ から $\\alpha$ を定める。",
+          "isCorrect": true,
+          "feedback": "正解です！対称性から中心 $\\mathrm{P}$ は直線 $\\mathrm{O}_1\\mathrm{O}_2$ 上にあり、$\\overrightarrow{\\mathrm{O}_1\\mathrm{O}_2}$ がそのまま平面 $\\alpha$ の法線ベクトルになります。切断面 $\\triangle\\mathrm{AO}_1\\mathrm{O}_2$ に落とし込めば平面幾何の三平方の定理で一気に解決します！（$S_1-S_2=0$ から先に平面 $\\alpha$ を出す別解も超強力です。）"
+        },
+        {
+          "id": "b",
+          "text": "円 $C$ の中心 $\\mathrm{P}$ は2球面の中心 $\\mathrm{O}_1, \\mathrm{O}_2$ の中点であると考えて $\\mathrm{P}\\left(\\frac{3}{2}, 1, -2\\right)$ と求める。",
+          "isCorrect": false,
+          "trapType": "common_mistake",
+          "feedback": "$S_1$ の半径 $\\sqrt{5}$ と $S_2$ の半径 $2\\sqrt{2}$ は異なるため、交わりの円の中心 $\\mathrm{P}$ は中点にはなりません（小さい球面 $\\mathrm{O}_1$ 側に寄ります）。"
+        },
+        {
+          "id": "c",
+          "text": "2球面の半径の差 $r_2-r_1=2\\sqrt{2}-\\sqrt{5}$ が交わりの円 $C$ の半径 $r$ であると考える。",
+          "isCorrect": false,
+          "trapType": "wrong_formula",
+          "feedback": "$r_2-r_1$ は交わりの円の半径ではありません。切断面で $\\triangle\\mathrm{O}_1\\mathrm{PA},\\ \\triangle\\mathrm{O}_2\\mathrm{PA}$ の2つの直角三角形に三平方の定理を適用して $r=\\mathrm{AP}$ を計算します。"
+        },
+        {
+          "id": "d",
+          "text": "2つの球面の方程式をそのまま足し合わせた $S_1+S_2=0$ を整理して平面 $\\alpha$ の方程式を求める。",
+          "isCorrect": false,
+          "trapType": "wrong_formula",
+          "feedback": "足し合わせると $2x^2+2y^2+2z^2+\\cdots=0$ となり2次の項が消えず平面になりません！$f(x,y,z)+kg(x,y,z)=0$ で2次の項を消して平面を得るには $k=-1$（つまり引き算 $S_1-S_2=0$）にします。"
+        }
+      ],
+      "approachCore": {
+        "originalChart": null,
+        "chartSummary": "2球面の交わりの円 ➔ 切断面 AO₁O₂ で三平方の定理（r と内分比）＋法線 O₁O₂！（別解：S₁ - S₂ = 0 で平面先行）",
+        "triggerSignals": [
+          "2つの球面 S₁, S₂ の交わりの円 C の中心 P と半径 r",
+          "交わりの円 C を含む平面 α の方程式"
+        ],
+        "pointerDetail": "(1) 中心 $\\mathrm{O}_1, \\mathrm{O}_2$ と円 $C$ 上の点 $\\mathrm{A}$ を含む平面で切った**切断面**を考えます。$\\mathrm{O}_1\\mathrm{P}=t$ とおいて直角三角形 $\\triangle\\mathrm{O}_1\\mathrm{PA},\\ \\triangle\\mathrm{O}_2\\mathrm{PA}$ に三平方の定理を使うと $t$ と $r$ が求まり、$\\mathrm{O}_1\\mathrm{P}:\\mathrm{PO}_2$ の内分公式から $\\mathrm{P}$ の座標が出ます。(2) 対称性より $\\overrightarrow{\\mathrm{O}_1\\mathrm{O}_2}$ が平面 $\\alpha$ の法線ベクトルです。"
+      },
+      "practiceSolution": {
+        "finalAnswer": "(1) 中心 $\\mathrm{P}\\left(\\frac{4}{3}, \\frac{4}{3}, -\\frac{7}{3}\\right)$、半径 $r=2$　　(2) $x-2y+2z+6=0$",
+        "solutionSteps": [
+          "(1) $S_1$ の中心 $\\mathrm{O}_1(1, 2, -3)$・半径 $r_1=\\sqrt{5}$、$S_2$ の中心 $\\mathrm{O}_2(2, 0, -1)$・半径 $r_2=2\\sqrt{2}$。中心間の距離は $\\mathrm{O}_1\\mathrm{O}_2=\\sqrt{(2-1)^2+(0-2)^2+(-1+3)^2}=3$。",
+          "$2\\sqrt{2}-\\sqrt{5}<3<2\\sqrt{2}+\\sqrt{5}$（$|r_2-r_1|<\\mathrm{O}_1\\mathrm{O}_2<r_1+r_2$）より、$S_1, S_2$ の交わりは円である。",
+          "円 $C$ 上の点を $\\mathrm{A}$ とし、$\\mathrm{O}_1\\mathrm{P}=t$ とおくと $\\mathrm{O}_2\\mathrm{P}=3-t$。$\\triangle\\mathrm{O}_1\\mathrm{PA},\\ \\triangle\\mathrm{O}_2\\mathrm{PA}$ について三平方の定理より $\\mathrm{AP}^2=(\\sqrt{5})^2-t^2=(2\\sqrt{2})^2-(3-t)^2$。",
+          "よって $5-t^2=-t^2+6t-1$ より $t=1$。したがって半径 $r=\\mathrm{AP}=\\sqrt{5-1^2}=2$。",
+          "$t=1$ より $\\mathrm{O}_1\\mathrm{P}:\\mathrm{PO}_2=1:2$ であるから、中心 $\\mathrm{P}$ は線分 $\\mathrm{O}_1\\mathrm{O}_2$ を $1:2$ に内分する点であり、$\\mathrm{P}\\left(\\frac{4}{3}, \\frac{4}{3}, -\\frac{7}{3}\\right)$。",
+          "(2) 平面 $\\alpha$ の法線ベクトルは $\\overrightarrow{\\mathrm{O}_1\\mathrm{O}_2}=(1, -2, 2)$ であり、点 $\\mathrm{P}$ を通るから $1\\cdot\\left(x-\\frac{4}{3}\\right)-2\\left(y-\\frac{4}{3}\\right)+2\\left(z+\\frac{7}{3}\\right)=0$、すなわち $x-2y+2z+6=0$。"
+        ],
+        "scoringCheckpoints": [
+          "交わりが円になる条件 $|r_2-r_1|<\\mathrm{O}_1\\mathrm{O}_2<r_1+r_2$ を確認したか",
+          "$\\mathrm{O}_1\\mathrm{P}:\\mathrm{PO}_2=1:2$ の内分計算で $2\\overrightarrow{\\mathrm{OO}_1}+1\\overrightarrow{\\mathrm{OO}_2}$ の重みを逆に間違えなかったか"
+        ],
+        "reviewNotes": "【注意】別解の $f(x,y,z)+kg(x,y,z)=0$ は、2球面に共有点がない場合でも $k=-1$ とすると平面の式が出てきてしまいます。必ず先に「2球面が交わること」を確認してから使う習慣をつけましょう。"
+      },
+      "alternativeApproaches": [
+        {
+          "id": "alt-1",
+          "title": "f(x, y, z) + k g(x, y, z) = 0（k = -1）で (2) の平面 α を先に求める解法（別解）",
+          "firstStep": "2球面の交わりが円であることを確認した上で、$S_1 - S_2 = 0$（2次の項を消去）から平面 $\\alpha$ の方程式を先に求める。",
+          "fullSteps": [
+            "(2) $S_1, S_2$ の共有点は $(x-1)^2+(y-2)^2+(z+3)^2-5+k\\{(x-2)^2+y^2+(z+1)^2-8\\}=0$ を満たす。",
+            "$k=-1$ のとき2次の項が消えて平面を表し、整理すると $x-2y+2z+6=0$（これが平面 $\\alpha$）。",
+            "(1) 円 $C$ の中心 $\\mathrm{P}$ は直線 $\\mathrm{O}_1\\mathrm{O}_2: (x, y, z)=(1+t, 2-2t, -3+2t)$ と平面 $\\alpha$ の交点。代入して $(1+t)-2(2-2t)+2(-3+2t)+6=0$ より $t=\\frac{1}{3}$。",
+            "よって $\\mathrm{P}\\left(\\frac{4}{3}, \\frac{4}{3}, -\\frac{7}{3}\\right)$。さらに $r^2=\\mathrm{O}_1\\mathrm{A}^2-\\mathrm{O}_1\\mathrm{P}^2=5-1=4$ より $r=2$。"
+          ],
+          "explanation": "(2) $\\to$ (1) の順に解く非常にスマートな別解です。特に (2) の平面の方程式だけを求めたいときは $S_1 - S_2 = 0$ が最速です。"
+        }
+      ],
+      "tags": ["2つの球面の交わり", "交わりの円", "平面の方程式", "球面束", "三平方の定理"],
+      "interactiveVisual": {
+        "type": "vector_3d",
+        "title": "2球面 $S_1, S_2$ の交わりの円 $C$ と切断面 $\\triangle\\mathrm{AO}_1\\mathrm{O}_2$",
+        "description": "角度 $\\theta$ を動かして円 $C$ 上の点 $\\mathrm{A}$ を回転させよう。どの位置でも $\\mathrm{O}_1\\mathrm{A}=\\sqrt{5},\\ \\mathrm{O}_2\\mathrm{A}=2\\sqrt{2}$ であり、$\\mathrm{PA}\\perp\\mathrm{O}_1\\mathrm{O}_2$ で半径 $r=2$ の円を描くことがわかる。",
+        "params": [
+          { "name": "theta", "label": "$\\theta$", "min": 0, "max": 6.28, "step": 0.1, "value": 0.8 }
+        ],
+        "vars": [
+          { "name": "u1x", "expr": "2/sqrt(5)" },
+          { "name": "u1y", "expr": "1/sqrt(5)" },
+          { "name": "u2x", "expr": "-2/(3*sqrt(5))" },
+          { "name": "u2y", "expr": "4/(3*sqrt(5))" },
+          { "name": "u2z", "expr": "5/(3*sqrt(5))" },
+          { "name": "ax", "expr": "4/3 + 2*cos(theta)*u1x + 2*sin(theta)*u2x" },
+          { "name": "ay", "expr": "4/3 + 2*cos(theta)*u1y + 2*sin(theta)*u2y" },
+          { "name": "az", "expr": "-7/3 + 2*sin(theta)*u2z" }
+        ],
+        "points": [
+          { "name": "O1", "coord": ["1", "2", "-3"], "color": "primary" },
+          { "name": "O2", "coord": ["2", "0", "-1"], "color": "secondary" },
+          { "name": "P", "coord": ["4/3", "4/3", "-7/3"], "color": "accent" },
+          { "name": "A", "coord": ["ax", "ay", "az"], "color": "danger" }
+        ],
+        "segments": [
+          { "from": "O1", "to": "O2", "color": "accent" },
+          { "from": "O1", "to": "A", "color": "primary", "dashed": true },
+          { "from": "O2", "to": "A", "color": "secondary", "dashed": true },
+          { "from": "P", "to": "A", "color": "danger" }
+        ],
+        "spheres": [
+          { "center": ["1", "2", "-3"], "radius": "sqrt(5)", "color": "primary" },
+          { "center": ["2", "0", "-1"], "radius": "sqrt(8)", "color": "secondary" }
+        ],
+        "circles": [
+          { "center": ["4/3", "4/3", "-7/3"], "normal": ["1", "-2", "2"], "radius": "2", "color": "danger" }
+        ],
+        "showAxes": true,
+        "scale": 6,
+        "readouts": [
+          { "label": "中心間距離 $\\mathrm{O}_1\\mathrm{O}_2$", "expr": "3", "digits": 1 },
+          { "label": "円 $C$ の半径 $r=\\mathrm{PA}$", "expr": "2", "digits": 1 }
+        ]
+      }
+    },
+    {
+      "id": "mathC-ex088",
+      "exampleNumber": 88,
+      "category": "exercise",
+      "title": "直線と平面のなす角，直線に垂直な平面",
+      "difficulty": 3,
+      "sourcePages": { "bookPages": [723], "pdfPages": [152] },
+      "problemStatement": "(1) 直線 $\\ell: \\frac{x-2}{4}=\\frac{y+1}{-1}=z-3$ と平面 $\\alpha: x-4y+z=0$ のなす角を求めよ。\n(2) 点 $\\mathrm{A}(1, 1, 0)$ を通り、直線 $\\frac{x-6}{3}=y-2=\\frac{1-z}{2}$ に垂直な平面の方程式を求めよ。",
+      "focusPrompt": "(1)「直線と平面のなす角」と (2)「直線に垂直な平面の方程式」を求める際の重要ポイントとして最も適切なのはどれか？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "(1) で直線の方向ベクトル $\\vec{d}$ と平面の法線ベクトル $\\vec{n}$ のなす角 $\\theta_1$ を求め、そのまま $\\theta_1$ を直線と平面のなす角とする。",
+          "isCorrect": false,
+          "trapType": "common_mistake",
+          "feedback": "最も多いミスです！$\\vec{n}$ は平面に「垂直」なベクトルなので、$\\vec{d}$ と $\\vec{n}$ のなす角 $\\theta_1$ に対し、直線と平面のなす角 $\\theta$ は余角 $90^\\circ-\\theta_1$（または $\\theta_1-90^\\circ$）になります！"
+        },
+        {
+          "id": "b",
+          "text": "(2) で直線 $\\frac{x-6}{3}=y-2=\\frac{1-z}{2}$ の方向ベクトルを分母からそのまま $(3, 1, 2)$ と読み取り、それを平面の法線ベクトルとする。",
+          "isCorrect": false,
+          "trapType": "common_mistake",
+          "feedback": "符号の罠にハマっています！$\\frac{1-z}{2}=\\frac{z-1}{-2}$ なので、$z$ の係数を $+1$ にそろえてから読むと方向ベクトルは $(3, 1, -2)$ です！"
+        },
+        {
+          "id": "c",
+          "text": "(2) で求める平面の法線ベクトル $\\vec{n}$ が直線の方向ベクトル $\\vec{d}$ と垂直（$\\vec{n}\\cdot\\vec{d}=0$）になるように $\\vec{n}$ を定める。",
+          "isCorrect": false,
+          "trapType": "wrong_formula",
+          "feedback": "$\\vec{n}\\cdot\\vec{d}=0$ にしてしまうと直線に「平行」な平面になってしまいます！直線に垂直な平面では、「直線の方向ベクトル $\\vec{d}$ ＝ 平面の法線ベクトル $\\vec{n}$」です。"
+        },
+        {
+          "id": "d",
+          "text": "(1) は方向ベクトル $\\vec{d}$ と法線ベクトル $\\vec{n}$ のなす角 $\\theta_1$ を求め、図で位置関係を確認して $|90^\\circ-\\theta_1|$ とし、(2) は直線を $\\frac{x-a}{l}=\\frac{y-b}{m}=\\frac{z-c}{n}$ の形に直して方向ベクトル $\\vec{d}=(3, 1, -2)$ を読み取り、それをそのまま平面の法線ベクトルとする。",
+          "isCorrect": true,
+          "feedback": "正解です！(1) の「$90^\\circ$ との差をとる（$\\sin\\theta=|\\cos\\theta_1|$）」と、(2) の「$\\frac{1-z}{2}=\\frac{z-1}{-2}$ に直してから方向ベクトル＝法線ベクトルとする」の2大ポイントが完璧に押さえられています！"
+        }
+      ],
+      "approachCore": {
+        "originalChart": null,
+        "chartSummary": "直線と平面のなす角 ➔ d と n のなす角 θ₁ から |90° - θ₁|！直線に垂直な平面 ➔ 方向ベクトル d = 法線ベクトル n",
+        "triggerSignals": [
+          "直線 l と平面 α のなす角（正射影 l' との角）",
+          "点 A を通り、直線に垂直な平面の方程式（分子の符号 1 - z に注意！）"
+        ],
+        "pointerDetail": "(1) 直線 $\\ell$ と平面 $\\alpha$ のなす角 $\\theta$ は、$\\ell$ とその $\\alpha$ 上への正射影 $\\ell'$ のなす角です。$\\vec{d}$ と法線 $\\vec{n}$ のなす角を $\\theta_1$ とすると $\\theta=90^\\circ-\\theta_1$（$\\theta_1\\leqq 90^\\circ$）または $\\theta=\\theta_1-90^\\circ$（$\\theta_1>90^\\circ$）になります。(2) 直線に垂直な平面では、直線の方向ベクトルがそのまま平面の法線ベクトルになります。必ず $\\frac{x-a}{l}=\\frac{y-b}{m}=\\frac{z-c}{n}$ の形にしてから成分を読み取りましょう。"
+      },
+      "practiceSolution": {
+        "finalAnswer": "(1) $30^\\circ$　　(2) $3x+y-2z-4=0$",
+        "solutionSteps": [
+          "(1) 直線 $\\ell$ の方向ベクトルを $\\vec{d}=(4, -1, 1)$、平面 $\\alpha$ の法線ベクトルを $\\vec{n}=(1, -4, 1)$ とする。",
+          "$\\vec{d}$ と $\\vec{n}$ のなす角を $\\theta_1\\ (0^\\circ\\leqq\\theta_1\\leqq 180^\\circ)$ とすると、$\\cos\\theta_1=\\frac{\\vec{d}\\cdot\\vec{n}}{|\\vec{d}||\\vec{n}|}=\\frac{4\\cdot 1+(-1)(-4)+1\\cdot 1}{\\sqrt{4^2+(-1)^2+1^2}\\sqrt{1^2+(-4)^2+1^2}}=\\frac{9}{18}=\\frac{1}{2}$。",
+          "$0^\\circ\\leqq\\theta_1\\leqq 180^\\circ$ より $\\theta_1=60^\\circ$。よって直線 $\\ell$ と平面 $\\alpha$ のなす角は $90^\\circ-60^\\circ=30^\\circ$。",
+          "(2) 与えられた直線を $\\frac{x-6}{3}=\\frac{y-2}{1}=\\frac{z-1}{-2}$ と変形すると、方向ベクトルは $\\vec{d}=(3, 1, -2)$。",
+          "求める平面は点 $\\mathrm{A}(1, 1, 0)$ を通り $\\vec{d}=(3, 1, -2)$ を法線ベクトルとする平面であるから、$3(x-1)+1(y-1)+(-2)(z-0)=0$、すなわち $3x+y-2z-4=0$。"
+        ],
+        "scoringCheckpoints": [
+          "(1) で $\\theta_1=60^\\circ$ で止めず、必ず $90^\\circ-60^\\circ=30^\\circ$ まで計算したか",
+          "(2) で $\\frac{1-z}{2}=\\frac{z-1}{-2}$ を見落とさず、方向ベクトルを $(3, 1, -2)$ と正しく読み取ったか"
+        ],
+        "reviewNotes": "直線 $\\ell$ 上の各点から平面 $\\alpha$ に下ろした垂線の足の集合を「$\\ell$ の $\\alpha$ 上への正射影」といいます。簡単な見取り図をかくと $\\theta_1$ と求める角 $\\theta$ の関係（和が $90^\\circ$）を絶対に間違えません。"
+      },
+      "alternativeApproaches": [],
+      "tags": ["直線と平面のなす角", "正射影", "法線ベクトル", "方向ベクトル"],
+      "interactiveVisual": {
+        "type": "vector_3d",
+        "title": "直線 $\\ell$、平面 $\\alpha$ への正射影 $\\ell'$、法線ベクトル $\\vec{n}$ の関係",
+        "description": "スライダー $t$ で直線 $\\ell$ 上の点 $\\mathrm{P}$ を動かすと、平面 $\\alpha$ 上の正射影 $\\mathrm{H}$ が直線 $\\ell'$ 上を動く。交点 $\\mathrm{Q}$ において法線 $\\vec{n}$ と $\\ell$ のなす角が $60^\\circ$、$\\ell$ と正射影 $\\ell'$ のなす角が $90^\\circ-60^\\circ=30^\\circ$ であることを観察しよう。",
+        "params": [
+          { "name": "t", "label": "$t$", "min": -0.8, "max": 0.6, "step": 0.05, "value": 0.0 }
+        ],
+        "vars": [
+          { "name": "px", "expr": "2 + 4*t" },
+          { "name": "py", "expr": "-1 - t" },
+          { "name": "pz", "expr": "3 + t" },
+          { "name": "hx", "expr": "px - (t + 1)/2" },
+          { "name": "hy", "expr": "py + 2*(t + 1)" },
+          { "name": "hz", "expr": "pz - (t + 1)/2" }
+        ],
+        "points": [
+          { "name": "Q", "coord": ["-2", "0", "2"], "color": "muted" },
+          { "name": "P", "coord": ["px", "py", "pz"], "color": "danger" },
+          { "name": "H", "coord": ["hx", "hy", "hz"], "color": "success" },
+          { "name": "N", "coord": ["-1.2", "-3.2", "2.8"], "color": "accent" },
+          { "name": "La", "coord": ["-6", "1", "1"], "hidden": true },
+          { "name": "Lb", "coord": ["6", "-2", "4"], "hidden": true },
+          { "name": "A1", "coord": ["8", "2", "0"], "hidden": true },
+          { "name": "A2", "coord": ["0", "2", "8"], "hidden": true },
+          { "name": "A3", "coord": ["-8", "-2", "0"], "hidden": true },
+          { "name": "A4", "coord": ["0", "-2", "-8"], "hidden": true }
+        ],
+        "segments": [
+          { "from": "La", "to": "Lb", "color": "primary" },
+          { "from": "Q", "to": "H", "color": "success" },
+          { "from": "P", "to": "H", "color": "danger", "dashed": true },
+          { "from": "Q", "to": "N", "color": "accent" }
+        ],
+        "polygons": [
+          { "vertices": ["A1", "A2", "A3", "A4"], "color": "secondary", "opacity": 0.14 }
+        ],
+        "showAxes": true,
+        "scale": 7,
+        "readouts": [
+          { "label": "$\\vec{d}$ と $\\vec{n}$ のなす角 $\\theta_1\\ (^\\circ)$", "expr": "60", "digits": 0 },
+          { "label": "直線と平面のなす角 $\\theta\\ (^\\circ)$", "expr": "30", "digits": 0 }
+        ]
+      }
+    },
+    {
+      "id": "mathC-ex089",
+      "exampleNumber": 89,
+      "category": "exercise",
+      "title": "2平面の交線，それを含む平面の方程式",
+      "difficulty": 3,
+      "sourcePages": { "bookPages": [724], "pdfPages": [153] },
+      "problemStatement": "$2$ 平面 $\\alpha: 3x-2y+6z-6=0$ …… ①, $\\beta: 3x+4y-3z+12=0$ …… ② の交線を $\\ell$ とする。\n(1) 交線 $\\ell$ の方程式を $\\frac{x-x_1}{l}=\\frac{y-y_1}{m}=\\frac{z-z_1}{n}$ の形で表せ。\n(2) 交線 $\\ell$ を含み、点 $\\mathrm{P}(1, -9, 2)$ を通る平面 $\\gamma$ の方程式を求めよ。",
+      "focusPrompt": "(1)「2平面の交線 $\\ell$ の方程式」と (2)「交線 $\\ell$ と点 $\\mathrm{P}$ を含む平面 $\\gamma$ の方程式」を求める方針として最も適切なのはどれか？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "(1) で①, ②から $z$ を消去して得た $1$ 本の式 $x+y+1=0$ をそのまま交線 $\\ell$ の方程式として答える。",
+          "isCorrect": false,
+          "trapType": "missing_condition",
+          "feedback": "空間において $x, y$ だけの1次方程式1本では直線ではなく「$z$ 軸に平行な平面」を表します。交線の方程式にするには、$x, y, z$ のうち2文字を残り1文字で表し $(x\\text{ の式})=(y\\text{ の式})=(z\\text{ の式})$ とつなぐ必要があります。"
+        },
+        {
+          "id": "b",
+          "text": "(1) は①, ②から $x$ を消去して $z=(y\\text{ の式})$、$y$ を消去して $z=(x\\text{ の式})$ を作り、$(x\\text{ の式})=(y\\text{ の式})=z$ の形に整理する。(2) は交線 $\\ell$ 上の2点 $\\mathrm{A, B}$ と点 $\\mathrm{P}$ の3点を通る平面として法線ベクトルを求める（または平面束 $k\\alpha+\\beta=0$ に $\\mathrm{P}$ を代入する）。",
+          "isCorrect": true,
+          "feedback": "正解です！2本の1次方程式から2つの文字をそれぞれ消去して共通の文字（本問では $z$）でつなげば交線 $\\ell$ の分数形が即座に得られます。(2) は3点 $\\mathrm{A, B, P}$ から法線ベクトルを出す標準法も、平面束 $k(3x-2y+6z-6)+(3x+4y-3z+12)=0$ を使う別解もどちらも重要です！"
+        },
+        {
+          "id": "c",
+          "text": "(2) で交線 $\\ell$ の方向ベクトル $(-2, 3, 2)$ をそのまま平面 $\\gamma$ の法線ベクトルとして $-2(x-1)+3(y+9)+2(z-2)=0$ と求める。",
+          "isCorrect": false,
+          "trapType": "wrong_formula",
+          "feedback": "それでは交線 $\\ell$ を「含む」平面ではなく、交線 $\\ell$ に「垂直な」平面になってしまいます！平面 $\\gamma$ の法線ベクトルは交線 $\\ell$（すなわち $\\overrightarrow{\\mathrm{AB}}$）と $\\overrightarrow{\\mathrm{AP}}$ の両方に垂直です。"
+        },
+        {
+          "id": "d",
+          "text": "(1) で2平面の法線ベクトル $(3, -2, 6),\\ (3, 4, -3)$ の和 $(6, 2, 3)$ を交線 $\\ell$ の方向ベクトルとする。",
+          "isCorrect": false,
+          "trapType": "wrong_formula",
+          "feedback": "交線 $\\ell$ は両方の平面に含まれるため、方向ベクトルは2つの法線ベクトルの「どちらにも垂直」（外積方向）でなければなりません。和のベクトルでは垂直になりません。"
+        }
+      ],
+      "approachCore": {
+        "originalChart": null,
+        "chartSummary": "2平面の交線 ➔ 2式から1文字ずつ消去して (xの式)=(yの式)=z！交線を含む平面 ➔ 交線上の2点+P（または平面束 kα+β=0）",
+        "triggerSignals": [
+          "2平面 α, β の交線 l の方程式を (x-x₁)/l = (y-y₁)/m = (z-z₁)/n の形で表せ",
+          "交線 l を含み、点 P を通る平面 γ の方程式"
+        ],
+        "pointerDetail": "(1) ①, ②の連立方程式から $x$ を消去して $y$ と $z$ の関係式、$y$ を消去して $x$ と $z$ の関係式を導き、共通の文字 $z$ で等号を連結します。(2) 平面は一直線上にない3点で定まるため、$\\ell$ 上の2点 $\\mathrm{A, B}$ を選んで例題80と同じく3点 $\\mathrm{A, B, P}$ を通る平面として求めるか、別解の平面束 $k\\alpha+\\beta=0$ に $\\mathrm{P}$ を代入して $k$ を決定します。"
+      },
+      "practiceSolution": {
+        "finalAnswer": "(1) $\\frac{x}{-2}=\\frac{y+3}{3}=\\frac{z}{2}$　　(2) $6x+2y+3z+6=0$",
+        "solutionSteps": [
+          "(1) ②$-$① より $6y-9z+18=0$、よって $z=\\frac{2(y+3)}{3}$。",
+          "①$\\times 2+$② より $9x+9z=0$、よって $z=-x$。",
+          "ゆえに $-x=\\frac{2(y+3)}{3}=z$。各辺を $2$ で割って整理すると $\\frac{x}{-2}=\\frac{y+3}{3}=\\frac{z}{2}$。",
+          "(2) 交線 $\\ell$ の式で各辺 $=0,\\ 1$ とおくと、$\\ell$ 上に $2$ 点 $\\mathrm{A}(0, -3, 0),\\ \\mathrm{B}(-2, 0, 2)$ があるから、$\\gamma$ は $3$ 点 $\\mathrm{A, B, P}$ を通る平面である。",
+          "平面 $\\gamma$ の法線ベクトルを $\\vec{n}=(a, b, c)\\ (\\vec{n}\\neq\\vec{0})$ とする。$\\overrightarrow{\\mathrm{AB}}=(-2, 3, 2),\\ \\overrightarrow{\\mathrm{AP}}=(1, -6, 2)$ より、$\\vec{n}\\cdot\\overrightarrow{\\mathrm{AB}}=0,\\ \\vec{n}\\cdot\\overrightarrow{\\mathrm{AP}}=0$ から $-2a+3b+2c=0$ …… ③、$a-6b+2c=0$ …… ④。",
+          "③, ④ より $a=3b,\\ c=\\frac{3}{2}b$ なので $\\vec{n}=\\frac{b}{2}(6, 2, 3)$。$b=2$ として $\\vec{n}=(6, 2, 3)$ とすると、点 $\\mathrm{A}(0, -3, 0)$ を通ることから $6x+2(y+3)+3z=0$、すなわち $6x+2y+3z+6=0$。"
+        ],
+        "scoringCheckpoints": [
+          "(1) で $-x=\\frac{2(y+3)}{3}=z$ を $x, y, z$ の係数が $+1$ になる分数形 $\\frac{x}{-2}=\\frac{y+3}{3}=\\frac{z}{2}$ に整えたか",
+          "(2) で求めた $6x+2y+3z+6=0$ に $\\mathrm{A, B, P}$ を代入して検算したか"
+        ],
+        "reviewNotes": "交線 $\\ell$ の方程式の表し方は通る1点の選び方によって1通りではありません（例：$\\frac{x+2}{-2}=\\frac{y}{3}=\\frac{z-2}{2}$ も同じ直線）。別解の「平面束」は交線 $\\ell$ の式をそもそも求めなくても (2) が解ける非常に強力な手法です。"
+      },
+      "alternativeApproaches": [
+        {
+          "id": "alt-1",
+          "title": "(2) を平面束 k(3x-2y+6z-6) + (3x+4y-3z+12) = 0 で解く別解",
+          "firstStep": "2平面 $\\alpha, \\beta$ の交線 $\\ell$ を含む平面（ただし平面 $\\alpha$ を除く）は、実数 $k$ を用いて $k(3x-2y+6z-6)+(3x+4y-3z+12)=0$ と表されることを利用する。",
+          "fullSteps": [
+            "$k(3x-2y+6z-6)+(3x+4y-3z+12)=0$ …… Ⓐ とおく。",
+            "点 $\\mathrm{P}(1, -9, 2)$ を通るから $x=1, y=-9, z=2$ を代入すると $k(3+18+12-6)+(3-36-6+12)=0 \\iff 27k-27=0$。",
+            "よって $k=1$。これを Ⓐ に代入して整理すると $6x+2y+3z+6=0$。"
+          ],
+          "explanation": "わずか3行で答えに到達する最速の解法です！平面 $\\alpha$ 自身は表せない（$k$ が付いている側）ため、もし点 $\\mathrm{P}$ が $\\alpha$ 上にある場合は $k$ が求まらないことにだけ注意しましょう。"
+        }
+      ],
+      "tags": ["2平面の交線", "平面束", "平面の方程式", "法線ベクトル"],
+      "interactiveVisual": {
+        "type": "vector_3d",
+        "title": "交線 $\\ell$ のまわりを回転する平面束 $k\\alpha+\\beta=0$",
+        "description": "スライダー $k$ を動かすと、2平面 $\\alpha, \\beta$ の交線 $\\ell$ を軸にして平面 $\\gamma_k: k\\alpha+\\beta=0$ が回転する。$k=1$ のとき平面 $\\gamma_k$ がちょうど点 $\\mathrm{P}(1, -9, 2)$ を通る瞬間を確認しよう。",
+        "params": [
+          { "name": "k", "label": "$k$", "min": -2.5, "max": 2.5, "step": 0.1, "value": 1.0 }
+        ],
+        "vars": [
+          { "name": "vx", "expr": "-22*k + 17" },
+          { "name": "vy", "expr": "-18*k" },
+          { "name": "vz", "expr": "5*k + 17" },
+          { "name": "vlen", "expr": "sqrt(vx^2 + vy^2 + vz^2)" },
+          { "name": "ux", "expr": "6*vx/vlen" },
+          { "name": "uy", "expr": "6*vy/vlen" },
+          { "name": "uz", "expr": "6*vz/vlen" },
+          { "name": "ex", "expr": "-2*4.5/sqrt(17)" },
+          { "name": "ey", "expr": "3*4.5/sqrt(17)" },
+          { "name": "ez", "expr": "2*4.5/sqrt(17)" }
+        ],
+        "points": [
+          { "name": "A", "coord": ["0", "-3", "0"], "color": "primary" },
+          { "name": "B", "coord": ["-2", "0", "2"], "color": "primary" },
+          { "name": "P", "coord": ["1", "-9", "2"], "color": "danger" },
+          { "name": "La", "coord": ["4", "-9", "-4"], "hidden": true },
+          { "name": "Lb", "coord": ["-4", "3", "4"], "hidden": true },
+          { "name": "G1", "coord": ["ex + ux", "-3 + ey + uy", "ez + uz"], "hidden": true },
+          { "name": "G2", "coord": ["-ex + ux", "-3 - ey + uy", "-ez + uz"], "hidden": true },
+          { "name": "G3", "coord": ["-ex - ux", "-3 - ey - uy", "-ez - uz"], "hidden": true },
+          { "name": "G4", "coord": ["ex - ux", "-3 + ey - uy", "ez - uz"], "hidden": true }
+        ],
+        "segments": [
+          { "from": "La", "to": "Lb", "color": "primary" }
+        ],
+        "polygons": [
+          { "vertices": ["G1", "G2", "G3", "G4"], "color": "danger", "opacity": 0.22 }
+        ],
+        "showAxes": true,
+        "scale": 10,
+        "readouts": [
+          { "label": "点 $\\mathrm{P}$ での値 $27k-27$", "expr": "27*k - 27", "digits": 1 },
+          { "label": "$k$", "expr": "k", "digits": 1 }
+        ]
+      }
+    }
+  ]
+}

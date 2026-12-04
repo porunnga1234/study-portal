@@ -1,0 +1,209 @@
+{
+  "version": "2.0.0",
+  "updatedAt": "2026-12-01",
+  "subjects": [
+    {
+      "id": "math2",
+      "label": "数学II",
+      "shortLabel": "数II",
+      "accentVar": "--subj-math2",
+      "description": "微分法・積分法（関数の増減・最大最小・方程式不等式・面積）"
+    },
+    {
+      "id": "mathB",
+      "label": "数学B",
+      "shortLabel": "数B",
+      "accentVar": "--subj-mathB",
+      "description": "統計的な推測（二項分布・正規分布・母集団と標本・推定・仮説検定）"
+    },
+    {
+      "id": "mathC",
+      "label": "数学C",
+      "shortLabel": "数C",
+      "accentVar": "--subj-mathC",
+      "description": "平面上のベクトル・空間のベクトル（終点の存在範囲・位置ベクトル・空間図形・平面と直線の方程式）"
+    }
+  ],
+  "units": [
+    {
+      "unitId": "math2-sec36",
+      "subjectId": "math2",
+      "chapterNumber": 6,
+      "chapterTitle": "微分法",
+      "sectionNumber": 36,
+      "sectionTitle": "関数の増減と極大・極小",
+      "file": "math2/sec36_monotonicity_extrema.json",
+      "plannedQuestionCount": 10,
+      "exampleRange": "209–218",
+      "available": true
+    },
+    {
+      "unitId": "math2-sec37",
+      "subjectId": "math2",
+      "chapterNumber": 6,
+      "chapterTitle": "微分法",
+      "sectionNumber": 37,
+      "sectionTitle": "最大値・最小値, 方程式・不等式",
+      "file": "math2/sec37_max_min_eq_ineq.json",
+      "plannedQuestionCount": 11,
+      "exampleRange": "219–229",
+      "available": true
+    },
+    {
+      "unitId": "math2-sec38",
+      "subjectId": "math2",
+      "chapterNumber": 6,
+      "chapterTitle": "微分法",
+      "sectionNumber": 38,
+      "sectionTitle": "関連発展問題",
+      "file": "math2/sec38_advanced_diff.json",
+      "plannedQuestionCount": 5,
+      "exampleRange": "230–234",
+      "available": true
+    },
+    {
+      "unitId": "math2-sec39",
+      "subjectId": "math2",
+      "chapterNumber": 7,
+      "chapterTitle": "積分法",
+      "sectionNumber": 39,
+      "sectionTitle": "不定積分",
+      "file": "math2/sec39_indefinite_integral.json",
+      "plannedQuestionCount": 3,
+      "exampleRange": "235–237",
+      "available": true
+    },
+    {
+      "unitId": "math2-sec40",
+      "subjectId": "math2",
+      "chapterNumber": 7,
+      "chapterTitle": "積分法",
+      "sectionNumber": 40,
+      "sectionTitle": "定積分",
+      "file": "math2/sec40_definite_integral.json",
+      "plannedQuestionCount": 7,
+      "exampleRange": "238–244",
+      "available": true
+    },
+    {
+      "unitId": "math2-sec41",
+      "subjectId": "math2",
+      "chapterNumber": 7,
+      "chapterTitle": "積分法",
+      "sectionNumber": 41,
+      "sectionTitle": "面積",
+      "file": "math2/sec41_area.json",
+      "plannedQuestionCount": 17,
+      "exampleRange": "245–261",
+      "available": true
+    },
+    {
+      "unitId": "mathB-sec08",
+      "subjectId": "mathB",
+      "chapterNumber": 2,
+      "chapterTitle": "統計的な推測",
+      "sectionNumber": 8,
+      "sectionTitle": "確率変数の和と積, 二項分布",
+      "file": "mathB/sec08_binomial_dist.json",
+      "plannedQuestionCount": 2,
+      "exampleRange": "76–77",
+      "available": true
+    },
+    {
+      "unitId": "mathB-sec09",
+      "subjectId": "mathB",
+      "chapterNumber": 2,
+      "chapterTitle": "統計的な推測",
+      "sectionNumber": 9,
+      "sectionTitle": "正規分布",
+      "file": "mathB/sec09_normal_dist.json",
+      "plannedQuestionCount": 5,
+      "exampleRange": "78–82",
+      "available": true
+    },
+    {
+      "unitId": "mathB-sec10",
+      "subjectId": "mathB",
+      "chapterNumber": 2,
+      "chapterTitle": "統計的な推測",
+      "sectionNumber": 10,
+      "sectionTitle": "母集団と標本",
+      "file": "mathB/sec10_population_sample.json",
+      "plannedQuestionCount": 6,
+      "exampleRange": "83–88",
+      "available": true
+    },
+    {
+      "unitId": "mathB-sec11",
+      "subjectId": "mathB",
+      "chapterNumber": 2,
+      "chapterTitle": "統計的な推測",
+      "sectionNumber": 11,
+      "sectionTitle": "推定",
+      "file": "mathB/sec11_estimation.json",
+      "plannedQuestionCount": 3,
+      "exampleRange": "89–91",
+      "available": true
+    },
+    {
+      "unitId": "mathB-sec12",
+      "subjectId": "mathB",
+      "chapterNumber": 2,
+      "chapterTitle": "統計的な推測",
+      "sectionNumber": 12,
+      "sectionTitle": "仮説検定",
+      "file": "mathB/sec12_hypothesis_testing.json",
+      "plannedQuestionCount": 3,
+      "exampleRange": "92–94",
+      "available": true
+    },
+    {
+      "unitId": "mathC-sec05",
+      "subjectId": "mathC",
+      "chapterNumber": 1,
+      "chapterTitle": "平面上のベクトル",
+      "sectionNumber": 5,
+      "sectionTitle": "ベクトル方程式（終点の存在範囲）",
+      "file": "mathC/sec05_vector_equations.json",
+      "plannedQuestionCount": 3,
+      "exampleRange": "38–40",
+      "available": true
+    },
+    {
+      "unitId": "mathC-sec09",
+      "subjectId": "mathC",
+      "chapterNumber": 2,
+      "chapterTitle": "空間のベクトル",
+      "sectionNumber": 9,
+      "sectionTitle": "位置ベクトル, ベクトルと図形",
+      "file": "mathC/sec09_space_position_vectors.json",
+      "plannedQuestionCount": 8,
+      "exampleRange": "66–73",
+      "available": true
+    },
+    {
+      "unitId": "mathC-sec10",
+      "subjectId": "mathC",
+      "chapterNumber": 2,
+      "chapterTitle": "空間のベクトル",
+      "sectionNumber": 10,
+      "sectionTitle": "座標空間の図形",
+      "file": "mathC/sec10_coord_space_figures.json",
+      "plannedQuestionCount": 4,
+      "exampleRange": "74, 77–79（※75, 76後日追加対応）",
+      "available": true
+    },
+    {
+      "unitId": "mathC-sec11",
+      "subjectId": "mathC",
+      "chapterNumber": 2,
+      "chapterTitle": "空間のベクトル",
+      "sectionNumber": 11,
+      "sectionTitle": "[発展] 平面の方程式, 直線の方程式",
+      "file": "mathC/sec11_plane_line_equations.json",
+      "plannedQuestionCount": 9,
+      "exampleRange": "80–85, 87–89（※86後日追加対応）",
+      "available": true
+    }
+  ]
+}
