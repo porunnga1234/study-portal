@@ -580,3 +580,141 @@ body.sp-subapp {
   opacity: 1;
   transform: translateY(0);
 }
+
+/* =========================================================================
+   Cross-App Visual Unification Layer
+   Harmonizes backgrounds, cards, buttons, sticky headers & subject accents
+   while preserving each app's unique layout and interactive features.
+   ========================================================================= */
+
+/* Prevent internal sticky headers from hiding behind the fixed portal topbar */
+body.sp-subapp .sticky.top-0,
+body.sp-subapp header.sticky,
+body.sp-subapp nav.sticky {
+  top: var(--portal-topbar-h) !important;
+}
+
+/* 1. Math (Orange-Red #EA580C) */
+html[data-subject="math"]:not([data-theme="dark"]) {
+  --bg-page: #F8FAFC !important;
+  --bg-surface: #FFFFFF !important;
+  --bg-subtle: #F1F5F9 !important;
+  --bg-elevated: #FFF7ED !important;
+  --bg-accent-soft: #FFF7ED !important;
+  --text-primary: #0F172A !important;
+  --text-secondary: #475569 !important;
+  --text-muted: #64748B !important;
+  --brand-primary: #EA580C !important;
+  --brand-primary-hover: #C2410C !important;
+  --brand-secondary: #9A3412 !important;
+  --border-subtle: #E2E8F0 !important;
+  --border-strong: #CBD5E1 !important;
+  --shadow-sm: var(--portal-shadow-card) !important;
+  --shadow-md: var(--portal-shadow-hover) !important;
+  --radius-md: 12px !important;
+  --radius-lg: 16px !important;
+  --font-sans: var(--portal-font) !important;
+}
+
+html[data-subject="math"] .app-header {
+  top: var(--portal-topbar-h) !important;
+}
+
+/* 2. Health (Coral Pink #E11D48) */
+html[data-subject="health"] {
+  --bg: #F8FAFC !important;
+  --surface: #FFFFFF !important;
+  --surface-subtle: #F1F5F9 !important;
+  --border: #E2E8F0 !important;
+  --border-strong: #CBD5E1 !important;
+  --text: #0F172A !important;
+  --text-muted: #475569 !important;
+  --text-subtle: #64748B !important;
+  --primary: #E11D48 !important;
+  --primary-hover: #BE123C !important;
+  --primary-soft: #FFF1F2 !important;
+  --primary-text: #9F1239 !important;
+  --accent: #E11D48 !important;
+  --accent-hover: #BE123C !important;
+  --accent-soft: #FFF1F2 !important;
+  --shadow-sm: var(--portal-shadow-card) !important;
+  --shadow-md: var(--portal-shadow-hover) !important;
+  --radius-md: 12px !important;
+  --radius-lg: 16px !important;
+}
+
+html[data-subject="health"] .app-header,
+html[data-subject="health"] .header {
+  top: var(--portal-topbar-h) !important;
+}
+
+/* 3. English Grammar / Vision Quest (Sky Blue #0284C7 + Unified Light Canvas) */
+html[data-subject="english-grammar"] body {
+  background-color: #F8FAFC !important;
+}
+
+html[data-subject="english-grammar"] .bg-indigo-600 {
+  background-color: #0284C7 !important;
+}
+html[data-subject="english-grammar"] .hover\:bg-indigo-500:hover,
+html[data-subject="english-grammar"] .hover\:bg-indigo-700:hover {
+  background-color: #0369A1 !important;
+}
+html[data-subject="english-grammar"] .bg-indigo-50,
+html[data-subject="english-grammar"] .bg-indigo-500\/10,
+html[data-subject="english-grammar"] .bg-indigo-500\/15 {
+  background-color: #F0F9FF !important;
+}
+html[data-subject="english-grammar"] .text-indigo-600,
+html[data-subject="english-grammar"] .text-indigo-700 {
+  color: #0284C7 !important;
+}
+html[data-subject="english-grammar"] .border-indigo-500,
+html[data-subject="english-grammar"] .border-indigo-500\/40,
+html[data-subject="english-grammar"] .border-indigo-200 {
+  border-color: #7DD3FC !important;
+}
+html[data-subject="english-grammar"] .from-indigo-600 {
+  --tw-gradient-from: #0284C7 var(--tw-gradient-from-position) !important;
+}
+html[data-subject="english-grammar"] .via-violet-600 {
+  --tw-gradient-via: #0EA5E9 var(--tw-gradient-via-position) !important;
+}
+html[data-subject="english-grammar"] .to-fuchsia-600 {
+  --tw-gradient-to: #0369A1 var(--tw-gradient-to-position) !important;
+}
+
+/* 4. Civics / Kokyo Quiz Arena (Violet #7C3AED + Unified Light Canvas) */
+html[data-subject="civics"]:not(.dark) body {
+  background-color: #F8FAFC !important;
+}
+html[data-subject="civics"] .bg-sky-600,
+html[data-subject="civics"] .bg-sky-500,
+html[data-subject="civics"] .bg-blue-600 {
+  background-color: #7C3AED !important;
+}
+html[data-subject="civics"] .hover\:bg-sky-700:hover,
+html[data-subject="civics"] .hover\:bg-sky-600:hover,
+html[data-subject="civics"] .hover\:bg-blue-700:hover {
+  background-color: #6D28D9 !important;
+}
+html[data-subject="civics"] .bg-sky-50,
+html[data-subject="civics"] .bg-sky-500\/10 {
+  background-color: #F5F3FF !important;
+}
+html[data-subject="civics"] .text-sky-600,
+html[data-subject="civics"] .text-sky-700,
+html[data-subject="civics"] .text-blue-600 {
+  color: #7C3AED !important;
+}
+html[data-subject="civics"] .border-sky-500,
+html[data-subject="civics"] .border-sky-400,
+html[data-subject="civics"] .border-sky-200 {
+  border-color: #C4B5FD !important;
+}
+
+/* 5. English Word / LEAP (Royal Blue #2563EB + Unified Light Canvas) */
+html[data-subject="english-word"]:not(.dark) body {
+  background-color: #F8FAFC !important;
+}
+

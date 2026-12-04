@@ -22,18 +22,34 @@ function readEnv(key: string): string {
   return typeof val === 'string' ? val.trim() : '';
 }
 
+const DEFAULT_FIREBASE_CONFIG: FirebaseEnvConfig = {
+  apiKey: 'AIzaSyDlf55Aqc1-IgWOi91A1iN02YlZUOCdwEE',
+  authDomain: 'public-drill.firebaseapp.com',
+  databaseURL: 'https://public-drill-default-rtdb.asia-southeast1.firebasedatabase.app',
+  projectId: 'public-drill',
+  storageBucket: 'public-drill.firebasestorage.app',
+  messagingSenderId: '966424284511',
+  appId: '1:966424284511:web:e0abe19e614e4038687aea',
+};
+
 const config: FirebaseEnvConfig = {
-  apiKey: readEnv('VITE_FIREBASE_API_KEY'),
-  authDomain: readEnv('VITE_FIREBASE_AUTH_DOMAIN'),
-  databaseURL: readEnv('VITE_FIREBASE_DATABASE_URL'),
-  projectId: readEnv('VITE_FIREBASE_PROJECT_ID'),
-  storageBucket: readEnv('VITE_FIREBASE_STORAGE_BUCKET'),
-  messagingSenderId: readEnv('VITE_FIREBASE_MESSAGING_SENDER_ID'),
-  appId: readEnv('VITE_FIREBASE_APP_ID'),
+  apiKey: readEnv('VITE_FIREBASE_API_KEY') || DEFAULT_FIREBASE_CONFIG.apiKey,
+  authDomain: readEnv('VITE_FIREBASE_AUTH_DOMAIN') || DEFAULT_FIREBASE_CONFIG.authDomain,
+  databaseURL: readEnv('VITE_FIREBASE_DATABASE_URL') || DEFAULT_FIREBASE_CONFIG.databaseURL,
+  projectId: readEnv('VITE_FIREBASE_PROJECT_ID') || DEFAULT_FIREBASE_CONFIG.projectId,
+  storageBucket: readEnv('VITE_FIREBASE_STORAGE_BUCKET') || DEFAULT_FIREBASE_CONFIG.storageBucket,
+  messagingSenderId:
+    readEnv('VITE_FIREBASE_MESSAGING_SENDER_ID') || DEFAULT_FIREBASE_CONFIG.messagingSenderId,
+  appId: readEnv('VITE_FIREBASE_APP_ID') || DEFAULT_FIREBASE_CONFIG.appId,
 };
 
 export const missingFirebaseEnvVars: string[] = REQUIRED_ENV_KEYS.filter(
-  (key) => !readEnv(key)
+  (key) => {
+    if (key === 'VITE_FIREBASE_API_KEY') return !config.apiKey;
+    if (key === 'VITE_FIREBASE_DATABASE_URL') return !config.databaseURL;
+    if (key === 'VITE_FIREBASE_PROJECT_ID') return !config.projectId;
+    return false;
+  }
 );
 
 export const isFirebaseConfigured: boolean = missingFirebaseEnvVars.length === 0;

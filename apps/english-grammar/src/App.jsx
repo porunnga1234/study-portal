@@ -1765,17 +1765,26 @@ function VisionQuestApp() {
   };
 
   const [progress, setProgress] = useState(() => loadJSON('vq_ace_progress_v1', {}));
-  const [settings, setSettings] = useState(() =>
-    loadJSON('vq_ace_settings_v1', {
-      darkMode: true,
+  const [settings, setSettings] = useState(() => {
+    const loaded = loadJSON('vq_ace_settings_v1', {
+      darkMode: false,
       soundEnabled: true,
       autoSpeak: true,
       speechRate: 1.0,
       quizStyle: 'choice', // 'choice' (4択) | 'builder' (語句タップ整序) | 'hybrid' (最適自動切替)
       examMode: false, // false: 演習モード(即解説), true: 本番テスト(一括採点)
       shuffleQuestions: true
-    })
-  );
+    });
+    try {
+      if (!localStorage.getItem('vq_portal_light_v1')) {
+        localStorage.setItem('vq_portal_light_v1', '1');
+        return { ...loaded, darkMode: false };
+      }
+    } catch {
+      // ignore
+    }
+    return loaded;
+  });
   const [stats, setStats] = useState(() =>
     loadJSON('vq_ace_stats_v1', {
       totalAnswered: 0,
