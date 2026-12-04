@@ -47,16 +47,18 @@ export default function RedSheet({ unit, reviewWords, onToggleReview, onBack }: 
                     hidden &&
                     setRemovedWords((prev) => new Set(prev).add(seg.termIndex))
                   }
-                  className="relative mx-0.5 inline-block cursor-pointer px-0.5 font-bold text-accent"
+                  className={`relative mx-0.5 inline-block cursor-pointer rounded-[4px] px-1 font-bold ${
+                    hidden ? 'select-none text-transparent' : 'text-[#DC2626]'
+                  }`}
                 >
                   {seg.text}
                   <span
                     aria-hidden
-                    className="redsheet-cover pointer-events-none absolute inset-0 rounded-[3px]"
+                    className="redsheet-cover pointer-events-none absolute inset-0 rounded-[4px]"
                     style={{
-                      backgroundColor: 'rgba(214, 40, 40, 0.92)',
-                      transform: hidden ? 'translateY(0)' : 'translateY(-115%)',
-                      opacity: sheetOn ? 1 : 0,
+                      backgroundColor: '#DC2626',
+                      opacity: hidden ? 1 : 0,
+                      transition: 'opacity 0.16s ease',
                     }}
                   />
                 </span>
