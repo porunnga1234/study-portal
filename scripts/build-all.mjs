@@ -10,6 +10,7 @@ const distDir = path.join(rootDir, 'dist');
 const viteApps = [
   'english-grammar',
   'math',
+  'classics',
   'civics',
   'geography',
   'health',

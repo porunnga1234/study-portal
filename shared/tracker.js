@@ -14,6 +14,15 @@
 
   const PORTAL_UPDATES = [
     {
+      id: '2026-12-05-classics-added',
+      date: '2026-12-05',
+      tag: 'new',
+      tagLabel: '新機能',
+      title: '古典「古典の栞」を追加（7教科対応）',
+      description:
+        '高校古文・漢文（老子『大道廃れて仁義有り』『小国寡民』、荘子『尾を塗中に曳く』、源氏物語『光源氏の誕生』『小柴垣のもと』）を段落対照精読・訓読/書き下し切替・赤シート・要点一覧・確認演習で学べる「古典の栞」を追加しました。確認演習の解答はダッシュボードとランキングに反映されます。',
+    },
+    {
       id: '2026-12-05-grammar-scramble-battle',
       date: '2026-12-05',
       tag: 'new',
@@ -84,6 +93,17 @@
       soft: '#FFF7ED',
       path: './math/',
       icon: 'math.svg',
+    },
+    {
+      id: 'classics',
+      name: '古典',
+      appName: '古典の栞',
+      shortName: '古典',
+      description: '老子・荘子・源氏物語を段落対照精読・赤シート・確認演習で習得',
+      color: '#B83B2A',
+      soft: '#FDF4F2',
+      path: './classics/',
+      icon: 'classics.svg',
     },
     {
       id: 'civics',
