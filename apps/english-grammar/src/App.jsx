@@ -1824,6 +1824,17 @@ function VisionQuestApp() {
   const [activeExamMode, setActiveExamMode] = useState(false);
   const [activeQuizStyle, setActiveQuizStyle] = useState('choice');
 
+  // ---- リファレンス（暗記帳）ステート ----
+  const [refSearch, setRefSearch] = useState('');
+  const [refSection, setRefSection] = useState('all');
+  const [refFilter, setRefFilter] = useState('all'); // 'all' | 'weak' | 'bookmarked' | 'mastered'
+  const [redSheetMode, setRedSheetMode] = useState(false);
+  const [revealedIds, setRevealedIds] = useState({});
+
+  // ---- エンジン ----
+  const sound = useSoundEngine(settings.soundEnabled);
+  const speech = useSpeechEngine(settings.speechRate);
+
   // ---- CPU対戦ステート ----
   const BATTLE_CPUS = {
     easy: { name: 'CPU ハナ', label: '弱い', acc: 0.45, desc: '正答率ひかえめ。まずは勝利に慣れよう' },
@@ -1930,16 +1941,6 @@ function VisionQuestApp() {
     [battlePhase, battlePicked, battleQuestions, battleIndex, battleDifficulty, battleQStart, sound, clearBattleTimer]
   );
 
-  // ---- リファレンス（暗記帳）ステート ----
-  const [refSearch, setRefSearch] = useState('');
-  const [refSection, setRefSection] = useState('all');
-  const [refFilter, setRefFilter] = useState('all'); // 'all' | 'weak' | 'bookmarked' | 'mastered'
-  const [redSheetMode, setRedSheetMode] = useState(false);
-  const [revealedIds, setRevealedIds] = useState({});
-
-  // ---- エンジン ----
-  const sound = useSoundEngine(settings.soundEnabled);
-  const speech = useSpeechEngine(settings.speechRate);
 
   // ---- 永続化保存 ----
   useEffect(() => {
