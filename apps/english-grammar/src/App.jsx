@@ -37,9 +37,11 @@ import {
   RefreshCw,
   Headphones,
   SlidersHorizontal,
-  Swords
+  Swords,
+  Users
 } from 'lucide-react';
 import { SCRAMBLE_QUESTIONS, SCRAMBLE_SECTIONS } from './scrambleData';
+import OnlineBattle from './OnlineBattle';
 
 // ============================================================================
 // 1. 全70問 完全データベース (Vision Quest 論理・表現Ⅱ Ace 修行プリント①)
@@ -2550,6 +2552,37 @@ function VisionQuestApp() {
     );
   };
 
+  // ---- オンライン対戦画面 ----
+  const renderOnline = () => (
+    <OnlineBattle
+      visionQuestions={QUESTIONS}
+      scrambleQuestions={SCRAMBLE_QUESTIONS}
+      initialDataset={dataset}
+      dm={dm}
+      onExit={() => setActiveTab('dashboard')}
+      onRecordAnswer={(q, correct) => {
+        // 通常演習・CPU対戦と同じく、進捗とポータルのランキングに反映する
+        window.StudyPortalTracker?.record('english-grammar', { count: 1, correct });
+        setProgress((prev) => {
+          const cur = prev[q.id] || { correct: 0, wrong: 0, bookmarked: false };
+          return {
+            ...prev,
+            [q.id]: {
+              ...cur,
+              correct: cur.correct + (correct ? 1 : 0),
+              wrong: cur.wrong + (correct ? 0 : 1),
+              lastResult: correct ? 'correct' : 'wrong',
+              lastAnsweredAt: Date.now()
+            }
+          };
+        });
+        setStats((prev) => ({ ...prev, totalAnswered: prev.totalAnswered + 1 }));
+        if (correct) sound.playCorrect(1);
+        else sound.playWrong();
+      }}
+    />
+  );
+
   // ---- A. ダッシュボード（ホーム画面） ----
   const renderDashboard = () => {
     const weakQuestions = activeQuestions.filter((q) => progress[q.id]?.lastResult === 'wrong');
@@ -2688,19 +2721,19 @@ function VisionQuestApp() {
           </div>
         </div>
 
-        {/* CPU対戦バナー */}
-        <button
-          onClick={() => {
-            sound.playTap();
-            clearBattleTimer();
-            setBattlePhase('setup');
-            setActiveTab('battle');
-          }}
-          className="group w-full text-left rounded-3xl bg-gradient-to-r from-rose-600 via-rose-500 to-orange-500 p-5 sm:p-6 text-white shadow-lg shadow-rose-500/20 transition hover:-translate-y-0.5 active:scale-[0.99]"
-        >
-          <div className="flex items-center justify-between gap-4">
+        {/* 対戦バナー（CPU対戦 / オンライン対戦） */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <button
+            onClick={() => {
+              sound.playTap();
+              clearBattleTimer();
+              setBattlePhase('setup');
+              setActiveTab('battle');
+            }}
+            className="group w-full text-left rounded-3xl bg-gradient-to-r from-rose-600 via-rose-500 to-orange-500 p-5 sm:p-6 text-white shadow-lg shadow-rose-500/20 transition hover:-translate-y-0.5 active:scale-[0.99]"
+          >
             <div className="flex items-center gap-4">
-              <div className="p-3 rounded-2xl bg-white/20 backdrop-blur-sm">
+              <div className="p-3 rounded-2xl bg-white/20 backdrop-blur-sm shrink-0">
                 <Swords className="w-6 h-6" />
               </div>
               <div>
@@ -2710,12 +2743,28 @@ function VisionQuestApp() {
                 </p>
               </div>
             </div>
-            <span className="hidden sm:inline-flex shrink-0 items-center gap-1.5 px-4 py-2.5 rounded-2xl bg-white text-rose-600 font-bold text-sm shadow group-hover:bg-rose-50 transition">
-              対戦する
-              <ChevronRight className="w-4 h-4" />
-            </span>
-          </div>
-        </button>
+          </button>
+
+          <button
+            onClick={() => {
+              sound.playTap();
+              setActiveTab('online');
+            }}
+            className="group w-full text-left rounded-3xl bg-gradient-to-r from-sky-600 via-sky-500 to-indigo-500 p-5 sm:p-6 text-white shadow-lg shadow-sky-500/20 transition hover:-translate-y-0.5 active:scale-[0.99]"
+          >
+            <div className="flex items-center gap-4">
+              <div className="p-3 rounded-2xl bg-white/20 backdrop-blur-sm shrink-0">
+                <Users className="w-6 h-6" />
+              </div>
+              <div>
+                <h2 className="font-extrabold text-lg sm:text-xl leading-tight">オンライン対戦</h2>
+                <p className="text-xs sm:text-sm text-sky-100 mt-0.5">
+                  ルームIDを共有して友達とリアルタイム対戦（最大4人）。公開ルームへの飛び入り参加やチャットもできます
+                </p>
+              </div>
+            </div>
+          </button>
+        </div>
 
         {/* 出題スタイル切替バー */}
         <div className={`rounded-2xl border p-4 sm:p-5 ${cardCls}`}>
@@ -3760,6 +3809,8 @@ function VisionQuestApp() {
         return renderQuiz();
       case 'battle':
         return renderBattle();
+      case 'online':
+        return renderOnline();
       case 'result':
         return renderResult();
       case 'reference':

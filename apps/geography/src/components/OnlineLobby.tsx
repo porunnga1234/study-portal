@@ -198,8 +198,12 @@ export default function OnlineLobby({ units, playerName, uid, onBack }: Props) {
         const val = (snap.val() ?? {}) as Record<string, RoomData>;
         setPubRooms(
           Object.entries(val)
-            .map(([code, data]) => ({ code, data: normalizeRoom(data) }))
-            .filter(({ data }) => data.isPublic && data.status === 'waiting')
+            .map(([code, data]) => ({
+              code,
+              data: normalizeRoom(data),
+              app: (data as unknown as { app?: string } | null)?.app,
+            }))
+            .filter(({ data, app }) => app !== 'grammar' && data.isPublic && data.status === 'waiting')
             .map(({ code, data }) => ({
               code,
               hostName: data.players[data.hostId]?.name ?? '不明',
