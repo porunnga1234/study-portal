@@ -14,6 +14,15 @@
 
   const PORTAL_UPDATES = [
     {
+      id: '2026-12-05-grammar-scramble-battle',
+      date: '2026-12-05',
+      tag: 'new',
+      tagLabel: '新機能',
+      title: '英文法に「スクランブル」70問＆CPU対戦を追加',
+      description:
+        '「Vision Quest Ace」を「英文法・語法マスター」に改名し、スクランブル英文法・語法 修行プリント②の全70問（全問解説付き）を追加しました。Vision Questと切り替えて学習でき、CPU対戦バトルも新登場。対戦の解答もランキングに反映されます。',
+    },
+    {
       id: '2026-12-04-chat-notif',
       date: '2026-12-04',
       tag: 'new',
@@ -57,9 +66,9 @@
     {
       id: 'english-grammar',
       name: '英文法',
-      appName: 'Vision Quest Ace',
+      appName: '英文法・語法マスター',
       shortName: '英文法',
-      description: '論理・表現Ⅱ Ace 修行プリントを演習・暗記帳・分析で定着',
+      description: 'Vision Quest×スクランブル修行プリントを演習・対戦・暗記帳で定着',
       color: '#0284C7',
       soft: '#F0F9FF',
       path: './english-grammar/',

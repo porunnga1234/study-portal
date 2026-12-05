@@ -36,11 +36,16 @@ import {
   GraduationCap,
   RefreshCw,
   Headphones,
-  SlidersHorizontal
+  SlidersHorizontal,
+  Swords
 } from 'lucide-react';
+import { SCRAMBLE_QUESTIONS, SCRAMBLE_SECTIONS } from './scrambleData';
 
 // ============================================================================
 // 1. 全70問 完全データベース (Vision Quest 論理・表現Ⅱ Ace 修行プリント①)
+//    ※ スクランブル英文法・語法 修行プリント②の70問は ./scrambleData.js
+//      （SCRAMBLE_QUESTIONS / SCRAMBLE_SECTIONS）に同形式で収録。
+//      ダッシュボードで2つのプリントを切り替えて学習できる。
 //    - 4択用の精密なひっかけ誤答
 //    - 語句タップ整序モード用のチャンク配列
 //    - 文法タグ & 詳細解説
@@ -1793,6 +1798,11 @@ function VisionQuestApp() {
     })
   );
 
+  // ---- 教材データセット切替（Vision Quest 修行プリント① / スクランブル 修行プリント②） ----
+  const [dataset, setDataset] = useState(() => loadJSON('vq_ace_dataset_v2', 'vision'));
+  const activeQuestions = dataset === 'scramble' ? SCRAMBLE_QUESTIONS : QUESTIONS;
+  const activeSections = dataset === 'scramble' ? SCRAMBLE_SECTIONS : SECTIONS;
+
   // ---- ナビゲーション & UIステート ----
   const [activeTab, setActiveTab] = useState('dashboard'); // 'dashboard' | 'quiz' | 'result' | 'reference' | 'analytics'
   const [showSettingsDrawer, setShowSettingsDrawer] = useState(false);
@@ -1813,6 +1823,112 @@ function VisionQuestApp() {
   const [elapsedSec, setElapsedSec] = useState(0);
   const [activeExamMode, setActiveExamMode] = useState(false);
   const [activeQuizStyle, setActiveQuizStyle] = useState('choice');
+
+  // ---- CPU対戦ステート ----
+  const BATTLE_CPUS = {
+    easy: { name: 'CPU ハナ', label: '弱い', acc: 0.45, desc: '正答率ひかえめ。まずは勝利に慣れよう' },
+    normal: { name: 'CPU タロウ', label: '普通', acc: 0.65, desc: '標準的な強さ。油断すると負ける' },
+    hard: { name: 'CPU サクラ', label: '強い', acc: 0.85, desc: '高正答率の強敵。速さと正確さが勝負' }
+  };
+  const [battlePhase, setBattlePhase] = useState('setup'); // 'setup' | 'playing' | 'done'
+  const [battleQuestions, setBattleQuestions] = useState([]);
+  const [battleIndex, setBattleIndex] = useState(0);
+  const [battleChoices, setBattleChoices] = useState([]);
+  const [battlePlayerScore, setBattlePlayerScore] = useState(0);
+  const [battleCpuScore, setBattleCpuScore] = useState(0);
+  const [battleDifficulty, setBattleDifficulty] = useState('normal');
+  const [battlePicked, setBattlePicked] = useState(null);
+  const [battleCpuPicked, setBattleCpuPicked] = useState(null);
+  const [battleRecords, setBattleRecords] = useState([]);
+  const [battleQStart, setBattleQStart] = useState(0);
+  const battleTimerRef = useRef(null);
+
+  const clearBattleTimer = useCallback(() => {
+    if (battleTimerRef.current) {
+      clearTimeout(battleTimerRef.current);
+      battleTimerRef.current = null;
+    }
+  }, []);
+
+  const startBattle = useCallback(
+    (difficulty) => {
+      clearBattleTimer();
+      speech.stop();
+      const qs = shuffleArray(activeQuestions).slice(0, 10);
+      if (qs.length === 0) return;
+      setBattleDifficulty(difficulty);
+      setBattleQuestions(qs);
+      setBattleIndex(0);
+      setBattlePlayerScore(0);
+      setBattleCpuScore(0);
+      setBattleRecords([]);
+      setBattlePicked(null);
+      setBattleCpuPicked(null);
+      setBattleChoices(shuffleArray(qs[0].choices));
+      setBattleQStart(Date.now());
+      setBattlePhase('playing');
+    },
+    [activeQuestions, clearBattleTimer, speech]
+  );
+
+  const answerBattle = useCallback(
+    (choice) => {
+      if (battlePhase !== 'playing' || battlePicked !== null) return;
+      const q = battleQuestions[battleIndex];
+      if (!q) return;
+      const cpu = BATTLE_CPUS[battleDifficulty];
+      const correct = choice === q.answer;
+      const elapsed = (Date.now() - battleQStart) / 1000;
+      const bonus = correct ? (elapsed <= 3 ? 30 : elapsed <= 6 ? 15 : 0) : 0;
+      const cpuCorrect = Math.random() < cpu.acc;
+      const cpuPick = cpuCorrect
+        ? q.answer
+        : shuffleArray(q.choices.filter((c) => c !== q.answer))[0];
+
+      setBattlePicked(choice);
+      setBattleCpuPicked(cpuPick);
+      if (correct) {
+        setBattlePlayerScore((s) => s + 100 + bonus);
+        sound.playCorrect(1);
+      } else {
+        sound.playWrong();
+      }
+      if (cpuCorrect) setBattleCpuScore((s) => s + 100);
+
+      // ランキング＆進捗に反映（通常演習と同じ記録方法）
+      window.StudyPortalTracker?.record('english-grammar', { count: 1, correct });
+      setProgress((prev) => {
+        const cur = prev[q.id] || { correct: 0, wrong: 0, bookmarked: false };
+        return {
+          ...prev,
+          [q.id]: {
+            ...cur,
+            correct: cur.correct + (correct ? 1 : 0),
+            wrong: cur.wrong + (correct ? 0 : 1),
+            lastResult: correct ? 'correct' : 'wrong',
+            lastAnsweredAt: Date.now()
+          }
+        };
+      });
+      setStats((prev) => ({ ...prev, totalAnswered: prev.totalAnswered + 1 }));
+      setBattleRecords((prev) => [...prev, { question: q, userAnswer: choice, correct, cpuCorrect }]);
+
+      clearBattleTimer();
+      battleTimerRef.current = setTimeout(() => {
+        if (battleIndex + 1 >= battleQuestions.length) {
+          setBattlePhase('done');
+        } else {
+          const next = battleIndex + 1;
+          setBattleIndex(next);
+          setBattleChoices(shuffleArray(battleQuestions[next].choices));
+          setBattlePicked(null);
+          setBattleCpuPicked(null);
+          setBattleQStart(Date.now());
+        }
+      }, 1700);
+    },
+    [battlePhase, battlePicked, battleQuestions, battleIndex, battleDifficulty, battleQStart, sound, clearBattleTimer]
+  );
 
   // ---- リファレンス（暗記帳）ステート ----
   const [refSearch, setRefSearch] = useState('');
@@ -1844,6 +1960,12 @@ function VisionQuestApp() {
     } catch {}
   }, [stats]);
 
+  useEffect(() => {
+    try {
+      localStorage.setItem('vq_ace_dataset_v2', JSON.stringify(dataset));
+    } catch {}
+  }, [dataset]);
+
   // ---- タイマー ----
   useEffect(() => {
     if (activeTab !== 'quiz') return;
@@ -1862,7 +1984,7 @@ function VisionQuestApp() {
     let totalCorrect = 0;
     let totalWrong = 0;
 
-    QUESTIONS.forEach((q) => {
+    activeQuestions.forEach((q) => {
       const p = progress[q.id];
       if (!p) return;
       if (p.bookmarked) bookmarked++;
@@ -1878,12 +2000,12 @@ function VisionQuestApp() {
       }
     });
 
-    const masteryRate = Math.round((mastered / QUESTIONS.length) * 100);
+    const masteryRate = Math.round((mastered / activeQuestions.length) * 100);
     const accuracyRate =
       totalCorrect + totalWrong > 0 ? Math.round((totalCorrect / (totalCorrect + totalWrong)) * 100) : 0;
 
-    const bySection = SECTIONS.map((sec) => {
-      const qs = QUESTIONS.filter((q) => q.section === sec.id);
+    const bySection = activeSections.map((sec) => {
+      const qs = activeQuestions.filter((q) => q.section === sec.id);
       const secMastered = qs.filter((q) => progress[q.id]?.lastResult === 'correct').length;
       const secWeak = qs.filter((q) => progress[q.id]?.lastResult === 'wrong').length;
       return {
@@ -1895,7 +2017,7 @@ function VisionQuestApp() {
     });
 
     return { mastered, weak, bookmarked, attempted, masteryRate, accuracyRate, bySection };
-  }, [progress]);
+  }, [progress, dataset]);
 
   // ---- 問題セットアップ（現在の問題が変わった時） ----
   const currentQuestion = sessionQuestions[currentIndex] || null;
@@ -1903,7 +2025,7 @@ function VisionQuestApp() {
   const effectiveModeForQuestion = useMemo(() => {
     if (!currentQuestion) return 'choice';
     if (activeQuizStyle === 'hybrid') {
-      return currentQuestion.section === 2 ? 'builder' : 'choice';
+      return currentQuestion.section === 2 || currentQuestion.section === 6 ? 'builder' : 'choice';
     }
     return activeQuizStyle;
   }, [activeQuizStyle, currentQuestion]);
@@ -2146,7 +2268,7 @@ function VisionQuestApp() {
 
   // ---- リファレンス一覧フィルタ ----
   const filteredReferenceQuestions = useMemo(() => {
-    return QUESTIONS.filter((q) => {
+    return activeQuestions.filter((q) => {
       if (refSection !== 'all' && q.section !== Number(refSection)) return false;
       const p = progress[q.id];
       if (refFilter === 'weak' && p?.lastResult !== 'wrong') return false;
@@ -2159,7 +2281,7 @@ function VisionQuestApp() {
       }
       return true;
     });
-  }, [refSection, refFilter, refSearch, progress]);
+  }, [refSection, refFilter, refSearch, progress, dataset]);
 
   // ---- 全データリセット ----
   const handleResetAllData = () => {
@@ -2180,11 +2302,258 @@ function VisionQuestApp() {
   // 6. 各画面のレンダリング
   // ============================================================================
 
+  // ---- CPU対戦画面 ----
+  const renderBattle = () => {
+    const cpu = BATTLE_CPUS[battleDifficulty];
+    const datasetName = dataset === 'vision' ? 'Vision Quest 修行プリント①' : 'スクランブル 修行プリント②';
+
+    if (battlePhase === 'setup') {
+      return (
+        <div className="max-w-3xl mx-auto space-y-5 pb-12 animate-fadeIn">
+          <button
+            onClick={() => setActiveTab('dashboard')}
+            className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-bold transition ${
+              dm ? 'bg-slate-800 hover:bg-slate-700 text-slate-300' : 'bg-slate-100 hover:bg-slate-200 text-slate-700'
+            }`}
+          >
+            <ChevronLeft className="w-4 h-4" />
+            ホームへ戻る
+          </button>
+
+          <div className={`rounded-3xl border p-6 sm:p-8 space-y-6 ${cardCls}`}>
+            <div className="flex items-center gap-3">
+              <div className="p-3 rounded-2xl bg-rose-500/15 text-rose-500">
+                <Swords className="w-6 h-6" />
+              </div>
+              <div>
+                <h1 className="font-extrabold text-xl sm:text-2xl">CPU対戦バトル</h1>
+                <p className={`text-xs sm:text-sm ${subTextCls}`}>{datasetName} からランダム10問でスコア対決</p>
+              </div>
+            </div>
+
+            <div className={`rounded-2xl p-4 text-xs sm:text-sm leading-relaxed ${mutedBgCls}`}>
+              ルール: 1問ごとにあなたとCPUが同時に解答。正解で <span className="font-extrabold">100点</span>、さらに
+              <span className="font-extrabold">3秒以内の正解で+30点、6秒以内で+15点</span> のスピードボーナス。
+              解答結果は通常の演習と同じく進捗とポータルのランキングに反映されます。
+            </div>
+
+            <div className="space-y-3">
+              <h2 className="font-bold text-sm">相手の強さを選んで対戦開始</h2>
+              {Object.entries(BATTLE_CPUS).map(([key, c]) => (
+                <button
+                  key={key}
+                  onClick={() => startBattle(key)}
+                  className={`w-full text-left rounded-2xl border p-4 sm:p-5 transition hover:-translate-y-0.5 flex items-center justify-between gap-3 ${cardCls} hover:border-rose-500/50`}
+                >
+                  <div>
+                    <div className="font-extrabold text-base">
+                      {c.name}
+                      <span className="ml-2 px-2 py-0.5 rounded-lg text-xs font-bold bg-rose-500/15 text-rose-500">{c.label}</span>
+                    </div>
+                    <p className={`text-xs mt-1 ${subTextCls}`}>{c.desc}</p>
+                  </div>
+                  <ChevronRight className="w-5 h-5 shrink-0 text-rose-500" />
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    if (battlePhase === 'done') {
+      const win = battlePlayerScore > battleCpuScore;
+      const draw = battlePlayerScore === battleCpuScore;
+      const playerCorrect = battleRecords.filter((r) => r.correct).length;
+      return (
+        <div className="max-w-3xl mx-auto space-y-5 pb-12 animate-fadeIn">
+          <div
+            className={`rounded-3xl p-6 sm:p-8 text-center text-white shadow-xl ${
+              win
+                ? 'bg-gradient-to-br from-emerald-500 to-teal-600 shadow-emerald-500/20'
+                : draw
+                ? 'bg-gradient-to-br from-slate-500 to-slate-600 shadow-slate-500/20'
+                : 'bg-gradient-to-br from-rose-600 to-orange-500 shadow-rose-500/20'
+            }`}
+          >
+            <Trophy className="w-10 h-10 mx-auto mb-2" />
+            <h1 className="font-extrabold text-2xl sm:text-3xl">{win ? '勝利！' : draw ? '引き分け' : '敗北…'}</h1>
+            <p className="text-sm mt-1 text-white/85">
+              {cpu.name} との対決結果（正解 {playerCorrect} / {battleRecords.length} 問）
+            </p>
+            <div className="flex items-center justify-center gap-6 mt-4">
+              <div>
+                <div className="text-[11px] font-bold text-white/75">あなた</div>
+                <div className="font-extrabold text-3xl font-mono">{battlePlayerScore}</div>
+              </div>
+              <div className="font-extrabold text-xl text-white/70">-</div>
+              <div>
+                <div className="text-[11px] font-bold text-white/75">{cpu.name}</div>
+                <div className="font-extrabold text-3xl font-mono">{battleCpuScore}</div>
+              </div>
+            </div>
+          </div>
+
+          <div className="flex flex-wrap gap-3">
+            <button
+              onClick={() => setBattlePhase('setup')}
+              className="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-rose-600 hover:bg-rose-500 text-white font-bold text-sm shadow-lg shadow-rose-500/20 active:scale-[0.98] transition"
+            >
+              <Swords className="w-4 h-4" />
+              もう一度対戦
+            </button>
+            <button
+              onClick={() => setActiveTab('dashboard')}
+              className={`inline-flex items-center gap-2 px-5 py-3 rounded-2xl font-bold text-sm border active:scale-[0.98] transition ${cardCls}`}
+            >
+              <Home className="w-4 h-4" />
+              ホームへ戻る
+            </button>
+          </div>
+
+          <div className="space-y-3">
+            <h2 className="font-extrabold text-lg">対戦の振り返り</h2>
+            {battleRecords.map((rec, i) => (
+              <div key={i} className={`rounded-2xl border p-4 sm:p-5 space-y-2 ${cardCls}`}>
+                <div className="flex flex-wrap items-center gap-2">
+                  <span
+                    className={`px-2.5 py-1 rounded-lg text-xs font-extrabold ${
+                      rec.correct ? 'bg-emerald-500/15 text-emerald-500' : 'bg-rose-500/15 text-rose-500'
+                    }`}
+                  >
+                    {rec.correct ? '正解' : '不正解'}
+                  </span>
+                  <span className={`px-2.5 py-1 rounded-lg text-xs font-bold ${mutedBgCls}`}>
+                    CPUは{rec.cpuCorrect ? '正解' : '不正解'}
+                  </span>
+                  <span className={`text-xs font-semibold ${subTextCls}`}>
+                    No.{rec.question.no ?? rec.question.id}｜{rec.question.sectionLabel}
+                  </span>
+                </div>
+                <p className="font-bold text-sm sm:text-base">{rec.question.fullEn}</p>
+                <p className={`text-xs sm:text-sm ${subTextCls}`}>{rec.question.ja}</p>
+                {!rec.correct && (
+                  <p className="text-xs sm:text-sm">
+                    あなたの解答: <span className="font-bold text-rose-500">{rec.userAnswer}</span>
+                    <span className="mx-1.5">/</span>
+                    正解: <span className="font-bold text-emerald-500">{rec.question.answer}</span>
+                  </p>
+                )}
+                <p className={`text-xs sm:text-sm leading-relaxed rounded-xl p-3 ${dm ? 'bg-slate-800/70' : 'bg-slate-50'}`}>
+                  {rec.question.explanation}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      );
+    }
+
+    // playing
+    const q = battleQuestions[battleIndex];
+    if (!q) return null;
+    const maxScore = Math.max(battlePlayerScore, battleCpuScore, 1);
+    return (
+      <div className="max-w-3xl mx-auto space-y-5 pb-12 animate-fadeIn">
+        <div className="flex items-center justify-between gap-3">
+          <button
+            onClick={() => {
+              clearBattleTimer();
+              setActiveTab('dashboard');
+            }}
+            className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-bold transition ${
+              dm ? 'bg-slate-800 hover:bg-slate-700 text-slate-300' : 'bg-slate-100 hover:bg-slate-200 text-slate-700'
+            }`}
+          >
+            <ChevronLeft className="w-4 h-4" />
+            中断
+          </button>
+          <span className="text-xs sm:text-sm font-extrabold">
+            第{battleIndex + 1}問 <span className={subTextCls}>/ {battleQuestions.length}</span>
+          </span>
+        </div>
+
+        {/* スコアボード */}
+        <div className={`rounded-2xl border p-4 space-y-3 ${cardCls}`}>
+          {[
+            { name: 'あなた', score: battlePlayerScore, bar: 'bg-indigo-500', text: 'text-indigo-500' },
+            { name: cpu.name, score: battleCpuScore, bar: 'bg-rose-500', text: 'text-rose-500' }
+          ].map((row) => (
+            <div key={row.name} className="flex items-center gap-3">
+              <span className="w-24 shrink-0 text-xs sm:text-sm font-extrabold truncate">{row.name}</span>
+              <div className={`flex-1 h-2.5 rounded-full overflow-hidden ${mutedBgCls}`}>
+                <div
+                  className={`h-full rounded-full transition-all duration-500 ${row.bar}`}
+                  style={{ width: `${Math.round((row.score / (maxScore * 1.15)) * 100)}%` }}
+                />
+              </div>
+              <span className={`w-14 text-right font-mono font-extrabold ${row.text}`}>{row.score}</span>
+            </div>
+          ))}
+          {battlePicked !== null && (
+            <p className="text-xs sm:text-sm font-bold text-center pt-1">
+              {battlePicked === q.answer ? (
+                <span className="text-emerald-500">正解！ {cpu.name}は{battleCpuPicked === q.answer ? '正解' : '不正解'}</span>
+              ) : (
+                <span className="text-rose-500">不正解… 正解は「{q.answer}」。{cpu.name}は{battleCpuPicked === q.answer ? '正解' : '不正解'}</span>
+              )}
+            </p>
+          )}
+        </div>
+
+        {/* 問題カード */}
+        <div className={`rounded-3xl border p-5 sm:p-8 space-y-5 ${cardCls}`}>
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="px-3 py-1 rounded-xl bg-rose-500/15 text-rose-500 text-xs font-extrabold">
+              No.{q.no ?? q.id}
+            </span>
+            <span className={`px-2.5 py-1 rounded-xl text-xs font-bold ${mutedBgCls}`}>{q.sectionLabel}</span>
+            <span className={`px-2.5 py-1 rounded-xl text-xs font-bold ${mutedBgCls}`}>{datasetName}</span>
+          </div>
+          <p className={`text-sm sm:text-base font-semibold ${subTextCls}`}>{q.ja}</p>
+          <p className="text-base sm:text-xl font-bold leading-relaxed">{q.enPrompt}</p>
+
+          <div className="grid grid-cols-1 gap-2.5">
+            {battleChoices.map((choice) => {
+              const isPicked = battlePicked === choice;
+              const isAnswer = choice === q.answer;
+              const isCpuPick = battleCpuPicked === choice;
+              let cls = dm
+                ? 'border-slate-700 bg-slate-800/60 hover:bg-slate-800 text-slate-100'
+                : 'border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-800';
+              if (battlePicked !== null) {
+                if (isAnswer) cls = 'border-emerald-500 bg-emerald-500/15 text-emerald-600 dark:text-emerald-400';
+                else if (isPicked) cls = 'border-rose-500 bg-rose-500/15 text-rose-500';
+                else cls = dm ? 'border-slate-800 bg-slate-900 text-slate-500' : 'border-slate-200 bg-white text-slate-400';
+              }
+              return (
+                <button
+                  key={choice}
+                  disabled={battlePicked !== null}
+                  onClick={() => answerBattle(choice)}
+                  className={`relative text-left px-4 py-3.5 rounded-2xl border font-bold text-sm sm:text-base transition active:scale-[0.99] ${cls}`}
+                >
+                  {choice}
+                  {battlePicked !== null && isCpuPick && (
+                    <span className="absolute right-3 top-1/2 -translate-y-1/2 px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-rose-500 text-white">
+                      CPUの解答
+                    </span>
+                  )}
+                </button>
+              );
+            })}
+          </div>
+          <p className={`text-[11px] sm:text-xs ${subTextCls}`}>早く正解するほどスピードボーナス（最大+30点）が付きます</p>
+        </div>
+      </div>
+    );
+  };
+
   // ---- A. ダッシュボード（ホーム画面） ----
   const renderDashboard = () => {
-    const weakQuestions = QUESTIONS.filter((q) => progress[q.id]?.lastResult === 'wrong');
-    const bookmarkedQuestions = QUESTIONS.filter((q) => progress[q.id]?.bookmarked);
-    const unattemptedQuestions = QUESTIONS.filter((q) => !progress[q.id] || ((progress[q.id].correct || 0) + (progress[q.id].wrong || 0) === 0));
+    const weakQuestions = activeQuestions.filter((q) => progress[q.id]?.lastResult === 'wrong');
+    const bookmarkedQuestions = activeQuestions.filter((q) => progress[q.id]?.bookmarked);
+    const unattemptedQuestions = activeQuestions.filter((q) => !progress[q.id] || ((progress[q.id].correct || 0) + (progress[q.id].wrong || 0) === 0));
 
     return (
       <div className="space-y-6 pb-8 animate-fadeIn">
@@ -2197,10 +2566,10 @@ function VisionQuestApp() {
             <div className="space-y-3 max-w-xl">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur-md text-xs font-bold tracking-wide">
                 <GraduationCap className="w-4 h-4" />
-                <span>Vision Quest 論理・表現Ⅱ Ace｜Build Up 3・L7・L8</span>
+                <span>{dataset === 'vision' ? 'Vision Quest 論理・表現Ⅱ Ace｜Build Up 3・L7・L8' : 'スクランブル英文法・語法［5訂版］｜第16回 修行プリント②'}</span>
               </div>
               <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight leading-tight">
-                修行プリント① 全70問<br className="sm:hidden" /> 完全制覇トレーニング
+                {dataset === 'vision' ? '修行プリント①' : '修行プリント②'} 全70問<br className="sm:hidden" /> 完全制覇トレーニング
               </h1>
               <p className="text-sm sm:text-base text-indigo-100 leading-relaxed">
                 ひっかけを見抜く「4択モード」と語順を体得する「語句タップ整序モード」を自在に切替。全問プロ解説＆ネイティブ音声付き。
@@ -2209,14 +2578,14 @@ function VisionQuestApp() {
               {/* クイックアクションボタン */}
               <div className="flex flex-wrap items-center gap-3 pt-2">
                 <button
-                  onClick={() => startSession(QUESTIONS, '全70問 ランダム10問チャレンジ', { limit: 10, shuffle: true })}
+                  onClick={() => startSession(activeQuestions, '全70問 ランダム10問チャレンジ', { limit: 10, shuffle: true })}
                   className="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-white text-indigo-700 font-bold text-sm shadow-lg hover:bg-indigo-50 active:scale-[0.98] transition"
                 >
                   <Zap className="w-4 h-4 fill-indigo-600" />
                   クイック10問
                 </button>
                 <button
-                  onClick={() => startSession(QUESTIONS, '全70問 通しチャレンジ', { shuffle: settings.shuffleQuestions })}
+                  onClick={() => startSession(activeQuestions, '全70問 通しチャレンジ', { shuffle: settings.shuffleQuestions })}
                   className="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-indigo-950/40 hover:bg-indigo-950/60 border border-white/25 text-white font-bold text-sm backdrop-blur-md active:scale-[0.98] transition"
                 >
                   <Play className="w-4 h-4 fill-white" />
@@ -2224,7 +2593,7 @@ function VisionQuestApp() {
                 </button>
                 <button
                   onClick={() =>
-                    startSession(QUESTIONS, '本番模擬テスト（ランダム20問）', {
+                    startSession(activeQuestions, '本番模擬テスト（ランダム20問）', {
                       limit: 20,
                       shuffle: true,
                       examMode: true
@@ -2268,6 +2637,85 @@ function VisionQuestApp() {
           </div>
         </div>
 
+        {/* 教材（プリント）切替 */}
+        <div className={`rounded-2xl border p-4 sm:p-5 ${cardCls}`}>
+          <div className="flex items-center gap-2.5 mb-3">
+            <div className="p-2 rounded-xl bg-indigo-500/15 text-indigo-500">
+              <BookOpen className="w-5 h-5" />
+            </div>
+            <div>
+              <h2 className="font-bold text-sm sm:text-base">教材を選ぶ</h2>
+              <p className={`text-xs ${subTextCls}`}>2つの修行プリントを切り替えて学習できます（進捗はプリントごとに保存されます）</p>
+            </div>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            {[
+              { id: 'vision', title: 'Vision Quest 論理・表現Ⅱ Ace', sub: '修行プリント①｜Build Up 3・L7・L8', icon: GraduationCap },
+              { id: 'scramble', title: 'スクランブル英文法・語法', sub: '修行プリント②｜英文法・語法［5訂版］', icon: Layers }
+            ].map((d) => {
+              const active = dataset === d.id;
+              return (
+                <button
+                  key={d.id}
+                  onClick={() => {
+                    if (dataset === d.id) return;
+                    sound.playTap();
+                    setDataset(d.id);
+                    setRefSection('all');
+                  }}
+                  className={`text-left rounded-2xl border p-4 transition flex items-start gap-3 ${
+                    active
+                      ? 'bg-indigo-600 text-white border-indigo-500 shadow-md shadow-indigo-500/20'
+                      : dm
+                      ? 'bg-slate-800/80 border-slate-700 text-slate-200 hover:bg-slate-800'
+                      : 'bg-slate-50 border-slate-200 text-slate-700 hover:bg-slate-100'
+                  }`}
+                >
+                  <div className={`p-2.5 rounded-xl ${active ? 'bg-white/20 text-white' : 'bg-indigo-500/15 text-indigo-500'}`}>
+                    <d.icon className="w-5 h-5" />
+                  </div>
+                  <div className="min-w-0">
+                    <div className="font-bold text-sm sm:text-base leading-snug">{d.title}</div>
+                    <div className={`text-xs mt-0.5 ${active ? 'text-indigo-100' : subTextCls}`}>{d.sub}</div>
+                    <div className={`text-[11px] font-bold mt-1.5 ${active ? 'text-emerald-300' : 'text-indigo-500'}`}>
+                      {active ? '選択中・全70問' : '全70問｜タップで切替'}
+                    </div>
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* CPU対戦バナー */}
+        <button
+          onClick={() => {
+            sound.playTap();
+            clearBattleTimer();
+            setBattlePhase('setup');
+            setActiveTab('battle');
+          }}
+          className="group w-full text-left rounded-3xl bg-gradient-to-r from-rose-600 via-rose-500 to-orange-500 p-5 sm:p-6 text-white shadow-lg shadow-rose-500/20 transition hover:-translate-y-0.5 active:scale-[0.99]"
+        >
+          <div className="flex items-center justify-between gap-4">
+            <div className="flex items-center gap-4">
+              <div className="p-3 rounded-2xl bg-white/20 backdrop-blur-sm">
+                <Swords className="w-6 h-6" />
+              </div>
+              <div>
+                <h2 className="font-extrabold text-lg sm:text-xl leading-tight">CPU対戦バトル</h2>
+                <p className="text-xs sm:text-sm text-rose-100 mt-0.5">
+                  選択中のプリントから10問、CPUとスコア対決！ 早く正解するとボーナス点。解答はランキングにも反映されます
+                </p>
+              </div>
+            </div>
+            <span className="hidden sm:inline-flex shrink-0 items-center gap-1.5 px-4 py-2.5 rounded-2xl bg-white text-rose-600 font-bold text-sm shadow group-hover:bg-rose-50 transition">
+              対戦する
+              <ChevronRight className="w-4 h-4" />
+            </span>
+          </div>
+        </button>
+
         {/* 出題スタイル切替バー */}
         <div className={`rounded-2xl border p-4 sm:p-5 ${cardCls}`}>
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
@@ -2285,7 +2733,7 @@ function VisionQuestApp() {
               {[
                 { id: 'choice', label: '4択マスター', desc: '全問4択' },
                 { id: 'builder', label: '語句タップ整序', desc: 'チップ選択' },
-                { id: 'hybrid', label: 'ハイブリッド', desc: '大問2のみ整序' }
+                { id: 'hybrid', label: 'ハイブリッド', desc: '整序大問のみ整序' }
               ].map((mode) => {
                 const active = settings.quizStyle === mode.id;
                 return (
@@ -2421,7 +2869,7 @@ function VisionQuestApp() {
                   key={sec.id}
                   onClick={() =>
                     startSession(
-                      QUESTIONS.filter((q) => q.section === sec.id),
+                      activeQuestions.filter((q) => q.section === sec.id),
                       sec.name
                     )
                   }
@@ -2528,7 +2976,7 @@ function VisionQuestApp() {
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex flex-wrap items-center gap-2">
               <span className="px-3 py-1 rounded-xl bg-indigo-500/15 text-indigo-500 text-xs font-extrabold">
-                No.{currentQuestion.id}
+                No.{currentQuestion.no ?? currentQuestion.id}
               </span>
               <span className={`px-2.5 py-1 rounded-xl text-xs font-bold ${mutedBgCls}`}>
                 {currentQuestion.sectionLabel}
@@ -2940,7 +3388,7 @@ function VisionQuestApp() {
                     <XCircle className="w-5 h-5 text-rose-500 shrink-0" />
                   )}
                   <span className="text-xs font-extrabold px-2 py-0.5 rounded-lg bg-indigo-500/15 text-indigo-500">
-                    No.{rec.question.id}
+                    No.{rec.question.no ?? rec.question.id}
                   </span>
                   <span className="text-sm font-bold">{rec.question.ja}</span>
                 </div>
@@ -3052,7 +3500,7 @@ function VisionQuestApp() {
                 }`}
               >
                 <option value="all">全セクション (70)</option>
-                {SECTIONS.map((s) => (
+                {activeSections.map((s) => (
                   <option key={s.id} value={s.id}>
                     {s.name}
                   </option>
@@ -3091,7 +3539,7 @@ function VisionQuestApp() {
                   <div className="flex items-start justify-between gap-3">
                     <div className="flex flex-wrap items-center gap-2">
                       <span className="px-2.5 py-0.5 rounded-lg bg-indigo-500/15 text-indigo-500 text-xs font-extrabold">
-                        No.{q.id}
+                        No.{q.no ?? q.id}
                       </span>
                       <span className={`px-2 py-0.5 rounded-lg text-[11px] font-bold ${mutedBgCls}`}>
                         {q.sectionLabel}
@@ -3217,7 +3665,7 @@ function VisionQuestApp() {
           </div>
 
           <div className="grid grid-cols-7 sm:grid-cols-10 gap-2">
-            {QUESTIONS.map((q) => {
+            {activeQuestions.map((q) => {
               const p = progress[q.id];
               const tileStyle =
                 p?.lastResult === 'correct'
@@ -3231,11 +3679,11 @@ function VisionQuestApp() {
               return (
                 <button
                   key={q.id}
-                  onClick={() => startSession([q], `ピンポイント演習 No.${q.id}`, { shuffle: false, examMode: false })}
+                  onClick={() => startSession([q], `ピンポイント演習 No.${q.no ?? q.id}`, { shuffle: false, examMode: false })}
                   className={`relative h-10 rounded-xl font-extrabold text-xs sm:text-sm transition active:scale-95 ${tileStyle}`}
-                  title={`No.${q.id}: ${q.ja}`}
+                  title={`No.${q.no ?? q.id}: ${q.ja}`}
                 >
-                  {q.id}
+                  {q.no ?? q.id}
                   {p?.bookmarked && (
                     <span className="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-amber-400 ring-2 ring-slate-900" />
                   )}
@@ -3309,6 +3757,8 @@ function VisionQuestApp() {
     switch (activeTab) {
       case 'quiz':
         return renderQuiz();
+      case 'battle':
+        return renderBattle();
       case 'result':
         return renderResult();
       case 'reference':
@@ -3357,9 +3807,9 @@ function VisionQuestApp() {
             </div>
             <div>
               <span className="font-extrabold text-sm sm:text-base tracking-tight block leading-none">
-                Vision Quest Ace
+                英文法・語法マスター
               </span>
-              <span className={`text-[11px] font-semibold ${subTextCls}`}>修行プリント① マスター</span>
+              <span className={`text-[11px] font-semibold ${subTextCls}`}>{dataset === 'vision' ? 'Vision Quest 修行プリント①' : 'スクランブル 修行プリント②'}</span>
             </div>
           </button>
 
