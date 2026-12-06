@@ -14,6 +14,15 @@
 
   const PORTAL_UPDATES = [
     {
+      id: '2026-12-07-chemistry-home-default',
+      date: '2026-12-07',
+      tag: 'update',
+      tagLabel: '更新',
+      title: '化学「ChemLab Arena」の初期表示をホームに変更',
+      description:
+        '化学アプリを開いたときに、対戦画面ではなくホーム画面が最初に表示されるようにしました。',
+    },
+    {
       id: '2026-12-06-chemistry-memorize-fix',
       date: '2026-12-06',
       tag: 'update',

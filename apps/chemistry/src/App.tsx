@@ -16,7 +16,7 @@ import { SoloQuizView } from './components/SoloQuizView';
 import { OnlineBattleView } from './components/OnlineBattleView';
 
 export function App() {
-  const [activeTab, setActiveTab] = useState<AppTab>('battle');
+  const [activeTab, setActiveTab] = useState<AppTab>('home');
   const [darkMode, setDarkMode] = useState<boolean>(
     () => localStorage.getItem('chemlab_dark') === '1'
   );
