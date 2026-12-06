@@ -14,6 +14,15 @@
 
   const PORTAL_UPDATES = [
     {
+      id: '2026-12-07-geography-answer-change',
+      date: '2026-12-07',
+      tag: 'update',
+      tagLabel: '更新',
+      title: '地理対戦で選択肢を変更できるように',
+      description:
+        '地理のCPU対戦では選択肢を選んだあと「解答を確定」を押すまで何度でも変更できます。オンライン対戦でも正誤判定が出るまで（全員解答後3秒間）選択を変更できます。',
+    },
+    {
       id: '2026-12-07-geography-battle-settings',
       date: '2026-12-07',
       tag: 'update',
