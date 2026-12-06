@@ -7,14 +7,49 @@ import {
   AlertCircle,
   Table as TableIcon,
   GitBranch,
+  RotateCcw,
+  CheckCircle2,
+  ArrowRight,
 } from 'lucide-react';
 import { MEMORIZE_DATA, UNIT_META } from '../data/dataLoader';
-import type { CloakLevel, MasteryStatus, UnitId } from '../types/chemistry';
+import {
+  isFlowchartBranch,
+  type CloakLevel,
+  type FlowchartNode,
+  type MasteryStatus,
+  type MemorizeTable,
+  type UnitId,
+} from '../types/chemistry';
 
 interface MemorizeViewProps {
   masteryMap: Record<string, MasteryStatus>;
   onUpdateMastery: (itemId: string, status: MasteryStatus) => void;
   focusItemId?: string | null;
+}
+
+interface FlowchartPathEntry {
+  conditions: { question: string; answer: 'YES' | 'NO' }[];
+  result: string;
+  formulas: string[];
+}
+
+function flattenFlowchart(
+  node: FlowchartNode,
+  trail: { question: string; answer: 'YES' | 'NO' }[] = []
+): FlowchartPathEntry[] {
+  if (!isFlowchartBranch(node)) {
+    return [{ conditions: trail, result: node.result, formulas: node.formulas }];
+  }
+  return [
+    ...flattenFlowchart(node.yes, [
+      ...trail,
+      { question: node.question, answer: 'YES' },
+    ]),
+    ...flattenFlowchart(node.no, [
+      ...trail,
+      { question: node.question, answer: 'NO' },
+    ]),
+  ];
 }
 
 export const MemorizeView: React.FC<MemorizeViewProps> = ({
@@ -28,6 +63,19 @@ export const MemorizeView: React.FC<MemorizeViewProps> = ({
   const [revealedMap, setRevealedMap] = useState<Record<string, boolean>>({});
   const [onlyShaky, setOnlyShaky] = useState(false);
 
+  // Table red-sheet state
+  const [tableCloakOn, setTableCloakOn] = useState(false);
+  const [revealedCells, setRevealedCells] = useState<Record<string, boolean>>({});
+
+  // Interactive flowchart state
+  const [activePole, setActivePole] = useState<'cathode' | 'anode'>('cathode');
+  const [flowHistory, setFlowHistory] = useState<
+    { question: string; answer: 'YES' | 'NO' }[]
+  >([]);
+  const [currentFlowNode, setCurrentFlowNode] = useState<FlowchartNode>(
+    MEMORIZE_DATA.electrolysisFlowchart.cathode
+  );
+
   useEffect(() => {
     if (focusItemId) {
       setViewMode('sheets');
@@ -40,6 +88,26 @@ export const MemorizeView: React.FC<MemorizeViewProps> = ({
     }
   }, [focusItemId]);
 
+  const handleSelectPole = (pole: 'cathode' | 'anode') => {
+    setActivePole(pole);
+    setFlowHistory([]);
+    setCurrentFlowNode(MEMORIZE_DATA.electrolysisFlowchart[pole]);
+  };
+
+  const handleFlowAnswer = (ans: 'YES' | 'NO') => {
+    if (!isFlowchartBranch(currentFlowNode)) return;
+    setFlowHistory((prev) => [
+      ...prev,
+      { question: currentFlowNode.question, answer: ans },
+    ]);
+    setCurrentFlowNode(ans === 'YES' ? currentFlowNode.yes : currentFlowNode.no);
+  };
+
+  const handleResetFlow = () => {
+    setFlowHistory([]);
+    setCurrentFlowNode(MEMORIZE_DATA.electrolysisFlowchart[activePole]);
+  };
+
   const shouldHide = (cloak?: 'term' | 'formula') => {
     if (!cloak) return false;
     if (cloakLevel === 'all') return true;
@@ -50,9 +118,76 @@ export const MemorizeView: React.FC<MemorizeViewProps> = ({
     setRevealedMap((prev) => ({ ...prev, [key]: !prev[key] }));
   };
 
+  const toggleCellReveal = (key: string) => {
+    setRevealedCells((prev) => ({ ...prev, [key]: !prev[key] }));
+  };
+
   const filteredSheets = MEMORIZE_DATA.sheets.filter(
     (s) => unitFilter === 'all' || s.unit === unitFilter
   );
+
+  const renderTable = (
+    tableKey: string,
+    table: MemorizeTable,
+    monoCols: number[],
+    cloakCols: number[]
+  ) => (
+    <section className="lab-card" key={tableKey}>
+      <div className="sheet-header">
+        <div>
+          <h3 className="card-title">{table.title}</h3>
+          <span className="sheet-source">{table.source}</span>
+        </div>
+      </div>
+      <div className="table-scroll">
+        <table className="lab-table">
+          <thead>
+            <tr>
+              {table.columns.map((col, ci) => (
+                <th key={ci}>{col}</th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {table.rows.map((row, ri) => (
+              <tr key={ri}>
+                {row.map((cell, ci) => {
+                  const isMono = monoCols.includes(ci);
+                  const shouldCloakCell = tableCloakOn && cloakCols.includes(ci);
+                  const cellKey = `${tableKey}_${ri}_${ci}`;
+                  const isRevealed = Boolean(revealedCells[cellKey]);
+
+                  return (
+                    <td key={ci} className={isMono ? 'mono' : undefined}>
+                      {shouldCloakCell ? (
+                        <button
+                          type="button"
+                          className={`red-cloak ${isRevealed ? 'revealed' : ''}`}
+                          onClick={() => toggleCellReveal(cellKey)}
+                          title="タップしてめくる"
+                        >
+                          {cell}
+                        </button>
+                      ) : ci === 1 && tableKey === 'practicalBatteries' ? (
+                        <strong>{cell}</strong>
+                      ) : ci === 0 && tableKey === 'catalystComparison' ? (
+                        <strong>{cell}</strong>
+                      ) : (
+                        cell
+                      )}
+                    </td>
+                  );
+                })}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  );
+
+  const cathodePaths = flattenFlowchart(MEMORIZE_DATA.electrolysisFlowchart.cathode);
+  const anodePaths = flattenFlowchart(MEMORIZE_DATA.electrolysisFlowchart.anode);
 
   return (
     <div className="memorize-view">
@@ -104,6 +239,24 @@ export const MemorizeView: React.FC<MemorizeViewProps> = ({
                   </span>
                 </button>
               ))}
+            </div>
+          )}
+
+          {viewMode === 'tables' && (
+            <div className="pill-group">
+              <button
+                type="button"
+                className={`cloak-pill ${tableCloakOn ? 'active' : ''}`}
+                onClick={() => {
+                  setTableCloakOn((v) => !v);
+                  setRevealedCells({});
+                }}
+              >
+                {tableCloakOn ? <Eye size={13} /> : <EyeOff size={13} />}
+                <span>
+                  {tableCloakOn ? '赤シートを解除' : '表を赤シートで隠す'}
+                </span>
+              </button>
             </div>
           )}
         </div>
@@ -218,103 +371,176 @@ export const MemorizeView: React.FC<MemorizeViewProps> = ({
 
       {viewMode === 'tables' && (
         <div className="sheets-stack">
-          <section className="lab-card">
-            <h3 className="card-title">{MEMORIZE_DATA.tables.practicalBatteries.title}</h3>
-            <p className="sheet-source">{MEMORIZE_DATA.tables.practicalBatteries.source}</p>
-            <div className="table-scroll">
-              <table className="lab-table">
-                <thead>
-                  <tr>
-                    <th>分類</th>
-                    <th>電池名</th>
-                    <th>負極</th>
-                    <th>電解質</th>
-                    <th>正極</th>
-                    <th>電圧</th>
-                    <th>主な用途</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {MEMORIZE_DATA.tables.practicalBatteries.rows.map((r, i) => (
-                    <tr key={i}>
-                      <td>{r.category}</td>
-                      <td><strong>{r.name}</strong></td>
-                      <td className="mono">{r.anode}</td>
-                      <td className="mono">{r.electrolyte}</td>
-                      <td className="mono">{r.cathode}</td>
-                      <td className="mono">{r.voltage}</td>
-                      <td>{r.usage}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </section>
-
-          <section className="lab-card">
-            <h3 className="card-title">{MEMORIZE_DATA.tables.catalystComparison.title}</h3>
-            <p className="sheet-source">{MEMORIZE_DATA.tables.catalystComparison.source}</p>
-            <div className="table-scroll">
-              <table className="lab-table">
-                <thead>
-                  <tr>
-                    <th>反応</th>
-                    <th>触媒</th>
-                    <th>ポイント</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {MEMORIZE_DATA.tables.catalystComparison.rows.map((r, i) => (
-                    <tr key={i}>
-                      <td>{r.reaction}</td>
-                      <td className="mono"><strong>{r.catalyst}</strong></td>
-                      <td>{r.note}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </section>
+          {renderTable(
+            'practicalBatteries',
+            MEMORIZE_DATA.tables.practicalBatteries,
+            [2, 3, 4, 5],
+            [2, 3, 4, 5]
+          )}
+          {renderTable(
+            'catalystComparison',
+            MEMORIZE_DATA.tables.catalystComparison,
+            [],
+            [1, 2]
+          )}
         </div>
       )}
 
       {viewMode === 'flowchart' && (
         <div className="sheets-stack">
+          {/* Interactive Step-by-Step Decision Simulator */}
           <section className="lab-card">
             <div className="sheet-header">
-              <h3 className="card-title">{MEMORIZE_DATA.electrolysisFlowchart.title}</h3>
-              <span className="sheet-source">{MEMORIZE_DATA.electrolysisFlowchart.source}</span>
+              <div>
+                <h3 className="card-title">
+                  {MEMORIZE_DATA.electrolysisFlowchart.title}
+                </h3>
+                <span className="sheet-source">
+                  {MEMORIZE_DATA.electrolysisFlowchart.source} · Yes/No をタップして反応を判定
+                </span>
+              </div>
+              <div className="pill-group">
+                <button
+                  type="button"
+                  className={`filter-pill ${activePole === 'cathode' ? 'active' : ''}`}
+                  onClick={() => handleSelectPole('cathode')}
+                >
+                  陰極（還元）
+                </button>
+                <button
+                  type="button"
+                  className={`filter-pill ${activePole === 'anode' ? 'active-red' : ''}`}
+                  onClick={() => handleSelectPole('anode')}
+                >
+                  陽極（酸化）
+                </button>
+              </div>
+            </div>
+
+            {flowHistory.length > 0 && (
+              <div className="flow-trail">
+                {flowHistory.map((h, i) => (
+                  <div key={i} className="flow-trail-chip">
+                    <span className="flow-trail-q">{h.question}</span>
+                    <span
+                      className={`flow-ans-badge mono ${
+                        h.answer === 'YES' ? 'yes' : 'no'
+                      }`}
+                    >
+                      {h.answer}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            )}
+
+            {isFlowchartBranch(currentFlowNode) ? (
+              <div className="flow-interactive-card">
+                <div className="flow-step-label mono">
+                  STEP {flowHistory.length + 1} ·{' '}
+                  {activePole === 'cathode' ? '陰極の判定' : '陽極の判定'}
+                </div>
+                <p className="flow-question-text">{currentFlowNode.question}</p>
+                <div className="flow-choice-btns">
+                  <button
+                    type="button"
+                    className="btn-primary"
+                    onClick={() => handleFlowAnswer('YES')}
+                  >
+                    YES（はい）
+                    <ArrowRight size={15} />
+                  </button>
+                  <button
+                    type="button"
+                    className="btn-secondary"
+                    onClick={() => handleFlowAnswer('NO')}
+                  >
+                    NO（いいえ）
+                    <ArrowRight size={15} />
+                  </button>
+                  {flowHistory.length > 0 && (
+                    <button
+                      type="button"
+                      className="btn-ghost-sm"
+                      onClick={handleResetFlow}
+                    >
+                      <RotateCcw size={14} /> 最初から
+                    </button>
+                  )}
+                </div>
+              </div>
+            ) : (
+              <div className="flow-result-card">
+                <div className="flow-result-header">
+                  <CheckCircle2 size={18} className="text-emerald" />
+                  <strong>判定結果：{currentFlowNode.result}</strong>
+                </div>
+                <div className="flow-result-formulas">
+                  {currentFlowNode.formulas.map((f, i) => (
+                    <code key={i} className="mono flow-eq-pill">
+                      {f}
+                    </code>
+                  ))}
+                </div>
+                <button
+                  type="button"
+                  className="btn-ghost-sm"
+                  onClick={handleResetFlow}
+                >
+                  <RotateCcw size={14} /> 別の条件で判定する
+                </button>
+              </div>
+            )}
+          </section>
+
+          {/* Complete Reference Tree */}
+          <section className="lab-card">
+            <div className="sheet-header">
+              <h3 className="card-title">陰極・陽極 反応優先順位まとめ一覧</h3>
             </div>
             <div className="flowchart-grid">
               <div className="flow-col">
-                <h4 className="flow-col-title cathode">
-                  {MEMORIZE_DATA.electrolysisFlowchart.cathode.title}
-                </h4>
-                {MEMORIZE_DATA.electrolysisFlowchart.cathode.steps.map((s, i) => (
+                <h4 className="flow-col-title cathode">陰極（還元反応：e⁻を受け取る）</h4>
+                {cathodePaths.map((p, i) => (
                   <div key={i} className="flow-step-card">
-                    <div className="flow-cond">{s.condition}</div>
-                    <div className="flow-res">→ {s.result}</div>
-                    <code className="mono flow-eq">{s.equation}</code>
+                    <div className="flow-cond">
+                      {p.conditions
+                        .map((c) => `${c.question} → ${c.answer}`)
+                        .join(' ／ ')}
+                    </div>
+                    <div className="flow-res">⇒ {p.result}</div>
+                    <div className="flow-eq-list">
+                      {p.formulas.map((f, fi) => (
+                        <code key={fi} className="mono flow-eq">
+                          {f}
+                        </code>
+                      ))}
+                    </div>
                   </div>
                 ))}
               </div>
               <div className="flow-col">
-                <h4 className="flow-col-title anode">
-                  {MEMORIZE_DATA.electrolysisFlowchart.anode.title}
-                </h4>
-                {MEMORIZE_DATA.electrolysisFlowchart.anode.steps.map((s, i) => (
+                <h4 className="flow-col-title anode">陽極（酸化反応：e⁻を放出する）</h4>
+                {anodePaths.map((p, i) => (
                   <div key={i} className="flow-step-card">
-                    <div className="flow-cond">{s.condition}</div>
-                    <div className="flow-res">→ {s.result}</div>
-                    <code className="mono flow-eq">{s.equation}</code>
+                    <div className="flow-cond">
+                      {p.conditions
+                        .map((c) => `${c.question} → ${c.answer}`)
+                        .join(' ／ ')}
+                    </div>
+                    <div className="flow-res">⇒ {p.result}</div>
+                    <div className="flow-eq-list">
+                      {p.formulas.map((f, fi) => (
+                        <code key={fi} className="mono flow-eq">
+                          {f}
+                        </code>
+                      ))}
+                    </div>
                   </div>
                 ))}
               </div>
             </div>
           </section>
-          <div className="reveal-all-hint">
-            <Eye size={14} /> プリント⑥の判定フローに沿って、陰極・陽極の優先順位を確認できます。
-          </div>
         </div>
       )}
     </div>

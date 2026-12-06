@@ -76,43 +76,44 @@ export interface MemorizeSheet {
   items: MemorizeItem[];
 }
 
-export interface PracticalBatteryRow {
-  category: string;
-  name: string;
-  anode: string;
-  electrolyte: string;
-  cathode: string;
-  voltage: string;
-  usage: string;
-  note?: string;
+export interface MemorizeTable {
+  title: string;
+  source: string;
+  columns: string[];
+  rows: string[][];
 }
 
-export interface CatalystRow {
-  reaction: string;
-  catalyst: string;
-  note: string;
+export interface FlowchartLeafNode {
+  result: string;
+  formulas: string[];
+}
+
+export interface FlowchartBranchNode {
+  question: string;
+  yes: FlowchartNode;
+  no: FlowchartNode;
+}
+
+export type FlowchartNode = FlowchartBranchNode | FlowchartLeafNode;
+
+export function isFlowchartBranch(
+  node: FlowchartNode
+): node is FlowchartBranchNode {
+  return 'question' in node;
 }
 
 export interface MemorizeData {
   version: string;
   sheets: MemorizeSheet[];
   tables: {
-    practicalBatteries: {
-      title: string;
-      source: string;
-      rows: PracticalBatteryRow[];
-    };
-    catalystComparison: {
-      title: string;
-      source: string;
-      rows: CatalystRow[];
-    };
+    practicalBatteries: MemorizeTable;
+    catalystComparison: MemorizeTable;
   };
   electrolysisFlowchart: {
     title: string;
     source: string;
-    cathode: { title: string; steps: { condition: string; result: string; equation: string }[] };
-    anode: { title: string; steps: { condition: string; result: string; equation: string }[] };
+    cathode: FlowchartNode;
+    anode: FlowchartNode;
   };
 }
 

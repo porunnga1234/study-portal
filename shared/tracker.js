@@ -14,6 +14,15 @@
 
   const PORTAL_UPDATES = [
     {
+      id: '2026-12-06-chemistry-memorize-fix',
+      date: '2026-12-06',
+      tag: 'update',
+      tagLabel: '更新',
+      title: '化学「ChemLab Arena」の暗記シート表示を修正',
+      description:
+        'まとめ表と電気分解フローチャートの表示を修正し、フローチャートをたどって確認できるようにしました。',
+    },
+    {
       id: '2026-12-06-all-subjects-audit',
       date: '2026-12-06',
       tag: 'update',
