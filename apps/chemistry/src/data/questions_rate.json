@@ -15,23 +15,23 @@
     "options": [
       {
         "id": "A",
-        "label": "0.12 mol/(L・min)",
-        "isCorrect": true,
-        "explanation": "正解。H₂ の平均減少速度 v(H₂) = (0.38 - 0.20) / (4 - 1) = 0.060 mol/(L・min)。係数比 H₂ : HI = 1 : 2 より、v(HI) = 2 × 0.060 = 0.12 mol/(L・min)。",
-        "relatedSheetId": "m_rate_01"
-      },
-      {
-        "id": "B",
         "label": "0.060 mol/(L・min)",
         "isCorrect": false,
         "explanation": "誤り。これは H₂（および I₂）の減少速度である。HI の係数は 2 なので 2倍する必要がある。",
         "relatedSheetId": "m_rate_01"
       },
       {
-        "id": "C",
+        "id": "B",
         "label": "0.030 mol/(L・min)",
         "isCorrect": false,
         "explanation": "誤り。係数 2 を掛けるのではなく割ってしまっている。H₂ が 1 mol 減る間に HI は 2 mol 生じるため、HI の方が速い。",
+        "relatedSheetId": "m_rate_01"
+      },
+      {
+        "id": "C",
+        "label": "0.12 mol/(L・min)",
+        "isCorrect": true,
+        "explanation": "正解。H₂ の平均減少速度 v(H₂) = (0.38 - 0.20) / (4 - 1) = 0.060 mol/(L・min)。係数比 H₂ : HI = 1 : 2 より、v(HI) = 2 × 0.060 = 0.12 mol/(L・min)。",
         "relatedSheetId": "m_rate_01"
       },
       {
@@ -59,30 +59,30 @@
     "options": [
       {
         "id": "A",
-        "label": "27倍",
-        "isCorrect": true,
-        "explanation": "正解。A 2倍→2倍（1次）、B 2倍→4倍（2次）なので反応速度式は v = k[A][B]²。ともに 3倍にすると 3¹ × 3² = 27倍になる。",
-        "relatedSheetId": "m_rate_02"
-      },
-      {
-        "id": "B",
         "label": "9倍",
         "isCorrect": false,
         "explanation": "誤り。反応式の係数から v = k[A][B] と決めつけて 3 × 3 = 9倍としてしまう典型的なミス。反応速度式の指数は必ず実験結果から決める。",
         "relatedSheetId": "m_rate_02"
       },
       {
-        "id": "C",
+        "id": "B",
         "label": "18倍",
         "isCorrect": false,
         "explanation": "誤り。B の寄与を 3² = 9倍ではなく 3×2 = 6倍と計算してしまったミス。",
         "relatedSheetId": "m_rate_02"
       },
       {
-        "id": "D",
+        "id": "C",
         "label": "12倍",
         "isCorrect": false,
         "explanation": "誤り。足し算（3 + 9 = 12）ではなく、速度式 v = k[A][B]² の積（3 × 9 = 27）で計算する。",
+        "relatedSheetId": "m_rate_02"
+      },
+      {
+        "id": "D",
+        "label": "27倍",
+        "isCorrect": true,
+        "explanation": "正解。A 2倍→2倍（1次）、B 2倍→4倍（2次）なので反応速度式は v = k[A][B]²。ともに 3倍にすると 3¹ × 3² = 27倍になる。",
         "relatedSheetId": "m_rate_02"
       }
     ]
@@ -238,17 +238,17 @@
     "options": [
       {
         "id": "A",
-        "label": "触媒は反応の活性化エネルギーを減少させるので、触媒を加えると反応エンタルピーの絶対値も小さくなる。",
-        "isCorrect": true,
-        "explanation": "正解（誤り文）。触媒は山の高さ（活性化エネルギー）を下げるだけで、反応物と生成物のエネルギー差である「反応エンタルピー」は一切変化しない。",
-        "relatedSheetId": "m_rate_03"
-      },
-      {
-        "id": "B",
         "label": "反応速度定数 k は温度とともに変化するが、反応物の濃度にはよらない。",
         "isCorrect": false,
         "explanation": "正しい記述。k は温度を上げたり触媒を加えたりすると大きくなるが、濃度を変えても一定である。",
         "relatedSheetId": "m_rate_02"
+      },
+      {
+        "id": "B",
+        "label": "触媒は反応の活性化エネルギーを減少させるので、触媒を加えると反応エンタルピーの絶対値も小さくなる。",
+        "isCorrect": true,
+        "explanation": "正解（誤り文）。触媒は山の高さ（活性化エネルギー）を下げるだけで、反応物と生成物のエネルギー差である「反応エンタルピー」は一切変化しない。",
+        "relatedSheetId": "m_rate_03"
       },
       {
         "id": "C",
@@ -288,23 +288,23 @@
     "options": [
       {
         "id": "A",
-        "label": "E₃ - E₁",
-        "isCorrect": true,
-        "explanation": "正解。逆反応（2HI → H₂ + I₂）では生成物側の 2HI（高さ E₁）が出発点となるため、山の頂上（E₃）までの高さ E₃ - E₁ が逆反応の活性化エネルギーである。",
-        "relatedSheetId": "m_rate_03"
-      },
-      {
-        "id": "B",
         "label": "E₃ - E₂",
         "isCorrect": false,
         "explanation": "誤り。これは「正反応（H₂ + I₂ → 2HI）の活性化エネルギー」である。",
         "relatedSheetId": "m_rate_03"
       },
       {
-        "id": "C",
+        "id": "B",
         "label": "E₂ - E₁",
         "isCorrect": false,
         "explanation": "誤り。これは「逆反応の反応エンタルピー（または正反応の発熱量）」であり、山の頂上 E₃ までの活性化エネルギーではない。",
+        "relatedSheetId": "m_rate_03"
+      },
+      {
+        "id": "C",
+        "label": "E₃ - E₁",
+        "isCorrect": true,
+        "explanation": "正解。逆反応（2HI → H₂ + I₂）では生成物側の 2HI（高さ E₁）が出発点となるため、山の頂上（E₃）までの高さ E₃ - E₁ が逆反応の活性化エネルギーである。",
         "relatedSheetId": "m_rate_03"
       },
       {
@@ -332,31 +332,31 @@
     "options": [
       {
         "id": "A",
-        "label": "ハーバー・ボッシュ法（N₂ + 3H₂ → 2NH₃）：酸化バナジウム(Ⅴ) V₂O₅",
-        "isCorrect": true,
-        "explanation": "正解（誤り文）。ハーバー・ボッシュ法の触媒は「四酸化三鉄 Fe₃O₄」を主成分とする鉄触媒である。V₂O₅ は硫酸の製造法（接触法：2SO₂ + O₂ → 2SO₃）の触媒である。",
-        "relatedSheetId": "m_rate_04"
-      },
-      {
-        "id": "B",
         "label": "オストワルト法（4NH₃ + 5O₂ → 4NO + 6H₂O）：白金 Pt",
         "isCorrect": false,
         "explanation": "正しい記述。硝酸の工業的製法であるオストワルト法では白金網（Pt）を触媒に用いる。",
         "relatedSheetId": "m_rate_04"
       },
       {
-        "id": "C",
+        "id": "B",
         "label": "過酸化水素の分解（均一触媒）：塩化鉄(Ⅲ)水溶液 FeCl₃aq",
         "isCorrect": false,
         "explanation": "正しい記述。FeCl₃aq は反応物（H₂O₂aq）と同じ液相で混ざって働く「均一触媒」である。",
         "relatedSheetId": "sheet_rate_01"
       },
       {
-        "id": "D",
+        "id": "C",
         "label": "過酸化水素の分解（酵素）：カタラーゼ（最適温度 40℃ 前後）",
         "isCorrect": false,
         "explanation": "正しい記述。カタラーゼは生体触媒（酵素）であり、温度を上げすぎると変性して失活するため、働きやすい最適温度（約40℃前後）が決まっている。",
         "relatedSheetId": "sheet_rate_01"
+      },
+      {
+        "id": "D",
+        "label": "ハーバー・ボッシュ法（N₂ + 3H₂ → 2NH₃）：酸化バナジウム(Ⅴ) V₂O₅",
+        "isCorrect": true,
+        "explanation": "正解（誤り文）。ハーバー・ボッシュ法の触媒は「四酸化三鉄 Fe₃O₄」を主成分とする鉄触媒である。V₂O₅ は硫酸の製造法（接触法：2SO₂ + O₂ → 2SO₃）の触媒である。",
+        "relatedSheetId": "m_rate_04"
       }
     ]
   },

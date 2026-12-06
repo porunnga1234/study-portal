@@ -67,16 +67,16 @@
     "options": [
       {
         "id": "A",
-        "label": "素焼き板を通って、Zn²⁺ が硫酸亜鉛水溶液から硫酸銅(Ⅱ)水溶液の方へ移動する。",
-        "isCorrect": true,
-        "explanation": "正解。負極側では Zn²⁺ が増えて正に偏り、正極側では Cu²⁺ が減って負に偏るため、電気的中性を保つように陽イオンの Zn²⁺ が正極側へ、SO₄²⁻ が負極側へ移動する。",
+        "label": "素焼き板を通って、SO₄²⁻ が硫酸亜鉛水溶液から硫酸銅(Ⅱ)水溶液の方へ移動する。",
+        "isCorrect": false,
+        "explanation": "誤り。移動方向が逆。陰イオンである SO₄²⁻ は、陽イオンが過剰になる負極（硫酸亜鉛水溶液）側へ移動する。",
         "relatedSheetId": "m_bat_06"
       },
       {
         "id": "B",
-        "label": "素焼き板を通って、SO₄²⁻ が硫酸亜鉛水溶液から硫酸銅(Ⅱ)水溶液の方へ移動する。",
-        "isCorrect": false,
-        "explanation": "誤り。移動方向が逆。陰イオンである SO₄²⁻ は、陽イオンが過剰になる負極（硫酸亜鉛水溶液）側へ移動する。",
+        "label": "素焼き板を通って、Zn²⁺ が硫酸亜鉛水溶液から硫酸銅(Ⅱ)水溶液の方へ移動する。",
+        "isCorrect": true,
+        "explanation": "正解。負極側では Zn²⁺ が増えて正に偏り、正極側では Cu²⁺ が減って負に偏るため、電気的中性を保つように陽イオンの Zn²⁺ が正極側へ、SO₄²⁻ が負極側へ移動する。",
         "relatedSheetId": "m_bat_06"
       },
       {
@@ -116,23 +116,23 @@
     "options": [
       {
         "id": "A",
-        "label": "a：正　b：誤　c：誤",
-        "isCorrect": true,
-        "explanation": "正解。a：Cu²⁺ + 2e⁻ → Cu で還元（正）。b：Zn 1 mol（65.4 g）減少に対し Cu 1 mol（63.5 g）増加で原子量が異なるため和は一定にならない（誤）。c：Zn 0.020 mol で e⁻ は 0.040 mol 流れるため 0.040 × 96500 = 3860 C（誤）。",
-        "relatedSheetId": "m_bat_05"
-      },
-      {
-        "id": "B",
         "label": "a：正　b：正　c：誤",
         "isCorrect": false,
         "explanation": "誤り。bの引っかけに注意。溶ける Zn と析出する Cu の「物質量（mol）」は等しいが、原子量が異なる（Zn=65.4, Cu=63.5）ため「質量の和」は減少していく。",
         "relatedSheetId": "m_bat_05"
       },
       {
-        "id": "C",
+        "id": "B",
         "label": "a：正　b：誤　c：正",
         "isCorrect": false,
         "explanation": "誤り。cは 2価のイオンになる点を見落とした計算ミス（0.020 × 96500 = 1930 C）。Zn → Zn²⁺ + 2e⁻ なので電子は Zn の2倍の 0.040 mol 流れ、3860 C になる。",
+        "relatedSheetId": "m_bat_05"
+      },
+      {
+        "id": "C",
+        "label": "a：正　b：誤　c：誤",
+        "isCorrect": true,
+        "explanation": "正解。a：Cu²⁺ + 2e⁻ → Cu で還元（正）。b：Zn 1 mol（65.4 g）減少に対し Cu 1 mol（63.5 g）増加で原子量が異なるため和は一定にならない（誤）。c：Zn 0.020 mol で e⁻ は 0.040 mol 流れるため 0.040 × 96500 = 3860 C（誤）。",
         "relatedSheetId": "m_bat_05"
       },
       {
@@ -165,30 +165,30 @@
     "options": [
       {
         "id": "A",
-        "label": "a：亜鉛 Zn　／　b：銀 Ag",
-        "isCorrect": true,
-        "explanation": "正解。イオン化傾向は Zn ＞ Pb ＞ Cu ＞ Ag。a が負極・b が正極になるには a ＞ b である必要があり、その差が最大の (Zn, Ag) が最大起電力を示す。",
-        "relatedSheetId": "m_bat_02"
-      },
-      {
-        "id": "B",
         "label": "a：銀 Ag　／　b：亜鉛 Zn",
         "isCorrect": false,
         "explanation": "誤り。イオン化傾向の差は最大だが、Zn の方が大きいため b（Zn）が「負極」になってしまう。条件の「b が正極」を満たさない。",
         "relatedSheetId": "m_bat_02"
       },
       {
-        "id": "C",
+        "id": "B",
         "label": "a：鉛 Pb　／　b：銅 Cu",
         "isCorrect": false,
         "explanation": "誤り。Pb ＞ Cu なので b が正極にはなるが、Zn と Ag のペアよりイオン化傾向の差が小さいため起電力は最大にならない。",
         "relatedSheetId": "m_bat_02"
       },
       {
-        "id": "D",
+        "id": "C",
         "label": "a：銅 Cu　／　b：銀 Ag",
         "isCorrect": false,
         "explanation": "誤り。Cu ＞ Ag で b が正極になるが、イオン化列で隣り合うため差が小さく、起電力も小さい。",
+        "relatedSheetId": "m_bat_02"
+      },
+      {
+        "id": "D",
+        "label": "a：亜鉛 Zn　／　b：銀 Ag",
+        "isCorrect": true,
+        "explanation": "正解。イオン化傾向は Zn ＞ Pb ＞ Cu ＞ Ag。a が負極・b が正極になるには a ＞ b である必要があり、その差が最大の (Zn, Ag) が最大起電力を示す。",
         "relatedSheetId": "m_bat_02"
       }
     ]
@@ -256,16 +256,16 @@
     "options": [
       {
         "id": "A",
-        "label": "充電するときは、鉛蓄電池の負極を外部電源の正極に、正極を外部電源の負極に接続する。",
-        "isCorrect": true,
-        "explanation": "正解（誤り文）。充電時は放電と逆向きに電子を押し込む必要があるため、外部電源の「正極と正極」「負極と負極」をそれぞれ接続する。",
+        "label": "放電すると、正極の酸化鉛(Ⅳ)は還元されて硫酸鉛(Ⅱ)になり、質量が増加する。",
+        "isCorrect": false,
+        "explanation": "正しい記述。PbO₂ + 4H⁺ + SO₄²⁻ + 2e⁻ → PbSO₄ + 2H₂O。PbO₂（式量239）が PbSO₄（式量303）に変わるため、e⁻ 2 mol あたり SO₂ 分の 64 g 増加する。",
         "relatedSheetId": "m_bat_07"
       },
       {
         "id": "B",
-        "label": "放電すると、正極の酸化鉛(Ⅳ)は還元されて硫酸鉛(Ⅱ)になり、質量が増加する。",
-        "isCorrect": false,
-        "explanation": "正しい記述。PbO₂ + 4H⁺ + SO₄²⁻ + 2e⁻ → PbSO₄ + 2H₂O。PbO₂（式量239）が PbSO₄（式量303）に変わるため、e⁻ 2 mol あたり SO₂ 分の 64 g 増加する。",
+        "label": "充電するときは、鉛蓄電池の負極を外部電源の正極に、正極を外部電源の負極に接続する。",
+        "isCorrect": true,
+        "explanation": "正解（誤り文）。充電時は放電と逆向きに電子を押し込む必要があるため、外部電源の「正極と正極」「負極と負極」をそれぞれ接続する。",
         "relatedSheetId": "m_bat_07"
       },
       {
@@ -387,23 +387,23 @@
     "options": [
       {
         "id": "A",
-        "label": "H₂ + 2OH⁻ → 2H₂O + 2e⁻",
-        "isCorrect": true,
-        "explanation": "正解。アルカリ型では溶液中に OH⁻ が豊富なため、H₂ が酸化される際に OH⁻ と反応して H₂O を生じる。なお正極は O₂ + 2H₂O + 4e⁻ → 4OH⁻ である。",
-        "relatedSheetId": "m_bat_08"
-      },
-      {
-        "id": "B",
         "label": "H₂ → 2H⁺ + 2e⁻",
         "isCorrect": false,
         "explanation": "誤り。これは電解質にリン酸水溶液（H₃PO₄aq）を用いた「リン酸型燃料電池」の負極反応である。アルカリ性溶液中では H⁺ はそのまま残らない。",
         "relatedSheetId": "m_bat_08"
       },
       {
-        "id": "C",
+        "id": "B",
         "label": "O₂ + 2H₂O + 4e⁻ → 4OH⁻",
         "isCorrect": false,
         "explanation": "誤り。これはアルカリ型燃料電池の「正極（空気極）」で起こる還元反応である。",
+        "relatedSheetId": "m_bat_08"
+      },
+      {
+        "id": "C",
+        "label": "H₂ + 2OH⁻ → 2H₂O + 2e⁻",
+        "isCorrect": true,
+        "explanation": "正解。アルカリ型では溶液中に OH⁻ が豊富なため、H₂ が酸化される際に OH⁻ と反応して H₂O を生じる。なお正極は O₂ + 2H₂O + 4e⁻ → 4OH⁻ である。",
         "relatedSheetId": "m_bat_08"
       },
       {
@@ -467,30 +467,30 @@
     "options": [
       {
         "id": "A",
-        "label": "リチウムイオン電池：二次電池・LiCoO₂・約 3.7〜4.1 V",
-        "isCorrect": true,
-        "explanation": "正解。負極に Li を含む黒鉛（LiC₆）、正極にコバルト酸リチウム（LiCoO₂）、有機溶媒電解質を用いる高電圧の二次電池で、スマホやPCに使われる。",
-        "relatedSheetId": "sheet_bat_03"
-      },
-      {
-        "id": "B",
         "label": "リチウム電池：二次電池・MnO₂・約 3.0 V",
         "isCorrect": false,
         "explanation": "誤り。リチウムイオン電池と混同しやすい！金属 Li を負極に用いる「リチウム電池」は充電できない「一次電池」である。",
         "relatedSheetId": "sheet_bat_03"
       },
       {
-        "id": "C",
+        "id": "B",
         "label": "ニッケル・水素電池：一次電池・NiO(OH)・約 1.2 V",
         "isCorrect": false,
         "explanation": "誤り。ニッケル・水素電池（負極：水素吸蔵合金 MH）はハイブリッド車などに使われる「二次電池」である。",
         "relatedSheetId": "sheet_bat_03"
       },
       {
-        "id": "D",
+        "id": "C",
         "label": "酸化銀電池：二次電池・Ag₂O・約 1.55 V",
         "isCorrect": false,
         "explanation": "誤り。酸化銀電池（負極 Zn、電解質 KOH、正極 Ag₂O）は時計や電子体温計に使われる「一次電池」である。",
+        "relatedSheetId": "sheet_bat_03"
+      },
+      {
+        "id": "D",
+        "label": "リチウムイオン電池：二次電池・LiCoO₂・約 3.7〜4.1 V",
+        "isCorrect": true,
+        "explanation": "正解。負極に Li を含む黒鉛（LiC₆）、正極にコバルト酸リチウム（LiCoO₂）、有機溶媒電解質を用いる高電圧の二次電池で、スマホやPCに使われる。",
         "relatedSheetId": "sheet_bat_03"
       }
     ]

@@ -14,6 +14,15 @@
 
   const PORTAL_UPDATES = [
     {
+      id: '2026-12-06-chemistry-answer-balance',
+      date: '2026-12-06',
+      tag: 'update',
+      tagLabel: '更新',
+      title: '化学「ChemLab Arena」の正解位置の偏りを修正',
+      description:
+        '4択24問で正解がほぼ1番目（A）に偏っていたため、問題文・選択肢・解説はそのままに、正解位置をA〜D各6問に均しました。',
+    },
+    {
       id: '2026-12-06-chemistry-rtdb',
       date: '2026-12-06',
       tag: 'update',

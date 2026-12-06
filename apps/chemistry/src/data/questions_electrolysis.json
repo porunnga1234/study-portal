@@ -22,24 +22,24 @@
       },
       {
         "id": "B",
+        "label": "2本の銅電極を用いて、硫酸銅(Ⅱ)の希硫酸溶液を電気分解すると、陽極に酸素が発生する。",
+        "isCorrect": true,
+        "explanation": "正解（誤り文）。陽極が Pt・C 以外の銅（Cu）なので、水ではなく電極自身が酸化されて溶解する（Cu → Cu²⁺ + 2e⁻）。O₂ は発生しない。",
+        "relatedSheetId": "m_elec_02"
+      },
+      {
+        "id": "C",
         "label": "2本の白金電極を用いて、塩化カリウム水溶液を電気分解すると、陽極に塩素が発生する。",
         "isCorrect": false,
         "explanation": "正しい記述。陰極：2H₂O + 2e⁻ → H₂ + 2OH⁻、陽極：2Cl⁻ → Cl₂ + 2e⁻（Cl⁻ は H₂O より酸化されやすい）。",
         "relatedSheetId": "m_elec_02"
       },
       {
-        "id": "C",
+        "id": "D",
         "label": "陽極に炭素、陰極に白金を用いて、塩化ナトリウム水溶液を電気分解すると、陰極に水素が発生する。",
         "isCorrect": false,
         "explanation": "正しい記述。Na⁺ はイオン化傾向が大きすぎるため還元されず、水が還元されて 2H₂O + 2e⁻ → H₂ + 2OH⁻ が起こる。",
         "relatedSheetId": "m_elec_03"
-      },
-      {
-        "id": "D",
-        "label": "2本の銅電極を用いて、硫酸銅(Ⅱ)の希硫酸溶液を電気分解すると、陽極に酸素が発生する。",
-        "isCorrect": true,
-        "explanation": "正解（誤り文）。陽極が Pt・C 以外の銅（Cu）なので、水ではなく電極自身が酸化されて溶解する（Cu → Cu²⁺ + 2e⁻）。O₂ は発生しない。",
-        "relatedSheetId": "m_elec_02"
       }
     ]
   },
@@ -65,23 +65,23 @@
     "options": [
       {
         "id": "A",
-        "label": "a：誤　b：正　c：正",
-        "isCorrect": true,
-        "explanation": "正解。a：陽極は Cu → Cu²⁺ + 2e⁻ で電極が溶解し気体は発生しない（誤）。b：陰極は Cu²⁺ + 2e⁻ → Cu で銅が析出（正）。c：SO₄²⁻ も水も反応せず体積不変なので濃度は変化しない（正）。",
-        "relatedSheetId": "m_elec_02"
-      },
-      {
-        "id": "B",
         "label": "a：正　b：正　c：正",
         "isCorrect": false,
         "explanation": "誤り。陽極は酸化反応が起こる極なので、そもそも水素（還元生成物）は発生せず、かつ Cu 電極なので銅板が溶解する。",
         "relatedSheetId": "m_elec_01"
       },
       {
-        "id": "C",
+        "id": "B",
         "label": "a：誤　b：正　c：誤",
         "isCorrect": false,
         "explanation": "誤り。SO₄²⁻ は酸化されにくく溶液中にそのまま残る。また水の電気分解も起きないため液量も変わらず、SO₄²⁻ 濃度も Cu²⁺ 濃度も変化しない。",
+        "relatedSheetId": "m_elec_02"
+      },
+      {
+        "id": "C",
+        "label": "a：誤　b：正　c：正",
+        "isCorrect": true,
+        "explanation": "正解。a：陽極は Cu → Cu²⁺ + 2e⁻ で電極が溶解し気体は発生しない（誤）。b：陰極は Cu²⁺ + 2e⁻ → Cu で銅が析出（正）。c：SO₄²⁻ も水も反応せず体積不変なので濃度は変化しない（正）。",
         "relatedSheetId": "m_elec_02"
       },
       {
@@ -237,30 +237,30 @@
     "options": [
       {
         "id": "A",
-        "label": "電解液：H₂SO₄ 水溶液 ／ 陽極：Pt ／ 陰極：Pt",
-        "isCorrect": true,
-        "explanation": "正解。陽極で O₂、陰極で H₂ が発生し、全体として 2H₂O → 2H₂ + O₂（水の電気分解）になるため、残る H₂SO₄ の濃度は大きくなる（NaOH/Pt や Na₂SO₄/Pt も同様）。",
-        "relatedSheetId": "m_elec_02"
-      },
-      {
-        "id": "B",
         "label": "電解液：CuSO₄ 水溶液 ／ 陽極：Cu ／ 陰極：Cu",
         "isCorrect": false,
         "explanation": "誤り。陽極で Cu 溶解・陰極で Cu 析出が起こり、気体は発生せず電解液の濃度も変化しない。",
         "relatedSheetId": "m_elec_02"
       },
       {
-        "id": "C",
+        "id": "B",
         "label": "電解液：AgNO₃ 水溶液 ／ 陽極：Pt ／ 陰極：Pt",
         "isCorrect": false,
         "explanation": "誤り。陽極では O₂ が発生するが、陰極では H₂ ではなく金属の単体 Ag が析出する。",
         "relatedSheetId": "m_elec_03"
       },
       {
-        "id": "D",
+        "id": "C",
         "label": "電解液：NaCl 水溶液 ／ 陽極：C ／ 陰極：Fe",
         "isCorrect": false,
         "explanation": "誤り。陰極では H₂ が発生するが、陽極では Cl⁻ が優先的に酸化されて Cl₂ が発生する。",
+        "relatedSheetId": "m_elec_02"
+      },
+      {
+        "id": "D",
+        "label": "電解液：H₂SO₄ 水溶液 ／ 陽極：Pt ／ 陰極：Pt",
+        "isCorrect": true,
+        "explanation": "正解。陽極で O₂、陰極で H₂ が発生し、全体として 2H₂O → 2H₂ + O₂（水の電気分解）になるため、残る H₂SO₄ の濃度は大きくなる（NaOH/Pt や Na₂SO₄/Pt も同様）。",
         "relatedSheetId": "m_elec_02"
       }
     ]
@@ -423,16 +423,16 @@
     "options": [
       {
         "id": "A",
-        "label": "粗銅を陽極、純銅を陰極とし、Ag や Au は溶けずに陽極の下に沈殿（陽極泥）する。",
-        "isCorrect": true,
-        "explanation": "正解。Cu よりイオン化傾向の小さい Ag, Au, Pt は酸化されず、単体のまま陽極の下に落ちて「陽極泥」となる。一方 Ni, Zn は陽イオンとして溶け出し、イオン化傾向が大きいため陰極には析出しない。",
+        "label": "純銅を陽極、粗銅を陰極とし、純銅は陽極に析出する。",
+        "isCorrect": false,
+        "explanation": "誤り。極が逆。溶かしたい「粗銅」を陽極にし、純粋な銅を析出させる「純銅」を陰極にする。",
         "relatedSheetId": "m_elec_06"
       },
       {
         "id": "B",
-        "label": "純銅を陽極、粗銅を陰極とし、純銅は陽極に析出する。",
-        "isCorrect": false,
-        "explanation": "誤り。極が逆。溶かしたい「粗銅」を陽極にし、純粋な銅を析出させる「純銅」を陰極にする。",
+        "label": "粗銅を陽極、純銅を陰極とし、Ag や Au は溶けずに陽極の下に沈殿（陽極泥）する。",
+        "isCorrect": true,
+        "explanation": "正解。Cu よりイオン化傾向の小さい Ag, Au, Pt は酸化されず、単体のまま陽極の下に落ちて「陽極泥」となる。一方 Ni, Zn は陽イオンとして溶け出し、イオン化傾向が大きいため陰極には析出しない。",
         "relatedSheetId": "m_elec_06"
       },
       {
@@ -481,16 +481,16 @@
       },
       {
         "id": "C",
-        "label": "アルミニウムの単体は陰極で Al³⁺ + 3e⁻ → Al の反応により得られる。",
-        "isCorrect": false,
-        "explanation": "正しい記述。Al 27 kg（1000 mol）を得るには e⁻ が 3000 mol 必要なので、約 2.9×10⁸ C もの莫大な電気量が要る（電気の缶詰）。",
+        "label": "原料の鉱石は黄銅鉱であり、精製して得られる酸化アルミニウムをアルミナという。",
+        "isCorrect": true,
+        "explanation": "正解（誤り文）。黄銅鉱（CuFeS₂）は銅の原料鉱石である。アルミニウムの原料鉱石は「ボーキサイト」である。",
         "relatedSheetId": "m_elec_07"
       },
       {
         "id": "D",
-        "label": "原料の鉱石は黄銅鉱であり、精製して得られる酸化アルミニウムをアルミナという。",
-        "isCorrect": true,
-        "explanation": "正解（誤り文）。黄銅鉱（CuFeS₂）は銅の原料鉱石である。アルミニウムの原料鉱石は「ボーキサイト」である。",
+        "label": "アルミニウムの単体は陰極で Al³⁺ + 3e⁻ → Al の反応により得られる。",
+        "isCorrect": false,
+        "explanation": "正しい記述。Al 27 kg（1000 mol）を得るには e⁻ が 3000 mol 必要なので、約 2.9×10⁸ C もの莫大な電気量が要る（電気の缶詰）。",
         "relatedSheetId": "m_elec_07"
       }
     ]
@@ -514,30 +514,30 @@
     "options": [
       {
         "id": "A",
-        "label": "Na⁺ が陽イオン交換膜を通って陽極側から陰極側へ移動し、陰極側から NaOH 水溶液が得られる。",
-        "isCorrect": true,
-        "explanation": "正解。陽極で Cl⁻ が消費（2Cl⁻ → Cl₂ + 2e⁻）されて余った Na⁺ が陰極側へ移動し、陰極で生成した OH⁻（2H₂O + 2e⁻ → H₂ + 2OH⁻）と合わさって純度の高い NaOHaq になる。",
-        "relatedSheetId": "m_elec_08"
-      },
-      {
-        "id": "B",
         "label": "OH⁻ が陽イオン交換膜を通って陰極側から陽極側へ移動し、陽極側から NaOH 水溶液が得られる。",
         "isCorrect": false,
         "explanation": "誤り。陽イオン交換膜は陰イオン（OH⁻ や Cl⁻）を通さない。これにより Cl₂ と OH⁻ の副反応や NaCl の混入を防いでいる。",
         "relatedSheetId": "m_elec_08"
       },
       {
-        "id": "C",
+        "id": "B",
         "label": "陽極では H₂ が発生し、陰極では Cl₂ が発生する。",
         "isCorrect": false,
         "explanation": "誤り。発生気体が逆。陽極（酸化）で Cl₂、陰極（還元）で H₂ が発生する。",
         "relatedSheetId": "m_elec_08"
       },
       {
-        "id": "D",
+        "id": "C",
         "label": "Na⁺ は陰極側から陽極側へ移動し、陽極側から NaOH 水溶液が得られる。",
         "isCorrect": false,
         "explanation": "誤り。Na⁺ は陽イオンなので負の電位をもつ「陰極側」へ引き寄せられて移動する。",
+        "relatedSheetId": "m_elec_08"
+      },
+      {
+        "id": "D",
+        "label": "Na⁺ が陽イオン交換膜を通って陽極側から陰極側へ移動し、陰極側から NaOH 水溶液が得られる。",
+        "isCorrect": true,
+        "explanation": "正解。陽極で Cl⁻ が消費（2Cl⁻ → Cl₂ + 2e⁻）されて余った Na⁺ が陰極側へ移動し、陰極で生成した OH⁻（2H₂O + 2e⁻ → H₂ + 2OH⁻）と合わさって純度の高い NaOHaq になる。",
         "relatedSheetId": "m_elec_08"
       }
     ]
@@ -654,16 +654,16 @@
     "options": [
       {
         "id": "A",
-        "label": "A：PbO₂ + 4H⁺ + SO₄²⁻ + 2e⁻ → PbSO₄ + 2H₂O ／ D：2Cl⁻ → Cl₂ + 2e⁻",
-        "isCorrect": true,
-        "explanation": "正解。C で Cu²⁺ + 2e⁻ → Cu（還元）が起きたので C は「陰極」、よって接続された A は鉛蓄電池の「正極（PbO₂）」である。また D は「陽極」となるため、炭素電極・CuCl₂aq より 2Cl⁻ → Cl₂ + 2e⁻ が起こる。",
+        "label": "A：Pb + SO₄²⁻ → PbSO₄ + 2e⁻ ／ D：2Cl⁻ → Cl₂ + 2e⁻",
+        "isCorrect": false,
+        "explanation": "誤り。C に Cu が析出した＝電子が流れ込んだ「陰極」なので、C につながる A は電子を送り出す負極ではなく、電子を受け取る「正極（PbO₂）」である。",
         "relatedSheetId": "m_bat_07"
       },
       {
         "id": "B",
-        "label": "A：Pb + SO₄²⁻ → PbSO₄ + 2e⁻ ／ D：2Cl⁻ → Cl₂ + 2e⁻",
-        "isCorrect": false,
-        "explanation": "誤り。C に Cu が析出した＝電子が流れ込んだ「陰極」なので、C につながる A は電子を送り出す負極ではなく、電子を受け取る「正極（PbO₂）」である。",
+        "label": "A：PbO₂ + 4H⁺ + SO₄²⁻ + 2e⁻ → PbSO₄ + 2H₂O ／ D：2Cl⁻ → Cl₂ + 2e⁻",
+        "isCorrect": true,
+        "explanation": "正解。C で Cu²⁺ + 2e⁻ → Cu（還元）が起きたので C は「陰極」、よって接続された A は鉛蓄電池の「正極（PbO₂）」である。また D は「陽極」となるため、炭素電極・CuCl₂aq より 2Cl⁻ → Cl₂ + 2e⁻ が起こる。",
         "relatedSheetId": "m_bat_07"
       },
       {
