@@ -1,0 +1,942 @@
+[
+  {
+    "id": "elec_001",
+    "unit": "electrolysis",
+    "subtopic": "各極の反応判定",
+    "source": "基本トレ",
+    "sourceRef": "基本トレ p.22 電気分解",
+    "difficulty": 1,
+    "type": "choice",
+    "modes": [
+      "choice",
+      "battle"
+    ],
+    "prompt": "電気分解に関する次の記述①〜④のうち、誤りを含むものを1つ選べ。",
+    "options": [
+      {
+        "id": "A",
+        "label": "2本の白金電極を用いて、希硫酸を電気分解すると、陽極に酸素が発生する。",
+        "isCorrect": false,
+        "explanation": "正しい記述。陰極：2H⁺ + 2e⁻ → H₂、陽極：2H₂O → O₂ + 4H⁺ + 4e⁻（SO₄²⁻ は酸化されにくいため水が反応）。",
+        "relatedSheetId": "m_elec_02"
+      },
+      {
+        "id": "B",
+        "label": "2本の白金電極を用いて、塩化カリウム水溶液を電気分解すると、陽極に塩素が発生する。",
+        "isCorrect": false,
+        "explanation": "正しい記述。陰極：2H₂O + 2e⁻ → H₂ + 2OH⁻、陽極：2Cl⁻ → Cl₂ + 2e⁻（Cl⁻ は H₂O より酸化されやすい）。",
+        "relatedSheetId": "m_elec_02"
+      },
+      {
+        "id": "C",
+        "label": "陽極に炭素、陰極に白金を用いて、塩化ナトリウム水溶液を電気分解すると、陰極に水素が発生する。",
+        "isCorrect": false,
+        "explanation": "正しい記述。Na⁺ はイオン化傾向が大きすぎるため還元されず、水が還元されて 2H₂O + 2e⁻ → H₂ + 2OH⁻ が起こる。",
+        "relatedSheetId": "m_elec_03"
+      },
+      {
+        "id": "D",
+        "label": "2本の銅電極を用いて、硫酸銅(Ⅱ)の希硫酸溶液を電気分解すると、陽極に酸素が発生する。",
+        "isCorrect": true,
+        "explanation": "正解（誤り文）。陽極が Pt・C 以外の銅（Cu）なので、水ではなく電極自身が酸化されて溶解する（Cu → Cu²⁺ + 2e⁻）。O₂ は発生しない。",
+        "relatedSheetId": "m_elec_02"
+      }
+    ]
+  },
+  {
+    "id": "elec_002",
+    "unit": "electrolysis",
+    "subtopic": "銅電極によるCuSO₄電気分解",
+    "source": "基本トレ",
+    "sourceRef": "基本トレ p.23 各極の反応",
+    "difficulty": 1,
+    "type": "choice",
+    "modes": [
+      "choice",
+      "battle"
+    ],
+    "prompt": "銅板を陽極・陰極として硫酸銅(Ⅱ)水溶液を電気分解した。記述 a〜c の正誤の組合せを選べ。\na：陽極から水素が発生する。\nb：陰極には銅が析出する。\nc：溶液中の硫酸イオンの濃度は変化しない。",
+    "svgDiagram": {
+      "type": "electrolysis_cell",
+      "anode": "Cu",
+      "cathode": "Cu",
+      "solution": "CuSO₄aq"
+    },
+    "options": [
+      {
+        "id": "A",
+        "label": "a：誤　b：正　c：正",
+        "isCorrect": true,
+        "explanation": "正解。a：陽極は Cu → Cu²⁺ + 2e⁻ で電極が溶解し気体は発生しない（誤）。b：陰極は Cu²⁺ + 2e⁻ → Cu で銅が析出（正）。c：SO₄²⁻ も水も反応せず体積不変なので濃度は変化しない（正）。",
+        "relatedSheetId": "m_elec_02"
+      },
+      {
+        "id": "B",
+        "label": "a：正　b：正　c：正",
+        "isCorrect": false,
+        "explanation": "誤り。陽極は酸化反応が起こる極なので、そもそも水素（還元生成物）は発生せず、かつ Cu 電極なので銅板が溶解する。",
+        "relatedSheetId": "m_elec_01"
+      },
+      {
+        "id": "C",
+        "label": "a：誤　b：正　c：誤",
+        "isCorrect": false,
+        "explanation": "誤り。SO₄²⁻ は酸化されにくく溶液中にそのまま残る。また水の電気分解も起きないため液量も変わらず、SO₄²⁻ 濃度も Cu²⁺ 濃度も変化しない。",
+        "relatedSheetId": "m_elec_02"
+      },
+      {
+        "id": "D",
+        "label": "a：誤　b：誤　c：正",
+        "isCorrect": false,
+        "explanation": "誤り。陰極では H₂ よりイオン化傾向の小さい Cu²⁺ が優先的に還元されるため、銅が析出する。",
+        "relatedSheetId": "m_elec_03"
+      }
+    ]
+  },
+  {
+    "id": "elec_003",
+    "unit": "electrolysis",
+    "subtopic": "電極反応スピードノック（NaOH/Pt）",
+    "source": "問題集",
+    "sourceRef": "問題集 p.174 例題3 / 基本トレ p.27",
+    "difficulty": 1,
+    "type": "electrode_knock",
+    "modes": [
+      "electrode_knock",
+      "input",
+      "battle"
+    ],
+    "prompt": "【電極反応ノック】電解液：NaOH 水溶液 ／ 電極：白金 Pt（または炭素 C）\nこのとき「陽極」で起こる半反応式を答えよ。",
+    "svgDiagram": {
+      "type": "electrolysis_cell",
+      "anode": "Pt",
+      "cathode": "Pt",
+      "solution": "NaOHaq"
+    },
+    "displayAnswer": "4OH⁻ → O₂ + 2H₂O + 4e⁻",
+    "acceptedAnswers": [
+      "4OH-->O2+2H2O+4e-",
+      "4OH-->2H2O+O2+4e-"
+    ],
+    "keyboardPresets": [
+      "OH⁻",
+      "O₂",
+      "H₂O",
+      "H⁺",
+      "e⁻",
+      "+",
+      "→",
+      "2",
+      "4"
+    ],
+    "explanation": "フローチャート判定：電極は Pt/C（Yes）→ ハロゲンあり？（No）→ 塩基性？（Yes）→ 4OH⁻ → O₂ + 2H₂O + 4e⁻。",
+    "commonMistakes": [
+      "酸性・中性用の 2H₂O → O₂ + 4H⁺ + 4e⁻ を書いてしまう"
+    ],
+    "relatedSheetId": "m_elec_02"
+  },
+  {
+    "id": "elec_004",
+    "unit": "electrolysis",
+    "subtopic": "電極反応スピードノック（NaCl/C）",
+    "source": "問題集",
+    "sourceRef": "問題集 p.174 例題3 / プリント⑥",
+    "difficulty": 1,
+    "type": "electrode_knock",
+    "modes": [
+      "electrode_knock",
+      "input",
+      "battle"
+    ],
+    "prompt": "【電極反応ノック】電解液：NaCl 水溶液 ／ 電極：炭素 C\nこのとき「陰極」で起こる半反応式を答えよ。",
+    "svgDiagram": {
+      "type": "electrolysis_cell",
+      "anode": "C",
+      "cathode": "C",
+      "solution": "NaClaq"
+    },
+    "displayAnswer": "2H₂O + 2e⁻ → H₂ + 2OH⁻",
+    "acceptedAnswers": [
+      "2H2O+2e-->H2+2OH-",
+      "2H2O+2e-->2OH-+H2"
+    ],
+    "keyboardPresets": [
+      "H₂O",
+      "H₂",
+      "OH⁻",
+      "H⁺",
+      "Na⁺",
+      "e⁻",
+      "+",
+      "→",
+      "2"
+    ],
+    "explanation": "フローチャート判定：Cu²⁺/Ag⁺あり？（No）→ 酸性？（No、NaClaqは中性）→ 水が還元されて 2H₂O + 2e⁻ → H₂ + 2OH⁻。陰極付近は塩基性（pH大）になる。",
+    "commonMistakes": [
+      "Na⁺ + e⁻ → Na（これは水がない融解NaClの場合）",
+      "2H⁺ + 2e⁻ → H₂（酸性の式）"
+    ],
+    "relatedSheetId": "m_elec_03"
+  },
+  {
+    "id": "elec_005",
+    "unit": "electrolysis",
+    "subtopic": "電極反応スピードノック（AgNO₃/Pt）",
+    "source": "問題集",
+    "sourceRef": "問題集 p.174 例題3 / 基本トレ p.27",
+    "difficulty": 1,
+    "type": "electrode_knock",
+    "modes": [
+      "electrode_knock",
+      "input",
+      "battle"
+    ],
+    "prompt": "【電極反応ノック】電解液：AgNO₃ 水溶液 ／ 電極：白金 Pt\nこのとき「陽極」で起こる半反応式を答えよ。",
+    "svgDiagram": {
+      "type": "electrolysis_cell",
+      "anode": "Pt",
+      "cathode": "Pt",
+      "solution": "AgNO₃aq"
+    },
+    "displayAnswer": "2H₂O → O₂ + 4H⁺ + 4e⁻",
+    "acceptedAnswers": [
+      "2H2O->O2+4H++4e-",
+      "2H2O->4H++O2+4e-"
+    ],
+    "keyboardPresets": [
+      "H₂O",
+      "O₂",
+      "H⁺",
+      "OH⁻",
+      "NO₃⁻",
+      "e⁻",
+      "+",
+      "→",
+      "2",
+      "4"
+    ],
+    "explanation": "NO₃⁻ は非常に酸化されにくいため反応せず、水が酸化されて 2H₂O → O₂ + 4H⁺ + 4e⁻ となる。なお陰極では Ag⁺ + e⁻ → Ag が起こる。",
+    "commonMistakes": [
+      "NO₃⁻ が反応すると考えてしまう"
+    ],
+    "relatedSheetId": "m_elec_02"
+  },
+  {
+    "id": "elec_006",
+    "unit": "electrolysis",
+    "subtopic": "電気分解の生成物まとめ",
+    "source": "問題集",
+    "sourceRef": "問題集 p.178 No.275",
+    "difficulty": 2,
+    "type": "choice",
+    "modes": [
+      "choice",
+      "battle"
+    ],
+    "prompt": "次の電気分解の組合せのうち、「陽極で酸素、陰極で水素」が発生し、かつ電気分解後に「電解液の濃度が大きくなる（水が減る）」組合せはどれか。",
+    "options": [
+      {
+        "id": "A",
+        "label": "電解液：H₂SO₄ 水溶液 ／ 陽極：Pt ／ 陰極：Pt",
+        "isCorrect": true,
+        "explanation": "正解。陽極で O₂、陰極で H₂ が発生し、全体として 2H₂O → 2H₂ + O₂（水の電気分解）になるため、残る H₂SO₄ の濃度は大きくなる（NaOH/Pt や Na₂SO₄/Pt も同様）。",
+        "relatedSheetId": "m_elec_02"
+      },
+      {
+        "id": "B",
+        "label": "電解液：CuSO₄ 水溶液 ／ 陽極：Cu ／ 陰極：Cu",
+        "isCorrect": false,
+        "explanation": "誤り。陽極で Cu 溶解・陰極で Cu 析出が起こり、気体は発生せず電解液の濃度も変化しない。",
+        "relatedSheetId": "m_elec_02"
+      },
+      {
+        "id": "C",
+        "label": "電解液：AgNO₃ 水溶液 ／ 陽極：Pt ／ 陰極：Pt",
+        "isCorrect": false,
+        "explanation": "誤り。陽極では O₂ が発生するが、陰極では H₂ ではなく金属の単体 Ag が析出する。",
+        "relatedSheetId": "m_elec_03"
+      },
+      {
+        "id": "D",
+        "label": "電解液：NaCl 水溶液 ／ 陽極：C ／ 陰極：Fe",
+        "isCorrect": false,
+        "explanation": "誤り。陰極では H₂ が発生するが、陽極では Cl⁻ が優先的に酸化されて Cl₂ が発生する。",
+        "relatedSheetId": "m_elec_02"
+      }
+    ]
+  },
+  {
+    "id": "elec_007",
+    "unit": "electrolysis",
+    "subtopic": "直列電解の量的関係",
+    "source": "問題集",
+    "sourceRef": "問題集 p.175 例題4",
+    "difficulty": 2,
+    "type": "calc_step",
+    "modes": [
+      "calc_step",
+      "input"
+    ],
+    "prompt": "電解槽A（AgNO₃aq・Pt電極）と電解槽B（CuSO₄aq・Cu電極）を直列につなぎ、2.00 A の電流を 16分5秒間流した。電解槽Aの陽極に発生する気体の体積（標準状態）[mL] と、電解槽Bの陰極に析出する銅の質量 [g] を求めよ（Cu=63.5, F=9.65×10⁴ C/mol）。",
+    "svgDiagram": {
+      "type": "series_electrolysis",
+      "cellA": "AgNO₃aq (Pt)",
+      "cellB": "CuSO₄aq (Cu)"
+    },
+    "givenConstants": "I = 2.00 A, t = 965 s, Cu = 63.5, F = 9.65×10⁴ C/mol",
+    "steps": [
+      {
+        "stepTitle": "① 回路に流れた電気量 Q と電子の物質量 n(e⁻) を求める",
+        "formula": "Q = I × t,  n(e⁻) = Q / F",
+        "calculation": "Q = 2.00 × (16×60 + 5) = 2.00 × 965 = 1930 C → n(e⁻) = 1930 / 96500 = 2.00×10⁻² mol",
+        "intermediateResult": "Q = 1.93×10³ C, n(e⁻) = 2.00×10⁻² mol"
+      },
+      {
+        "stepTitle": "② 電解槽Aの陽極（2H₂O → O₂ + 4H⁺ + 4e⁻）で発生する O₂ を求める",
+        "formula": "V(O₂) = n(e⁻) × (1/4) × 22400",
+        "calculation": "2.00×10⁻² × (1/4) × 22400 = 112 mL",
+        "intermediateResult": "O₂ = 112 mL"
+      },
+      {
+        "stepTitle": "③ 電解槽Bの陰極（Cu²⁺ + 2e⁻ → Cu）で析出する Cu を求める",
+        "formula": "m(Cu) = n(e⁻) × (1/2) × 63.5",
+        "calculation": "2.00×10⁻² × (1/2) × 63.5 = 0.635 g（直列なので同じ電気量）",
+        "intermediateResult": "Cu = 0.635 g"
+      }
+    ],
+    "finalAnswer": "O₂：112 mL ／ Cu：0.635 g",
+    "acceptedAnswers": [
+      "112mL,0.635g",
+      "112,0.635"
+    ],
+    "unitLabel": "mL / g",
+    "relatedSheetId": "m_elec_04"
+  },
+  {
+    "id": "elec_008",
+    "unit": "electrolysis",
+    "subtopic": "文字式によるファラデー計算",
+    "source": "基本トレ",
+    "sourceRef": "基本トレ p.26 電気分解計算",
+    "difficulty": 2,
+    "type": "choice",
+    "modes": [
+      "choice",
+      "battle"
+    ],
+    "prompt": "z 価の金属イオン Aᶻ⁺ を含む溶液に Q [C] の電気量を通すと、w [g] の金属 A が析出した。ファラデー定数を F [C/mol] として、金属 A の原子量 M を表す式を選べ。",
+    "options": [
+      {
+        "id": "A",
+        "label": "wzF / Q",
+        "isCorrect": true,
+        "explanation": "正解。流れた電子は Q/F [mol]、析出した金属 A は (Q/F) × (1/z) = Q/(zF) [mol]。質量 w = {Q/(zF)} × M より、M = wzF / Q となる。",
+        "relatedSheetId": "m_elec_04"
+      },
+      {
+        "id": "B",
+        "label": "wF / (zQ)",
+        "isCorrect": false,
+        "explanation": "誤り。価数 z の掛け割りが逆。Aᶻ⁺ + ze⁻ → A より、A 1 mol を析出させるには z mol の電子が必要なので、M は z に比例する。",
+        "relatedSheetId": "m_elec_04"
+      },
+      {
+        "id": "C",
+        "label": "QzF / w",
+        "isCorrect": false,
+        "explanation": "誤り。単位チェックで弾ける。原子量 [g/mol] を求めるので、質量 w [g] は分子に来なければならない。",
+        "relatedSheetId": "m_elec_04"
+      },
+      {
+        "id": "D",
+        "label": "wQ / (zF)",
+        "isCorrect": false,
+        "explanation": "誤り。F と Q が逆転している。n(e⁻) = Q/F より、同じ質量 w を析出させるのに電気量 Q が少なくて済むほど原子量 M は大きい。",
+        "relatedSheetId": "m_elec_04"
+      }
+    ]
+  },
+  {
+    "id": "elec_009",
+    "unit": "electrolysis",
+    "subtopic": "並列電解と鉛蓄電池電源",
+    "source": "問題集",
+    "sourceRef": "問題集 p.181 No.286（発展）",
+    "difficulty": 3,
+    "type": "calc_step",
+    "modes": [
+      "calc_step",
+      "input"
+    ],
+    "prompt": "電源に鉛蓄電池を用い、電解槽Ⅰ（CuSO₄aq・Pt）と電解槽Ⅱ（AgNO₃aq・Pt）を並列につないで 0.965 A の一定電流で電気分解した。鉛蓄電池の正極質量が 9.6 g 増加し、電解槽Ⅱの陰極質量が 10.8 g 増加した。電気分解した時間 [s] と電解槽Ⅰで発生した気体（標準状態）[L] を求めよ（Ag=108, S=32, O=16, F=9.65×10⁴ C/mol）。",
+    "svgDiagram": {
+      "type": "parallel_electrolysis",
+      "cell1": "CuSO₄aq (Pt)",
+      "cell2": "AgNO₃aq (Pt)"
+    },
+    "givenConstants": "I = 0.965 A, 正極 +9.6 g, Ag +10.8 g, F = 9.65×10⁴ C/mol",
+    "steps": [
+      {
+        "stepTitle": "① 鉛蓄電池の正極増加量から総電子物質量 n_total(e⁻) と時間 t を求める",
+        "formula": "PbO₂ → PbSO₄（e⁻ 2 mol で +64 g 増加）",
+        "calculation": "n_total(e⁻) = (9.6 / 64) × 2 = 0.30 mol → Q = 0.30 × 96500 = 28950 C → t = 28950 / 0.965 = 3.0×10⁴ s",
+        "intermediateResult": "n_total = 0.30 mol, t = 3.0×10⁴ s"
+      },
+      {
+        "stepTitle": "② 電解槽Ⅱと電解槽Ⅰに流れた電子の物質量を分ける（並列の法則）",
+        "formula": "n₁(e⁻) = n_total(e⁻) - n₂(e⁻)",
+        "calculation": "ⅡのAg析出は 10.8 / 108 = 0.10 mol なので n₂(e⁻) = 0.10 mol → n₁(e⁻) = 0.30 - 0.10 = 0.20 mol",
+        "intermediateResult": "n₁(e⁻) = 0.20 mol"
+      },
+      {
+        "stepTitle": "③ 電解槽Ⅰで発生する気体（陽極の O₂ のみ）の体積を求める",
+        "formula": "2H₂O → O₂ + 4H⁺ + 4e⁻（陰極は Cu 析出で気体なし）",
+        "calculation": "V(O₂) = 0.20 × (1/4) × 22.4 = 1.12 L（有効数字2桁で 1.1 L）",
+        "intermediateResult": "1.1 L"
+      }
+    ],
+    "finalAnswer": "時間：3.0×10⁴ s ／ 気体：1.1 L",
+    "acceptedAnswers": [
+      "3.0×10^4s,1.1L",
+      "30000,1.1",
+      "30000,1.12"
+    ],
+    "unitLabel": "s / L",
+    "relatedSheetId": "m_elec_04"
+  },
+  {
+    "id": "elec_010",
+    "unit": "electrolysis",
+    "subtopic": "銅の電解精錬",
+    "source": "問題集",
+    "sourceRef": "問題集 p.178 No.274 / p.181 No.287 / プリント⑦",
+    "difficulty": 2,
+    "type": "choice",
+    "modes": [
+      "choice",
+      "battle"
+    ],
+    "prompt": "不純物として Ni, Zn, Ag, Au を含む粗銅の電解精錬に関する記述として、正しいものを選べ。",
+    "svgDiagram": {
+      "type": "copper_refining"
+    },
+    "options": [
+      {
+        "id": "A",
+        "label": "粗銅を陽極、純銅を陰極とし、Ag や Au は溶けずに陽極の下に沈殿（陽極泥）する。",
+        "isCorrect": true,
+        "explanation": "正解。Cu よりイオン化傾向の小さい Ag, Au, Pt は酸化されず、単体のまま陽極の下に落ちて「陽極泥」となる。一方 Ni, Zn は陽イオンとして溶け出し、イオン化傾向が大きいため陰極には析出しない。",
+        "relatedSheetId": "m_elec_06"
+      },
+      {
+        "id": "B",
+        "label": "純銅を陽極、粗銅を陰極とし、純銅は陽極に析出する。",
+        "isCorrect": false,
+        "explanation": "誤り。極が逆。溶かしたい「粗銅」を陽極にし、純粋な銅を析出させる「純銅」を陰極にする。",
+        "relatedSheetId": "m_elec_06"
+      },
+      {
+        "id": "C",
+        "label": "Cu よりイオン化傾向の大きい Ni や Zn は、陽極の下に陽極泥として沈殿する。",
+        "isCorrect": false,
+        "explanation": "誤り。逆である。Ni や Zn は Cu より酸化されやすいため陽イオン（Ni²⁺, Zn²⁺）として溶液中に溶け出す。",
+        "relatedSheetId": "m_elec_06"
+      },
+      {
+        "id": "D",
+        "label": "不純物の Ni²⁺ や Zn²⁺ が溶け出すため、陰極ではこれらも銅と一緒に析出する。",
+        "isCorrect": false,
+        "explanation": "誤り。陰極ではイオン化傾向の「小さい」金属イオンが優先的に還元されるため、Cu²⁺ だけが選択的に析出し、Ni²⁺ や Zn²⁺ は溶液中に残る。",
+        "relatedSheetId": "m_elec_06"
+      }
+    ]
+  },
+  {
+    "id": "elec_011",
+    "unit": "electrolysis",
+    "subtopic": "溶融塩電解（アルミニウム）",
+    "source": "問題集",
+    "sourceRef": "問題集 p.181 No.288 / プリント⑦",
+    "difficulty": 2,
+    "type": "choice",
+    "modes": [
+      "choice",
+      "battle"
+    ],
+    "prompt": "アルミニウムの工業的製法（溶融塩電解）に関する記述として、誤りを含むものを1つ選べ。",
+    "options": [
+      {
+        "id": "A",
+        "label": "アルミニウムを含む水溶液を電気分解しても、陰極で水素が発生するため Al は得られない。",
+        "isCorrect": false,
+        "explanation": "正しい記述。Al はイオン化傾向が H₂ より非常に大きいため、水溶液では Al³⁺ ではなく H₂O が還元されて H₂ が発生してしまう。",
+        "relatedSheetId": "m_elec_07"
+      },
+      {
+        "id": "B",
+        "label": "酸化アルミニウム Al₂O₃ に氷晶石 Na₃AlF₆ を加えるのは、融点を下げて電気分解しやすくするためである。",
+        "isCorrect": false,
+        "explanation": "正しい記述。Al₂O₃ 単体の融点は約 2054℃ と極めて高いが、氷晶石と混ぜることで約 1000℃ まで下げられる。",
+        "relatedSheetId": "m_elec_07"
+      },
+      {
+        "id": "C",
+        "label": "アルミニウムの単体は陰極で Al³⁺ + 3e⁻ → Al の反応により得られる。",
+        "isCorrect": false,
+        "explanation": "正しい記述。Al 27 kg（1000 mol）を得るには e⁻ が 3000 mol 必要なので、約 2.9×10⁸ C もの莫大な電気量が要る（電気の缶詰）。",
+        "relatedSheetId": "m_elec_07"
+      },
+      {
+        "id": "D",
+        "label": "原料の鉱石は黄銅鉱であり、精製して得られる酸化アルミニウムをアルミナという。",
+        "isCorrect": true,
+        "explanation": "正解（誤り文）。黄銅鉱（CuFeS₂）は銅の原料鉱石である。アルミニウムの原料鉱石は「ボーキサイト」である。",
+        "relatedSheetId": "m_elec_07"
+      }
+    ]
+  },
+  {
+    "id": "elec_012",
+    "unit": "electrolysis",
+    "subtopic": "陽イオン交換膜法（NaOHの製造）",
+    "source": "授業プリント",
+    "sourceRef": "授業プリント⑦ / 問題集 p.180 No.283",
+    "difficulty": 2,
+    "type": "choice",
+    "modes": [
+      "choice",
+      "battle"
+    ],
+    "prompt": "陽イオン交換膜法による水酸化ナトリウム NaOH の製造に関する記述として、正しいものを選べ。",
+    "svgDiagram": {
+      "type": "ion_exchange_membrane"
+    },
+    "options": [
+      {
+        "id": "A",
+        "label": "Na⁺ が陽イオン交換膜を通って陽極側から陰極側へ移動し、陰極側から NaOH 水溶液が得られる。",
+        "isCorrect": true,
+        "explanation": "正解。陽極で Cl⁻ が消費（2Cl⁻ → Cl₂ + 2e⁻）されて余った Na⁺ が陰極側へ移動し、陰極で生成した OH⁻（2H₂O + 2e⁻ → H₂ + 2OH⁻）と合わさって純度の高い NaOHaq になる。",
+        "relatedSheetId": "m_elec_08"
+      },
+      {
+        "id": "B",
+        "label": "OH⁻ が陽イオン交換膜を通って陰極側から陽極側へ移動し、陽極側から NaOH 水溶液が得られる。",
+        "isCorrect": false,
+        "explanation": "誤り。陽イオン交換膜は陰イオン（OH⁻ や Cl⁻）を通さない。これにより Cl₂ と OH⁻ の副反応や NaCl の混入を防いでいる。",
+        "relatedSheetId": "m_elec_08"
+      },
+      {
+        "id": "C",
+        "label": "陽極では H₂ が発生し、陰極では Cl₂ が発生する。",
+        "isCorrect": false,
+        "explanation": "誤り。発生気体が逆。陽極（酸化）で Cl₂、陰極（還元）で H₂ が発生する。",
+        "relatedSheetId": "m_elec_08"
+      },
+      {
+        "id": "D",
+        "label": "Na⁺ は陰極側から陽極側へ移動し、陽極側から NaOH 水溶液が得られる。",
+        "isCorrect": false,
+        "explanation": "誤り。Na⁺ は陽イオンなので負の電位をもつ「陰極側」へ引き寄せられて移動する。",
+        "relatedSheetId": "m_elec_08"
+      }
+    ]
+  },
+  {
+    "id": "elec_013",
+    "unit": "electrolysis",
+    "subtopic": "イオン交換膜法の物質移動と生成物（No.283）",
+    "source": "問題集",
+    "sourceRef": "問題集 p.180 No.283(1)(2)",
+    "difficulty": 2,
+    "type": "choice",
+    "modes": [
+      "choice",
+      "battle"
+    ],
+    "prompt": "陽イオン交換膜法による塩化ナトリウム水溶液の電気分解において、膜を通過するイオン（A）、陽極で発生する気体（D）、陰極側で生成して膜を通過できないイオン（B）、最終的に陰極側から取り出される水溶液の溶質（F）の組合せとして正しいものを選べ。",
+    "svgDiagram": {
+      "type": "ion_exchange_membrane_283"
+    },
+    "options": [
+      {
+        "id": "A",
+        "label": "A：Na⁺　／　D：Cl₂　／　B：OH⁻　／　F：NaOH",
+        "isCorrect": true,
+        "explanation": "正解。陽極では 2Cl⁻ → Cl₂ + 2e⁻ で D=Cl₂ が発生し、余った A=Na⁺ が陽イオン交換膜を通って陰極側へ移動する。陰極では 2H₂O + 2e⁻ → H₂ + 2OH⁻（E=H₂）が起こり、膜を通れない B=OH⁻ と合わさって F=NaOH 水溶液が得られる。",
+        "relatedSheetId": "m_elec_08"
+      },
+      {
+        "id": "B",
+        "label": "A：Cl⁻　／　D：Cl₂　／　B：H⁺　／　F：HCl",
+        "isCorrect": false,
+        "explanation": "誤り。陽イオン交換膜は陰イオンである Cl⁻ を通さない。また陰極では水が還元されて OH⁻ が生じるため塩基性になる。",
+        "relatedSheetId": "m_elec_08"
+      },
+      {
+        "id": "C",
+        "label": "A：Na⁺　／　D：O₂　／　B：OH⁻　／　F：NaOH",
+        "isCorrect": false,
+        "explanation": "誤り。陽極には濃い NaClaq を供給しているため、H₂O よりも酸化されやすい Cl⁻ が反応し、D は O₂ ではなく Cl₂ が発生する。",
+        "relatedSheetId": "m_elec_02"
+      },
+      {
+        "id": "D",
+        "label": "A：OH⁻　／　D：H₂　／　B：Na⁺　／　F：NaOH",
+        "isCorrect": false,
+        "explanation": "誤り。陽極（D）と陰極（E）の発生気体が逆であり、陽イオン交換膜を通れる陽イオンは Na⁺ の方である。",
+        "relatedSheetId": "m_elec_08"
+      }
+    ]
+  },
+  {
+    "id": "elec_014",
+    "unit": "electrolysis",
+    "subtopic": "イオン交換膜法の量的計算（No.283）",
+    "source": "問題集",
+    "sourceRef": "問題集 p.180 No.283(3)(4)",
+    "difficulty": 2,
+    "type": "calc_step",
+    "modes": [
+      "calc_step",
+      "input"
+    ],
+    "prompt": "陽イオン交換膜法で NaCl 水溶液に 2.0 A の電流を 1時間36分30秒間流した。(1) 陽極で発生する気体の体積（標準状態）[L] と、(2) 陰極側の NaOH 水溶液が 100 L のとき、増加した NaOH のモル濃度 [mol/L] を有効数字2桁で求めよ（F = 9.65×10⁴ C/mol）。",
+    "svgDiagram": {
+      "type": "ion_exchange_membrane_283"
+    },
+    "givenConstants": "I = 2.0 A, t = 1×3600 + 36×60 + 30 = 5790 s, F = 9.65×10⁴ C/mol",
+    "steps": [
+      {
+        "stepTitle": "① 流れた電気量 Q と電子の物質量 n(e⁻) を求める",
+        "formula": "n(e⁻) = (I × t) / F",
+        "calculation": "Q = 2.0 × 5790 = 11580 C → n(e⁻) = 11580 / 96500 = 0.12 mol",
+        "intermediateResult": "n(e⁻) = 0.12 mol"
+      },
+      {
+        "stepTitle": "② 陽極（2Cl⁻ → Cl₂ + 2e⁻）で発生する Cl₂ の体積を求める",
+        "formula": "V(Cl₂) = n(e⁻) × (1/2) × 22.4",
+        "calculation": "0.12 × (1/2) × 22.4 = 1.344 ≒ 1.3 L",
+        "intermediateResult": "1.3 L"
+      },
+      {
+        "stepTitle": "③ 陰極側で生成する NaOH の物質量とモル濃度を求める",
+        "formula": "2H₂O + 2e⁻ → H₂ + 2OH⁻（e⁻ 1 mol あたり OH⁻ 1 mol 生成）",
+        "calculation": "n(NaOH) = 0.12 mol → c = 0.12 mol / 100 L = 1.2×10⁻³ mol/L",
+        "intermediateResult": "1.2×10⁻³ mol/L"
+      }
+    ],
+    "finalAnswer": "Cl₂：1.3 L ／ モル濃度：1.2×10⁻³ mol/L",
+    "acceptedAnswers": [
+      "1.3L,1.2×10^-3mol/L",
+      "1.3,1.2×10^-3",
+      "1.3,0.0012"
+    ],
+    "unitLabel": "L / mol/L",
+    "relatedSheetId": "m_elec_08"
+  },
+  {
+    "id": "elec_015",
+    "unit": "electrolysis",
+    "subtopic": "鉛蓄電池を電源とした電気分解・極判定（No.284）",
+    "source": "問題集",
+    "sourceRef": "問題集 p.180 No.284(1)（北海道大 改）",
+    "difficulty": 2,
+    "type": "choice",
+    "modes": [
+      "choice",
+      "battle"
+    ],
+    "prompt": "鉛蓄電池の電極 A・B をそれぞれ塩化銅(Ⅱ)水溶液を入れた電解槽の炭素電極 C・D に接続したところ、電極 C に銅が析出した。このとき鉛蓄電池の電極 A の反応式と、電解槽の電極 D の反応式の組合せとして正しいものを選べ。",
+    "svgDiagram": {
+      "type": "lead_battery_electrolysis_284"
+    },
+    "options": [
+      {
+        "id": "A",
+        "label": "A：PbO₂ + 4H⁺ + SO₄²⁻ + 2e⁻ → PbSO₄ + 2H₂O ／ D：2Cl⁻ → Cl₂ + 2e⁻",
+        "isCorrect": true,
+        "explanation": "正解。C で Cu²⁺ + 2e⁻ → Cu（還元）が起きたので C は「陰極」、よって接続された A は鉛蓄電池の「正極（PbO₂）」である。また D は「陽極」となるため、炭素電極・CuCl₂aq より 2Cl⁻ → Cl₂ + 2e⁻ が起こる。",
+        "relatedSheetId": "m_bat_07"
+      },
+      {
+        "id": "B",
+        "label": "A：Pb + SO₄²⁻ → PbSO₄ + 2e⁻ ／ D：2Cl⁻ → Cl₂ + 2e⁻",
+        "isCorrect": false,
+        "explanation": "誤り。C に Cu が析出した＝電子が流れ込んだ「陰極」なので、C につながる A は電子を送り出す負極ではなく、電子を受け取る「正極（PbO₂）」である。",
+        "relatedSheetId": "m_bat_07"
+      },
+      {
+        "id": "C",
+        "label": "A：PbO₂ + 4H⁺ + SO₄²⁻ + 2e⁻ → PbSO₄ + 2H₂O ／ D：2H₂O → O₂ + 4H⁺ + 4e⁻",
+        "isCorrect": false,
+        "explanation": "誤り。A の判定は正しいが、電解液は塩化銅(Ⅱ)水溶液（Cl⁻ を含む）なので、陽極 D では水ではなく Cl⁻ が優先的に酸化されて Cl₂ が発生する。",
+        "relatedSheetId": "m_elec_02"
+      },
+      {
+        "id": "D",
+        "label": "A：Pb + SO₄²⁻ → PbSO₄ + 2e⁻ ／ D：Cu²⁺ + 2e⁻ → Cu",
+        "isCorrect": false,
+        "explanation": "誤り。C と D の極判定が逆転している。Cu が析出した C が陰極、D が陽極である。",
+        "relatedSheetId": "m_elec_01"
+      }
+    ]
+  },
+  {
+    "id": "elec_016",
+    "unit": "electrolysis",
+    "subtopic": "鉛蓄電池を電源とした電気分解・質量変化（No.284）",
+    "source": "問題集",
+    "sourceRef": "問題集 p.180 No.284(2)(3)（北海道大 改）",
+    "difficulty": 3,
+    "type": "calc_step",
+    "modes": [
+      "calc_step",
+      "input"
+    ],
+    "prompt": "鉛蓄電池（電極A：正極、電極B：負極）を電源として炭素電極 C・D で CuCl₂ 水溶液を電気分解したところ、陰極 C に銅が 0.32 g 析出した。(1) 鉛蓄電池の電極 A の質量増加 [g] と、(2) 鉛蓄電池内の電解質水溶液の質量減少 [g] を求めよ（H=1.0, O=16, S=32, Cu=64, Pb=207）。",
+    "svgDiagram": {
+      "type": "lead_battery_electrolysis_284"
+    },
+    "givenConstants": "析出 Cu = 0.32 g (Cu = 64), H₂SO₄ = 98, H₂O = 18",
+    "steps": [
+      {
+        "stepTitle": "① 回路に流れた電子の物質量 n(e⁻) を求める",
+        "formula": "Cu²⁺ + 2e⁻ → Cu",
+        "calculation": "n(Cu) = 0.32 / 64 = 5.0×10⁻³ mol → n(e⁻) = 2 × 5.0×10⁻³ = 1.0×10⁻² mol",
+        "intermediateResult": "n(e⁻) = 1.0×10⁻² mol"
+      },
+      {
+        "stepTitle": "② 鉛蓄電池の正極 A（PbO₂ → PbSO₄）の質量増加を求める",
+        "formula": "e⁻ 2 mol あたり SO₂（式量 64）1 mol 分増加",
+        "calculation": "Δm(A) = 1.0×10⁻² × (64 / 2) = 0.32 g 増加",
+        "intermediateResult": "電極A：0.32 g 増加"
+      },
+      {
+        "stepTitle": "③ 鉛蓄電池内の電解質水溶液の質量減少を求める",
+        "formula": "全体式：Pb + PbO₂ + 2H₂SO₄ → 2PbSO₄ + 2H₂O",
+        "calculation": "e⁻ 2 mol で H₂SO₄（98）が 2 mol 減り H₂O（18）が 2 mol 増える → 2×98 - 2×18 = 160 g 減少（e⁻ 1 mol あたり 80 g 減少）。よって 1.0×10⁻² × 80 = 0.80 g 減少",
+        "intermediateResult": "水溶液：0.80 g 減少"
+      }
+    ],
+    "finalAnswer": "電極A：0.32 g 増加 ／ 水溶液：0.80 g 減少",
+    "acceptedAnswers": [
+      "0.32g,0.80g",
+      "0.32,0.80",
+      "0.32,0.8"
+    ],
+    "unitLabel": "g / g",
+    "relatedSheetId": "m_bat_07"
+  },
+  {
+    "id": "elec_017",
+    "unit": "electrolysis",
+    "subtopic": "直列電解と電極付近の液性（No.278）",
+    "source": "問題集",
+    "sourceRef": "問題集 p.178 No.278",
+    "difficulty": 2,
+    "type": "calc_step",
+    "modes": [
+      "calc_step",
+      "input"
+    ],
+    "prompt": "白金電極①②を浸した Na₂SO₄ 水溶液（電解槽A）と、白金電極③④を浸した AgNO₃ 水溶液（電解槽B）を直列につなぎ（①が電源正極側、④が電源負極側）、電気分解したところ電極④の質量が 10.8 g 増加した。(1) 電極①付近の水溶液の液性、(2) 電極②で発生する気体の種類と体積（標準状態）[L] を求めよ（Ag = 108）。",
+    "svgDiagram": {
+      "type": "series_electrolysis",
+      "cellA": "Na₂SO₄aq (①陽, ②陰)",
+      "cellB": "AgNO₃aq (③陽, ④陰)"
+    },
+    "givenConstants": "析出 Ag = 10.8 g (Ag = 108), 標準状態 = 22.4 L/mol",
+    "steps": [
+      {
+        "stepTitle": "① 各電極の極性と反応を判定する",
+        "formula": "①陽極：2H₂O → O₂ + 4H⁺ + 4e⁻ ／ ②陰極：2H₂O + 2e⁻ → H₂ + 2OH⁻",
+        "calculation": "電極①（陽極）付近は H⁺ が生じるため「酸性」になる。電極②（陰極）では H₂ が発生する。",
+        "intermediateResult": "電極①付近：酸性 ／ 電極②気体：H₂"
+      },
+      {
+        "stepTitle": "② 電極④の Ag 析出量から電子の物質量 n(e⁻) を求める",
+        "formula": "Ag⁺ + e⁻ → Ag",
+        "calculation": "n(e⁻) = n(Ag) = 10.8 / 108 = 0.100 mol",
+        "intermediateResult": "n(e⁻) = 0.100 mol"
+      },
+      {
+        "stepTitle": "③ 電極②で発生する H₂ の体積を求める",
+        "formula": "V(H₂) = n(e⁻) × (1/2) × 22.4",
+        "calculation": "0.100 × (1/2) × 22.4 = 1.12 L",
+        "intermediateResult": "1.12 L"
+      }
+    ],
+    "finalAnswer": "液性：酸性 ／ 気体：H₂、1.12 L",
+    "acceptedAnswers": [
+      "酸性,1.12L",
+      "酸性,1.12"
+    ],
+    "unitLabel": "液性 / L",
+    "relatedSheetId": "m_elec_02"
+  },
+  {
+    "id": "elec_018",
+    "unit": "electrolysis",
+    "subtopic": "電解生成物からの電流逆算（No.277）",
+    "source": "問題集",
+    "sourceRef": "問題集 p.178 No.277",
+    "difficulty": 2,
+    "type": "calc_step",
+    "modes": [
+      "calc_step",
+      "input"
+    ],
+    "prompt": "希硫酸に白金電極を浸して 16分5秒間電気分解したところ、陽極から標準状態で 112 mL の気体が発生した。(1) 電気分解に使われた電気量 [C] と流れた電流 [A]、(2) 陰極で発生した気体の体積（標準状態）[mL] を求めよ（F = 9.65×10⁴ C/mol）。",
+    "givenConstants": "t = 16×60 + 5 = 965 s, 陽極 O₂ = 112 mL, F = 9.65×10⁴ C/mol",
+    "steps": [
+      {
+        "stepTitle": "① 陽極（2H₂O → O₂ + 4H⁺ + 4e⁻）の O₂ 体積から電子物質量 n(e⁻) を求める",
+        "formula": "n(e⁻) = 4 × n(O₂)",
+        "calculation": "n(O₂) = 112 / 22400 = 5.00×10⁻³ mol → n(e⁻) = 4 × 5.00×10⁻³ = 2.00×10⁻² mol",
+        "intermediateResult": "n(e⁻) = 2.00×10⁻² mol"
+      },
+      {
+        "stepTitle": "② 電気量 Q [C] と電流 I [A] を求める",
+        "formula": "Q = n(e⁻) × F,  I = Q / t",
+        "calculation": "Q = 2.00×10⁻² × 96500 = 1930 C（1.93×10³ C）→ I = 1930 / 965 = 2.00 A",
+        "intermediateResult": "Q = 1.93×10³ C, I = 2.00 A"
+      },
+      {
+        "stepTitle": "③ 陰極（2H⁺ + 2e⁻ → H₂）で発生する H₂ の体積を求める",
+        "formula": "V(H₂) = n(e⁻) × (1/2) × 22400",
+        "calculation": "2.00×10⁻² × (1/2) × 22400 = 224 mL（O₂ の 2倍）",
+        "intermediateResult": "224 mL"
+      }
+    ],
+    "finalAnswer": "電気量：1.93×10³ C ／ 電流：2.00 A ／ 陰極気体：224 mL",
+    "acceptedAnswers": [
+      "1.93×10^3C,2.00A,224mL",
+      "1930,2.00,224",
+      "1930,2,224"
+    ],
+    "unitLabel": "C / A / mL",
+    "relatedSheetId": "m_elec_04"
+  },
+  {
+    "id": "elec_019",
+    "unit": "electrolysis",
+    "subtopic": "銅の電解精錬・不純物含有率計算（No.287）",
+    "source": "問題集",
+    "sourceRef": "問題集 p.181 No.287（横浜市立大 改）",
+    "difficulty": 3,
+    "type": "calc_step",
+    "modes": [
+      "calc_step",
+      "input"
+    ],
+    "prompt": "Ni と Ag を不純物として含む粗銅を陽極、純銅を陰極として硫酸酸性の CuSO₄ 水溶液を 0.200 A で 13時間24分10秒間電気分解したところ、粗銅の質量は 3.16 g 減少し、陽極の下に 0.020 g の沈殿（陽極泥）が生じた。粗銅中の Ni と Ag の含有率（質量%）を求めよ（Ni=59, Cu=64, Ag=108, F=9.65×10⁴ C/mol）。",
+    "svgDiagram": {
+      "type": "copper_refining"
+    },
+    "givenConstants": "I = 0.200 A, t = 13×3600 + 24×60 + 10 = 48250 s, 粗銅減少 = 3.16 g, 陽極泥(Ag) = 0.020 g",
+    "steps": [
+      {
+        "stepTitle": "① 流れた電子の物質量 n(e⁻) を求める",
+        "formula": "n(e⁻) = (I × t) / F",
+        "calculation": "Q = 0.200 × 48250 = 9650 C → n(e⁻) = 9650 / 96500 = 0.100 mol",
+        "intermediateResult": "n(e⁻) = 0.100 mol"
+      },
+      {
+        "stepTitle": "② Ag の含有率を求める（陽極泥 = すべて Ag）",
+        "formula": "Ag含有率 = (m(Ag) / 粗銅減少量) × 100",
+        "calculation": "(0.020 / 3.16) × 100 = 0.6329... ≒ 0.63%",
+        "intermediateResult": "Ag：0.63%"
+      },
+      {
+        "stepTitle": "③ 溶解した Cu と Ni の物質量・質量を連立方程式で求め、Ni 含有率を出す",
+        "formula": "2x + 2y = 0.100（電子収支）,  64x + 59y = 3.16 - 0.020 = 3.14（溶解質量）",
+        "calculation": "x + y = 0.050 → 64(0.050 - y) + 59y = 3.14 → 3.20 - 5y = 3.14 → 5y = 0.060 → y = 0.012 mol。m(Ni) = 59 × 0.012 = 0.708 g → (0.708 / 3.16) × 100 = 22.40... ≒ 22%",
+        "intermediateResult": "Ni：22%"
+      }
+    ],
+    "finalAnswer": "Ni：22% ／ Ag：0.63%",
+    "acceptedAnswers": [
+      "22%,0.63%",
+      "22,0.63"
+    ],
+    "unitLabel": "% / %",
+    "relatedSheetId": "m_elec_06"
+  },
+  {
+    "id": "elec_020",
+    "unit": "electrolysis",
+    "subtopic": "電極反応スピードノック（融解NaCl）",
+    "source": "授業プリント",
+    "sourceRef": "授業プリント④⑥ / 基本トレ p.27",
+    "difficulty": 2,
+    "type": "electrode_knock",
+    "modes": [
+      "electrode_knock",
+      "input",
+      "battle"
+    ],
+    "prompt": "【電極反応ノック】電解液：融解 NaCl（水を含まない溶融塩） ／ 電極：陽極 C、陰極 Fe\nこのとき「陰極」で起こる半反応式を答えよ。",
+    "displayAnswer": "Na⁺ + e⁻ → Na",
+    "acceptedAnswers": [
+      "Na++e-->Na"
+    ],
+    "keyboardPresets": [
+      "Na⁺",
+      "Na",
+      "H₂O",
+      "H₂",
+      "OH⁻",
+      "e⁻",
+      "+",
+      "→",
+      "2"
+    ],
+    "explanation": "水が存在しない融解塩電解（溶融塩電解）では水が還元される余地がないため、イオン化傾向の大きい Na⁺ が直接還元されて単体の Na が析出する。",
+    "commonMistakes": [
+      "水溶液と混同して 2H₂O + 2e⁻ → H₂ + 2OH⁻ と書いてしまう"
+    ],
+    "relatedSheetId": "m_elec_07"
+  },
+  {
+    "id": "elec_021",
+    "unit": "electrolysis",
+    "subtopic": "電極反応スピードノック（CuCl₂/Pt）",
+    "source": "基本トレ",
+    "sourceRef": "基本トレ p.27 / 問題集 p.178 No.276",
+    "difficulty": 1,
+    "type": "electrode_knock",
+    "modes": [
+      "electrode_knock",
+      "input",
+      "battle"
+    ],
+    "prompt": "【電極反応ノック】電解液：塩化銅(Ⅱ)水溶液 CuCl₂aq ／ 電極：白金 Pt（または炭素 C）\nこのとき「陰極」で起こる半反応式を答えよ。",
+    "svgDiagram": {
+      "type": "electrolysis_cell",
+      "anode": "Pt",
+      "cathode": "Pt",
+      "solution": "CuCl₂aq"
+    },
+    "displayAnswer": "Cu²⁺ + 2e⁻ → Cu",
+    "acceptedAnswers": [
+      "Cu2++2e-->Cu"
+    ],
+    "keyboardPresets": [
+      "Cu²⁺",
+      "Cu",
+      "Cl⁻",
+      "Cl₂",
+      "H₂",
+      "e⁻",
+      "+",
+      "→",
+      "2"
+    ],
+    "explanation": "水溶液中に Cu²⁺ が含まれているため、H₂O や H⁺ より優先して Cu²⁺ が還元され、陰極に赤褐色の銅が析出する（陽極では 2Cl⁻ → Cl₂ + 2e⁻）。",
+    "commonMistakes": [
+      "2H₂O + 2e⁻ → H₂ + 2OH⁻ としてしまう"
+    ],
+    "relatedSheetId": "m_elec_03"
+  }
+]

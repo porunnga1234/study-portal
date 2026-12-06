@@ -14,6 +14,7 @@ const viteApps = [
   'civics',
   'geography',
   'health',
+  'chemistry',
 ];
 
 const staticApps = [

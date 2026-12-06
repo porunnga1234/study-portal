@@ -14,6 +14,15 @@
 
   const PORTAL_UPDATES = [
     {
+      id: '2026-12-06-chemistry-added',
+      date: '2026-12-06',
+      tag: 'new',
+      tagLabel: '新機能',
+      title: '化学「ChemLab Arena」を追加（8教科対応）',
+      description:
+        '高校化学（電池・電気分解・反応速度）をラボ手帳UIで学べる「ChemLab Arena」を追加しました。赤シート暗記・全選択肢解説・オンライン対戦（6桁ルーム参加・ホストルール設定・ロビーチャット・待機中ミニ学習パネル・間違えた問題だけの振り返り＆問題カード共有）に対応し、演習・対戦の記録が全体の学習記録とランキングに連携されます。',
+    },
+    {
       id: '2026-12-06-geography-agri-energy-charts',
       date: '2026-12-06',
       tag: 'new',
@@ -146,6 +155,17 @@
       soft: '#FFF1F2',
       path: './health/',
       icon: 'health.svg',
+    },
+    {
+      id: 'chemistry',
+      name: '化学',
+      appName: 'ChemLab Arena',
+      shortName: '化学',
+      description: '電池・電気分解・反応速度を赤シート暗記・演習・オンライン対戦で攻略',
+      color: '#0891B2',
+      soft: '#ECFEFF',
+      path: './chemistry/',
+      icon: 'chemistry.svg',
     },
   ];
 

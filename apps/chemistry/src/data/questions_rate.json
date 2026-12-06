@@ -1,0 +1,431 @@
+[
+  {
+    "id": "rate_001",
+    "unit": "rate",
+    "subtopic": "反応速度の定義と係数比",
+    "source": "問題集",
+    "sourceRef": "問題集 p.185 基礎チェック・例題1 / プリント①",
+    "difficulty": 1,
+    "type": "choice",
+    "modes": [
+      "choice",
+      "battle"
+    ],
+    "prompt": "反応 H₂ + I₂ → 2HI において、反応開始 1分から 4分の間に水素のモル濃度が 0.38 mol/L から 0.20 mol/L に減少した。この間の HI の平均生成速度 [mol/(L・min)] を選べ。",
+    "options": [
+      {
+        "id": "A",
+        "label": "0.12 mol/(L・min)",
+        "isCorrect": true,
+        "explanation": "正解。H₂ の平均減少速度 v(H₂) = (0.38 - 0.20) / (4 - 1) = 0.060 mol/(L・min)。係数比 H₂ : HI = 1 : 2 より、v(HI) = 2 × 0.060 = 0.12 mol/(L・min)。",
+        "relatedSheetId": "m_rate_01"
+      },
+      {
+        "id": "B",
+        "label": "0.060 mol/(L・min)",
+        "isCorrect": false,
+        "explanation": "誤り。これは H₂（および I₂）の減少速度である。HI の係数は 2 なので 2倍する必要がある。",
+        "relatedSheetId": "m_rate_01"
+      },
+      {
+        "id": "C",
+        "label": "0.030 mol/(L・min)",
+        "isCorrect": false,
+        "explanation": "誤り。係数 2 を掛けるのではなく割ってしまっている。H₂ が 1 mol 減る間に HI は 2 mol 生じるため、HI の方が速い。",
+        "relatedSheetId": "m_rate_01"
+      },
+      {
+        "id": "D",
+        "label": "-0.12 mol/(L・min)",
+        "isCorrect": false,
+        "explanation": "誤り。反応速度は減少・増加にかかわらず常に「正の値」で表す。",
+        "relatedSheetId": "m_rate_01"
+      }
+    ]
+  },
+  {
+    "id": "rate_002",
+    "unit": "rate",
+    "subtopic": "反応速度式と倍率計算",
+    "source": "問題集",
+    "sourceRef": "問題集 p.187 No.289 / p.185 例題1(3)",
+    "difficulty": 1,
+    "type": "choice",
+    "modes": [
+      "choice",
+      "battle"
+    ],
+    "prompt": "反応 A + B → C + D で、A のモル濃度を 2倍にすると反応速度が 2倍になり、B のモル濃度を 2倍にすると反応速度が 4倍になった。A, B のモル濃度をともに 3倍にすると反応速度は何倍になるか。",
+    "options": [
+      {
+        "id": "A",
+        "label": "27倍",
+        "isCorrect": true,
+        "explanation": "正解。A 2倍→2倍（1次）、B 2倍→4倍（2次）なので反応速度式は v = k[A][B]²。ともに 3倍にすると 3¹ × 3² = 27倍になる。",
+        "relatedSheetId": "m_rate_02"
+      },
+      {
+        "id": "B",
+        "label": "9倍",
+        "isCorrect": false,
+        "explanation": "誤り。反応式の係数から v = k[A][B] と決めつけて 3 × 3 = 9倍としてしまう典型的なミス。反応速度式の指数は必ず実験結果から決める。",
+        "relatedSheetId": "m_rate_02"
+      },
+      {
+        "id": "C",
+        "label": "18倍",
+        "isCorrect": false,
+        "explanation": "誤り。B の寄与を 3² = 9倍ではなく 3×2 = 6倍と計算してしまったミス。",
+        "relatedSheetId": "m_rate_02"
+      },
+      {
+        "id": "D",
+        "label": "12倍",
+        "isCorrect": false,
+        "explanation": "誤り。足し算（3 + 9 = 12）ではなく、速度式 v = k[A][B]² の積（3 × 9 = 27）で計算する。",
+        "relatedSheetId": "m_rate_02"
+      }
+    ]
+  },
+  {
+    "id": "rate_003",
+    "unit": "rate",
+    "subtopic": "実験表から反応速度式・速度定数kの導出",
+    "source": "授業プリント",
+    "sourceRef": "授業プリント 反応速度① 練習問題",
+    "difficulty": 3,
+    "type": "calc_step",
+    "modes": [
+      "calc_step",
+      "input"
+    ],
+    "prompt": "反応 A + B → C について以下の実験データを得た（v = k[A]ᵃ[B]ᵇ）。\n実験1：[A]=1.20, [B]=0.30, v=3.2×10⁻²\n実験2：[A]=0.30, [B]=0.60, v=1.6×10⁻²\n実験3：[A]=0.60, [B]=0.60, v=6.4×10⁻²\n(1) a, b の値、(2) 速度定数 k（分数）、(3) [A]=0.40, [B]=0.90 のときの速度 v（有効数字2桁）を求めよ。",
+    "givenConstants": "単位：濃度 [mol/L], 速度 v [mol/(L・s)]",
+    "steps": [
+      {
+        "stepTitle": "① 実験2と3を比べて a を求める（[B]が同じ0.60）",
+        "formula": "v₃ / v₂ = ([A]₃ / [A]₂)ᵃ",
+        "calculation": "[A] が 0.30 → 0.60（2倍）で v が 1.6×10⁻² → 6.4×10⁻²（4倍）→ 2ᵃ = 4 より a = 2",
+        "intermediateResult": "a = 2"
+      },
+      {
+        "stepTitle": "② 実験1と3を比べて b を求める",
+        "formula": "v₁ / v₃ = ([A]₁/[A]₃)² × ([B]₁/[B]₃)ᵇ",
+        "calculation": "1/2 = 2² × (1/2)ᵇ → (1/2)ᵇ = 1/8 より b = 3",
+        "intermediateResult": "b = 3（v = k[A]²[B]³）"
+      },
+      {
+        "stepTitle": "③ 実験2の値を代入して速度定数 k を分数で求める",
+        "formula": "k = v / ([A]²[B]³)",
+        "calculation": "k = (1.6×10⁻²) / (0.30² × 0.60³) = 0.016 / 0.01944 = 200 / 243",
+        "intermediateResult": "k = 200/243"
+      },
+      {
+        "stepTitle": "④ [A]=0.40, [B]=0.90 の反応速度 v を求める",
+        "formula": "v = (200/243) × (0.40)² × (0.90)³",
+        "calculation": "(200/243) × 0.16 × 0.729 = 200 × 0.16 × 0.003 = 0.096 = 9.6×10⁻² mol/(L・s)",
+        "intermediateResult": "v = 9.6×10⁻² mol/(L・s)"
+      }
+    ],
+    "finalAnswer": "a=2, b=3 ／ k = 200/243 ／ v = 9.6×10⁻² mol/(L・s)",
+    "acceptedAnswers": [
+      "9.6×10^-2",
+      "0.096",
+      "200/243"
+    ],
+    "unitLabel": "mol/(L・s)",
+    "relatedSheetId": "m_rate_02"
+  },
+  {
+    "id": "rate_004",
+    "unit": "rate",
+    "subtopic": "五酸化二窒素の分解速度計算",
+    "source": "授業プリント",
+    "sourceRef": "授業プリント 反応速度① / 問題集 p.186 例題2",
+    "difficulty": 2,
+    "type": "calc_step",
+    "modes": [
+      "calc_step",
+      "input"
+    ],
+    "prompt": "200 mL の容器で 2N₂O₅ → 4NO₂ + O₂ の分解反応を行った。N₂O₅ の物質量は4分後に 0.82 mol、8分後に 0.70 mol であった。4分〜8分の間の N₂O₅ の平均分解速度と O₂ の平均生成速度 [mol/(L・s)] を有効数字2桁で求めよ。",
+    "givenConstants": "体積 V = 200 mL = 0.200 L, 時間 Δt = 4 min = 240 s",
+    "steps": [
+      {
+        "stepTitle": "① N₂O₅ のモル濃度変化 Δ[N₂O₅] を求める",
+        "formula": "Δc = Δn / V",
+        "calculation": "(0.82 - 0.70) / 0.200 = 0.12 / 0.200 = 0.60 mol/L",
+        "intermediateResult": "0.60 mol/L"
+      },
+      {
+        "stepTitle": "② 時間を秒 [s] に直して N₂O₅ の平均分解速度を求める",
+        "formula": "v(N₂O₅) = Δc / Δt",
+        "calculation": "Δt = (8 - 4) × 60 = 240 s → v(N₂O₅) = 0.60 / 240 = 2.5×10⁻³ mol/(L・s)",
+        "intermediateResult": "v(N₂O₅) = 2.5×10⁻³ mol/(L・s)"
+      },
+      {
+        "stepTitle": "③ 係数比（N₂O₅ : O₂ = 2 : 1）から O₂ の平均生成速度を求める",
+        "formula": "v(O₂) = (1/2) × v(N₂O₅)",
+        "calculation": "(1/2) × 2.5×10⁻³ = 1.25×10⁻³ ≒ 1.3×10⁻³ mol/(L・s)",
+        "intermediateResult": "v(O₂) = 1.3×10⁻³ mol/(L・s)"
+      }
+    ],
+    "finalAnswer": "N₂O₅：2.5×10⁻³ mol/(L・s) ／ O₂：1.3×10⁻³ mol/(L・s)",
+    "acceptedAnswers": [
+      "2.5×10^-3,1.3×10^-3",
+      "0.0025,0.0013"
+    ],
+    "unitLabel": "mol/(L・s)",
+    "relatedSheetId": "m_rate_01"
+  },
+  {
+    "id": "rate_005",
+    "unit": "rate",
+    "subtopic": "反応速度を変える条件",
+    "source": "問題集",
+    "sourceRef": "問題集 p.187 No.291",
+    "difficulty": 1,
+    "type": "choice",
+    "modes": [
+      "choice",
+      "battle"
+    ],
+    "prompt": "「同じモル濃度の塩酸と酢酸に、同じ質量の亜鉛の小片を入れると、塩酸の方が激しく水素を発生する」という現象に最も関係が深い条件はどれか。",
+    "options": [
+      {
+        "id": "A",
+        "label": "濃度（H⁺ のモル濃度の違い）",
+        "isCorrect": true,
+        "explanation": "正解。塩酸は強酸（電離度≒1）で酢酸は弱酸（電離度小）なので、同じ酸のモル濃度でも実際に亜鉛と反応する水素イオン [H⁺] の濃度が塩酸の方が圧倒的に高い。",
+        "relatedSheetId": "m_rate_03"
+      },
+      {
+        "id": "B",
+        "label": "触媒",
+        "isCorrect": false,
+        "explanation": "誤り。塩酸・酢酸の H⁺ は反応物そのものであり触媒ではない。触媒の例は「過酸化水素に酸化マンガン(Ⅳ)を加える」である。",
+        "relatedSheetId": "m_rate_03"
+      },
+      {
+        "id": "C",
+        "label": "表面積",
+        "isCorrect": false,
+        "explanation": "誤り。表面積が関係する代表例は「アルミニウムのかたまりより粉末の方が激しく燃える」である。",
+        "relatedSheetId": "m_rate_03"
+      },
+      {
+        "id": "D",
+        "label": "光",
+        "isCorrect": false,
+        "explanation": "誤り。光が関係する代表例は「濃硝酸は光分解を防ぐため褐色の瓶に入れて保存する」である。",
+        "relatedSheetId": "m_rate_03"
+      }
+    ]
+  },
+  {
+    "id": "rate_006",
+    "unit": "rate",
+    "subtopic": "反応速度・触媒・濃度の正誤",
+    "source": "問題集",
+    "sourceRef": "問題集 p.188 No.292",
+    "difficulty": 2,
+    "type": "choice",
+    "modes": [
+      "choice",
+      "battle"
+    ],
+    "prompt": "反応速度と触媒・濃度に関する記述のうち、誤っているものを1つ選べ。",
+    "options": [
+      {
+        "id": "A",
+        "label": "触媒は反応の活性化エネルギーを減少させるので、触媒を加えると反応エンタルピーの絶対値も小さくなる。",
+        "isCorrect": true,
+        "explanation": "正解（誤り文）。触媒は山の高さ（活性化エネルギー）を下げるだけで、反応物と生成物のエネルギー差である「反応エンタルピー」は一切変化しない。",
+        "relatedSheetId": "m_rate_03"
+      },
+      {
+        "id": "B",
+        "label": "反応速度定数 k は温度とともに変化するが、反応物の濃度にはよらない。",
+        "isCorrect": false,
+        "explanation": "正しい記述。k は温度を上げたり触媒を加えたりすると大きくなるが、濃度を変えても一定である。",
+        "relatedSheetId": "m_rate_02"
+      },
+      {
+        "id": "C",
+        "label": "大きな発熱を伴う反応ほど、反応速度が大きいとは限らない。",
+        "isCorrect": false,
+        "explanation": "正しい記述。反応の速さは反応エンタルピーではなく「活性化エネルギー」の大きさで決まる（例：常温の H₂ と O₂ の混合気体は発熱が大きいが、活性化エネルギーが高くほとんど反応しない）。",
+        "relatedSheetId": "m_rate_03"
+      },
+      {
+        "id": "D",
+        "label": "気体分子の平均的な速さを大きくすると、一般に反応速度は大きくなる。",
+        "isCorrect": false,
+        "explanation": "正しい記述。分子の運動エネルギーが大きい（高温）ほど、活性化エネルギーを超える粒子の割合が増え、反応速度が大きくなる。",
+        "relatedSheetId": "m_rate_03"
+      }
+    ]
+  },
+  {
+    "id": "rate_007",
+    "unit": "rate",
+    "subtopic": "活性化エネルギーと反応経路図",
+    "source": "問題集",
+    "sourceRef": "問題集 p.186 例題3 / p.188 No.294 / プリント②",
+    "difficulty": 2,
+    "type": "choice",
+    "modes": [
+      "choice",
+      "battle"
+    ],
+    "prompt": "発熱反応 H₂ + I₂ → 2HI のエネルギー図において、生成物（2HI）のエネルギーを E₁、反応物（H₂+I₂）を E₂、触媒なしの遷移状態を E₃ とする（E₁ ＜ E₂ ＜ E₃）。「逆反応の活性化エネルギー」を表す式はどれか。",
+    "svgDiagram": {
+      "type": "energy_diagram",
+      "reactant": "H₂ + I₂ (E₂)",
+      "product": "2HI (E₁)",
+      "peak": "E₃"
+    },
+    "options": [
+      {
+        "id": "A",
+        "label": "E₃ - E₁",
+        "isCorrect": true,
+        "explanation": "正解。逆反応（2HI → H₂ + I₂）では生成物側の 2HI（高さ E₁）が出発点となるため、山の頂上（E₃）までの高さ E₃ - E₁ が逆反応の活性化エネルギーである。",
+        "relatedSheetId": "m_rate_03"
+      },
+      {
+        "id": "B",
+        "label": "E₃ - E₂",
+        "isCorrect": false,
+        "explanation": "誤り。これは「正反応（H₂ + I₂ → 2HI）の活性化エネルギー」である。",
+        "relatedSheetId": "m_rate_03"
+      },
+      {
+        "id": "C",
+        "label": "E₂ - E₁",
+        "isCorrect": false,
+        "explanation": "誤り。これは「逆反応の反応エンタルピー（または正反応の発熱量）」であり、山の頂上 E₃ までの活性化エネルギーではない。",
+        "relatedSheetId": "m_rate_03"
+      },
+      {
+        "id": "D",
+        "label": "E₁ - E₂",
+        "isCorrect": false,
+        "explanation": "誤り。これは「正反応の反応エンタルピー ΔH」（負の値＝発熱反応）を表す。",
+        "relatedSheetId": "m_rate_03"
+      }
+    ]
+  },
+  {
+    "id": "rate_008",
+    "unit": "rate",
+    "subtopic": "工業的触媒と過酸化水素の触媒",
+    "source": "問題集",
+    "sourceRef": "問題集 p.188 No.293(2) / 授業プリント②",
+    "difficulty": 1,
+    "type": "choice",
+    "modes": [
+      "choice",
+      "battle"
+    ],
+    "prompt": "工業的製法または過酸化水素の分解と、それに用いられる触媒の組合せとして、誤っているものを1つ選べ。",
+    "options": [
+      {
+        "id": "A",
+        "label": "ハーバー・ボッシュ法（N₂ + 3H₂ → 2NH₃）：酸化バナジウム(Ⅴ) V₂O₅",
+        "isCorrect": true,
+        "explanation": "正解（誤り文）。ハーバー・ボッシュ法の触媒は「四酸化三鉄 Fe₃O₄」を主成分とする鉄触媒である。V₂O₅ は硫酸の製造法（接触法：2SO₂ + O₂ → 2SO₃）の触媒である。",
+        "relatedSheetId": "m_rate_04"
+      },
+      {
+        "id": "B",
+        "label": "オストワルト法（4NH₃ + 5O₂ → 4NO + 6H₂O）：白金 Pt",
+        "isCorrect": false,
+        "explanation": "正しい記述。硝酸の工業的製法であるオストワルト法では白金網（Pt）を触媒に用いる。",
+        "relatedSheetId": "m_rate_04"
+      },
+      {
+        "id": "C",
+        "label": "過酸化水素の分解（均一触媒）：塩化鉄(Ⅲ)水溶液 FeCl₃aq",
+        "isCorrect": false,
+        "explanation": "正しい記述。FeCl₃aq は反応物（H₂O₂aq）と同じ液相で混ざって働く「均一触媒」である。",
+        "relatedSheetId": "sheet_rate_01"
+      },
+      {
+        "id": "D",
+        "label": "過酸化水素の分解（酵素）：カタラーゼ（最適温度 40℃ 前後）",
+        "isCorrect": false,
+        "explanation": "正しい記述。カタラーゼは生体触媒（酵素）であり、温度を上げすぎると変性して失活するため、働きやすい最適温度（約40℃前後）が決まっている。",
+        "relatedSheetId": "sheet_rate_01"
+      }
+    ]
+  },
+  {
+    "id": "rate_009",
+    "unit": "rate",
+    "subtopic": "温度上昇と反応速度倍率",
+    "source": "問題集",
+    "sourceRef": "問題集 p.185 例題1(3)",
+    "difficulty": 1,
+    "type": "input",
+    "modes": [
+      "input",
+      "battle"
+    ],
+    "prompt": "ある化学反応では、温度を 10 K 上げると反応速度が 2倍になる。温度を 30 K 上げると反応速度はおよそ何倍になるか（数値のみで答えよ）。",
+    "displayAnswer": "8",
+    "acceptedAnswers": [
+      "8",
+      "8倍"
+    ],
+    "keyboardPresets": [
+      "2",
+      "4",
+      "6",
+      "8",
+      "16",
+      "倍"
+    ],
+    "explanation": "10 K ごとに 2倍になるため、30 K（10 K × 3回）上昇すると 2 × 2 × 2 = 2³ = 8倍になる。2 × 3 = 6倍としないように注意。",
+    "commonMistakes": [
+      "2 × 3 = 6倍と足し算・比例的に計算してしまう"
+    ],
+    "relatedSheetId": "m_rate_03"
+  },
+  {
+    "id": "rate_010",
+    "unit": "rate",
+    "subtopic": "過酸化水素分解のデータ解析",
+    "source": "問題集",
+    "sourceRef": "問題集 p.187 No.290",
+    "difficulty": 2,
+    "type": "calc_step",
+    "modes": [
+      "calc_step",
+      "input"
+    ],
+    "prompt": "1.00 mol/L の過酸化水素水 10.0 mL に触媒を加えて分解（2H₂O₂ → 2H₂O + O₂）した。6分後の [H₂O₂] は 0.26 mol/L、9分後までに発生した O₂ は 0.0044 mol であった。9分後の [H₂O₂] と、6〜9分の平均反応速度 [mol/(L・min)] を求めよ（体積不変）。",
+    "givenConstants": "初期 H₂O₂ = 1.00 mol/L × 0.0100 L = 0.0100 mol",
+    "steps": [
+      {
+        "stepTitle": "① 9分後までに分解した H₂O₂ と残存濃度を求める",
+        "formula": "分解した n(H₂O₂) = 2 × n(O₂)",
+        "calculation": "分解量 = 2 × 0.0044 = 0.0088 mol → 残り = 0.0100 - 0.0088 = 0.0012 mol → 濃度 = 0.0012 / 0.0100 = 0.12 mol/L",
+        "intermediateResult": "9分後の [H₂O₂] = 0.12 mol/L"
+      },
+      {
+        "stepTitle": "② 6分〜9分の平均反応速度を求める",
+        "formula": "v = (c₆ - c₉) / (9 - 6)",
+        "calculation": "(0.26 - 0.12) / 3 = 0.14 / 3 = 0.0466... ≒ 0.047 mol/(L・min)",
+        "intermediateResult": "v = 0.047 mol/(L・min)"
+      }
+    ],
+    "finalAnswer": "9分後濃度：0.12 mol/L ／ 平均反応速度：0.047 mol/(L・min)",
+    "acceptedAnswers": [
+      "0.12,0.047",
+      "0.047"
+    ],
+    "unitLabel": "mol/L, mol/(L・min)",
+    "relatedSheetId": "m_rate_01"
+  }
+]

@@ -1,0 +1,545 @@
+[
+  {
+    "id": "bat_001",
+    "unit": "battery",
+    "subtopic": "ボルタ電池",
+    "source": "問題集",
+    "sourceRef": "問題集 p.176 No.266 / 基本トレ p.7",
+    "difficulty": 1,
+    "type": "choice",
+    "modes": [
+      "choice",
+      "battle"
+    ],
+    "prompt": "希硫酸に亜鉛板と銅板を浸したボルタ電池について、正しい記述を1つ選べ。",
+    "svgDiagram": {
+      "type": "volta_cell"
+    },
+    "options": [
+      {
+        "id": "A",
+        "label": "亜鉛板が負極になり、酸化反応が起こって電子が亜鉛板から銅板へ移動する。",
+        "isCorrect": true,
+        "explanation": "正解。イオン化傾向は Zn ＞ Cu なので、亜鉛板が負極となって Zn → Zn²⁺ + 2e⁻（酸化）が起こり、放出された電子は外部回路を通って銅板（正極）へ移動する。",
+        "relatedSheetId": "m_bat_04"
+      },
+      {
+        "id": "B",
+        "label": "銅板が負極になり、銅板上で水素イオンが還元される。",
+        "isCorrect": false,
+        "explanation": "誤り。銅板上で 2H⁺ + 2e⁻ → H₂（還元）が起こるのは正しいが、還元反応が起こる極は「正極」である。",
+        "relatedSheetId": "m_bat_01"
+      },
+      {
+        "id": "C",
+        "label": "亜鉛板をマグネシウム板に変えると、起電力は小さくなる。",
+        "isCorrect": false,
+        "explanation": "誤り。イオン化傾向は Mg ＞ Zn ＞ Cu なので、Cuとのイオン化傾向の差は大きくなり、起電力も大きくなる。",
+        "relatedSheetId": "m_bat_02"
+      },
+      {
+        "id": "D",
+        "label": "電流を流し続けても、起電力は約 1.1 V で一定に保たれる。",
+        "isCorrect": false,
+        "explanation": "誤り。正極（銅板）表面が H₂ の気泡で覆われる（分極）ため、すぐに約 0.4 V 程度まで急激に低下する。H₂O₂ や K₂Cr₂O₇ などの酸化剤（減極剤）を加えると防げる。",
+        "relatedSheetId": "m_bat_04"
+      }
+    ]
+  },
+  {
+    "id": "bat_002",
+    "unit": "battery",
+    "subtopic": "ダニエル電池",
+    "source": "問題集",
+    "sourceRef": "問題集 p.173 例題1 / p.176 No.267",
+    "difficulty": 1,
+    "type": "choice",
+    "modes": [
+      "choice",
+      "battle"
+    ],
+    "prompt": "ダニエル電池 (－) Zn | ZnSO₄aq | CuSO₄aq | Cu (+) を放電させたときの変化として、正しいものを1つ選べ。",
+    "svgDiagram": {
+      "type": "daniell_cell",
+      "leftMetal": "Zn",
+      "rightMetal": "Cu"
+    },
+    "options": [
+      {
+        "id": "A",
+        "label": "素焼き板を通って、Zn²⁺ が硫酸亜鉛水溶液から硫酸銅(Ⅱ)水溶液の方へ移動する。",
+        "isCorrect": true,
+        "explanation": "正解。負極側では Zn²⁺ が増えて正に偏り、正極側では Cu²⁺ が減って負に偏るため、電気的中性を保つように陽イオンの Zn²⁺ が正極側へ、SO₄²⁻ が負極側へ移動する。",
+        "relatedSheetId": "m_bat_06"
+      },
+      {
+        "id": "B",
+        "label": "素焼き板を通って、SO₄²⁻ が硫酸亜鉛水溶液から硫酸銅(Ⅱ)水溶液の方へ移動する。",
+        "isCorrect": false,
+        "explanation": "誤り。移動方向が逆。陰イオンである SO₄²⁻ は、陽イオンが過剰になる負極（硫酸亜鉛水溶液）側へ移動する。",
+        "relatedSheetId": "m_bat_06"
+      },
+      {
+        "id": "C",
+        "label": "ZnSO₄aq を濃く、CuSO₄aq を薄くすると、取り出せる電気量が多くなる。",
+        "isCorrect": false,
+        "explanation": "誤り。逆である。正極活物質である Cu²⁺ を豊富にするため CuSO₄aq を濃くし、負極から溶け出す Zn²⁺ の受け皿として ZnSO₄aq を薄くすると長時間放電できる。",
+        "relatedSheetId": "m_bat_06"
+      },
+      {
+        "id": "D",
+        "label": "外部回路では、電流は亜鉛板から銅板の向きに流れる。",
+        "isCorrect": false,
+        "explanation": "誤り。亜鉛板→銅板に流れるのは「電子」である。電流の向きは電子と逆の「銅板（正極）→亜鉛板（負極）」となる。",
+        "relatedSheetId": "m_bat_02"
+      }
+    ]
+  },
+  {
+    "id": "bat_003",
+    "unit": "battery",
+    "subtopic": "ダニエル電池（正誤・計算）",
+    "source": "基本トレ",
+    "sourceRef": "基本トレ p.8 ダニエル電池",
+    "difficulty": 2,
+    "type": "choice",
+    "modes": [
+      "choice",
+      "battle"
+    ],
+    "prompt": "ダニエル電池に関する記述 a〜c の正誤の組合せとして正しいものを選べ（F = 96500 C/mol）。\na：正極では銅(Ⅱ)イオンが還元される。\nb：正極と負極の質量の和は常に一定である。\nc：0.020 mol の亜鉛が反応したとき、発生する電気量の最大値は 1930 C である。",
+    "svgDiagram": {
+      "type": "daniell_cell",
+      "leftMetal": "Zn",
+      "rightMetal": "Cu"
+    },
+    "options": [
+      {
+        "id": "A",
+        "label": "a：正　b：誤　c：誤",
+        "isCorrect": true,
+        "explanation": "正解。a：Cu²⁺ + 2e⁻ → Cu で還元（正）。b：Zn 1 mol（65.4 g）減少に対し Cu 1 mol（63.5 g）増加で原子量が異なるため和は一定にならない（誤）。c：Zn 0.020 mol で e⁻ は 0.040 mol 流れるため 0.040 × 96500 = 3860 C（誤）。",
+        "relatedSheetId": "m_bat_05"
+      },
+      {
+        "id": "B",
+        "label": "a：正　b：正　c：誤",
+        "isCorrect": false,
+        "explanation": "誤り。bの引っかけに注意。溶ける Zn と析出する Cu の「物質量（mol）」は等しいが、原子量が異なる（Zn=65.4, Cu=63.5）ため「質量の和」は減少していく。",
+        "relatedSheetId": "m_bat_05"
+      },
+      {
+        "id": "C",
+        "label": "a：正　b：誤　c：正",
+        "isCorrect": false,
+        "explanation": "誤り。cは 2価のイオンになる点を見落とした計算ミス（0.020 × 96500 = 1930 C）。Zn → Zn²⁺ + 2e⁻ なので電子は Zn の2倍の 0.040 mol 流れ、3860 C になる。",
+        "relatedSheetId": "m_bat_05"
+      },
+      {
+        "id": "D",
+        "label": "a：誤　b：誤　c：誤",
+        "isCorrect": false,
+        "explanation": "誤り。正極では溶液中の Cu²⁺ が電子を2個受け取って単体 Cu になる還元反応が起こるため、aは正しい。",
+        "relatedSheetId": "m_bat_05"
+      }
+    ]
+  },
+  {
+    "id": "bat_004",
+    "unit": "battery",
+    "subtopic": "電池の起電力",
+    "source": "基本トレ",
+    "sourceRef": "基本トレ p.9 / 問題集 p.176 No.268 / プリント③",
+    "difficulty": 1,
+    "type": "choice",
+    "modes": [
+      "choice",
+      "battle"
+    ],
+    "prompt": "素焼き板で仕切ったダニエル型電池において、金属 b が正極となり、しかも起電力が最も大きくなる金属 (a, b) の組合せを選べ（水溶液濃度は同じ）。",
+    "svgDiagram": {
+      "type": "daniell_cell",
+      "leftMetal": "a",
+      "rightMetal": "b"
+    },
+    "options": [
+      {
+        "id": "A",
+        "label": "a：亜鉛 Zn　／　b：銀 Ag",
+        "isCorrect": true,
+        "explanation": "正解。イオン化傾向は Zn ＞ Pb ＞ Cu ＞ Ag。a が負極・b が正極になるには a ＞ b である必要があり、その差が最大の (Zn, Ag) が最大起電力を示す。",
+        "relatedSheetId": "m_bat_02"
+      },
+      {
+        "id": "B",
+        "label": "a：銀 Ag　／　b：亜鉛 Zn",
+        "isCorrect": false,
+        "explanation": "誤り。イオン化傾向の差は最大だが、Zn の方が大きいため b（Zn）が「負極」になってしまう。条件の「b が正極」を満たさない。",
+        "relatedSheetId": "m_bat_02"
+      },
+      {
+        "id": "C",
+        "label": "a：鉛 Pb　／　b：銅 Cu",
+        "isCorrect": false,
+        "explanation": "誤り。Pb ＞ Cu なので b が正極にはなるが、Zn と Ag のペアよりイオン化傾向の差が小さいため起電力は最大にならない。",
+        "relatedSheetId": "m_bat_02"
+      },
+      {
+        "id": "D",
+        "label": "a：銅 Cu　／　b：銀 Ag",
+        "isCorrect": false,
+        "explanation": "誤り。Cu ＞ Ag で b が正極になるが、イオン化列で隣り合うため差が小さく、起電力も小さい。",
+        "relatedSheetId": "m_bat_02"
+      }
+    ]
+  },
+  {
+    "id": "bat_005",
+    "unit": "battery",
+    "subtopic": "電池の性質総合",
+    "source": "問題集",
+    "sourceRef": "問題集 p.177 No.272",
+    "difficulty": 2,
+    "type": "choice",
+    "modes": [
+      "choice",
+      "battle"
+    ],
+    "prompt": "電池の性質に関する次の記述のうち、正しいものを1つ選べ。",
+    "options": [
+      {
+        "id": "A",
+        "label": "鉛蓄電池を放電すると、電解質水溶液の密度が減少する。",
+        "isCorrect": true,
+        "explanation": "正解。全体反応 Pb + PbO₂ + 2H₂SO₄ → 2PbSO₄ + 2H₂O により、密度の大きい H₂SO₄ が消費され H₂O が生成するため、濃度・密度ともに減少する。",
+        "relatedSheetId": "m_bat_07"
+      },
+      {
+        "id": "B",
+        "label": "どのような電池でも、放電すると負極では金属がイオン化して質量が減少する。",
+        "isCorrect": false,
+        "explanation": "誤り。鉛蓄電池の負極では Pb + SO₄²⁻ → PbSO₄ + 2e⁻ で不溶性の PbSO₄ が付着するため、逆に質量が増加する。また燃料電池では気体の H₂ が反応する。",
+        "relatedSheetId": "m_bat_07"
+      },
+      {
+        "id": "C",
+        "label": "ダニエル電池を放電すると、2種類の電解質水溶液はともに濃度が減少する。",
+        "isCorrect": false,
+        "explanation": "誤り。正極側の CuSO₄aq は Cu²⁺ が析出して濃度が減少するが、負極側の ZnSO₄aq は Zn が溶け出すため濃度が増加する。",
+        "relatedSheetId": "m_bat_05"
+      },
+      {
+        "id": "D",
+        "label": "ダニエル電池の素焼き板のはたらきは、2溶液の混合だけでなくイオンの移動も完全に遮断することである。",
+        "isCorrect": false,
+        "explanation": "誤り。イオンの移動まで遮断すると電荷が偏って電流が流れなくなる。素焼き板は2溶液の混合を防ぎつつ、イオンは通過させる。",
+        "relatedSheetId": "m_bat_06"
+      }
+    ]
+  },
+  {
+    "id": "bat_006",
+    "unit": "battery",
+    "subtopic": "鉛蓄電池（充放電と反応）",
+    "source": "基本トレ",
+    "sourceRef": "基本トレ p.11 / 問題集 p.173 例題2",
+    "difficulty": 1,
+    "type": "choice",
+    "modes": [
+      "choice",
+      "battle"
+    ],
+    "prompt": "鉛蓄電池の放電および充電に関する記述として、誤りを含むものを1つ選べ。",
+    "svgDiagram": {
+      "type": "lead_acid_battery"
+    },
+    "options": [
+      {
+        "id": "A",
+        "label": "充電するときは、鉛蓄電池の負極を外部電源の正極に、正極を外部電源の負極に接続する。",
+        "isCorrect": true,
+        "explanation": "正解（誤り文）。充電時は放電と逆向きに電子を押し込む必要があるため、外部電源の「正極と正極」「負極と負極」をそれぞれ接続する。",
+        "relatedSheetId": "m_bat_07"
+      },
+      {
+        "id": "B",
+        "label": "放電すると、正極の酸化鉛(Ⅳ)は還元されて硫酸鉛(Ⅱ)になり、質量が増加する。",
+        "isCorrect": false,
+        "explanation": "正しい記述。PbO₂ + 4H⁺ + SO₄²⁻ + 2e⁻ → PbSO₄ + 2H₂O。PbO₂（式量239）が PbSO₄（式量303）に変わるため、e⁻ 2 mol あたり SO₂ 分の 64 g 増加する。",
+        "relatedSheetId": "m_bat_07"
+      },
+      {
+        "id": "C",
+        "label": "放電すると、負極の鉛は酸化されて硫酸鉛(Ⅱ)になり、質量が増加する。",
+        "isCorrect": false,
+        "explanation": "正しい記述。Pb + SO₄²⁻ → PbSO₄ + 2e⁻。Pb（207）が PbSO₄（303）に変わるため、e⁻ 2 mol あたり SO₄ 分の 96 g 増加する。",
+        "relatedSheetId": "m_bat_07"
+      },
+      {
+        "id": "D",
+        "label": "放電のときの電子 e⁻ の流れは、Pb → 外部回路 → PbO₂ の向きである。",
+        "isCorrect": false,
+        "explanation": "正しい記述。還元剤である負極（Pb）から電子が放出され、酸化剤である正極（PbO₂）へ流れ込む。",
+        "relatedSheetId": "m_bat_07"
+      }
+    ]
+  },
+  {
+    "id": "bat_007",
+    "unit": "battery",
+    "subtopic": "鉛蓄電池の半反応式",
+    "source": "問題集",
+    "sourceRef": "問題集 p.176 No.269 / プリント②",
+    "difficulty": 2,
+    "type": "input",
+    "modes": [
+      "input",
+      "battle"
+    ],
+    "prompt": "鉛蓄電池を放電するとき、正極（PbO₂）で起こる変化を電子 e⁻ を含むイオン反応式で答えよ。",
+    "displayAnswer": "PbO₂ + 4H⁺ + SO₄²⁻ + 2e⁻ → PbSO₄ + 2H₂O",
+    "acceptedAnswers": [
+      "PbO2+4H++SO42-+2e-->PbSO4+2H2O",
+      "PbO2+4H++2e-+SO42-->PbSO4+2H2O",
+      "PbO2+SO42-+4H++2e-->PbSO4+2H2O"
+    ],
+    "keyboardPresets": [
+      "PbO₂",
+      "PbSO₄",
+      "SO₄²⁻",
+      "H⁺",
+      "H₂O",
+      "e⁻",
+      "+",
+      "→",
+      "2",
+      "4"
+    ],
+    "explanation": "正極では PbO₂（酸化数+4）が還元されて PbSO₄（+2）になる。O の数を右辺の 2H₂O で合わせ、H の数を左辺の 4H⁺ で合わせたあと、電荷を 2e⁻ で釣り合わせる。",
+    "commonMistakes": [
+      "左辺の 4H⁺ を 2H⁺ にしてしまう",
+      "SO₄²⁻ を書き忘れる"
+    ],
+    "relatedSheetId": "m_bat_07"
+  },
+  {
+    "id": "bat_008",
+    "unit": "battery",
+    "subtopic": "鉛蓄電池の量的計算",
+    "source": "基本トレ",
+    "sourceRef": "基本トレ p.12 / 問題集 p.176 No.269(3)",
+    "difficulty": 2,
+    "type": "calc_step",
+    "modes": [
+      "calc_step",
+      "input"
+    ],
+    "prompt": "鉛蓄電池 (－) Pb | H₂SO₄aq | PbO₂ (+) を 1.0 A の一定電流で 965 秒間放電させた。この放電による負極の質量変化 [g] を求めよ（有効数字2桁、Pb=207, S=32, O=16, F=96500 C/mol）。",
+    "givenConstants": "I = 1.0 A, t = 965 s, F = 96500 C/mol, SO₄ = 96",
+    "steps": [
+      {
+        "stepTitle": "① 流れた電子の物質量 n(e⁻) を求める",
+        "formula": "n(e⁻) = (I × t) / F",
+        "calculation": "(1.0 × 965) / 96500 = 0.010 mol",
+        "intermediateResult": "0.010 mol"
+      },
+      {
+        "stepTitle": "② 負極の半反応式から e⁻ 2 mol あたりの質量変化を確認する",
+        "formula": "Pb + SO₄²⁻ → PbSO₄ + 2e⁻",
+        "calculation": "e⁻ が 2 mol 流れると SO₄（式量 32 + 16×4 = 96）1 mol 分だけ質量が増加する",
+        "intermediateResult": "+96 g / (e⁻ 2 mol)"
+      },
+      {
+        "stepTitle": "③ 0.010 mol の電子に対する質量変化を計算する",
+        "formula": "Δm = n(e⁻) × (96 / 2)",
+        "calculation": "0.010 × 48 = 0.48 g 増加",
+        "intermediateResult": "0.48 g 増加"
+      }
+    ],
+    "finalAnswer": "0.48 g 増加",
+    "acceptedAnswers": [
+      "0.48",
+      "0.48g",
+      "0.48g増加",
+      "+0.48",
+      "+0.48g"
+    ],
+    "unitLabel": "g（増加）",
+    "relatedSheetId": "m_bat_07"
+  },
+  {
+    "id": "bat_009",
+    "unit": "battery",
+    "subtopic": "燃料電池（リン酸型・アルカリ型）",
+    "source": "問題集",
+    "sourceRef": "問題集 p.177 No.270,271 / プリント③ / 基本トレ p.10",
+    "difficulty": 2,
+    "type": "choice",
+    "modes": [
+      "choice",
+      "battle"
+    ],
+    "prompt": "電解質に水酸化カリウム水溶液を用いた「アルカリ型燃料電池」の負極（燃料極）で起こる反応式として、正しいものを選べ。",
+    "svgDiagram": {
+      "type": "fuel_cell",
+      "electrolyte": "KOHaq"
+    },
+    "options": [
+      {
+        "id": "A",
+        "label": "H₂ + 2OH⁻ → 2H₂O + 2e⁻",
+        "isCorrect": true,
+        "explanation": "正解。アルカリ型では溶液中に OH⁻ が豊富なため、H₂ が酸化される際に OH⁻ と反応して H₂O を生じる。なお正極は O₂ + 2H₂O + 4e⁻ → 4OH⁻ である。",
+        "relatedSheetId": "m_bat_08"
+      },
+      {
+        "id": "B",
+        "label": "H₂ → 2H⁺ + 2e⁻",
+        "isCorrect": false,
+        "explanation": "誤り。これは電解質にリン酸水溶液（H₃PO₄aq）を用いた「リン酸型燃料電池」の負極反応である。アルカリ性溶液中では H⁺ はそのまま残らない。",
+        "relatedSheetId": "m_bat_08"
+      },
+      {
+        "id": "C",
+        "label": "O₂ + 2H₂O + 4e⁻ → 4OH⁻",
+        "isCorrect": false,
+        "explanation": "誤り。これはアルカリ型燃料電池の「正極（空気極）」で起こる還元反応である。",
+        "relatedSheetId": "m_bat_08"
+      },
+      {
+        "id": "D",
+        "label": "O₂ + 4H⁺ + 4e⁻ → 2H₂O",
+        "isCorrect": false,
+        "explanation": "誤り。これは「リン酸型燃料電池」の正極反応である。",
+        "relatedSheetId": "m_bat_08"
+      }
+    ]
+  },
+  {
+    "id": "bat_010",
+    "unit": "battery",
+    "subtopic": "燃料電池の計算",
+    "source": "問題集",
+    "sourceRef": "問題集 p.177 No.271(2)",
+    "difficulty": 1,
+    "type": "calc_step",
+    "modes": [
+      "calc_step",
+      "input"
+    ],
+    "prompt": "アルカリ型燃料電池 (－) H₂ | KOHaq | O₂ (+) において、負極で 0.200 mol の水素が消費された。このとき正極で消費された酸素は標準状態で何 L か。",
+    "givenConstants": "標準状態の気体1 mol = 22.4 L",
+    "steps": [
+      {
+        "stepTitle": "① 燃料電池の全体反応式を確認する",
+        "formula": "2H₂ + O₂ → 2H₂O",
+        "calculation": "消費される物質量の比は H₂ : O₂ = 2 : 1",
+        "intermediateResult": "n(O₂) = (1/2) n(H₂)"
+      },
+      {
+        "stepTitle": "② 消費された O₂ の物質量と体積を計算する",
+        "formula": "V(O₂) = (0.200 / 2) × 22.4",
+        "calculation": "0.100 × 22.4 = 2.24 L",
+        "intermediateResult": "2.24 L"
+      }
+    ],
+    "finalAnswer": "2.24 L",
+    "acceptedAnswers": [
+      "2.24",
+      "2.24L"
+    ],
+    "unitLabel": "L",
+    "relatedSheetId": "m_bat_08"
+  },
+  {
+    "id": "bat_011",
+    "unit": "battery",
+    "subtopic": "実用電池の比較",
+    "source": "授業プリント",
+    "sourceRef": "授業プリント③ 実用電池一覧 / 問題集 p.170",
+    "difficulty": 2,
+    "type": "choice",
+    "modes": [
+      "choice",
+      "battle"
+    ],
+    "prompt": "実用電池の組合せ（電池名：区分・正極活物質・起電力の目安）として、正しいものを1つ選べ。",
+    "options": [
+      {
+        "id": "A",
+        "label": "リチウムイオン電池：二次電池・LiCoO₂・約 3.7〜4.1 V",
+        "isCorrect": true,
+        "explanation": "正解。負極に Li を含む黒鉛（LiC₆）、正極にコバルト酸リチウム（LiCoO₂）、有機溶媒電解質を用いる高電圧の二次電池で、スマホやPCに使われる。",
+        "relatedSheetId": "sheet_bat_03"
+      },
+      {
+        "id": "B",
+        "label": "リチウム電池：二次電池・MnO₂・約 3.0 V",
+        "isCorrect": false,
+        "explanation": "誤り。リチウムイオン電池と混同しやすい！金属 Li を負極に用いる「リチウム電池」は充電できない「一次電池」である。",
+        "relatedSheetId": "sheet_bat_03"
+      },
+      {
+        "id": "C",
+        "label": "ニッケル・水素電池：一次電池・NiO(OH)・約 1.2 V",
+        "isCorrect": false,
+        "explanation": "誤り。ニッケル・水素電池（負極：水素吸蔵合金 MH）はハイブリッド車などに使われる「二次電池」である。",
+        "relatedSheetId": "sheet_bat_03"
+      },
+      {
+        "id": "D",
+        "label": "酸化銀電池：二次電池・Ag₂O・約 1.55 V",
+        "isCorrect": false,
+        "explanation": "誤り。酸化銀電池（負極 Zn、電解質 KOH、正極 Ag₂O）は時計や電子体温計に使われる「一次電池」である。",
+        "relatedSheetId": "sheet_bat_03"
+      }
+    ]
+  },
+  {
+    "id": "bat_012",
+    "unit": "battery",
+    "subtopic": "3種ダニエル型電池の比較",
+    "source": "授業プリント",
+    "sourceRef": "授業プリント③ 演習問題",
+    "difficulty": 2,
+    "type": "choice",
+    "modes": [
+      "choice",
+      "battle"
+    ],
+    "prompt": "電池①（Zn | ZnSO₄aq | CuSO₄aq | Cu）、電池②（Zn | ZnSO₄aq | NiSO₄aq | Ni）、電池③（Cu | CuSO₄aq | NiSO₄aq | Ni）について、誤っている記述を選べ。",
+    "svgDiagram": {
+      "type": "three_daniell_cells"
+    },
+    "options": [
+      {
+        "id": "A",
+        "label": "電池②の Ni 板と電池③の Ni 板では、どちらも Ni²⁺ + 2e⁻ → Ni の反応が起こる。",
+        "isCorrect": true,
+        "explanation": "正解（誤り文）。イオン化傾向は Zn ＞ Ni ＞ Cu。電池②では Ni が正極なので Ni²⁺ + 2e⁻ → Ni が起こるが、電池③では Ni が負極になるため逆の Ni → Ni²⁺ + 2e⁻ が起こる。",
+        "relatedSheetId": "m_bat_02"
+      },
+      {
+        "id": "B",
+        "label": "電池①を通電し続けると、ZnSO₄ 水溶液は無色のままだが、CuSO₄ 水溶液の青色は薄くなる。",
+        "isCorrect": false,
+        "explanation": "正しい記述。青色の原因である Cu²⁺ が正極で Cu として析出して減少するため青色が薄くなる。Zn²⁺ は無色である。",
+        "relatedSheetId": "m_bat_05"
+      },
+      {
+        "id": "C",
+        "label": "3つの電池の中で最も起電力が大きいのは電池①である。",
+        "isCorrect": false,
+        "explanation": "正しい記述。Zn ＞ Ni ＞ Cu より、Zn と Cu のイオン化傾向の差が最も大きいため電池①が最大起電力となる。",
+        "relatedSheetId": "m_bat_02"
+      },
+      {
+        "id": "D",
+        "label": "電池①の正極では Cu²⁺ + 2e⁻ → Cu の還元反応が起こる。",
+        "isCorrect": false,
+        "explanation": "正しい記述。通常のダニエル電池そのものである。",
+        "relatedSheetId": "m_bat_05"
+      }
+    ]
+  }
+]

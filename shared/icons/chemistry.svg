@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="bg-chem" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#06B6D4"/>
+      <stop offset="100%" stop-color="#0E7490"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#bg-chem)"/>
+  <path d="M25 14H39M27 14V25L17.5 43.5C16.2 46 18 49 20.8 49H43.2C46 49 47.8 46 46.5 43.5L37 25V14" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M21 37H43L45.5 42.5C46.3 44.3 45 46.5 43 46.5H21C19 46.5 17.7 44.3 18.5 42.5L21 37Z" fill="#A5F3FC" fill-opacity="0.85"/>
+  <circle cx="28" cy="42" r="2" fill="#0E7490"/>
+  <circle cx="35.5" cy="40" r="1.7" fill="#0E7490"/>
+  <circle cx="32" cy="21" r="1.8" fill="#FEF08A"/>
+</svg>

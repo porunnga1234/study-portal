@@ -1,0 +1,1123 @@
+{
+  "version": "1.0.0",
+  "meta": {
+    "subject": "高校化学（電池・電気分解・化学反応の速さ）",
+    "cloakFilters": [
+      {
+        "id": "term",
+        "label": "語句のみ隠す"
+      },
+      {
+        "id": "formula_value",
+        "label": "化学式・反応式・数値のみ隠す"
+      },
+      {
+        "id": "all",
+        "label": "すべて隠す"
+      }
+    ]
+  },
+  "sheets": [
+    {
+      "id": "sheet_bat_01",
+      "unit": "battery",
+      "title": "酸化還元と電池の基本原理",
+      "source": "問題集 p.170 / 授業プリント①",
+      "items": [
+        {
+          "id": "m_bat_01",
+          "heading": "電池の定義と極の反応",
+          "segments": [
+            {
+              "text": "電池は酸化還元反応を利用して、"
+            },
+            {
+              "text": "化学エネルギー",
+              "cloak": "term"
+            },
+            {
+              "text": "を"
+            },
+            {
+              "text": "電気エネルギー",
+              "cloak": "term"
+            },
+            {
+              "text": "に変換する装置である。イオン化傾向が"
+            },
+            {
+              "text": "大きい",
+              "cloak": "term"
+            },
+            {
+              "text": "金属が"
+            },
+            {
+              "text": "負極",
+              "cloak": "term"
+            },
+            {
+              "text": "となり、電子 e⁻ を放出して"
+            },
+            {
+              "text": "酸化",
+              "cloak": "term"
+            },
+            {
+              "text": "反応が起こる。一方、"
+            },
+            {
+              "text": "正極",
+              "cloak": "term"
+            },
+            {
+              "text": "では電子を受け取る"
+            },
+            {
+              "text": "還元",
+              "cloak": "term"
+            },
+            {
+              "text": "反応が起こる。"
+            }
+          ]
+        },
+        {
+          "id": "m_bat_02",
+          "heading": "電子・電流の向きと起電力",
+          "segments": [
+            {
+              "text": "導線内を電子は"
+            },
+            {
+              "text": "負極 → 正極",
+              "cloak": "term"
+            },
+            {
+              "text": "へ流れ、電流は"
+            },
+            {
+              "text": "正極 → 負極",
+              "cloak": "term"
+            },
+            {
+              "text": "へ流れる。2種類の金属のイオン化傾向の差が"
+            },
+            {
+              "text": "大きい",
+              "cloak": "term"
+            },
+            {
+              "text": "ほど、電池の"
+            },
+            {
+              "text": "起電力",
+              "cloak": "term"
+            },
+            {
+              "text": "は大きくなる。"
+            }
+          ]
+        },
+        {
+          "id": "m_bat_03",
+          "heading": "活物質と一次・二次電池",
+          "segments": [
+            {
+              "text": "電子を与える負極の反応物質（還元剤）を"
+            },
+            {
+              "text": "負極活物質",
+              "cloak": "term"
+            },
+            {
+              "text": "、電子を受け取る正極の反応物質（酸化剤）を"
+            },
+            {
+              "text": "正極活物質",
+              "cloak": "term"
+            },
+            {
+              "text": "という。充電できない電池を"
+            },
+            {
+              "text": "一次電池",
+              "cloak": "term"
+            },
+            {
+              "text": "、逆向きに電流を流して充電できる電池を"
+            },
+            {
+              "text": "二次電池（蓄電池）",
+              "cloak": "term"
+            },
+            {
+              "text": "という。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sheet_bat_02",
+      "unit": "battery",
+      "title": "ボルタ電池・ダニエル電池",
+      "source": "問題集 p.170,173 / 基本トレ p.7 / 授業プリント①②",
+      "items": [
+        {
+          "id": "m_bat_04",
+          "heading": "ボルタ電池の構成と分極",
+          "segments": [
+            {
+              "text": "電池式："
+            },
+            {
+              "text": "(－) Zn | H₂SO₄aq | Cu (+)",
+              "cloak": "formula"
+            },
+            {
+              "text": "。負極："
+            },
+            {
+              "text": "Zn → Zn²⁺ + 2e⁻",
+              "cloak": "formula"
+            },
+            {
+              "text": "、正極："
+            },
+            {
+              "text": "2H⁺ + 2e⁻ → H₂",
+              "cloak": "formula"
+            },
+            {
+              "text": "。初期起電力は約"
+            },
+            {
+              "text": "1.1 V",
+              "cloak": "value"
+            },
+            {
+              "text": "だが、正極表面に発生した"
+            },
+            {
+              "text": "H₂（水素の気泡）",
+              "cloak": "term"
+            },
+            {
+              "text": "が覆う（分極）ため、すぐに約"
+            },
+            {
+              "text": "0.4 V",
+              "cloak": "value"
+            },
+            {
+              "text": "まで低下する。防止には"
+            },
+            {
+              "text": "H₂O₂ や K₂Cr₂O₇",
+              "cloak": "formula"
+            },
+            {
+              "text": "などの酸化剤（減極剤）を加える。"
+            }
+          ]
+        },
+        {
+          "id": "m_bat_05",
+          "heading": "ダニエル電池の反応と起電力",
+          "segments": [
+            {
+              "text": "電池式："
+            },
+            {
+              "text": "(－) Zn | ZnSO₄aq | CuSO₄aq | Cu (+)",
+              "cloak": "formula"
+            },
+            {
+              "text": "。負極（負極活物質 Zn）："
+            },
+            {
+              "text": "Zn → Zn²⁺ + 2e⁻",
+              "cloak": "formula"
+            },
+            {
+              "text": "（質量減少）、正極（正極活物質 CuSO₄）："
+            },
+            {
+              "text": "Cu²⁺ + 2e⁻ → Cu",
+              "cloak": "formula"
+            },
+            {
+              "text": "（質量増加）。全体反応："
+            },
+            {
+              "text": "Zn + Cu²⁺ → Zn²⁺ + Cu",
+              "cloak": "formula"
+            },
+            {
+              "text": "、起電力は約"
+            },
+            {
+              "text": "1.1 V",
+              "cloak": "value"
+            },
+            {
+              "text": "。"
+            }
+          ]
+        },
+        {
+          "id": "m_bat_06",
+          "heading": "素焼き板の役割と長時間放電の条件",
+          "segments": [
+            {
+              "text": "素焼き板の役割は①"
+            },
+            {
+              "text": "2種類の水溶液が混ざるのを防ぐ",
+              "cloak": "term"
+            },
+            {
+              "text": "、②"
+            },
+            {
+              "text": "イオンを通過させて電気的中性を保つ",
+              "cloak": "term"
+            },
+            {
+              "text": "（Zn²⁺がCuSO₄側へ、SO₄²⁻がZnSO₄側へ移動）。長時間電流を流すには、負極側の"
+            },
+            {
+              "text": "ZnSO₄aq を薄く",
+              "cloak": "term"
+            },
+            {
+              "text": "、正極側の"
+            },
+            {
+              "text": "CuSO₄aq を濃く",
+              "cloak": "term"
+            },
+            {
+              "text": "する。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sheet_bat_03",
+      "unit": "battery",
+      "title": "鉛蓄電池・燃料電池",
+      "source": "問題集 p.170,173 / 授業プリント②③",
+      "items": [
+        {
+          "id": "m_bat_07",
+          "heading": "鉛蓄電池の充放電と質量・濃度変化",
+          "segments": [
+            {
+              "text": "電池式："
+            },
+            {
+              "text": "(－) Pb | H₂SO₄aq | PbO₂ (+)",
+              "cloak": "formula"
+            },
+            {
+              "text": "（起電力約"
+            },
+            {
+              "text": "2.0 V",
+              "cloak": "value"
+            },
+            {
+              "text": "の二次電池）。放電時の負極："
+            },
+            {
+              "text": "Pb + SO₄²⁻ → PbSO₄ + 2e⁻",
+              "cloak": "formula"
+            },
+            {
+              "text": "（e⁻ 2 molで +"
+            },
+            {
+              "text": "96 g",
+              "cloak": "value"
+            },
+            {
+              "text": " 増加）、正極："
+            },
+            {
+              "text": "PbO₂ + 4H⁺ + SO₄²⁻ + 2e⁻ → PbSO₄ + 2H₂O",
+              "cloak": "formula"
+            },
+            {
+              "text": "（e⁻ 2 molで +"
+            },
+            {
+              "text": "64 g",
+              "cloak": "value"
+            },
+            {
+              "text": " 増加）。全体："
+            },
+            {
+              "text": "Pb + PbO₂ + 2H₂SO₄ ⇄ 2PbSO₄ + 2H₂O",
+              "cloak": "formula"
+            },
+            {
+              "text": "。放電すると希硫酸の濃度・密度は"
+            },
+            {
+              "text": "減少",
+              "cloak": "term"
+            },
+            {
+              "text": "する。充電時は外部電源の"
+            },
+            {
+              "text": "正極に正極、負極に負極",
+              "cloak": "term"
+            },
+            {
+              "text": "をつなぐ。"
+            }
+          ]
+        },
+        {
+          "id": "m_bat_08",
+          "heading": "燃料電池（リン酸型・アルカリ型）",
+          "segments": [
+            {
+              "text": "リン酸型（電解質 H₃PO₄aq、約"
+            },
+            {
+              "text": "1.2 V",
+              "cloak": "value"
+            },
+            {
+              "text": "）：負極（燃料極）"
+            },
+            {
+              "text": "H₂ → 2H⁺ + 2e⁻",
+              "cloak": "formula"
+            },
+            {
+              "text": "、正極（空気極）"
+            },
+            {
+              "text": "O₂ + 4H⁺ + 4e⁻ → 2H₂O",
+              "cloak": "formula"
+            },
+            {
+              "text": "。アルカリ型（電解質 KOHaq）：負極"
+            },
+            {
+              "text": "H₂ + 2OH⁻ → 2H₂O + 2e⁻",
+              "cloak": "formula"
+            },
+            {
+              "text": "、正極"
+            },
+            {
+              "text": "O₂ + 2H₂O + 4e⁻ → 4OH⁻",
+              "cloak": "formula"
+            },
+            {
+              "text": "。全体反応はいずれも"
+            },
+            {
+              "text": "2H₂ + O₂ → 2H₂O",
+              "cloak": "formula"
+            },
+            {
+              "text": "。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sheet_elec_01",
+      "unit": "electrolysis",
+      "title": "電気分解の原理と各極の反応優先順位",
+      "source": "問題集 p.171,174 / 授業プリント④⑥",
+      "items": [
+        {
+          "id": "m_elec_01",
+          "heading": "陽極と陰極の定義",
+          "segments": [
+            {
+              "text": "外部電源の正極に接続する電極を"
+            },
+            {
+              "text": "陽極",
+              "cloak": "term"
+            },
+            {
+              "text": "といい、電子を失う"
+            },
+            {
+              "text": "酸化",
+              "cloak": "term"
+            },
+            {
+              "text": "反応が起こる。外部電源の負極に接続する電極を"
+            },
+            {
+              "text": "陰極",
+              "cloak": "term"
+            },
+            {
+              "text": "といい、電子を受け取る"
+            },
+            {
+              "text": "還元",
+              "cloak": "term"
+            },
+            {
+              "text": "反応が起こる。"
+            }
+          ]
+        },
+        {
+          "id": "m_elec_02",
+          "heading": "陽極の優先順位と電極付近のpH",
+          "segments": [
+            {
+              "text": "①電極が Pt・C 以外（Cu, Agなど）なら電極自身が溶解："
+            },
+            {
+              "text": "Cu → Cu²⁺ + 2e⁻",
+              "cloak": "formula"
+            },
+            {
+              "text": "。②Pt・C電極での優先順位："
+            },
+            {
+              "text": "I⁻, Br⁻, Cl⁻ ＞ OH⁻ ＞ H₂O ≫ NO₃⁻, SO₄²⁻",
+              "cloak": "formula"
+            },
+            {
+              "text": "。ハロゲンイオンあり："
+            },
+            {
+              "text": "2Cl⁻ → Cl₂ + 2e⁻",
+              "cloak": "formula"
+            },
+            {
+              "text": "、塩基性："
+            },
+            {
+              "text": "4OH⁻ → O₂ + 2H₂O + 4e⁻",
+              "cloak": "formula"
+            },
+            {
+              "text": "、酸性・中性："
+            },
+            {
+              "text": "2H₂O → O₂ + 4H⁺ + 4e⁻",
+              "cloak": "formula"
+            },
+            {
+              "text": "。酸素発生により陽極付近のpHは"
+            },
+            {
+              "text": "小さく（酸性寄り）",
+              "cloak": "term"
+            },
+            {
+              "text": "なる。"
+            }
+          ]
+        },
+        {
+          "id": "m_elec_03",
+          "heading": "陰極の優先順位と電極付近のpH",
+          "segments": [
+            {
+              "text": "還元されやすさの順："
+            },
+            {
+              "text": "Ag⁺, Cu²⁺ ＞ H⁺ ＞ H₂O ≫ Al³⁺ 〜 Li⁺",
+              "cloak": "formula"
+            },
+            {
+              "text": "。Cu²⁺・Ag⁺あり："
+            },
+            {
+              "text": "Cu²⁺ + 2e⁻ → Cu",
+              "cloak": "formula"
+            },
+            {
+              "text": " / "
+            },
+            {
+              "text": "Ag⁺ + e⁻ → Ag",
+              "cloak": "formula"
+            },
+            {
+              "text": "。酸性："
+            },
+            {
+              "text": "2H⁺ + 2e⁻ → H₂",
+              "cloak": "formula"
+            },
+            {
+              "text": "、中性・塩基性："
+            },
+            {
+              "text": "2H₂O + 2e⁻ → H₂ + 2OH⁻",
+              "cloak": "formula"
+            },
+            {
+              "text": "。水素発生により陰極付近のpHは"
+            },
+            {
+              "text": "大きく（塩基性寄り）",
+              "cloak": "term"
+            },
+            {
+              "text": "なる。"
+            }
+          ]
+        },
+        {
+          "id": "m_elec_04",
+          "heading": "ファラデーの法則と直列・並列",
+          "segments": [
+            {
+              "text": "電気量 Q [C] = "
+            },
+            {
+              "text": "電流 I [A] × 時間 t [s]",
+              "cloak": "formula"
+            },
+            {
+              "text": "。電子 1 mol の電気量をファラデー定数といい、F = "
+            },
+            {
+              "text": "9.65 × 10⁴ C/mol",
+              "cloak": "value"
+            },
+            {
+              "text": "。流れた電子の物質量 n(e⁻) = "
+            },
+            {
+              "text": "Q / F = I・t / (9.65 × 10⁴)",
+              "cloak": "formula"
+            },
+            {
+              "text": "。"
+            },
+            {
+              "text": "直列接続",
+              "cloak": "term"
+            },
+            {
+              "text": "ではすべての電解槽に同じ電気量が流れ、"
+            },
+            {
+              "text": "並列接続",
+              "cloak": "term"
+            },
+            {
+              "text": "では各電解槽に流れた電気量の和が電源の電気量と等しい。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sheet_elec_02",
+      "unit": "electrolysis",
+      "title": "銅の電解精錬・溶融塩電解・陽イオン交換膜法",
+      "source": "問題集 p.171,178,180,181 / 授業プリント⑦",
+      "items": [
+        {
+          "id": "m_elec_06",
+          "heading": "銅の電解精錬",
+          "segments": [
+            {
+              "text": "黄銅鉱（主成分 "
+            },
+            {
+              "text": "CuFeS₂",
+              "cloak": "formula"
+            },
+            {
+              "text": "）から得た純度約99%の"
+            },
+            {
+              "text": "粗銅を陽極",
+              "cloak": "term"
+            },
+            {
+              "text": "、"
+            },
+            {
+              "text": "純銅を陰極",
+              "cloak": "term"
+            },
+            {
+              "text": "にして硫酸酸性の CuSO₄ 水溶液を電気分解し、純度"
+            },
+            {
+              "text": "99.99%以上",
+              "cloak": "value"
+            },
+            {
+              "text": "の純銅を陰極に得る。Cuよりイオン化傾向が大きい金属（Zn, Fe, Ni）は"
+            },
+            {
+              "text": "陽イオンとして溶解",
+              "cloak": "term"
+            },
+            {
+              "text": "し、小さい金属（Ag, Au, Pt）は溶けずに陽極の下に沈殿する（"
+            },
+            {
+              "text": "陽極泥",
+              "cloak": "term"
+            },
+            {
+              "text": "）。"
+            }
+          ]
+        },
+        {
+          "id": "m_elec_07",
+          "heading": "アルミニウムの溶融塩電解",
+          "segments": [
+            {
+              "text": "ボーキサイトから精製したアルミナ（"
+            },
+            {
+              "text": "Al₂O₃",
+              "cloak": "formula"
+            },
+            {
+              "text": "、融点約"
+            },
+            {
+              "text": "2054℃",
+              "cloak": "value"
+            },
+            {
+              "text": "）に、融点を下げるため"
+            },
+            {
+              "text": "氷晶石（Na₃AlF₆）",
+              "cloak": "formula"
+            },
+            {
+              "text": "を加えて融解し（約1000℃）、炭素電極で"
+            },
+            {
+              "text": "溶融塩電解（融解塩電解）",
+              "cloak": "term"
+            },
+            {
+              "text": "する。陰極："
+            },
+            {
+              "text": "Al³⁺ + 3e⁻ → Al",
+              "cloak": "formula"
+            },
+            {
+              "text": "（陽極では炭素が反応し CO や CO₂ となる）。"
+            }
+          ]
+        },
+        {
+          "id": "m_elec_08",
+          "heading": "陽イオン交換膜法（NaOHの製造）",
+          "segments": [
+            {
+              "text": "NaCl 水溶液を陽イオン交換膜で仕切って電気分解する。陽極："
+            },
+            {
+              "text": "2Cl⁻ → Cl₂ + 2e⁻",
+              "cloak": "formula"
+            },
+            {
+              "text": "、陰極："
+            },
+            {
+              "text": "2H₂O + 2e⁻ → H₂ + 2OH⁻",
+              "cloak": "formula"
+            },
+            {
+              "text": "。"
+            },
+            {
+              "text": "Na⁺",
+              "cloak": "formula"
+            },
+            {
+              "text": "のみが陽イオン交換膜を通って"
+            },
+            {
+              "text": "陽極側 → 陰極側",
+              "cloak": "term"
+            },
+            {
+              "text": "へ移動し、"
+            },
+            {
+              "text": "陰極側",
+              "cloak": "term"
+            },
+            {
+              "text": "から純度の高い NaOH 水溶液が得られる。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sheet_rate_01",
+      "unit": "rate",
+      "title": "反応速度・反応速度式・活性化エネルギーと触媒",
+      "source": "問題集 p.184,188 / 授業プリント反応速度①②",
+      "items": [
+        {
+          "id": "m_rate_01",
+          "heading": "平均の反応速度と係数比",
+          "segments": [
+            {
+              "text": "反応速度 v = "
+            },
+            {
+              "text": "|c₂ - c₁| / Δt = |Δc| / Δt",
+              "cloak": "formula"
+            },
+            {
+              "text": " [mol/(L・s)]（常に正の値）。H₂ + I₂ → 2HI では、v(H₂) = v(I₂) = "
+            },
+            {
+              "text": "(1/2) v(HI)",
+              "cloak": "formula"
+            },
+            {
+              "text": " の関係が成り立つ。"
+            }
+          ]
+        },
+        {
+          "id": "m_rate_02",
+          "heading": "反応速度式と速度定数",
+          "segments": [
+            {
+              "text": "反応速度式は "
+            },
+            {
+              "text": "v = k[A]ᵐ[B]ⁿ",
+              "cloak": "formula"
+            },
+            {
+              "text": " で表され、指数 m, n は"
+            },
+            {
+              "text": "実験によって決定",
+              "cloak": "term"
+            },
+            {
+              "text": "する（化学反応式の係数とは無関係）。定数 k を"
+            },
+            {
+              "text": "反応速度定数",
+              "cloak": "term"
+            },
+            {
+              "text": "といい、"
+            },
+            {
+              "text": "温度や触媒",
+              "cloak": "term"
+            },
+            {
+              "text": "で変化するが反応物の濃度にはよらない。"
+            }
+          ]
+        },
+        {
+          "id": "m_rate_03",
+          "heading": "反応速度を変える条件と活性化エネルギー",
+          "segments": [
+            {
+              "text": "反応はエネルギーの高い不安定な"
+            },
+            {
+              "text": "遷移状態（活性化状態）",
+              "cloak": "term"
+            },
+            {
+              "text": "を経て進行し、その状態になるのに必要なエネルギーを"
+            },
+            {
+              "text": "活性化エネルギー",
+              "cloak": "term"
+            },
+            {
+              "text": "という。①高濃度・高圧：単位体積あたりの粒子数が増え"
+            },
+            {
+              "text": "衝突回数が増加",
+              "cloak": "term"
+            },
+            {
+              "text": "。②高温："
+            },
+            {
+              "text": "活性化エネルギー以上のエネルギーをもつ粒子が増加",
+              "cloak": "term"
+            },
+            {
+              "text": "。③触媒："
+            },
+            {
+              "text": "活性化エネルギーが小さい別の反応経路",
+              "cloak": "term"
+            },
+            {
+              "text": "をとる。触媒を加えても"
+            },
+            {
+              "text": "反応エンタルピーは変化しない",
+              "cloak": "term"
+            },
+            {
+              "text": "。"
+            }
+          ]
+        },
+        {
+          "id": "m_rate_04",
+          "heading": "工業的反応の代表触媒",
+          "segments": [
+            {
+              "text": "ハーバー・ボッシュ法（N₂ + 3H₂ → 2NH₃）："
+            },
+            {
+              "text": "Fe₃O₄（四酸化三鉄）",
+              "cloak": "formula"
+            },
+            {
+              "text": "。オストワルト法（4NH₃ + 5O₂ → 4NO + 6H₂O）："
+            },
+            {
+              "text": "Pt（白金）",
+              "cloak": "formula"
+            },
+            {
+              "text": "。硫酸の製造・接触法（2SO₂ + O₂ → 2SO₃）："
+            },
+            {
+              "text": "V₂O₅（酸化バナジウム(Ⅴ)）",
+              "cloak": "formula"
+            },
+            {
+              "text": "。"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "tables": {
+    "practicalBatteries": {
+      "title": "実用電池 10種コンプリート比較表",
+      "source": "授業プリント③ / 問題集 p.170",
+      "columns": [
+        "区分",
+        "電池名",
+        "負極活物質",
+        "電解質",
+        "正極活物質",
+        "起電力 [V]",
+        "主な用途"
+      ],
+      "rows": [
+        [
+          "一次電池",
+          "マンガン乾電池",
+          "Zn",
+          "ZnCl₂, NH₄Cl",
+          "MnO₂",
+          "1.5",
+          "時計・リモコン"
+        ],
+        [
+          "一次電池",
+          "アルカリマンガン乾電池",
+          "Zn",
+          "KOH",
+          "MnO₂",
+          "1.5",
+          "懐中電灯・リモコン"
+        ],
+        [
+          "一次電池",
+          "空気亜鉛電池",
+          "Zn",
+          "KOH",
+          "O₂",
+          "1.4",
+          "補聴器"
+        ],
+        [
+          "一次電池",
+          "酸化銀電池",
+          "Zn",
+          "KOH",
+          "Ag₂O",
+          "1.55",
+          "時計・電子体温計"
+        ],
+        [
+          "一次電池",
+          "リチウム電池",
+          "Li",
+          "LiClO₄（有機溶媒）",
+          "MnO₂",
+          "3.0",
+          "時計・電卓"
+        ],
+        [
+          "二次電池",
+          "鉛蓄電池",
+          "Pb",
+          "H₂SO₄aq",
+          "PbO₂",
+          "2.0",
+          "自動車のバッテリー"
+        ],
+        [
+          "二次電池",
+          "ニッケル・カドミウム電池",
+          "Cd",
+          "KOH",
+          "NiO(OH)",
+          "1.2",
+          "電動工具"
+        ],
+        [
+          "二次電池",
+          "ニッケル・水素電池",
+          "MH（水素吸蔵合金）",
+          "KOH",
+          "NiO(OH)",
+          "1.2",
+          "ハイブリッド車"
+        ],
+        [
+          "二次電池",
+          "リチウムイオン電池",
+          "LiC₆（Liを含む黒鉛）",
+          "Li塩（有機溶媒）",
+          "LiCoO₂",
+          "3.7〜4.1",
+          "携帯電話・ノートPC"
+        ],
+        [
+          "燃料電池",
+          "燃料電池（リン酸形）",
+          "H₂",
+          "H₃PO₄aq",
+          "O₂",
+          "1.2",
+          "ビルの電源・定置用"
+        ]
+      ]
+    },
+    "catalystComparison": {
+      "title": "過酸化水素分解の触媒3分類",
+      "source": "授業プリント 反応速度②",
+      "columns": [
+        "触媒",
+        "分類",
+        "特徴"
+      ],
+      "rows": [
+        [
+          "塩化鉄(Ⅲ)水溶液（FeCl₃aq）",
+          "均一触媒（反応物と混ざる）",
+          "液相で均一に作用する"
+        ],
+        [
+          "酸化マンガン(Ⅳ)（MnO₂）",
+          "不均一触媒（反応物と混ざらない）",
+          "表面積が大きい（粒子が細かい）ほど働きやすい"
+        ],
+        [
+          "カタラーゼ",
+          "酵素（生体触媒）",
+          "働きやすい最適温度が決まっている（40℃前後）"
+        ]
+      ]
+    }
+  },
+  "electrolysisFlowchart": {
+    "title": "電気分解 反応判定フローチャート",
+    "source": "授業プリント⑥（まとめ）",
+    "cathode": {
+      "question": "水溶液中に Cu²⁺ または Ag⁺ があるか？（※融解塩は除く）",
+      "yes": {
+        "result": "金属単体が析出",
+        "formulas": [
+          "Ag⁺ + e⁻ → Ag",
+          "Cu²⁺ + 2e⁻ → Cu"
+        ]
+      },
+      "no": {
+        "question": "酸性の水溶液（H⁺ が豊富）か？",
+        "yes": {
+          "result": "H⁺ が還元されて H₂ 発生",
+          "formulas": [
+            "2H⁺ + 2e⁻ → H₂"
+          ]
+        },
+        "no": {
+          "result": "水が還元されて H₂ 発生（陰極付近は塩基性へ）",
+          "formulas": [
+            "2H₂O + 2e⁻ → H₂ + 2OH⁻"
+          ]
+        }
+      }
+    },
+    "anode": {
+      "question": "陽極の材質は Pt（白金）または C（炭素）か？",
+      "no": {
+        "result": "陽極の金属自身が溶解（酸化）",
+        "formulas": [
+          "Cu → Cu²⁺ + 2e⁻",
+          "Ag → Ag⁺ + e⁻"
+        ]
+      },
+      "yes": {
+        "question": "水溶液中にハロゲン化物イオン（Cl⁻, Br⁻, I⁻）があるか？",
+        "yes": {
+          "result": "ハロゲン単体（X₂）が発生",
+          "formulas": [
+            "2X⁻ → X₂ + 2e⁻"
+          ]
+        },
+        "no": {
+          "question": "塩基性の水溶液（OH⁻ が豊富）か？",
+          "yes": {
+            "result": "OH⁻ が酸化されて O₂ 発生",
+            "formulas": [
+              "4OH⁻ → O₂ + 2H₂O + 4e⁻"
+            ]
+          },
+          "no": {
+            "result": "水が酸化されて O₂ 発生（陽極付近は酸性へ）",
+            "formulas": [
+              "2H₂O → O₂ + 4H⁺ + 4e⁻"
+            ]
+          }
+        }
+      }
+    }
+  }
+}
