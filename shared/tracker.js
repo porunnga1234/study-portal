@@ -14,6 +14,15 @@
 
   const PORTAL_UPDATES = [
     {
+      id: '2026-12-06-chemistry-rtdb',
+      date: '2026-12-06',
+      tag: 'update',
+      tagLabel: '更新',
+      title: '化学「ChemLab Arena」のオンライン対戦を有効化',
+      description:
+        '化学アプリが地理・英文法と共通の Realtime Database に接続するようになり、6桁ルームコードでのオンライン対戦とロビーチャットが実際に使えるようになりました。',
+    },
+    {
       id: '2026-12-06-chemistry-added',
       date: '2026-12-06',
       tag: 'new',

@@ -27,12 +27,14 @@ export const DEFAULT_RULES: BattleRules = {
   lifeMode: false,
 };
 
+// 既定値は地理・英文法と共通の Realtime Database（chirimaster-8170e）。
+// 環境変数が設定されていればそちらを優先する。
 const firebaseConfig = {
-  apiKey: import.meta.env.VITE_FIREBASE_API_KEY || '',
-  authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN || '',
-  databaseURL: import.meta.env.VITE_FIREBASE_DATABASE_URL || '',
-  projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID || '',
-  appId: import.meta.env.VITE_FIREBASE_APP_ID || '',
+  apiKey: import.meta.env.VITE_FIREBASE_API_KEY || 'AIzaSyB1jtYewZmcvmQsWToC38qyf4IbPGZCIbg',
+  authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN || 'chirimaster-8170e.firebaseapp.com',
+  databaseURL: import.meta.env.VITE_FIREBASE_DATABASE_URL || 'https://chirimaster-8170e-default-rtdb.asia-southeast1.firebasedatabase.app',
+  projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID || 'chirimaster-8170e',
+  appId: import.meta.env.VITE_FIREBASE_APP_ID || '1:503602349557:web:f96446cd52e88a4aa0ccbc',
 };
 
 export const isFirebaseConfigured = Boolean(
