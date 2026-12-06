@@ -14,6 +14,15 @@
 
   const PORTAL_UPDATES = [
     {
+      id: '2026-12-07-geography-battle-settings',
+      date: '2026-12-07',
+      tag: 'update',
+      tagLabel: '更新',
+      title: '地理対戦の設定を詳細化',
+      description:
+        '地理のオンライン対戦でも問題数（5〜20問）・制限時間（5秒〜60秒／無制限）・早押しボーナス・並び替え問題の有無を設定できるようになりました。CPU対戦の制限時間にも5秒・60秒・無制限を追加しています。',
+    },
+    {
       id: '2026-12-07-geography-battle-fix',
       date: '2026-12-07',
       tag: 'update',
