@@ -14,6 +14,15 @@
 
   const PORTAL_UPDATES = [
     {
+      id: '2026-12-07-geography-battle-fix',
+      date: '2026-12-07',
+      tag: 'update',
+      tagLabel: '更新',
+      title: '地理対戦の自動進行を修正＆ニックネーム反映',
+      description:
+        '地理のオンライン対戦で解説表示後に自動で次の問題へ進んでしまう問題を修正し、ホストが「次へ」を押すまで進まないようにしました。また、ポータルのアカウント名・ニックネームが地理アプリのプレイヤー名に反映されるようにしました。',
+    },
+    {
       id: '2026-12-07-chemistry-home-default',
       date: '2026-12-07',
       tag: 'update',
