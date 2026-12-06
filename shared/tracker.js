@@ -941,7 +941,7 @@
           <div>${animalSvg(acc.animal, 36)}</div>
           <div style="flex:1;min-width:0;">
             <div style="font-weight:800;font-size:15px;">${escapeHtml(acc.username)} さん</div>
-            <div style="font-size:12px;opacity:0.85;">6教科合計 ${summary.totalAnswered}問 ・ ${summary.streak}日連続</div>
+            <div style="font-size:12px;opacity:0.85;">8教科合計 ${summary.totalAnswered}問 ・ ${summary.streak}日連続</div>
             <div style="font-size:11px;opacity:0.75;margin-top:2px;">最終同期: ${escapeHtml(syncedStr)}</div>
           </div>
         </div>
@@ -968,7 +968,7 @@
     } else {
       html += `
         <div class="sp-alert sp-alert-info">
-          アカウントを作成すると、スマホとPC間で<strong>全6教科の学習数・連続日数・チェックリスト</strong>を自動同期し、全体ランキングに参加できます。
+          アカウントを作成すると、スマホとPC間で<strong>全8教科の学習数・連続日数・チェックリスト</strong>を自動同期し、全体ランキングに参加できます。
         </div>
         <div class="sp-tabs">
           <button type="button" class="sp-tab ${accountTab === 'register' ? 'sp-active' : ''}" data-sp-auth-tab="register">新規登録</button>
