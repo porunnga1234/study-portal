@@ -235,7 +235,7 @@ function genMathCSec09(rng: Rng, roundIndex: number): MockTestQuestion[] {
   ];
   const cfg2List = [
     { A: [1, 0, 1] as [number, number, number], B: [2, 1, 0] as [number, number, number], C: [0, 2, 1] as [number, number, number], s: 1, t: 1, u: -1 },
-    { A: [1, 1, 0] as [number, number, number], B: [0, 2, 1] as [number, number, number], C: [2, 0, 1] as [number, number, number], s: 1, t: -1, u: 1 },
+    { A: [1, 1, 0] as [number, number, number], B: [0, 2, 1] as [number, number, number], C: [3, 0, 1] as [number, number, number], s: 1, t: -1, u: 1 },
     { A: [1, 2, 0] as [number, number, number], B: [2, 0, 1] as [number, number, number], C: [0, 1, 2] as [number, number, number], s: -1, t: 1, u: 1 },
   ];
   void configs2;

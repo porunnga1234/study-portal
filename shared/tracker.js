@@ -14,6 +14,15 @@
 
   const PORTAL_UPDATES = [
     {
+      id: '2026-12-06-all-subjects-audit',
+      date: '2026-12-06',
+      tag: 'update',
+      tagLabel: '更新',
+      title: '全教科の問題・答えを点検し、誤りを修正',
+      description:
+        '全8教科の問題と答え・解説を点検しました。化学の鉛蓄電池問題の正解、地理の二重正解になっていた問題、保健・公共の事実誤り、数学の生成問題と解説、英単語の意味・品詞の誤り、英文法で別の選択肢も正解になっていた問題などを修正しています。',
+    },
+    {
       id: '2026-12-06-chemistry-answer-balance',
       date: '2026-12-06',
       tag: 'update',

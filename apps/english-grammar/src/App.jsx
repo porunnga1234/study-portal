@@ -925,7 +925,7 @@ const QUESTIONS = [
       "mainly because she likes Japanese culture",
       "mainly because of she likes Japanese culture",
       "because mainly she likes Japanese culture",
-      "mostly because of liking Japanese culture"
+      "mostly because of she likes Japanese culture"
     ],
     builderPrefix: "She learns tea ceremony",
     builderSuffix: ".",
@@ -1326,7 +1326,7 @@ const QUESTIONS = [
     choices: [
       '"Who are you going to read that story to?" "I\'m going to read it to my children."',
       '"Who are you going to read that story?" "I\'m going to read it my children."',
-      '"Who are you going to read that story for?" "I\'m going to read it for my children."',
+      '"Who are you going to read that story to?" "I\'m going to read to my children it."',
       '"Who do you going to read that story to?" "I\'m going to read it to my children."'
     ],
     builderPrefix: "",

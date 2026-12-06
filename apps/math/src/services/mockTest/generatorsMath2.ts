@@ -910,7 +910,7 @@ function genMath2Sec40(rng: Rng, roundIndex: number): MockTestQuestion[] {
       },
       {
         heading: 'ステップ2：$k$ の定義式に代入して $k$ を求める',
-        body: `$f(t) = ${polyLatex([p3, q3v, 0], 't')} + k$ を $k = \\int_0^{${b3}} f(t)\\,dt$ に代入すると，\n$$k = \\int_{0}^{${b3}} (${polyLatex([p3, q3v, 0], 't')} + k)\\,dt = \\left[${polyLatex([p3 / 3, frac(q3v, 2), 0], 't')} + kt\\right]_{0}^{${b3}} = ${(8 * p3) / 3 + 2 * q3v} + ${b3}k$$\nこれを解くと $-k = ${(8 * p3) / 3 + 2 * q3v} \\implies k = ${kVal3}$。`,
+        body: `$f(t) = ${polyLatex([p3, q3v, 0], 't')} + k$ を $k = \\int_0^{${b3}} f(t)\\,dt$ に代入すると，\n$$k = \\int_{0}^{${b3}} (${polyLatex([p3, q3v, 0], 't')} + k)\\,dt = \\left[${polyLatex([p3 / 3, q3v / 2, 0, 0], 't')} + kt\\right]_{0}^{${b3}} = ${(8 * p3) / 3 + 2 * q3v} + ${b3}k$$\nこれを解くと $-k = ${(8 * p3) / 3 + 2 * q3v} \\implies k = ${kVal3}$。`,
       },
       {
         heading: 'ステップ3：$f(x)$ を答える',

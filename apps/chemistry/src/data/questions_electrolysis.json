@@ -655,15 +655,15 @@
       {
         "id": "A",
         "label": "A：Pb + SO₄²⁻ → PbSO₄ + 2e⁻ ／ D：2Cl⁻ → Cl₂ + 2e⁻",
-        "isCorrect": false,
-        "explanation": "誤り。C に Cu が析出した＝電子が流れ込んだ「陰極」なので、C につながる A は電子を送り出す負極ではなく、電子を受け取る「正極（PbO₂）」である。",
+        "isCorrect": true,
+        "explanation": "正解。CにCuが析出した＝Cは陰極であり、陰極は外部電源の負極に接続される。よってAは鉛蓄電池の負極（Pb）で Pb + SO₄²⁻ → PbSO₄ + 2e⁻ が起こり、陽極Dでは 2Cl⁻ → Cl₂ + 2e⁻ が起こる。",
         "relatedSheetId": "m_bat_07"
       },
       {
         "id": "B",
         "label": "A：PbO₂ + 4H⁺ + SO₄²⁻ + 2e⁻ → PbSO₄ + 2H₂O ／ D：2Cl⁻ → Cl₂ + 2e⁻",
-        "isCorrect": true,
-        "explanation": "正解。C で Cu²⁺ + 2e⁻ → Cu（還元）が起きたので C は「陰極」、よって接続された A は鉛蓄電池の「正極（PbO₂）」である。また D は「陽極」となるため、炭素電極・CuCl₂aq より 2Cl⁻ → Cl₂ + 2e⁻ が起こる。",
+        "isCorrect": false,
+        "explanation": "誤り。Aが正極（PbO₂）なら接続されたCは陽極となり、銅は析出しない。Cが陰極である以上、Aは負極（Pb）である。",
         "relatedSheetId": "m_bat_07"
       },
       {

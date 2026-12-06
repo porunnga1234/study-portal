@@ -93,7 +93,7 @@ export const SCRAMBLE_QUESTIONS = [
     enPrompt: "Many high school students ( ___ ).",
     answer: "are actively involved in volunteer work",
     fullEn: "Many high school students are actively involved in volunteer work.",
-    choices: ["are actively involved in volunteer work", "are involved actively in volunteer work", "actively involved are in volunteer work", "are actively involved in work volunteer"],
+    choices: ["are actively involved in volunteer work", "are involved in actively volunteer work", "actively involved are in volunteer work", "are actively involved in work volunteer"],
     builderPrefix: "Many high school students",
     builderSuffix: ".",
     chunks: ["are", "actively", "involved", "in", "volunteer", "work"],
@@ -137,7 +137,7 @@ export const SCRAMBLE_QUESTIONS = [
     builderSuffix: ".",
     chunks: ["would", "not", "change", "his", "mind"],
     grammar: ["would not", "拒絶・意志"],
-    explanation: "過去の文脈で「〜しようとしなかった」という意志の否定は would not。主節が過去（said）なので will not は時制が合いません。"
+    explanation: "過去の文脈で「〜しようとしなかった」という意志の否定は would not。said という過去の文脈なので will not は時制が合いません。"
   },
   {
     id: 111, no: 11, section: 5, sectionLabel: "A. 空所補充",
@@ -534,7 +534,7 @@ export const SCRAMBLE_QUESTIONS = [
     fullEn: "Most of the furniture was already in the moving van, and the only thing left was a chandelier.",
     choices: [
       "Most of the furniture was already in the moving van",
-      "Most of the furniture already was in the moving van",
+      "Most of the furniture was already in moving van the",
       "The furniture of most was already in the moving van",
       "Most of the furniture was in already the moving van"
     ],
@@ -542,7 +542,7 @@ export const SCRAMBLE_QUESTIONS = [
     builderSuffix: ", and the only thing left was a chandelier.",
     chunks: ["Most", "of the furniture", "was already", "in", "the moving van"],
     grammar: ["most of", "単数扱い"],
-    explanation: "most of + 名詞。furniture は数えられない名詞なので単数扱いで was。already は be 動詞の後ろに置きます。"
+    explanation: "most of + 名詞。furniture は数えられない名詞なので単数扱いで was。already はふつう be 動詞の後ろに置きます。"
   },
   {
     id: 139, no: 39, section: 6, sectionLabel: "B. 語句整序",
@@ -691,7 +691,7 @@ export const SCRAMBLE_QUESTIONS = [
     enPrompt: "Travelers ( ___ ) if they want to fly during the holiday seasons.",
     answer: "had better make their reservations early",
     fullEn: "Travelers had better make their reservations early if they want to fly during the holiday seasons.",
-    choices: ["had better make their reservations early", "had make better their reservations early", "better make had their reservations early", "had better make their early reservations"],
+    choices: ["had better make their reservations early", "had make better their reservations early", "better make had their reservations early", "had better make early their reservations"],
     builderPrefix: "Travelers",
     builderSuffix: "if they want to fly during the holiday seasons.",
     chunks: ["had", "better", "make", "their", "reservations", "early"],
@@ -847,7 +847,7 @@ export const SCRAMBLE_QUESTIONS = [
     enPrompt: "That school needs some people ( ___ ).",
     answer: "who are capable of teaching English",
     fullEn: "That school needs some people who are capable of teaching English.",
-    choices: ["who are capable of teaching English", "who capable are of teaching English", "are capable who of teaching English", "who are capable of English teaching"],
+    choices: ["who are capable of teaching English", "who capable are of teaching English", "are capable who of teaching English", "who are capable of teach English"],
     builderPrefix: "That school needs some people",
     builderSuffix: ".",
     chunks: ["who", "are", "capable", "of", "teaching", "English"],
@@ -873,7 +873,7 @@ export const SCRAMBLE_QUESTIONS = [
     enPrompt: "We all knew that there was nothing we could do to prevent him from leaving our team. Nevertheless, ( ___ ).",
     answer: "we could not help asking him not to",
     fullEn: "We all knew that there was nothing we could do to prevent him from leaving our team. Nevertheless, we could not help asking him not to.",
-    choices: ["we could not help asking him not to", "we not could help asking him not to", "could not we help asking him not to", "we could not help asking him to not"],
+    choices: ["we could not help asking him not to", "we not could help asking him not to", "could not we help asking him not to", "we could not help ask him not to"],
     builderPrefix: "We all knew that there was nothing we could do to prevent him from leaving our team. Nevertheless,",
     builderSuffix: ".",
     chunks: ["we", "could", "not", "help", "asking", "him", "not", "to"],
@@ -904,7 +904,7 @@ export const SCRAMBLE_QUESTIONS = [
     builderSuffix: "because there are no good restaurants in the neighborhood.",
     chunks: ["eat", "lunch", "at", "the", "cafeteria"],
     grammar: ["almost all"],
-    explanation: "「ほとんどすべての」は almost all + 複数名詞。後ろに the がないので most of は使えません（most of は most of the 〜 の形）。"
+    explanation: "「ほとんどすべての」は almost all + 複数名詞。後ろに the がないので most of は使えません（most of は most of the 〜 や most of them の形）。"
   },
   {
     id: 166, no: 66, section: 7, sectionLabel: "C. 空所補充",

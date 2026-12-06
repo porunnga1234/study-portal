@@ -600,7 +600,7 @@
             "$\\mathrm{OB}$ は平面 $\\mathrm{ACM}$ 上の交わる2直線 $\\mathrm{AM}, \\mathrm{CM}$ に垂直であるから、$\\mathrm{OB}\\perp(\\text{平面 }\\mathrm{ACM})$。",
             "直線 $\\mathrm{AC}$ は平面 $\\mathrm{ACM}$ 上にあるから $\\mathrm{OB}\\perp\\mathrm{AC}$。"
           ],
-          "explanation": "計算ゼロ・わずか3行で空間の直交性が鮮やかに見える幾何学的別解です！（ちなみに(2)も実は $\\mathrm{OB}\\perp\\mathrm{AC}$ が言えれば任意の四面体で成り立つ性質です。）"
+          "explanation": "(2)は $\mathrm{OC}\perp\mathrm{AB}$ と同値であり、任意の四面体で成り立つわけではない"
         }
       ],
       "tags": ["空間ベクトル", "垂直の証明", "内積", "直線と平面の垂直"]
