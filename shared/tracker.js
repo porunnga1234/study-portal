@@ -12,6 +12,8 @@
   const READ_NOTIFS_KEY = 'study_portal_read_notifs_v1';
   const CHAT_NICK_KEY = 'study_portal_chat_nick_v1';
   const PRESENCE_TAB_KEY = 'study_portal_tab_id_v1';
+  const VISITOR_ID_KEY = 'study_portal_visitor_id_v1';
+  const SESSION_VISIT_KEY = 'study_portal_visit_counted_v1';
   const ADMIN_SESSION_KEY = 'study_portal_admin_ok_v1';
   const DEFAULT_ADMIN_HASH =
     'c1a2a99265c394dbc0f602bc1bbb4980e0e781d3c38463730b20eb0d7da6f2cc';
@@ -1696,7 +1698,7 @@
       `;
       body.querySelector('#sp-admin-login-form')?.addEventListener('submit', async (e) => {
         e.preventDefault();
-        const pass = body.querySelector('#sp-admin-pass').value;
+        const pass = String(body.querySelector('#sp-admin-pass').value || '').trim();
         const hash = await sha256Hex('sp_admin_v1:' + pass);
         const cfg = await fetchAdminConfig();
         const expected = cfg?.passHash || DEFAULT_ADMIN_HASH;
@@ -1717,9 +1719,10 @@
     body.innerHTML = `<div class="sp-alert sp-alert-info">データを読み込み中...</div>`;
 
     try {
-      const [cfg, presenceRaw, rankingList, chatList] = await Promise.all([
+      const [cfg, presenceRaw, visitorsRaw, rankingList, chatList] = await Promise.all([
         fetchAdminConfig(),
         fbFetch('presence').catch(() => ({})),
+        fbFetch('visitors').catch(() => ({})),
         fetchRanking().catch(() => []),
         fetchChatMessages(30).catch(() => []),
       ]);
@@ -1728,6 +1731,9 @@
       const activeSessions = Object.values(presenceRaw || {}).filter(
         (p) => p && typeof p.lastSeen === 'number' && now - p.lastSeen <= 65000
       );
+      const visitorsList = Object.values(visitorsRaw || {}).filter((v) => v && v.visitorId);
+      const totalUniqueVisitors = visitorsList.length;
+      const totalVisits = visitorsList.reduce((acc, v) => acc + (Number(v.visits) || 1), 0);
 
       // Clean up stale presence entries in background
       Object.entries(presenceRaw || {}).forEach(([k, p]) => {
@@ -1754,7 +1760,7 @@
 
       html += `
         <div class="sp-tabs">
-          <button type="button" class="sp-tab ${adminTab === 'monitor' ? 'sp-active' : ''}" data-sp-admin-tab="monitor">📡 同時接続 (${activeSessions.length}人)</button>
+          <button type="button" class="sp-tab ${adminTab === 'monitor' ? 'sp-active' : ''}" data-sp-admin-tab="monitor">📡 アクセス (${activeSessions.length}人)</button>
           <button type="button" class="sp-tab ${adminTab === 'settings' ? 'sp-active' : ''}" data-sp-admin-tab="settings">⚙️ ポータル設定</button>
           <button type="button" class="sp-tab ${adminTab === 'moderation' ? 'sp-active' : ''}" data-sp-admin-tab="moderation">🧹 チャット/順位管理</button>
           <button type="button" class="sp-tab ${adminTab === 'security' ? 'sp-active' : ''}" data-sp-admin-tab="security">🔑 パスコード</button>
@@ -1764,18 +1770,22 @@
       if (adminTab === 'monitor') {
         const totalAnsweredAll = rankingList.reduce((acc, r) => acc + (Number(r.totalAnswered) || 0), 0);
         html += `
-          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px;">
+          <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:14px;">
             <div style="padding:12px;border-radius:12px;background:#EFF6FF;border:1px solid #BFDBFE;">
               <div style="font-size:11px;font-weight:700;color:#1D4ED8;">現在閲覧中</div>
               <div style="font-size:24px;font-weight:800;color:#0F172A;">${activeSessions.length}<span style="font-size:12px;margin-left:3px;">人</span></div>
             </div>
+            <div style="padding:12px;border-radius:12px;background:#F5F3FF;border:1px solid #DDD6FE;">
+              <div style="font-size:11px;font-weight:700;color:#6D28D9;">累計訪問者（ユニーク）</div>
+              <div style="font-size:24px;font-weight:800;color:#0F172A;">${totalUniqueVisitors.toLocaleString()}<span style="font-size:12px;margin-left:3px;">人</span></div>
+            </div>
             <div style="padding:12px;border-radius:12px;background:#ECFDF5;border:1px solid #A7F3D0;">
-              <div style="font-size:11px;font-weight:700;color:#047857;">登録アカウント</div>
-              <div style="font-size:24px;font-weight:800;color:#0F172A;">${rankingList.length}<span style="font-size:12px;margin-left:3px;">人</span></div>
+              <div style="font-size:11px;font-weight:700;color:#047857;">累計アクセス／登録者</div>
+              <div style="font-size:20px;font-weight:800;color:#0F172A;">${totalVisits.toLocaleString()}回 <span style="font-size:12px;font-weight:600;color:#475569;">/ ${rankingList.length}人</span></div>
             </div>
             <div style="padding:12px;border-radius:12px;background:#FFF7ED;border:1px solid #FED7AA;">
               <div style="font-size:11px;font-weight:700;color:#C2410C;">全体累計解答</div>
-              <div style="font-size:24px;font-weight:800;color:#0F172A;">${totalAnsweredAll.toLocaleString()}<span style="font-size:12px;margin-left:3px;">問</span></div>
+              <div style="font-size:22px;font-weight:800;color:#0F172A;">${totalAnsweredAll.toLocaleString()}<span style="font-size:12px;margin-left:3px;">問</span></div>
             </div>
           </div>
 

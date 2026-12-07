@@ -619,13 +619,13 @@
 <body>
   <header class="portal-header">
     <div class="portal-header-inner">
-      <a class="portal-brand" href="./index.html">
+      <div class="portal-brand" id="portal-brand-trigger" style="cursor:pointer;user-select:none;-webkit-user-select:none;">
         <img class="portal-brand-icon" src="./shared/icons/portal.svg" alt="Study Portal" />
         <div>
           <div class="portal-brand-title">Study Portal</div>
           <div class="portal-brand-sub">8教科 統合学習ポータル</div>
         </div>
-      </a>
+      </div>
       <div class="portal-actions">
         <button type="button" class="sp-bar-btn sp-notif-btn" id="home-notif-btn" title="新機能・お知らせ">
           <span>🔔</span>
@@ -1036,23 +1036,25 @@
         }
       });
 
-      // Secret 5-tap on brand logo to open hidden admin console
+      // Secret 5-tap on brand logo (or #admin hash) to open hidden admin console
       let tapCount = 0;
       let tapTimer = null;
       document.getElementById('portal-brand-trigger')?.addEventListener('click', (e) => {
+        e.preventDefault();
         tapCount++;
         if (tapTimer) clearTimeout(tapTimer);
         tapTimer = setTimeout(() => {
           tapCount = 0;
-        }, 2200);
+        }, 3000);
         if (tapCount >= 5) {
-          e.preventDefault();
           tapCount = 0;
           T.openAdminModal();
-        } else if (tapCount >= 2) {
-          e.preventDefault();
         }
       });
+
+      if (window.location.hash === '#admin') {
+        T.openAdminModal();
+      }
 
       function applyAdminConfig(cfg) {
         const banner = document.getElementById('portal-admin-banner');
