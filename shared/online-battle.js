@@ -30,6 +30,8 @@
   function getDefaultNick() {
     const acc = global.StudyPortalTracker?.loadAccount?.();
     if (acc?.username) return acc.username;
+    const chatNick = global.StudyPortalTracker?.getChatNickname?.();
+    if (chatNick) return chatNick;
     try {
       return localStorage.getItem(NICK_STORAGE_KEY) || '';
     } catch {
@@ -173,6 +175,8 @@
     let allAnsweredSince = null;
     let resultsHistory = [];
     let chatText = '';
+    let composing = false;
+    let pendingRender = false;
 
     function applyMath(root) {
       if (typeof config.renderMath === 'function') {
@@ -651,6 +655,16 @@
 
     function render() {
       if (destroyed) return;
+      if (composing) {
+        // 日本語変換中は描き直さない（変換が切れるため）
+        pendingRender = true;
+        return;
+      }
+      const activeEl = document.activeElement;
+      const focusId =
+        activeEl && containerEl.contains(activeEl) && activeEl.id ? activeEl.id : null;
+      const selStart = focusId && 'selectionStart' in activeEl ? activeEl.selectionStart : null;
+      const selEnd = focusId && 'selectionEnd' in activeEl ? activeEl.selectionEnd : null;
       let html = `<div class="spb-root">`;
       if (errorMsg) {
         html += `<div class="spb-error">${esc(errorMsg)}</div>`;
@@ -1044,7 +1058,33 @@
       });
       const chatBox = containerEl.querySelector('#spb-chat-box');
       if (chatBox) chatBox.scrollTop = chatBox.scrollHeight;
+
+      // ポーリング描き直し後も入力中のフォーカスとカーソル位置を戻す
+      if (focusId) {
+        const el = containerEl.querySelector('#' + focusId);
+        if (el && document.activeElement !== el) {
+          el.focus({ preventScroll: true });
+          if (selStart !== null && 'setSelectionRange' in el) {
+            try {
+              el.setSelectionRange(selStart, selEnd);
+            } catch {
+              // number input などは選択範囲を持てない
+            }
+          }
+        }
+      }
     }
+
+    containerEl.addEventListener('compositionstart', () => {
+      composing = true;
+    });
+    containerEl.addEventListener('compositionend', () => {
+      composing = false;
+      if (pendingRender) {
+        pendingRender = false;
+        render();
+      }
+    });
 
     render();
     refreshFromServer();

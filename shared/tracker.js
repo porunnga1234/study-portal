@@ -14,6 +14,24 @@
 
   const PORTAL_UPDATES = [
     {
+      id: '2026-12-07-battle-input-fix',
+      date: '2026-12-07',
+      tag: 'update',
+      tagLabel: '更新',
+      title: 'オンライン対戦の入力まわりを改善',
+      description:
+        'オンライン対戦のロビー・待機画面で、ニックネームやチャットの入力中にフォーカスや日本語変換が切れないようにしました。プレイヤー名の初期値にはポータルのチャットニックネームも使われます。',
+    },
+    {
+      id: '2026-12-07-vocab-range-battle-settings',
+      date: '2026-12-07',
+      tag: 'update',
+      tagLabel: '更新',
+      title: '英単語の出題範囲と対戦設定を拡張',
+      description:
+        '英単語で出題範囲を細かく（自由範囲・出題形式）設定できるようになりました。英文法と保健の対戦設定も拡張しています。',
+    },
+    {
       id: '2026-12-07-all-battle',
       date: '2026-12-07',
       tag: 'new',
