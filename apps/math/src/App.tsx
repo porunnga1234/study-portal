@@ -36,6 +36,7 @@ import { ChartBookPage } from './pages/ChartBookPage';
 import { SessionSummaryPage } from './pages/SessionSummaryPage';
 import { MockTestHubPage } from './pages/MockTestHubPage';
 import { MockTestSessionPage } from './pages/MockTestSessionPage';
+import { OnlineBattlePage } from './pages/OnlineBattlePage';
 
 type ViewState =
   | { kind: 'main'; tab: ActiveTab }
@@ -210,6 +211,10 @@ export const App: React.FC = () => {
             setStore((prev) => toggleQuestionBookmark(prev, qId))
           }
         />
+      )}
+
+      {view.kind === 'main' && view.tab === 'battle' && (
+        <OnlineBattlePage questions={allQuestions} />
       )}
 
       {view.kind === 'session' && (

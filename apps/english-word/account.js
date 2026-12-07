@@ -57,6 +57,68 @@
     syncLeapAccountUI();
   }
 
+  let battleMounted = false;
+  let cachedVocab = null;
+
+  async function ensureVocab() {
+    if (cachedVocab) return cachedVocab;
+    const res = await fetch('./vocab.json');
+    const data = await res.json();
+    cachedVocab = Array.isArray(data) ? data : [];
+    return cachedVocab;
+  }
+
+  async function mountLeapBattle() {
+    if (battleMounted) return;
+    const root = document.getElementById('leap-online-battle-root');
+    if (!root || !window.StudyPortalBattle) return;
+    battleMounted = true;
+
+    window.StudyPortalBattle.mount(root, {
+      subjectId: 'english-word',
+      scopes: [
+        { id: 'all', label: '全範囲（No.1〜2300）' },
+        { id: '1-400', label: 'Part 1（No.1〜400）' },
+        { id: '401-800', label: 'Part 2（No.401〜800）' },
+        { id: '801-1200', label: 'Part 3（No.801〜1200）' },
+        { id: '1201-1600', label: 'Part 4（No.1201〜1600）' },
+        { id: '1601-2300', label: 'Part 5（No.1601〜2300）' },
+      ],
+      getQuestions: async (scopeId, count) => {
+        const list = await ensureVocab();
+        let pool = list;
+        if (scopeId && scopeId !== 'all' && scopeId.includes('-')) {
+          const [start, end] = scopeId.split('-').map(Number);
+          const filtered = list.filter((w) => w.id >= start && w.id <= end);
+          if (filtered.length >= 4) pool = filtered;
+        }
+        const shuffled = [...pool].sort(() => Math.random() - 0.5).slice(0, count);
+        return shuffled.map((item) => {
+          const correctText = item.meanings?.[0]?.text || '（意味なし）';
+          const distractors = [];
+          const used = new Set([correctText]);
+          for (let i = 0; i < 60 && distractors.length < 3; i++) {
+            const pick = list[Math.floor(Math.random() * list.length)];
+            const t = pick?.meanings?.[0]?.text;
+            if (t && !used.has(t)) {
+              used.add(t);
+              distractors.push({ id: `w_${pick.id}`, text: t });
+            }
+          }
+          const options = [{ id: `c_${item.id}`, text: correctText }, ...distractors];
+          return {
+            id: `leap_${item.id}`,
+            prompt: `No.${item.id} 「${item.word}」の意味はどれ？`,
+            options,
+            correctId: `c_${item.id}`,
+            explanation: `${item.word}: ${item.meanings?.map((m) => `[${m.pos}] ${m.text}`).join(' ／ ') || correctText}`,
+          };
+        });
+      },
+    });
+  }
+
+  window.addEventListener('leap:open-battle', mountLeapBattle);
   window.addEventListener('studyportal:account', syncLeapAccountUI);
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', wireButtons, { once: true });

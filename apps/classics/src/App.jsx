@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect, useMemo, useRef } from 'react';
 import {
   BookOpen,
   Eye,
@@ -13,7 +13,8 @@ import {
   ArrowRight,
   BookMarked,
   CheckCircle2,
-  Circle
+  Circle,
+  Swords
 } from 'lucide-react';
 
 // ============================================================================
@@ -2982,6 +2983,102 @@ const InspectorContent = ({
 // ============================================================================
 // 4. メインアプリケーション
 // ============================================================================
+function ClassicsOnlineBattle() {
+  const containerRef = useRef(null);
+
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el || !window.StudyPortalBattle) return;
+
+    const getNoteMeaning = (note) => {
+      if (!note || typeof note !== 'object') return '';
+      if (typeof note.meaning === 'string' && note.meaning.trim()) return note.meaning.trim();
+      for (const val of Object.values(note)) {
+        if (val && typeof val === 'object' && typeof val.meaning === 'string' && val.meaning.trim()) {
+          return val.meaning.trim();
+        }
+      }
+      return '';
+    };
+
+    const buildPool = (scopeId) => {
+      const targetWorks = WORKS_DATA.filter((w) => {
+        if (scopeId === 'kanbun') return w.category === '漢文';
+        if (scopeId === 'kobun') return w.category === '古文';
+        return true;
+      });
+
+      const quizQuestions = [];
+      targetWorks.forEach((w) => {
+        (w.quizzes || []).forEach((q, idx) => {
+          quizQuestions.push({
+            id: `${w.id}_q_${idx}`,
+            prompt: `【${w.title}】${q.question}`,
+            options: (q.options || []).map((opt, oi) => ({ id: `o_${oi}`, text: opt })),
+            correctId: `o_${q.answer}`,
+            explanation: q.explanation || '',
+          });
+        });
+      });
+
+      if (scopeId === 'quizzes') {
+        return quizQuestions;
+      }
+
+      const allMeanings = [];
+      WORKS_DATA.forEach((w) => {
+        Object.values(w.notes || {}).forEach((n) => {
+          const m = getNoteMeaning(n);
+          if (m && n.term) allMeanings.push({ term: n.term, meaning: m });
+        });
+      });
+
+      const noteQuestions = [];
+      targetWorks.forEach((w) => {
+        Object.entries(w.notes || {}).forEach(([nid, n]) => {
+          const m = getNoteMeaning(n);
+          if (!m || !n.term) return;
+          const distractors = [];
+          const used = new Set([m]);
+          for (let i = 0; i < 60 && distractors.length < 3; i++) {
+            const pick = allMeanings[Math.floor(Math.random() * allMeanings.length)];
+            if (pick && !used.has(pick.meaning)) {
+              used.add(pick.meaning);
+              distractors.push({ id: `w_${i}`, text: pick.meaning });
+            }
+          }
+          if (distractors.length < 3) return;
+          noteQuestions.push({
+            id: `${w.id}_n_${nid}`,
+            prompt: `【${w.title}】「${n.term}」の意味・要点として最も適切なものはどれか。`,
+            options: [{ id: 'c', text: m }, ...distractors],
+            correctId: 'c',
+            explanation: `${n.term}${n.reading ? `（${n.reading}）` : ''}：${m}`,
+          });
+        });
+      });
+
+      return [...quizQuestions, ...noteQuestions];
+    };
+
+    return window.StudyPortalBattle.mount(el, {
+      subjectId: 'classics',
+      scopes: [
+        { id: 'all', label: '全範囲（確認演習＋重要語句）' },
+        { id: 'quizzes', label: '確認演習問題のみ' },
+        { id: 'kanbun', label: '漢文（老子・荘子）' },
+        { id: 'kobun', label: '古文（源氏物語・大鏡など）' },
+      ],
+      getQuestions: (scopeId, count) => {
+        const pool = buildPool(scopeId);
+        return [...pool].sort(() => Math.random() - 0.5).slice(0, count);
+      },
+    });
+  }, []);
+
+  return <div ref={containerRef} className="max-w-4xl mx-auto" />;
+}
+
 export default function App() {
   const [selectedWorkId, setSelectedWorkId] = useState(WORKS_DATA[0].id);
   const [activeView, setActiveView] = useState('study'); // 'study' | 'list' | 'quiz'
@@ -3240,7 +3337,8 @@ export default function App() {
               {[
                 { id: 'study', label: '本文学習', icon: BookOpen },
                 { id: 'list', label: '要点一覧', icon: List },
-                { id: 'quiz', label: '確認演習', icon: HelpCircle }
+                { id: 'quiz', label: '確認演習', icon: HelpCircle },
+                { id: 'battle', label: 'オンライン対戦', icon: Swords }
               ].map((v) => {
                 const Icon = v.icon;
                 const active = activeView === v.id;
@@ -4268,6 +4366,8 @@ export default function App() {
             })}
           </div>
         )}
+
+        {activeView === 'battle' && <ClassicsOnlineBattle />}
       </main>
 
       {/* ==================================================================== */}

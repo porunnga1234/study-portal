@@ -594,11 +594,14 @@
     // 9. 画面遷移・テーマ・ナビゲーション状態
     // =========================================================================
     function switchView(viewName) {
-      const views = ['home', 'quiz', 'result', 'stats', 'list', 'import', 'ranking'];
+      const views = ['home', 'quiz', 'result', 'stats', 'list', 'import', 'ranking', 'battle'];
       views.forEach((v) => {
         const el = document.getElementById(`view-${v}`);
         if (el) el.classList.toggle('hidden', v !== viewName);
       });
+      if (viewName === 'battle') {
+        window.dispatchEvent(new CustomEvent('leap:open-battle'));
+      }
 
       const isQuiz = (viewName === 'quiz');
       const desktopNav = document.getElementById('desktop-nav');
