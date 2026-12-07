@@ -138,6 +138,9 @@
     const ns = `_battle_${subjectId}_v1`;
     const uid = getUid();
     const scopes = Array.isArray(config.scopes) ? config.scopes : [{ id: 'all', label: '全範囲' }];
+    const formats = Array.isArray(config.formats) ? config.formats : null;
+    const customRangeCfg = config.customRange || null;
+    const QUICK_PHRASES = ['よろしくお願いします！', 'もう1戦やりましょう！', 'ナイス解答！', '今の難しかった…'];
 
     let destroyed = false;
     let pollTimer = null;
@@ -151,6 +154,9 @@
     // Lobby form state
     let nick = getDefaultNick();
     let formScope = scopes[0]?.id || 'all';
+    let formRangeStart = customRangeCfg ? customRangeCfg.min : 1;
+    let formRangeEnd = customRangeCfg ? Math.min(customRangeCfg.max, customRangeCfg.min + 99) : 100;
+    let formFormat = formats?.[0]?.id || 'default';
     let formCount = 10;
     let formTimeLimit = 15;
     let formRule = 'normal';
@@ -360,6 +366,9 @@
           isPublic: formPublic,
           settings: {
             scopeId: formScope,
+            rangeStart: formRangeStart,
+            rangeEnd: formRangeEnd,
+            formatId: formFormat,
             questionCount: formCount,
             timeLimitSec: formTimeLimit,
             rule: formRule,
@@ -477,7 +486,9 @@
       errorMsg = '';
       render();
       try {
-        const pool = await Promise.resolve(config.getQuestions(room.settings.scopeId, room.settings.questionCount));
+        const pool = await Promise.resolve(
+          config.getQuestions(room.settings.scopeId, room.settings.questionCount, room.settings),
+        );
         const selected = shuffle(pool).slice(0, room.settings.questionCount);
         if (selected.length === 0) {
           errorMsg = '選択された範囲に問題がありません。';
@@ -663,6 +674,32 @@
                     ${scopes.map((s) => `<option value="${esc(s.id)}" ${formScope === s.id ? 'selected' : ''}>${esc(s.label)}</option>`).join('')}
                   </select>
                 </div>
+                ${
+                  customRangeCfg && formScope === 'custom'
+                    ? `
+                  <div class="spb-field">
+                    <label class="spb-label">${esc(customRangeCfg.label || '範囲')} 開始</label>
+                    <input type="number" class="spb-input" id="spb-range-start" min="${customRangeCfg.min}" max="${customRangeCfg.max}" value="${formRangeStart}" />
+                  </div>
+                  <div class="spb-field">
+                    <label class="spb-label">${esc(customRangeCfg.label || '範囲')} 終了</label>
+                    <input type="number" class="spb-input" id="spb-range-end" min="${customRangeCfg.min}" max="${customRangeCfg.max}" value="${formRangeEnd}" />
+                  </div>
+                `
+                    : ''
+                }
+                ${
+                  formats
+                    ? `
+                  <div class="spb-field spb-field-full">
+                    <label class="spb-label">出題形式</label>
+                    <select class="spb-select" id="spb-format">
+                      ${formats.map((f) => `<option value="${esc(f.id)}" ${formFormat === f.id ? 'selected' : ''}>${esc(f.label)}</option>`).join('')}
+                    </select>
+                  </div>
+                `
+                    : ''
+                }
                 <div class="spb-field">
                   <label class="spb-label">問題数</label>
                   <select class="spb-select" id="spb-count">
@@ -740,7 +777,12 @@
       } else if (room.status === 'waiting') {
         const isHost = room.hostId === uid;
         const players = Object.entries(room.players);
-        const scopeLabel = scopes.find((s) => s.id === room.settings.scopeId)?.label || '全範囲';
+        const baseScopeLabel = scopes.find((s) => s.id === room.settings.scopeId)?.label || '全範囲';
+        const scopeLabel =
+          room.settings.scopeId === 'custom'
+            ? `No.${room.settings.rangeStart ?? 1}〜${room.settings.rangeEnd ?? 100}`
+            : baseScopeLabel;
+        const fmtLabel = formats?.find((f) => f.id === room.settings.formatId)?.label;
         const msgList = Object.entries(room.messages || {})
           .map(([id, m]) => ({ id, ...m }))
           .sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
@@ -755,7 +797,7 @@
             <div class="spb-card">
               <h3 class="spb-title">👥 参加者 (${players.length}人)</h3>
               <p class="spb-sub">
-                ${esc(scopeLabel)} ／ ${room.settings.questionCount}問 ／
+                ${esc(scopeLabel)}${fmtLabel ? ` ／ ${esc(fmtLabel)}` : ''} ／ ${room.settings.questionCount}問 ／
                 ${room.settings.timeLimitSec === 0 ? '無制限' : `${room.settings.timeLimitSec}秒`} ／
                 ${esc(RULE_LABELS[room.settings.rule] || '通常')} ／
                 早押し:${room.settings.speedBonus !== false ? 'ON' : 'OFF'}
@@ -793,6 +835,9 @@
                         )
                         .join('')
                 }
+              </div>
+              <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;">
+                ${QUICK_PHRASES.map((p) => `<button type="button" class="spb-btn spb-btn-ghost" data-spb-quick="${esc(p)}" style="padding:4px 9px;font-size:11px;">${esc(p)}</button>`).join('')}
               </div>
               <form id="spb-chat-form" style="display:flex;gap:8px;">
                 <input type="text" class="spb-input" id="spb-chat-input" value="${esc(chatText)}" placeholder="メッセージ（100文字まで）" maxlength="100" />
@@ -937,6 +982,19 @@
       });
       containerEl.querySelector('#spb-scope')?.addEventListener('change', (e) => {
         formScope = e.target.value;
+        render();
+      });
+      containerEl.querySelector('#spb-range-start')?.addEventListener('input', (e) => {
+        formRangeStart = Number(e.target.value) || 1;
+      });
+      containerEl.querySelector('#spb-range-end')?.addEventListener('input', (e) => {
+        formRangeEnd = Number(e.target.value) || 100;
+      });
+      containerEl.querySelector('#spb-format')?.addEventListener('change', (e) => {
+        formFormat = e.target.value;
+      });
+      containerEl.querySelectorAll('[data-spb-quick]').forEach((btn) => {
+        btn.addEventListener('click', () => postChat(btn.getAttribute('data-spb-quick')));
       });
       containerEl.querySelector('#spb-count')?.addEventListener('change', (e) => {
         formCount = Number(e.target.value);

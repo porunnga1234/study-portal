@@ -57,17 +57,39 @@ function normalizeRoom(raw) {
   if (!raw) return null;
   const q = raw.questionIds;
   const questionIds = Array.isArray(q) ? q : q && typeof q === 'object' ? Object.values(q) : [];
+  const players = {};
+  if (raw.players && typeof raw.players === 'object') {
+    for (const [pid, p] of Object.entries(raw.players)) {
+      if (!p || typeof p !== 'object') continue;
+      players[pid] = {
+        ...p,
+        currentAnswer:
+          typeof p.currentAnswer === 'string' && p.currentAnswer.length > 0
+            ? p.currentAnswer
+            : null,
+        answerTimeMs: typeof p.answerTimeMs === 'number' ? p.answerTimeMs : null,
+      };
+    }
+  }
   return {
     roomId: raw.roomId ?? '',
     hostId: raw.hostId ?? '',
     status: raw.status ?? 'waiting',
     phase: raw.phase ?? 'question',
     isPublic: raw.isPublic ?? false,
-    settings: raw.settings ?? { dataset: 'vision', questionCount: 10 },
+    settings: {
+      dataset: 'vision',
+      questionCount: 10,
+      timeLimitSec: TIME_LIMIT,
+      rule: 'normal',
+      speedBonus: true,
+      shuffleChoices: true,
+      ...(raw.settings ?? {}),
+    },
     questionIds,
     currentQuestionIndex: raw.currentQuestionIndex ?? 0,
     questionStartedAt: raw.questionStartedAt ?? null,
-    players: raw.players ?? {}
+    players,
   };
 }
 
@@ -92,6 +114,10 @@ export default function OnlineBattle({
 
   const [createDataset, setCreateDataset] = useState(initialDataset);
   const [createCount, setCreateCount] = useState(10);
+  const [createTimeLimit, setCreateTimeLimit] = useState(15);
+  const [createRule, setCreateRule] = useState('normal');
+  const [createSpeedBonus, setCreateSpeedBonus] = useState(true);
+  const [createShuffleChoices, setCreateShuffleChoices] = useState(true);
   const [makePublic, setMakePublic] = useState(true);
   const [joinCode, setJoinCode] = useState('');
   const [error, setError] = useState(null);
@@ -138,9 +164,13 @@ export default function OnlineBattle({
       ? questionById.get(room.questionIds[room.currentQuestionIndex])
       : undefined;
   const startedAtMs = room?.questionStartedAt ?? null;
-  const timeLeft = startedAtMs
-    ? Math.max(0, TIME_LIMIT - (nowMs - startedAtMs) / 1000)
-    : TIME_LIMIT;
+  const timeLimitSec = room?.settings?.timeLimitSec ?? TIME_LIMIT;
+  const timeLeft =
+    timeLimitSec === 0
+      ? Infinity
+      : startedAtMs
+        ? Math.max(0, timeLimitSec - (nowMs - startedAtMs) / 1000)
+        : timeLimitSec;
   const datasetLabel = (d) => (d === 'scramble' ? 'スクランブル 修行プリント②' : 'Vision Quest 修行プリント①');
 
   /* ---------- 購読: 公開ルーム一覧 ---------- */
@@ -218,7 +248,11 @@ export default function OnlineBattle({
   useEffect(() => {
     if (!room || room.status === 'waiting') return;
     setMyAnswer(null);
-    if (currentQ) setDisplayChoices(shuffle(currentQ.choices));
+    if (currentQ) {
+      setDisplayChoices(
+        room?.settings?.shuffleChoices === false ? [...currentQ.choices] : shuffle(currentQ.choices)
+      );
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [room?.currentQuestionIndex, room?.status]);
 
@@ -310,7 +344,14 @@ export default function OnlineBattle({
         status: 'waiting',
         phase: 'question',
         isPublic: makePublic,
-        settings: { dataset: createDataset, questionCount: createCount },
+        settings: {
+          dataset: createDataset,
+          questionCount: createCount,
+          timeLimitSec: createTimeLimit,
+          rule: createRule,
+          speedBonus: createSpeedBonus,
+          shuffleChoices: createShuffleChoices,
+        },
         questionIds: [],
         currentQuestionIndex: 0,
         questionStartedAt: null,
@@ -416,9 +457,16 @@ export default function OnlineBattle({
     if (!db || !room || !roomId || !currentQ || myAnswer !== null || room.phase !== 'question') return;
     setMyAnswer(choice);
     const correct = choice === currentQ.answer;
-    const elapsed = startedAtMs ? Date.now() - startedAtMs : TIME_LIMIT * 1000;
-    const bonus = correct ? Math.max(0, Math.round(50 * (1 - elapsed / (TIME_LIMIT * 1000)))) : 0;
-    const gained = correct ? 100 + bonus : 0;
+    const refMs = timeLimitSec > 0 ? timeLimitSec * 1000 : 15000;
+    const elapsed = startedAtMs ? Math.max(0, Date.now() - startedAtMs) : refMs;
+    const bonus =
+      correct && room?.settings?.speedBonus !== false
+        ? Math.max(0, Math.round(50 * (1 - elapsed / refMs)))
+        : 0;
+    const isLastDouble =
+      room?.settings?.rule === 'double_last' &&
+      room.currentQuestionIndex === room.questionIds.length - 1;
+    const gained = correct ? (100 + bonus) * (isLastDouble ? 2 : 1) : 0;
     const nextCombo = correct ? (myPlayer?.combo ?? 0) + 1 : 0;
     setMyResults((prev) => ({
       ...prev,
@@ -542,43 +590,117 @@ export default function OnlineBattle({
                 </button>
               ))}
             </div>
-            <div className="flex flex-wrap items-center gap-2">
-              {[5, 10].map((n) => (
+            <div className="space-y-2.5">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className={`text-xs font-bold ${subTextCls} w-16`}>問題数</span>
+                {[5, 10, 15, 20].map((n) => (
+                  <button
+                    key={n}
+                    onClick={() => setCreateCount(n)}
+                    className={`px-3 py-1.5 rounded-xl text-xs font-bold border transition ${
+                      createCount === n
+                        ? 'bg-sky-600 text-white border-sky-500'
+                        : dm
+                        ? 'bg-slate-800/80 border-slate-700 text-slate-300'
+                        : 'bg-slate-50 border-slate-200 text-slate-700'
+                    }`}
+                  >
+                    {n}問
+                  </button>
+                ))}
+              </div>
+              <div className="flex flex-wrap items-center gap-2">
+                <span className={`text-xs font-bold ${subTextCls} w-16`}>制限時間</span>
+                {[
+                  { v: 10, l: '10秒' },
+                  { v: 15, l: '15秒' },
+                  { v: 20, l: '20秒' },
+                  { v: 30, l: '30秒' },
+                  { v: 0, l: '無制限' },
+                ].map((opt) => (
+                  <button
+                    key={opt.v}
+                    onClick={() => setCreateTimeLimit(opt.v)}
+                    className={`px-3 py-1.5 rounded-xl text-xs font-bold border transition ${
+                      createTimeLimit === opt.v
+                        ? 'bg-sky-600 text-white border-sky-500'
+                        : dm
+                        ? 'bg-slate-800/80 border-slate-700 text-slate-300'
+                        : 'bg-slate-50 border-slate-200 text-slate-700'
+                    }`}
+                  >
+                    {opt.l}
+                  </button>
+                ))}
+              </div>
+              <div className="flex flex-wrap items-center gap-2">
+                <span className={`text-xs font-bold ${subTextCls} w-16`}>ルール</span>
+                {[
+                  { id: 'normal', label: '通常' },
+                  { id: 'double_last', label: '最終問題2倍' },
+                ].map((r) => (
+                  <button
+                    key={r.id}
+                    onClick={() => setCreateRule(r.id)}
+                    className={`px-3 py-1.5 rounded-xl text-xs font-bold border transition ${
+                      createRule === r.id
+                        ? 'bg-sky-600 text-white border-sky-500'
+                        : dm
+                        ? 'bg-slate-800/80 border-slate-700 text-slate-300'
+                        : 'bg-slate-50 border-slate-200 text-slate-700'
+                    }`}
+                  >
+                    {r.label}
+                  </button>
+                ))}
+              </div>
+              <div className="flex flex-wrap items-center gap-2 pt-1">
                 <button
-                  key={n}
-                  onClick={() => setCreateCount(n)}
-                  className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border transition ${
-                    createCount === n
-                      ? 'bg-sky-600 text-white border-sky-500'
+                  onClick={() => setCreateSpeedBonus((v) => !v)}
+                  className={`px-3 py-1.5 rounded-xl text-xs font-bold border transition ${
+                    createSpeedBonus
+                      ? 'bg-amber-500/15 border-amber-500/40 text-amber-600'
                       : dm
-                      ? 'bg-slate-800/80 border-slate-700 text-slate-300'
-                      : 'bg-slate-50 border-slate-200 text-slate-700'
+                      ? 'bg-slate-800/80 border-slate-700 text-slate-400'
+                      : 'bg-slate-50 border-slate-200 text-slate-500'
                   }`}
                 >
-                  {n}問
+                  ⚡ 早押しボーナス {createSpeedBonus ? 'ON' : 'OFF'}
                 </button>
-              ))}
-              <button
-                onClick={() => setMakePublic((v) => !v)}
-                className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border transition inline-flex items-center gap-1.5 ${
-                  makePublic
-                    ? 'bg-emerald-500/15 border-emerald-500/40 text-emerald-500'
-                    : dm
-                    ? 'bg-slate-800/80 border-slate-700 text-slate-400'
-                    : 'bg-slate-50 border-slate-200 text-slate-500'
-                }`}
-              >
-                {makePublic ? <Globe className="w-3.5 h-3.5" /> : <Lock className="w-3.5 h-3.5" />}
-                {makePublic ? '公開ルーム' : 'コードのみ'}
-              </button>
-              <button
-                onClick={createRoom}
-                disabled={busy}
-                className="ml-auto inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 disabled:opacity-50 text-white font-bold text-sm shadow-lg shadow-sky-500/20 active:scale-[0.98] transition"
-              >
-                <Play className="w-4 h-4" />
-                作成する
-              </button>
+                <button
+                  onClick={() => setCreateShuffleChoices((v) => !v)}
+                  className={`px-3 py-1.5 rounded-xl text-xs font-bold border transition ${
+                    createShuffleChoices
+                      ? 'bg-sky-500/15 border-sky-500/40 text-sky-600'
+                      : dm
+                      ? 'bg-slate-800/80 border-slate-700 text-slate-400'
+                      : 'bg-slate-50 border-slate-200 text-slate-500'
+                  }`}
+                >
+                  🔀 選択肢シャッフル {createShuffleChoices ? 'ON' : 'OFF'}
+                </button>
+                <button
+                  onClick={() => setMakePublic((v) => !v)}
+                  className={`px-3 py-1.5 rounded-xl text-xs font-bold border transition inline-flex items-center gap-1.5 ${
+                    makePublic
+                      ? 'bg-emerald-500/15 border-emerald-500/40 text-emerald-600'
+                      : dm
+                      ? 'bg-slate-800/80 border-slate-700 text-slate-400'
+                      : 'bg-slate-50 border-slate-200 text-slate-500'
+                  }`}
+                >
+                  {makePublic ? <Globe className="w-3.5 h-3.5" /> : <Lock className="w-3.5 h-3.5" />}
+                  {makePublic ? '公開ルーム' : 'コードのみ'}
+                </button>
+                <button
+                  onClick={createRoom}
+                  disabled={busy}
+                  className="ml-auto inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 disabled:opacity-50 text-white font-bold text-sm shadow-lg shadow-sky-500/20 active:scale-[0.98] transition"
+                >
+                  <Play className="w-4 h-4" />
+                  作成する
+                </button>
+              </div>
             </div>
           </div>
 
@@ -887,7 +1009,7 @@ export default function OnlineBattle({
           }`}
         >
           <Clock className="w-3.5 h-3.5" />
-          {reveal ? '正解発表' : `${timeLeft.toFixed(1)}秒`}
+          {reveal ? '正解発表' : timeLimitSec === 0 ? '無制限' : `${timeLeft.toFixed(1)}秒`}
         </span>
         <span className="text-xs sm:text-sm font-extrabold">
           第{room.currentQuestionIndex + 1}問 <span className={subTextCls}>/ {room.questionIds.length}</span>

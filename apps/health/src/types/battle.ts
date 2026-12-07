@@ -43,6 +43,7 @@ export interface BattleRoom {
   scope: BattleScope;
   maxPlayers: number;
   timeLimitSec: number;
+  speedBonus?: boolean;
   questionIds: string[];
   currentQuestionIndex: number;
   questionStartedAt: number;

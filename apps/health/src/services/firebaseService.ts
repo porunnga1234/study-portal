@@ -282,6 +282,7 @@ export async function createBattleRoom(params: {
   isPublic?: boolean;
   roomName?: string;
   timeLimitSec?: number;
+  speedBonus?: boolean;
   maxPlayers?: number;
 }): Promise<{ roomCode: string; uid: string }> {
   const db = ensureDatabase();
@@ -291,13 +292,18 @@ export async function createBattleRoom(params: {
     for (let attempt = 0; attempt < 5; attempt++) {
       const roomCode = generateRoomCode();
       const roomRef = ref(db, `battle_rooms/${roomCode}`);
-      const snap = await withTimeout(get(roomRef), 8000, 'ルーム確認');
+      const snap = await withTimeout(get(roomRef), 6000, 'ルーム確認');
       if (snap.exists()) continue;
 
       const now = Date.now();
       const hostName = params.playerName.trim() || 'ホスト';
       const roomName = (params.roomName ?? '').trim().slice(0, 24) || `${hostName}の部屋`;
-      const timeLimitSec = params.timeLimitSec && params.timeLimitSec >= 5 ? params.timeLimitSec : 15;
+      const timeLimitSec =
+        params.timeLimitSec === 0
+          ? 0
+          : params.timeLimitSec && params.timeLimitSec >= 5
+            ? params.timeLimitSec
+            : 15;
       const maxPlayers = params.maxPlayers && params.maxPlayers >= 2 ? params.maxPlayers : 8;
 
       const room: BattleRoom = {
@@ -309,6 +315,7 @@ export async function createBattleRoom(params: {
         scope: params.scope,
         maxPlayers,
         timeLimitSec,
+        speedBonus: params.speedBonus !== false,
         questionIds: params.questionIds,
         currentQuestionIndex: 0,
         questionStartedAt: now,

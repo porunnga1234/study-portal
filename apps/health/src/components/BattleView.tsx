@@ -100,6 +100,7 @@ export function BattleView({
   const [scope, setScope] = useState<BattleScope>('all');
   const [questionCount, setQuestionCount] = useState<number>(8);
   const [timeLimitSec, setTimeLimitSec] = useState<number>(15);
+  const [speedBonus, setSpeedBonus] = useState<boolean>(true);
   const [maxPlayers, setMaxPlayers] = useState<number>(8);
   const [isPublic, setIsPublic] = useState(true);
 
@@ -164,6 +165,7 @@ export function BattleView({
 
   useEffect(() => {
     if (!room || room.status !== 'playing' || room.questionPhase !== 'answering') return;
+    if (roomTimeLimitMs <= 0) return;
     const elapsed = nowMs - room.questionStartedAt;
     if (elapsed < roomTimeLimitMs + 600) return;
 
@@ -201,15 +203,20 @@ export function BattleView({
     if (!qObj) return;
 
     const { choices, correctIndex } = getBattleChoices(qObj);
-    const maxDelay = Math.min(roomTimeLimitMs - 1500, 6500);
+    const refLimitMs = roomTimeLimitMs > 0 ? roomTimeLimitMs : 15000;
+    const maxDelay = Math.min(refLimitMs - 1500, 6500);
     const delay = 2000 + Math.floor(Math.random() * Math.max(1500, maxDelay - 2000));
     cpuTimerRef.current = window.setTimeout(() => {
       const cpuCorrect = Math.random() < 0.72;
       const choiceIndex = cpuCorrect
         ? correctIndex
         : (correctIndex + 1) % choices.length;
-      const remaining = Math.max(0, roomTimeLimitMs - delay);
-      const pts = cpuCorrect ? 100 + Math.round((remaining / roomTimeLimitMs) * 50) : 0;
+      const remaining = Math.max(0, refLimitMs - delay);
+      const pts = cpuCorrect
+        ? room.speedBonus === false
+          ? 100
+          : 100 + Math.round((remaining / refLimitMs) * 50)
+        : 0;
 
       setRoom((prev) => {
         if (
@@ -272,6 +279,7 @@ export function BattleView({
         isPublic,
         roomName,
         timeLimitSec,
+        speedBonus,
         maxPlayers,
       });
       setIsCpuMatch(false);
@@ -329,6 +337,7 @@ export function BattleView({
       scope,
       maxPlayers: 2,
       timeLimitSec,
+      speedBonus,
       questionIds: qIds,
       currentQuestionIndex: 0,
       questionStartedAt: now,
@@ -376,9 +385,14 @@ export function BattleView({
 
     const { correctIndex } = getBattleChoices(qObj);
     const elapsedMs = Math.max(0, Date.now() - room.questionStartedAt);
-    const remainingMs = Math.max(0, roomTimeLimitMs - elapsedMs);
+    const refLimitMs = roomTimeLimitMs > 0 ? roomTimeLimitMs : 15000;
+    const remainingMs = Math.max(0, refLimitMs - elapsedMs);
     const isCorrect = choiceIndex === correctIndex;
-    const points = isCorrect ? 100 + Math.round((remainingMs / roomTimeLimitMs) * 50) : 0;
+    const points = isCorrect
+      ? room.speedBonus === false
+        ? 100
+        : 100 + Math.round((remainingMs / refLimitMs) * 50)
+      : 0;
 
     if (isCpuMatch) {
       setRoom((prev) => {
@@ -731,10 +745,14 @@ export function BattleView({
     const elapsedMs = Math.max(0, nowMs - room.questionStartedAt);
     const remainingSec = isReview
       ? 0
-      : Math.max(0, Math.ceil((roomTimeLimitMs - elapsedMs) / 1000));
+      : roomTimeLimitMs <= 0
+        ? 999
+        : Math.max(0, Math.ceil((roomTimeLimitMs - elapsedMs) / 1000));
     const timerPercent = isReview
       ? 0
-      : Math.max(0, Math.min(100, ((roomTimeLimitMs - elapsedMs) / roomTimeLimitMs) * 100));
+      : roomTimeLimitMs <= 0
+        ? 100
+        : Math.max(0, Math.min(100, ((roomTimeLimitMs - elapsedMs) / roomTimeLimitMs) * 100));
 
     const { choices, correctIndex } = qObj
       ? getBattleChoices(qObj)
@@ -756,7 +774,7 @@ export function BattleView({
             </span>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
               <span className="vs-badge" style={{ color: remainingSec <= 4 && !isReview ? 'var(--danger)' : undefined }}>
-                {isReview ? '解説タイム' : `残り ${remainingSec}s`}
+                {isReview ? '解説タイム' : roomTimeLimitMs <= 0 ? '無制限 ∞' : `残り ${remainingSec}s`}
               </span>
               <button type="button" className="btn btn-outline btn-sm" onClick={handleLeaveRoom}>
                 退出
@@ -1110,6 +1128,7 @@ export function BattleView({
               <option value={8}>8問（標準）</option>
               <option value={10}>10問（しっかり）</option>
               <option value={15}>15問（テスト直前）</option>
+              <option value={20}>20問（総仕上げ）</option>
             </select>
           </div>
 
@@ -1136,8 +1155,28 @@ export function BattleView({
               <option value={15}>15秒（標準）</option>
               <option value={20}>20秒（じっくり）</option>
               <option value={30}>30秒（ゆったり）</option>
+              <option value={0}>無制限（時間切れなし）</option>
             </select>
           </div>
+        </div>
+        <div style={{ marginTop: '0.75rem' }}>
+          <label
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '0.45rem',
+              fontSize: '0.82rem',
+              fontWeight: 700,
+              cursor: 'pointer',
+            }}
+          >
+            <input
+              type="checkbox"
+              checked={speedBonus}
+              onChange={(e) => setSpeedBonus(e.target.checked)}
+            />
+            ⚡ 早押しボーナスを有効にする（無制限時も15秒基準で加点）
+          </label>
         </div>
       </div>
 
