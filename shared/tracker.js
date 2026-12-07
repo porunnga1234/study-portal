@@ -1320,6 +1320,15 @@
     }
   }
 
+  let cachedAdminConfig = null;
+
+  function getAllUpdates() {
+    const custom = Array.isArray(cachedAdminConfig?.customUpdates)
+      ? cachedAdminConfig.customUpdates
+      : [];
+    return [...custom, ...PORTAL_UPDATES];
+  }
+
   // Notifications & Release Updates
   function getReadUpdateIds() {
     try {
@@ -1332,14 +1341,14 @@
 
   function getUnreadUpdatesCount() {
     const read = new Set(getReadUpdateIds());
-    return PORTAL_UPDATES.filter((u) => !read.has(u.id)).length;
+    return getAllUpdates().filter((u) => !read.has(u.id)).length;
   }
 
   function markAllUpdatesRead() {
     try {
       localStorage.setItem(
         READ_NOTIFS_KEY,
-        JSON.stringify(PORTAL_UPDATES.map((u) => u.id))
+        JSON.stringify(getAllUpdates().map((u) => u.id))
       );
     } catch {
       // ignore
@@ -1355,26 +1364,28 @@
     if (body) {
       body.innerHTML = `
         <div class="sp-notif-list">
-          ${PORTAL_UPDATES.map((u) => {
-            const isUnread = !readBefore.has(u.id);
-            const tagClass =
-              u.tag === 'design'
-                ? 'sp-notif-tag-design'
-                : u.tag === 'fix'
-                  ? 'sp-notif-tag-fix'
-                  : 'sp-notif-tag-new';
-            return `
-              <article class="sp-notif-item ${isUnread ? 'sp-notif-unread' : ''}">
-                <div class="sp-notif-meta">
-                  <span class="sp-notif-tag ${tagClass}">${escapeHtml(u.tagLabel)}</span>
-                  <span>${escapeHtml(u.date)}</span>
-                  ${isUnread ? '<span style="color:#2563EB;font-weight:800;">● NEW</span>' : ''}
-                </div>
-                <h4 class="sp-notif-title">${escapeHtml(u.title)}</h4>
-                <p class="sp-notif-desc">${escapeHtml(u.description)}</p>
-              </article>
-            `;
-          }).join('')}
+          ${getAllUpdates()
+            .map((u) => {
+              const isUnread = !readBefore.has(u.id);
+              const tagClass =
+                u.tag === 'design'
+                  ? 'sp-notif-tag-design'
+                  : u.tag === 'fix'
+                    ? 'sp-notif-tag-fix'
+                    : 'sp-notif-tag-new';
+              return `
+                <article class="sp-notif-item ${isUnread ? 'sp-notif-unread' : ''}">
+                  <div class="sp-notif-meta">
+                    <span class="sp-notif-tag ${tagClass}">${escapeHtml(u.tagLabel || 'お知らせ')}</span>
+                    <span>${escapeHtml(u.date || '')}</span>
+                    ${isUnread ? '<span style="color:#2563EB;font-weight:800;">● NEW</span>' : ''}
+                  </div>
+                  <h4 class="sp-notif-title">${escapeHtml(u.title)}</h4>
+                  <p class="sp-notif-desc">${escapeHtml(u.description)}</p>
+                </article>
+              `;
+            })
+            .join('')}
         </div>
       `;
     }
