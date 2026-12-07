@@ -1036,6 +1036,46 @@
         }
       });
 
+      // Secret 5-tap on brand logo to open hidden admin console
+      let tapCount = 0;
+      let tapTimer = null;
+      document.getElementById('portal-brand-trigger')?.addEventListener('click', (e) => {
+        tapCount++;
+        if (tapTimer) clearTimeout(tapTimer);
+        tapTimer = setTimeout(() => {
+          tapCount = 0;
+        }, 2200);
+        if (tapCount >= 5) {
+          e.preventDefault();
+          tapCount = 0;
+          T.openAdminModal();
+        } else if (tapCount >= 2) {
+          e.preventDefault();
+        }
+      });
+
+      function applyAdminConfig(cfg) {
+        const banner = document.getElementById('portal-admin-banner');
+        const bannerText = document.getElementById('portal-admin-banner-text');
+        if (banner && bannerText) {
+          if (cfg?.bannerEnabled && cfg?.bannerText) {
+            bannerText.textContent = cfg.bannerText;
+            banner.style.display = 'flex';
+          } else {
+            banner.style.display = 'none';
+          }
+        }
+        const chatForm = document.getElementById('chat-form');
+        const chatQuick = document.querySelector('.chat-quick-row');
+        if (chatForm && chatQuick) {
+          const enabled = cfg?.chatEnabled !== false;
+          chatForm.style.display = enabled ? 'flex' : 'none';
+          chatQuick.style.display = enabled ? 'flex' : 'none';
+        }
+        updateNotifBadge();
+      }
+
+      window.addEventListener('studyportal:adminconfig', (e) => applyAdminConfig(e.detail || {}));
       window.addEventListener('studyportal:updated', renderDashboard);
       window.addEventListener('studyportal:notifs', updateNotifBadge);
       window.addEventListener('studyportal:account', () => {
@@ -1047,6 +1087,7 @@
       renderDashboard();
       renderRankingPreview();
       renderChat(true);
+      T.fetchAdminConfig().then(applyAdminConfig).catch(() => {});
 
       // Auto-refresh chat every 12 seconds
       setInterval(() => renderChat(false), 12000);

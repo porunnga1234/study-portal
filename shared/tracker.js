@@ -11,6 +11,10 @@
   const CUSTOM_DB_KEY = 'study_portal_custom_db_v1';
   const READ_NOTIFS_KEY = 'study_portal_read_notifs_v1';
   const CHAT_NICK_KEY = 'study_portal_chat_nick_v1';
+  const PRESENCE_TAB_KEY = 'study_portal_tab_id_v1';
+  const ADMIN_SESSION_KEY = 'study_portal_admin_ok_v1';
+  const DEFAULT_ADMIN_HASH =
+    'c1a2a99265c394dbc0f602bc1bbb4980e0e781d3c38463730b20eb0d7da6f2cc';
 
   const PORTAL_UPDATES = [
     {
@@ -1547,6 +1551,432 @@
     }
   }
 
+  // =========================================================================
+  // Presence Heartbeat (Tracks active tabs across all subjects & home)
+  // =========================================================================
+  function getTabId() {
+    try {
+      let id = sessionStorage.getItem(PRESENCE_TAB_KEY);
+      if (!id) {
+        id = 't_' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
+        sessionStorage.setItem(PRESENCE_TAB_KEY, id);
+      }
+      return id;
+    } catch {
+      return 't_' + Math.random().toString(36).slice(2, 10);
+    }
+  }
+
+  function startPresenceHeartbeat() {
+    const tabId = getTabId();
+    const sendBeat = () => {
+      const acc = loadAccount();
+      const subjId = mountedSubjectId || 'home';
+      const payload = {
+        tabId,
+        subjectId: subjId,
+        username: acc?.username || getChatNickname() || 'ゲスト',
+        isMobile: /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent || ''),
+        lastSeen: Date.now(),
+      };
+      fbFetch(`presence/${tabId}`, {
+        method: 'PUT',
+        body: JSON.stringify(payload),
+      }).catch(() => {});
+    };
+
+    const removeBeat = () => {
+      try {
+        fetch(fbUrl(`presence/${tabId}`), {
+          method: 'DELETE',
+          keepalive: true,
+        }).catch(() => {});
+      } catch {
+        // ignore
+      }
+    };
+
+    setTimeout(sendBeat, 600);
+    setInterval(sendBeat, 25000);
+    global.addEventListener('pagehide', removeBeat);
+    global.addEventListener('beforeunload', removeBeat);
+  }
+
+  // =========================================================================
+  // Portal Admin Config & Secret Admin Dashboard
+  // =========================================================================
+  async function fetchAdminConfig() {
+    try {
+      const cfg = await fbFetch('adminConfig');
+      cachedAdminConfig = cfg && typeof cfg === 'object' ? cfg : {};
+      updateTopbarDisplays();
+      dispatchUpdate('studyportal:adminconfig', cachedAdminConfig);
+      return cachedAdminConfig;
+    } catch {
+      return cachedAdminConfig || {};
+    }
+  }
+
+  async function saveAdminConfig(patch) {
+    const current = (await fetchAdminConfig()) || {};
+    const next = { ...current, ...patch, updatedAt: Date.now() };
+    await fbFetch('adminConfig', {
+      method: 'PUT',
+      body: JSON.stringify(next),
+    });
+    cachedAdminConfig = next;
+    updateTopbarDisplays();
+    dispatchUpdate('studyportal:adminconfig', next);
+    return next;
+  }
+
+  function isAdminAuthed() {
+    try {
+      return sessionStorage.getItem(ADMIN_SESSION_KEY) === '1';
+    } catch {
+      return false;
+    }
+  }
+
+  let adminTab = 'monitor';
+
+  function ensureAdminModal() {
+    if (document.getElementById('sp-admin-modal')) return;
+    const backdrop = document.createElement('div');
+    backdrop.id = 'sp-admin-modal';
+    backdrop.className = 'sp-modal-backdrop';
+    backdrop.innerHTML = `
+      <div class="sp-modal" style="max-width:660px;" role="dialog" aria-modal="true" aria-labelledby="sp-admin-modal-title">
+        <div class="sp-modal-header" style="background:#0F172A;color:#F8FAFC;border-bottom-color:#1E293B;">
+          <h3 class="sp-modal-title" id="sp-admin-modal-title" style="color:#F8FAFC;">🛡️ Study Portal 管理コンソール</h3>
+          <button type="button" class="sp-modal-close" data-sp-close="admin" style="background:#1E293B;color:#E2E8F0;border-color:#334155;" aria-label="閉じる">×</button>
+        </div>
+        <div class="sp-modal-body" id="sp-admin-modal-body"></div>
+      </div>
+    `;
+    backdrop.addEventListener('click', (e) => {
+      if (e.target === backdrop || e.target.closest('[data-sp-close="admin"]')) {
+        backdrop.classList.remove('sp-open');
+      }
+    });
+    document.body.appendChild(backdrop);
+  }
+
+  function openAdminModal() {
+    ensureAdminModal();
+    document.getElementById('sp-admin-modal').classList.add('sp-open');
+    renderAdminModal();
+  }
+
+  async function renderAdminModal(noticeMsg) {
+    const body = document.getElementById('sp-admin-modal-body');
+    if (!body) return;
+
+    if (!isAdminAuthed()) {
+      body.innerHTML = `
+        ${noticeMsg ? `<div class="sp-alert sp-alert-error">${escapeHtml(noticeMsg)}</div>` : ''}
+        <p style="font-size:13px;color:#475569;margin-top:0;">
+          管理者パスコードを入力してください（初期コード: <code>admin2026</code> ※ログイン後に変更できます）。
+        </p>
+        <form id="sp-admin-login-form" style="display:flex;gap:8px;">
+          <input type="password" class="sp-input" id="sp-admin-pass" placeholder="管理者パスコード" required autocomplete="off" />
+          <button type="submit" class="sp-btn sp-btn-primary" style="white-space:nowrap;">認証</button>
+        </form>
+      `;
+      body.querySelector('#sp-admin-login-form')?.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const pass = body.querySelector('#sp-admin-pass').value;
+        const hash = await sha256Hex('sp_admin_v1:' + pass);
+        const cfg = await fetchAdminConfig();
+        const expected = cfg?.passHash || DEFAULT_ADMIN_HASH;
+        if (hash === expected) {
+          try {
+            sessionStorage.setItem(ADMIN_SESSION_KEY, '1');
+          } catch {
+            // ignore
+          }
+          renderAdminModal();
+        } else {
+          renderAdminModal('パスコードが正しくありません。');
+        }
+      });
+      return;
+    }
+
+    body.innerHTML = `<div class="sp-alert sp-alert-info">データを読み込み中...</div>`;
+
+    try {
+      const [cfg, presenceRaw, rankingList, chatList] = await Promise.all([
+        fetchAdminConfig(),
+        fbFetch('presence').catch(() => ({})),
+        fetchRanking().catch(() => []),
+        fetchChatMessages(30).catch(() => []),
+      ]);
+
+      const now = Date.now();
+      const activeSessions = Object.values(presenceRaw || {}).filter(
+        (p) => p && typeof p.lastSeen === 'number' && now - p.lastSeen <= 65000
+      );
+
+      // Clean up stale presence entries in background
+      Object.entries(presenceRaw || {}).forEach(([k, p]) => {
+        if (!p || !p.lastSeen || now - p.lastSeen > 120000) {
+          fbFetch(`presence/${k}`, { method: 'DELETE' }).catch(() => {});
+        }
+      });
+
+      const pageCounts = {};
+      activeSessions.forEach((s) => {
+        const label =
+          s.subjectId === 'home'
+            ? 'ホーム画面'
+            : s.subjectId === 'checklist'
+              ? 'チェックリスト'
+              : SUBJECTS.find((sub) => sub.id === s.subjectId)?.name || s.subjectId;
+        pageCounts[label] = (pageCounts[label] || 0) + 1;
+      });
+
+      let html = '';
+      if (noticeMsg) {
+        html += `<div class="sp-alert sp-alert-success">${escapeHtml(noticeMsg)}</div>`;
+      }
+
+      html += `
+        <div class="sp-tabs">
+          <button type="button" class="sp-tab ${adminTab === 'monitor' ? 'sp-active' : ''}" data-sp-admin-tab="monitor">📡 同時接続 (${activeSessions.length}人)</button>
+          <button type="button" class="sp-tab ${adminTab === 'settings' ? 'sp-active' : ''}" data-sp-admin-tab="settings">⚙️ ポータル設定</button>
+          <button type="button" class="sp-tab ${adminTab === 'moderation' ? 'sp-active' : ''}" data-sp-admin-tab="moderation">🧹 チャット/順位管理</button>
+          <button type="button" class="sp-tab ${adminTab === 'security' ? 'sp-active' : ''}" data-sp-admin-tab="security">🔑 パスコード</button>
+        </div>
+      `;
+
+      if (adminTab === 'monitor') {
+        const totalAnsweredAll = rankingList.reduce((acc, r) => acc + (Number(r.totalAnswered) || 0), 0);
+        html += `
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px;">
+            <div style="padding:12px;border-radius:12px;background:#EFF6FF;border:1px solid #BFDBFE;">
+              <div style="font-size:11px;font-weight:700;color:#1D4ED8;">現在閲覧中</div>
+              <div style="font-size:24px;font-weight:800;color:#0F172A;">${activeSessions.length}<span style="font-size:12px;margin-left:3px;">人</span></div>
+            </div>
+            <div style="padding:12px;border-radius:12px;background:#ECFDF5;border:1px solid #A7F3D0;">
+              <div style="font-size:11px;font-weight:700;color:#047857;">登録アカウント</div>
+              <div style="font-size:24px;font-weight:800;color:#0F172A;">${rankingList.length}<span style="font-size:12px;margin-left:3px;">人</span></div>
+            </div>
+            <div style="padding:12px;border-radius:12px;background:#FFF7ED;border:1px solid #FED7AA;">
+              <div style="font-size:11px;font-weight:700;color:#C2410C;">全体累計解答</div>
+              <div style="font-size:24px;font-weight:800;color:#0F172A;">${totalAnsweredAll.toLocaleString()}<span style="font-size:12px;margin-left:3px;">問</span></div>
+            </div>
+          </div>
+
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+            <span class="sp-label" style="margin:0;">ページ別内訳</span>
+            <button type="button" class="sp-btn sp-btn-secondary" id="sp-admin-refresh" style="padding:4px 10px;font-size:11.5px;">↻ 最新に更新</button>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px;">
+            ${
+              Object.keys(pageCounts).length === 0
+                ? `<span style="font-size:12px;color:#64748B;">現在アクティブなセッションはありません</span>`
+                : Object.entries(pageCounts)
+                    .map(
+                      ([lbl, cnt]) =>
+                        `<span style="padding:4px 10px;border-radius:999px;background:#F1F5F9;border:1px solid #E2E8F0;font-size:12px;font-weight:700;">${escapeHtml(lbl)}: ${cnt}人</span>`
+                    )
+                    .join('')
+            }
+          </div>
+
+          <div class="sp-label">アクティブセッション一覧（直近65秒）</div>
+          <div style="max-height:200px;overflow-y:auto;display:flex;flex-direction:column;gap:6px;">
+            ${activeSessions
+              .map((s) => {
+                const secAgo = Math.max(0, Math.round((now - s.lastSeen) / 1000));
+                const pageLbl =
+                  s.subjectId === 'home'
+                    ? 'ホーム'
+                    : SUBJECTS.find((sub) => sub.id === s.subjectId)?.shortName || s.subjectId;
+                return `
+                  <div style="display:flex;align-items:center;justify-content:space-between;padding:8px 12px;border-radius:10px;border:1px solid #E2E8F0;background:#F8FAFC;font-size:12.5px;">
+                    <span><strong>${escapeHtml(s.username || 'ゲスト')}</strong> (${s.isMobile ? '📱スマホ' : '💻PC'})</span>
+                    <span style="color:#475569;">${escapeHtml(pageLbl)} ・ ${secAgo}秒前</span>
+                  </div>
+                `;
+              })
+              .join('')}
+          </div>
+        `;
+      } else if (adminTab === 'settings') {
+        html += `
+          <form id="sp-admin-settings-form" style="margin-bottom:18px;">
+            <div class="sp-field">
+              <label style="display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;cursor:pointer;">
+                <input type="checkbox" id="sp-adm-banner-on" ${cfg.bannerEnabled ? 'checked' : ''} />
+                ホーム画面上部に告知バナーを表示する
+              </label>
+            </div>
+            <div class="sp-field">
+              <label class="sp-label">告知バナーのテキスト</label>
+              <input type="text" class="sp-input" id="sp-adm-banner-text" value="${escapeHtml(cfg.bannerText || '')}" placeholder="例: 期末考査まであと3日！全員で100問チャレンジしよう🔥" maxlength="120" />
+            </div>
+            <div class="sp-field">
+              <label style="display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;cursor:pointer;">
+                <input type="checkbox" id="sp-adm-chat-on" ${cfg.chatEnabled !== false ? 'checked' : ''} />
+                ホーム画面の学習チャットを有効にする
+              </label>
+            </div>
+            <button type="submit" class="sp-btn sp-btn-primary sp-btn-full">ポータル設定を保存</button>
+          </form>
+
+          <hr style="border:none;border-top:1px solid #E2E8F0;margin:14px 0;" />
+          <form id="sp-admin-notif-form">
+            <div class="sp-label">🔔 通知リストに新しいお知らせを追加</div>
+            <div class="sp-field">
+              <input type="text" class="sp-input" id="sp-adm-notif-title" placeholder="タイトル（例: 英語プリント範囲を追加しました）" maxlength="60" required />
+            </div>
+            <div class="sp-field">
+              <input type="text" class="sp-input" id="sp-adm-notif-desc" placeholder="詳細説明文" maxlength="180" required />
+            </div>
+            <button type="submit" class="sp-btn sp-btn-secondary sp-btn-full">お知らせを配信する</button>
+          </form>
+        `;
+      } else if (adminTab === 'moderation') {
+        html += `
+          <div class="sp-label">💬 直近の学習チャット（削除可能）</div>
+          <div style="max-height:170px;overflow-y:auto;display:flex;flex-direction:column;gap:6px;margin-bottom:14px;">
+            ${
+              chatList.length === 0
+                ? `<div style="font-size:12px;color:#64748B;">チャットはありません</div>`
+                : [...chatList]
+                    .reverse()
+                    .map(
+                      (m) => `
+                  <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 10px;border-radius:10px;border:1px solid #E2E8F0;background:#F8FAFC;font-size:12px;">
+                    <span style="min-width:0;overflow:hidden;text-overflow:ellipsis;"><strong>${escapeHtml(m.username)}:</strong> ${escapeHtml(m.text)}</span>
+                    <button type="button" class="sp-btn sp-btn-danger" data-sp-del-chat="${escapeHtml(m.id)}" style="padding:3px 8px;font-size:11px;flex-shrink:0;">削除</button>
+                  </div>
+                `
+                    )
+                    .join('')
+            }
+          </div>
+
+          <div class="sp-label">🏆 ランキング登録ユーザー（削除可能）</div>
+          <div style="max-height:170px;overflow-y:auto;display:flex;flex-direction:column;gap:6px;">
+            ${rankingList
+              .sort((a, b) => (b.totalAnswered || 0) - (a.totalAnswered || 0))
+              .map(
+                (r) => `
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 10px;border-radius:10px;border:1px solid #E2E8F0;background:#F8FAFC;font-size:12px;">
+                  <span><strong>${escapeHtml(r.username)}</strong> (${r.totalAnswered || 0}問 / ${r.streak || 0}日)</span>
+                  <button type="button" class="sp-btn sp-btn-danger" data-sp-del-rank="${escapeHtml(r.userKey)}" style="padding:3px 8px;font-size:11px;flex-shrink:0;">除外</button>
+                </div>
+              `
+              )
+              .join('')}
+          </div>
+        `;
+      } else if (adminTab === 'security') {
+        html += `
+          <form id="sp-admin-pass-form">
+            <div class="sp-field">
+              <label class="sp-label">新しい管理者パスコード（4文字以上）</label>
+              <input type="password" class="sp-input" id="sp-adm-new-pass" placeholder="新しいパスコードを入力" minlength="4" required />
+            </div>
+            <button type="submit" class="sp-btn sp-btn-primary sp-btn-full">パスコードを変更する</button>
+          </form>
+          <div style="margin-top:12px;">
+            <button type="button" class="sp-btn sp-btn-danger sp-btn-full" id="sp-admin-logout">管理者ロック（ログアウト）</button>
+          </div>
+        `;
+      }
+
+      body.innerHTML = html;
+
+      body.querySelectorAll('[data-sp-admin-tab]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          adminTab = btn.getAttribute('data-sp-admin-tab');
+          renderAdminModal();
+        });
+      });
+
+      body.querySelector('#sp-admin-refresh')?.addEventListener('click', () => renderAdminModal());
+
+      body.querySelector('#sp-admin-settings-form')?.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        await saveAdminConfig({
+          bannerEnabled: body.querySelector('#sp-adm-banner-on').checked,
+          bannerText: body.querySelector('#sp-adm-banner-text').value.trim(),
+          chatEnabled: body.querySelector('#sp-adm-chat-on').checked,
+        });
+        renderAdminModal('ポータル設定を保存しました！');
+      });
+
+      body.querySelector('#sp-admin-notif-form')?.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const title = body.querySelector('#sp-adm-notif-title').value.trim();
+        const description = body.querySelector('#sp-adm-notif-desc').value.trim();
+        if (!title || !description) return;
+        const current = Array.isArray(cfg.customUpdates) ? cfg.customUpdates : [];
+        const nextUpdates = [
+          {
+            id: 'custom_' + Date.now(),
+            date: getTodayStr(),
+            tag: 'new',
+            tagLabel: 'お知らせ',
+            title,
+            description,
+          },
+          ...current,
+        ].slice(0, 15);
+        await saveAdminConfig({ customUpdates: nextUpdates });
+        renderAdminModal('新しいお知らせを配信しました！');
+      });
+
+      body.querySelectorAll('[data-sp-del-chat]').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const id = btn.getAttribute('data-sp-del-chat');
+          await fbFetch(`chat/${id}`, { method: 'DELETE' });
+          renderAdminModal('チャットメッセージを削除しました');
+        });
+      });
+
+      body.querySelectorAll('[data-sp-del-rank]').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const uk = btn.getAttribute('data-sp-del-rank');
+          await fbFetch(`leaderboard/${uk}`, { method: 'DELETE' });
+          renderAdminModal('ランキングから除外しました');
+        });
+      });
+
+      body.querySelector('#sp-admin-pass-form')?.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const newPass = body.querySelector('#sp-adm-new-pass').value.trim();
+        if (newPass.length < 4) return;
+        const hash = await sha256Hex('sp_admin_v1:' + newPass);
+        await saveAdminConfig({ passHash: hash });
+        renderAdminModal('管理者パスコードを変更しました！');
+      });
+
+      body.querySelector('#sp-admin-logout')?.addEventListener('click', () => {
+        try {
+          sessionStorage.removeItem(ADMIN_SESSION_KEY);
+        } catch {
+          // ignore
+        }
+        renderAdminModal();
+      });
+    } catch (err) {
+      body.innerHTML = `<div class="sp-alert sp-alert-error">読み込みエラー: ${escapeHtml(err.message)}</div>`;
+    }
+  }
+
+  // Secret keyboard shortcut: Ctrl + Shift + A (or Cmd + Shift + A)
+  global.addEventListener('keydown', (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.shiftKey && (e.key === 'A' || e.key === 'a')) {
+      e.preventDefault();
+      openAdminModal();
+    }
+  });
+
   // Listen to storage changes across tabs
   global.addEventListener('storage', (e) => {
     if (e.key === STATS_KEY || e.key === ACCOUNT_KEY || e.key === READ_NOTIFS_KEY) {
@@ -1564,11 +1994,15 @@
     });
   }
 
+  startPresenceHeartbeat();
+  fetchAdminConfig();
+
   global.StudyPortalTracker = {
     SUBJECTS,
     CHECKLIST_META,
     ANIMALS,
     PORTAL_UPDATES,
+    getAllUpdates,
     record,
     getSummary,
     getChecklistSummary,
@@ -1586,6 +2020,8 @@
     getUnreadUpdatesCount,
     markAllUpdatesRead,
     openNotificationsModal,
+    openAdminModal,
+    fetchAdminConfig,
     exportBackupJson,
     importBackupJson,
     openAccountModal,
