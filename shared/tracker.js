@@ -20,15 +20,6 @@
 
   const PORTAL_UPDATES = [
     {
-      id: '2026-12-08-visitor-count',
-      date: '2026-12-08',
-      tag: 'update',
-      tagLabel: '更新',
-      title: '累計訪問者の集計を開始',
-      description:
-        'ポータルの累計訪問者（ユニーク）と累計アクセス数を数えられるようにしました。管理画面のログイン表示も整理しています。',
-    },
-    {
       id: '2026-12-07-battle-input-fix',
       date: '2026-12-07',
       tag: 'update',
