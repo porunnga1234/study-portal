@@ -20,6 +20,15 @@
 
   const PORTAL_UPDATES = [
     {
+      id: '2026-12-08-visitor-count',
+      date: '2026-12-08',
+      tag: 'update',
+      tagLabel: '更新',
+      title: '累計訪問者の集計を開始',
+      description:
+        'ポータルの累計訪問者（ユニーク）と累計アクセス数を数えられるようにしました。管理画面のログイン表示も整理しています。',
+    },
+    {
       id: '2026-12-07-battle-input-fix',
       date: '2026-12-07',
       tag: 'update',
@@ -1616,6 +1625,48 @@
   }
 
   // =========================================================================
+  // Cumulative Visitors (unique visitor + visit count, once per session)
+  // =========================================================================
+  function getVisitorId() {
+    try {
+      let id = localStorage.getItem(VISITOR_ID_KEY);
+      if (!id) {
+        id = 'v_' + Math.random().toString(36).slice(2, 12) + Date.now().toString(36);
+        localStorage.setItem(VISITOR_ID_KEY, id);
+      }
+      return id;
+    } catch {
+      return null;
+    }
+  }
+
+  async function recordVisit() {
+    try {
+      if (sessionStorage.getItem(SESSION_VISIT_KEY) === '1') return;
+      sessionStorage.setItem(SESSION_VISIT_KEY, '1');
+    } catch {
+      // sessionStorage が使えない場合は毎回数える
+    }
+    const visitorId = getVisitorId();
+    if (!visitorId) return;
+    try {
+      const existing = await fbFetch(`visitors/${visitorId}`).catch(() => null);
+      const now = Date.now();
+      await fbFetch(`visitors/${visitorId}`, {
+        method: 'PUT',
+        body: JSON.stringify({
+          visitorId,
+          visits: (Number(existing?.visits) || 0) + 1,
+          firstSeen: Number(existing?.firstSeen) || now,
+          lastSeen: now,
+        }),
+      });
+    } catch {
+      // ignore
+    }
+  }
+
+  // =========================================================================
   // Portal Admin Config & Secret Admin Dashboard
   // =========================================================================
   async function fetchAdminConfig() {
@@ -1689,7 +1740,7 @@
       body.innerHTML = `
         ${noticeMsg ? `<div class="sp-alert sp-alert-error">${escapeHtml(noticeMsg)}</div>` : ''}
         <p style="font-size:13px;color:#475569;margin-top:0;">
-          管理者パスコードを入力してください（初期コード: <code>admin2026</code> ※ログイン後に変更できます）。
+          管理者パスコードを入力してください。
         </p>
         <form id="sp-admin-login-form" style="display:flex;gap:8px;">
           <input type="password" class="sp-input" id="sp-admin-pass" placeholder="管理者パスコード" required autocomplete="off" />
@@ -2016,6 +2067,7 @@
   }
 
   startPresenceHeartbeat();
+  recordVisit();
   fetchAdminConfig();
 
   global.StudyPortalTracker = {
