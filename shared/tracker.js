@@ -1570,8 +1570,13 @@
             </a>
             <div class="sp-subject-badge">
               <img class="sp-subject-icon" src="${escapeHtml(sharedPath)}/icons/${escapeHtml(meta.icon)}" alt="${escapeHtml(meta.name)}" />
-              <span class="sp-subject-pill">${escapeHtml(meta.shortName)}</span>
-              <span class="sp-subject-title">${escapeHtml(meta.appName)}</span>
+              <select class="sp-subject-switcher" id="sp-subject-switcher" aria-label="教科を切り替え">
+                ${SUBJECTS.map(
+                  (s) =>
+                    `<option value="../${escapeHtml(s.id)}/" ${s.id === subjectId ? 'selected' : ''}>${escapeHtml(s.shortName)} · ${escapeHtml(s.appName)}</option>`
+                ).join('')}
+                <option value="../checklist/" ${subjectId === 'checklist' ? 'selected' : ''}>チェックリスト</option>
+              </select>
             </div>
           </div>
           <div class="sp-topbar-right">
@@ -1599,6 +1604,10 @@
 
       document.body.insertBefore(bar, document.body.firstChild);
 
+      bar.querySelector('#sp-subject-switcher')?.addEventListener('change', (e) => {
+        const dest = e.target.value;
+        if (dest) window.location.href = dest;
+      });
       bar.querySelector('#sp-topbar-notif-btn').addEventListener('click', () => {
         openNotificationsModal();
       });

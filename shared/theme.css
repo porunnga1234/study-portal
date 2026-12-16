@@ -124,21 +124,21 @@ body.sp-subapp {
   padding-top: var(--portal-topbar-h);
 }
 
-/* Unified Atmospheric Glass Top Navigation Bar */
+/* Unified Obsidian Glass Top Navigation Bar */
 .sp-topbar {
   position: fixed;
   top: 0;
   left: 0;
   right: 0;
   height: var(--portal-topbar-h);
-  background: rgba(255, 255, 255, 0.78);
+  background: rgba(15, 23, 42, 0.9);
   backdrop-filter: blur(20px) saturate(180%);
   -webkit-backdrop-filter: blur(20px) saturate(180%);
-  border-bottom: 1px solid rgba(15, 23, 42, 0.08);
-  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04), inset 0 -2px 0 var(--portal-accent);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 8px 28px rgba(15, 23, 42, 0.16), inset 0 -2px 0 var(--portal-accent);
   z-index: 99990;
   font-family: var(--portal-font);
-  color: var(--portal-text);
+  color: #F8FAFC;
   box-sizing: border-box;
 }
 
@@ -169,21 +169,21 @@ body.sp-subapp {
   align-items: center;
   gap: 6px;
   padding: 6px 11px;
-  border-radius: 9px;
-  border: 1px solid var(--portal-border);
-  background: var(--portal-surface);
-  color: var(--portal-text);
-  font-size: 13px;
-  font-weight: 600;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.08);
+  color: #F8FAFC;
+  font-size: 12.5px;
+  font-weight: 700;
   text-decoration: none;
   white-space: nowrap;
   transition: background 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
 }
 
 .sp-home-btn:hover {
-  background: var(--portal-accent-soft);
-  border-color: var(--portal-accent-border);
-  color: var(--portal-accent-dark);
+  background: rgba(255, 255, 255, 0.16);
+  border-color: var(--portal-accent);
+  color: #FFFFFF;
 }
 
 .sp-subject-badge {
@@ -199,12 +199,40 @@ body.sp-subapp {
   border-radius: 8px;
   flex-shrink: 0;
   display: block;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+}
+
+.sp-subject-switcher {
+  appearance: none;
+  -webkit-appearance: none;
+  background: rgba(255, 255, 255, 0.1) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23CBD5E1' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 9px center;
+  color: #F8FAFC;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 10px;
+  padding: 5px 28px 5px 10px;
+  font-family: var(--portal-font);
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  max-width: 220px;
+  text-overflow: ellipsis;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.sp-subject-switcher:hover {
+  background-color: rgba(255, 255, 255, 0.16);
+  border-color: var(--portal-accent);
+}
+
+.sp-subject-switcher option {
+  background: #0F172A;
+  color: #F8FAFC;
 }
 
 .sp-subject-title {
   font-size: 14px;
   font-weight: 700;
-  color: var(--portal-text);
+  color: #F8FAFC;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -215,9 +243,9 @@ body.sp-subapp {
   align-items: center;
   padding: 2px 8px;
   border-radius: 999px;
-  background: var(--portal-accent-soft);
-  color: var(--portal-accent-dark);
-  border: 1px solid var(--portal-accent-border);
+  background: color-mix(in srgb, var(--portal-accent) 24%, transparent);
+  color: #FFFFFF;
+  border: 1px solid color-mix(in srgb, var(--portal-accent) 55%, transparent);
   font-size: 11px;
   font-weight: 700;
   white-space: nowrap;
@@ -234,10 +262,10 @@ body.sp-subapp {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  padding: 4px 9px;
+  padding: 4px 10px;
   border-radius: 999px;
-  background: var(--portal-surface-subtle);
-  color: var(--portal-text);
+  background: rgba(255, 255, 255, 0.1);
+  color: #E2E8F0;
   font-size: 12px;
   font-weight: 700;
   white-space: nowrap;
@@ -248,28 +276,28 @@ body.sp-subapp {
   align-items: center;
   gap: 5px;
   padding: 6px 10px;
-  border-radius: 9px;
-  border: 1px solid var(--portal-border);
-  background: var(--portal-surface);
-  color: var(--portal-text);
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.08);
+  color: #F8FAFC;
   font-family: var(--portal-font);
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 700;
   cursor: pointer;
   white-space: nowrap;
   transition: all 0.15s ease;
 }
 
 .sp-bar-btn:hover {
-  background: var(--portal-accent-soft);
-  border-color: var(--portal-accent-border);
-  color: var(--portal-accent-dark);
+  background: rgba(255, 255, 255, 0.18);
+  border-color: var(--portal-accent);
+  color: #FFFFFF;
 }
 
 .sp-bar-btn.sp-bar-btn-account {
-  background: var(--portal-accent-soft);
-  border-color: var(--portal-accent-border);
-  color: var(--portal-accent-dark);
+  background: color-mix(in srgb, var(--portal-accent) 26%, rgba(255, 255, 255, 0.08));
+  border-color: color-mix(in srgb, var(--portal-accent) 60%, transparent);
+  color: #FFFFFF;
 }
 
 .sp-avatar-mini {
@@ -284,6 +312,11 @@ body.sp-subapp {
 @media (max-width: 640px) {
   .sp-subject-title {
     display: none;
+  }
+  .sp-subject-switcher {
+    max-width: 118px;
+    font-size: 11.5px;
+    padding: 5px 22px 5px 8px;
   }
   .sp-bar-stat-hide-sm {
     display: none;
@@ -771,12 +804,17 @@ html[data-subject="english-word"]:not(.dark) body {
    Modern CSS Scroll-Reveal, & A11y (Applied to all 9 apps)
    ========================================================================= */
 body.sp-subapp:not(.dark) {
-  background: var(--portal-canvas);
+  background:
+    radial-gradient(960px 360px at 50% 0%, color-mix(in srgb, var(--portal-accent) 13%, transparent), transparent 65%),
+    var(--portal-bg);
 }
 
 html[data-subject="chemistry"]:not([data-theme="dark"]) body.sp-subapp {
-  background: var(--portal-canvas) !important;
-  background-image: var(--portal-canvas) !important;
+  background:
+    radial-gradient(960px 360px at 50% 0%, color-mix(in srgb, var(--portal-accent) 14%, transparent), transparent 65%),
+    var(--portal-bg) !important;
+  background-image:
+    radial-gradient(960px 360px at 50% 0%, color-mix(in srgb, var(--portal-accent) 14%, transparent), transparent 65%) !important;
 }
 
 body.sp-subapp button,

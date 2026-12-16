@@ -8,52 +8,109 @@
   <link rel="icon" type="image/png" sizes="192x192" href="./shared/icons/icon-192.png" />
   <link rel="icon" type="image/png" sizes="512x512" href="./shared/icons/icon-512.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="./shared/icons/apple-touch-icon.png" />
-  <meta name="theme-color" content="#1E293B" />
+  <meta name="theme-color" content="#09090B" />
   <link rel="stylesheet" href="./shared/theme.css" />
   <style>
+    :root {
+      --p-bg: #F6F5F1;
+      --p-surface: rgba(255, 255, 255, 0.88);
+      --p-surface-solid: #FFFFFF;
+      --p-surface-2: #ECEAE3;
+      --p-border: rgba(20, 20, 22, 0.09);
+      --p-text: #111113;
+      --p-muted: #5A5A56;
+      --p-hero-bg: linear-gradient(135deg, #0F172A 0%, #1E293B 55%, #0F3D3E 100%);
+      --p-hero-text: #F8FAFC;
+      --p-shadow: 0 2px 4px rgba(0, 0, 0, 0.03), 0 14px 36px -10px rgba(15, 23, 42, 0.08);
+      --p-shadow-lg: 0 20px 44px -12px rgba(15, 23, 42, 0.16);
+    }
+
+    html[data-portal-theme="dark"] {
+      --p-bg: #09090B;
+      --p-surface: rgba(20, 20, 24, 0.86);
+      --p-surface-solid: #141418;
+      --p-surface-2: #1E1E24;
+      --p-border: rgba(255, 255, 255, 0.09);
+      --p-text: #F4F4F5;
+      --p-muted: #9CA3AF;
+      --p-hero-bg: linear-gradient(135deg, #111827 0%, #09090B 55%, #0B2E33 100%);
+      --p-hero-text: #F8FAFC;
+      --p-shadow: 0 2px 6px rgba(0, 0, 0, 0.3), 0 16px 40px -10px rgba(0, 0, 0, 0.55);
+      --p-shadow-lg: 0 24px 52px -12px rgba(0, 0, 0, 0.72);
+    }
+
     * { box-sizing: border-box; }
+
     body {
       margin: 0;
       min-height: 100vh;
-      background: var(--portal-canvas, var(--portal-bg));
-      color: var(--portal-text);
+      background: var(--p-bg);
+      color: var(--p-text);
       font-family: var(--portal-font);
       font-feature-settings: "palt" 1;
       -webkit-font-smoothing: antialiased;
+      transition: background-color 0.25s ease, color 0.25s ease;
     }
 
     :focus-visible {
-      outline: 2px solid var(--portal-accent);
+      outline: 2px solid #0D9488;
       outline-offset: 2px;
     }
 
-    @keyframes portalFadeUp {
-      from {
-        opacity: 0;
-        transform: translateY(10px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
+    @keyframes pFadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes pFloat {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(12px, -10px, 0) scale(1.06); }
+    }
+
+    /* Scroll Progress Bar */
+    .scroll-progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      z-index: 80;
+      background: linear-gradient(90deg, #14B8A6, #38BDF8, #A855F7);
+      transform-origin: 0 50%;
+      transform: scaleX(0);
+      pointer-events: none;
+    }
+
+    @supports (animation-timeline: scroll()) {
+      @keyframes spScrollProgress { to { transform: scaleX(1); } }
+      .scroll-progress-bar {
+        animation: spScrollProgress linear both;
+        animation-timeline: scroll(root);
       }
     }
 
-    /* Portal Header (Atmospheric Glass) */
-    .portal-header {
+    /* Floating Glass Header */
+    .portal-header-wrap {
       position: sticky;
-      top: 0;
+      top: 10px;
       z-index: 50;
-      background: rgba(255, 255, 255, 0.78);
-      backdrop-filter: blur(20px) saturate(180%);
-      -webkit-backdrop-filter: blur(20px) saturate(180%);
-      border-bottom: 1px solid rgba(15, 23, 42, 0.08);
-      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.03);
+      padding: 0 16px;
+      margin-top: 10px;
+    }
+
+    .portal-header {
+      max-width: 1160px;
+      margin: 0 auto;
+      background: var(--p-surface);
+      backdrop-filter: blur(22px) saturate(180%);
+      -webkit-backdrop-filter: blur(22px) saturate(180%);
+      border: 1px solid var(--p-border);
+      border-radius: 18px;
+      box-shadow: var(--p-shadow);
     }
 
     .portal-header-inner {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 12px 18px;
+      padding: 10px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -69,222 +126,466 @@
     }
 
     .portal-brand-icon {
-      width: 38px;
-      height: 38px;
-      border-radius: 11px;
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.14);
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(13, 148, 136, 0.25);
     }
 
     .portal-brand-title {
-      font-size: 18px;
+      font-size: 17px;
       font-weight: 800;
-      letter-spacing: -0.025em;
-      line-height: 1.15;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
     }
 
     .portal-brand-sub {
-      font-size: 11.5px;
-      color: var(--portal-muted);
-      font-weight: 500;
+      font-size: 11px;
+      color: var(--p-muted);
+      font-weight: 600;
     }
 
     .portal-actions {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
+    }
+
+    .p-icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      min-height: 36px;
+      padding: 6px 11px;
+      border-radius: 11px;
+      border: 1px solid var(--p-border);
+      background: var(--p-surface-solid);
+      color: var(--p-text);
+      font-family: var(--portal-font);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.16s var(--portal-ease), background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .p-icon-btn:hover {
+      transform: translateY(-1px);
+      border-color: rgba(13, 148, 136, 0.45);
+    }
+
+    .p-icon-btn:active {
+      transform: scale(0.97);
+    }
+
+    .p-icon-btn-accent {
+      background: rgba(13, 148, 136, 0.12);
+      border-color: rgba(13, 148, 136, 0.3);
+      color: #0D9488;
+    }
+
+    html[data-portal-theme="dark"] .p-icon-btn-accent {
+      color: #2DD4BF;
     }
 
     /* Main Container */
     .portal-main {
-      max-width: 1120px;
+      max-width: 1160px;
       margin: 0 auto;
-      padding: 26px 18px 72px;
+      padding: 20px 16px 80px;
       display: flex;
       flex-direction: column;
       gap: 24px;
     }
 
-    /* Dashboard Card (Atmospheric Glass) */
-    .dashboard-card {
-      background: var(--portal-surface);
-      backdrop-filter: blur(18px) saturate(160%);
-      -webkit-backdrop-filter: blur(18px) saturate(160%);
-      border: 1px solid rgba(255, 255, 255, 0.78);
-      border-radius: 22px;
-      padding: 22px;
-      box-shadow: var(--portal-shadow-card);
-      animation: portalFadeUp 0.4s var(--portal-ease, ease-out) both;
+    /* Admin Banner */
+    .portal-admin-banner {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 16px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.15), rgba(251, 191, 36, 0.08));
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      color: var(--p-text);
+      font-size: 13px;
+      font-weight: 700;
     }
 
-    .dashboard-head {
+    /* =========================================================================
+       Dramatic Editorial Hero Bento (2-Column Command Center)
+       ========================================================================= */
+    .hero-bento {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 16px;
+      animation: pFadeUp 0.45s var(--portal-ease) both;
+    }
+
+    .hero-stage {
+      position: relative;
+      overflow: hidden;
+      border-radius: 26px;
+      padding: 28px;
+      background: var(--p-hero-bg);
+      color: var(--p-hero-text);
+      box-shadow: var(--p-shadow-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .hero-orb-1,
+    .hero-orb-2 {
+      position: absolute;
+      border-radius: 999px;
+      filter: blur(46px);
+      pointer-events: none;
+      animation: pFloat 8s ease-in-out infinite;
+    }
+
+    .hero-orb-1 {
+      width: 240px;
+      height: 240px;
+      top: -60px;
+      right: -40px;
+      background: rgba(20, 184, 166, 0.34);
+    }
+
+    .hero-orb-2 {
+      width: 190px;
+      height: 190px;
+      bottom: -60px;
+      left: 20%;
+      background: rgba(56, 189, 248, 0.24);
+      animation-delay: -3.5s;
+    }
+
+    .hero-top-row {
+      position: relative;
+      z-index: 2;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 18px;
+      gap: 10px;
       flex-wrap: wrap;
     }
 
-    .section-title {
-      margin: 0;
-      font-size: 16px;
-      font-weight: 800;
-      letter-spacing: -0.015em;
-      display: flex;
+    .hero-eyebrow {
+      display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      backdrop-filter: blur(8px);
     }
 
     .sync-pill {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--portal-muted);
-      background: rgba(255, 255, 255, 0.8);
-      padding: 6px 12px;
-      min-height: 34px;
+      padding: 5px 12px;
       border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #E2E8F0;
+      font-family: var(--portal-font);
+      font-size: 11.5px;
+      font-weight: 700;
       cursor: pointer;
-      border: 1px solid var(--portal-border);
-      transition: transform 0.16s var(--portal-ease, ease), background 0.16s ease;
+      transition: background 0.16s ease, transform 0.16s ease;
     }
 
     .sync-pill:hover {
-      background: #FFFFFF;
+      background: rgba(255, 255, 255, 0.2);
       transform: translateY(-1px);
     }
 
     .sync-pill.is-online {
-      background: rgba(236, 253, 245, 0.9);
-      color: #047857;
-      border-color: #A7F3D0;
+      background: rgba(16, 185, 129, 0.22);
+      border-color: rgba(52, 211, 153, 0.45);
+      color: #A7F3D0;
+    }
+
+    .hero-headline-wrap {
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-title {
+      margin: 0;
+      font-size: clamp(24px, 3.2vw, 34px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.18;
+    }
+
+    .hero-title-accent {
+      color: #5EEAD4;
+    }
+
+    .hero-desc {
+      margin: 10px 0 0;
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: rgba(226, 232, 240, 0.85);
+      max-width: 48ch;
+    }
+
+    .hero-cta-row {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .hero-btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 18px;
+      min-height: 44px;
+      border-radius: 13px;
+      border: none;
+      background: #14B8A6;
+      color: #042F2E;
+      font-family: var(--portal-font);
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+      text-decoration: none;
+      box-shadow: 0 8px 24px rgba(20, 184, 166, 0.35);
+      transition: transform 0.16s var(--portal-ease), background 0.15s ease;
+    }
+
+    .hero-btn-primary:hover {
+      background: #2DD4BF;
+      transform: translateY(-2px);
+    }
+
+    .hero-btn-primary:active {
+      transform: scale(0.98);
+    }
+
+    .hero-btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 11px 16px;
+      min-height: 44px;
+      border-radius: 13px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.08);
+      color: #F8FAFC;
+      font-family: var(--portal-font);
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background 0.15s ease, transform 0.16s var(--portal-ease);
+    }
+
+    .hero-btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.16);
+      transform: translateY(-1px);
+    }
+
+    /* Right Bento: Stats & Accuracy Ring */
+    .stats-bento {
+      background: var(--p-surface);
+      backdrop-filter: blur(20px) saturate(160%);
+      -webkit-backdrop-filter: blur(20px) saturate(160%);
+      border: 1px solid var(--p-border);
+      border-radius: 26px;
+      padding: 20px;
+      box-shadow: var(--p-shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .stats-top-split {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .mastery-ring-wrap {
+      position: relative;
+      width: 104px;
+      height: 104px;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+    }
+
+    .mastery-ring-svg {
+      width: 104px;
+      height: 104px;
+      transform: rotate(-90deg);
+    }
+
+    .mastery-ring-track {
+      fill: none;
+      stroke: var(--p-surface-2);
+      stroke-width: 9;
+    }
+
+    .mastery-ring-fill {
+      fill: none;
+      stroke: url(#spRingGrad);
+      stroke-width: 9;
+      stroke-linecap: round;
+      transition: stroke-dashoffset 0.8s var(--portal-ease);
+    }
+
+    .mastery-ring-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .mastery-ring-pct {
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.05;
+    }
+
+    .mastery-ring-sub {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--p-muted);
+      margin-top: 2px;
     }
 
     .kpi-grid {
+      flex: 1;
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 12px;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
     }
 
     .kpi-box {
-      background: rgba(255, 255, 255, 0.72);
-      border: 1px solid rgba(15, 23, 42, 0.07);
-      border-radius: 16px;
-      padding: 15px 16px;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+      background: var(--p-surface-2);
+      border: 1px solid var(--p-border);
+      border-radius: 14px;
+      padding: 11px 13px;
     }
 
     .kpi-label {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--portal-muted);
-      margin-bottom: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--p-muted);
+      margin-bottom: 3px;
     }
 
     .kpi-value {
-      font-size: 28px;
+      font-size: 22px;
       font-weight: 800;
       letter-spacing: -0.03em;
       font-variant-numeric: tabular-nums;
       line-height: 1.1;
-      color: var(--portal-text);
     }
 
     .kpi-unit {
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--portal-muted);
-      margin-left: 3px;
-    }
-
-    .kpi-box.kpi-accent {
-      background: linear-gradient(135deg, #EFF6FF 0%, #F5F3FF 100%);
-      border-color: #C7D2FE;
-    }
-
-    .kpi-box.kpi-streak {
-      background: linear-gradient(135deg, #FFF7ED 0%, #FFFBEB 100%);
-      border-color: #FED7AA;
-    }
-
-    /* Subject Breakdown Bar */
-    .breakdown-wrap {
-      margin-top: 18px;
-      padding-top: 16px;
-      border-top: 1px solid var(--portal-border);
-    }
-
-    .breakdown-title {
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 700;
-      color: var(--portal-muted);
-      margin-bottom: 10px;
+      color: var(--p-muted);
+      margin-left: 2px;
+    }
+
+    .breakdown-wrap {
+      padding-top: 12px;
+      border-top: 1px solid var(--p-border);
+    }
+
+    .breakdown-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--p-muted);
+      margin-bottom: 8px;
     }
 
     .breakdown-bar {
       height: 10px;
       border-radius: 999px;
-      background: var(--portal-surface-subtle);
+      background: var(--p-surface-2);
       overflow: hidden;
       display: flex;
       gap: 2px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .breakdown-seg {
       height: 100%;
-      transition: width 0.3s ease;
+      transition: width 0.35s var(--portal-ease);
     }
 
     .breakdown-legend {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px 14px;
+      gap: 6px 12px;
     }
 
     .legend-item {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      font-size: 12.5px;
+      gap: 5px;
+      font-size: 11.5px;
       font-weight: 600;
-      color: var(--portal-text);
     }
 
     .legend-dot {
-      width: 9px;
-      height: 9px;
+      width: 8px;
+      height: 8px;
       border-radius: 999px;
       flex-shrink: 0;
     }
 
     .legend-num {
-      color: var(--portal-muted);
+      color: var(--p-muted);
+      font-variant-numeric: tabular-nums;
       font-weight: 700;
     }
 
-    /* Checklist Feature Card */
+    /* Checklist Spotlight Strip */
     .checklist-banner {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
-      padding: 18px 20px;
-      border-radius: 18px;
-      background: linear-gradient(135deg, #F0FDFA 0%, #FFFFFF 65%);
-      border: 1.5px solid #99F6E4;
-      box-shadow: var(--portal-shadow-card);
+      padding: 16px 20px;
+      border-radius: 20px;
+      background: var(--p-surface);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--p-border);
+      border-left: 5px solid #0D9488;
+      box-shadow: var(--p-shadow);
       text-decoration: none;
       color: inherit;
-      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+      transition: transform 0.2s var(--portal-ease), box-shadow 0.2s var(--portal-ease), border-color 0.2s ease;
     }
 
     .checklist-banner:hover {
-      transform: translateY(-2px);
-      box-shadow: var(--portal-shadow-hover);
-      border-color: #0D9488;
+      transform: translateY(-3px);
+      box-shadow: var(--p-shadow-lg);
+      border-color: rgba(13, 148, 136, 0.5);
     }
 
     .checklist-left {
@@ -295,16 +596,15 @@
     }
 
     .checklist-icon {
-      width: 52px;
-      height: 52px;
-      border-radius: 14px;
+      width: 48px;
+      height: 48px;
+      border-radius: 13px;
       flex-shrink: 0;
     }
 
     .checklist-title {
-      font-size: 16px;
+      font-size: 15.5px;
       font-weight: 800;
-      color: #0F172A;
       margin: 0 0 3px;
       display: flex;
       align-items: center;
@@ -314,17 +614,21 @@
 
     .checklist-tag {
       font-size: 11px;
-      font-weight: 700;
-      padding: 2px 8px;
+      font-weight: 800;
+      padding: 2px 9px;
       border-radius: 999px;
-      background: #CCFBF1;
-      color: #0F766E;
+      background: rgba(13, 148, 136, 0.14);
+      color: #0D9488;
+    }
+
+    html[data-portal-theme="dark"] .checklist-tag {
+      color: #5EEAD4;
     }
 
     .checklist-desc {
       margin: 0;
-      font-size: 13px;
-      color: var(--portal-muted);
+      font-size: 12.5px;
+      color: var(--p-muted);
     }
 
     .checklist-cta {
@@ -335,127 +639,74 @@
       border-radius: 11px;
       background: #0D9488;
       color: #FFFFFF;
-      font-size: 13px;
-      font-weight: 700;
+      font-size: 12.5px;
+      font-weight: 800;
       white-space: nowrap;
       flex-shrink: 0;
     }
 
-    /* Subject Grid */
-    .subjects-header {
+    /* Section Title */
+    .section-head-row {
       display: flex;
-      align-items: center;
+      align-items: baseline;
       justify-content: space-between;
-      margin-bottom: 12px;
+      gap: 12px;
+      margin-bottom: 14px;
     }
 
+    .section-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-sub {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--p-muted);
+    }
+
+    /* =========================================================================
+       Subject Bento Grid (Distinctive Cards with Accent Ribbons & Progress)
+       ========================================================================= */
     .subject-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
     }
 
     .subject-card {
       position: relative;
+      overflow: hidden;
       display: flex;
       flex-direction: column;
-      background: var(--portal-surface);
-      backdrop-filter: blur(16px) saturate(160%);
-      -webkit-backdrop-filter: blur(16px) saturate(160%);
-      border: 1px solid rgba(255, 255, 255, 0.78);
-      border-top: 4px solid var(--card-accent);
-      border-radius: var(--portal-radius-card);
-      padding: 19px;
+      background: var(--p-surface);
+      backdrop-filter: blur(18px) saturate(160%);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
+      border: 1px solid var(--p-border);
+      border-radius: 22px;
+      padding: 18px;
       text-decoration: none;
       color: inherit;
-      box-shadow: var(--portal-shadow-card);
-      transition: transform 0.22s var(--portal-ease, ease), box-shadow 0.22s var(--portal-ease, ease), border-color 0.2s ease, background 0.2s ease;
+      box-shadow: var(--p-shadow);
+      animation: pFadeUp 0.45s var(--portal-ease) both;
+      animation-delay: calc(var(--i, 0) * 45ms);
+      transition: transform 0.22s var(--portal-ease), box-shadow 0.22s var(--portal-ease), border-color 0.2s ease;
     }
 
-    .subject-card:hover {
-      transform: translateY(-4px);
-      background: rgba(255, 255, 255, 0.96);
-      box-shadow: var(--portal-shadow-hover);
-      border-color: var(--card-accent);
-    }
-
-    .subject-card:active {
-      transform: translateY(-1px) scale(0.99);
-    }
-
-    .subject-card-top {
-      display: flex;
-      align-items: center;
-      gap: 13px;
-      margin-bottom: 12px;
-    }
-
-    .subject-card-icon {
-      width: 52px;
-      height: 52px;
-      border-radius: 14px;
-      flex-shrink: 0;
-      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.08);
-    }
-
-    .subject-card-badge {
-      display: inline-block;
-      padding: 2px 9px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 800;
-      background: var(--card-soft);
-      color: var(--card-accent);
-      margin-bottom: 4px;
-    }
-
-    .subject-card-title {
-      margin: 0;
-      font-size: 16px;
-      font-weight: 800;
-      letter-spacing: -0.015em;
-      color: var(--portal-text);
-      line-height: 1.25;
-    }
-
-    .subject-card-desc {
-      margin: 0 0 16px;
-      font-size: 13px;
-      line-height: 1.55;
-      color: var(--portal-muted);
-      flex: 1;
-    }
-
-    .subject-card-footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding-top: 12px;
-      border-top: 1px solid var(--portal-surface-subtle);
-      font-size: 12.5px;
-    }
-
-    .subject-card-stat {
-      font-weight: 700;
-      font-variant-numeric: tabular-nums;
-      color: var(--portal-text);
-    }
-
-    .subject-card-go {
-      font-weight: 700;
-      color: var(--card-accent);
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      transition: transform 0.18s var(--portal-ease, ease);
-    }
-
-    .subject-card:hover .subject-card-go {
-      transform: translateX(3px);
-    }
-
-    .subject-card {
-      overflow: hidden;
+    .subject-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: var(--card-accent);
+      opacity: 0.9;
     }
 
     .subject-card::after {
@@ -467,35 +718,123 @@
       transition: opacity 0.25s ease;
       background: radial-gradient(
         260px circle at var(--mx, 50%) var(--my, 50%),
-        color-mix(in srgb, var(--card-accent) 11%, transparent),
+        color-mix(in srgb, var(--card-accent) 14%, transparent),
         transparent 68%
       );
+    }
+
+    .subject-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--p-shadow-lg);
+      border-color: color-mix(in srgb, var(--card-accent) 45%, transparent);
     }
 
     .subject-card:hover::after {
       opacity: 1;
     }
 
-    /* Ranking & Chat 2-Column Editorial Bento Lower Grid */
+    .subject-card:active {
+      transform: translateY(-1px) scale(0.985);
+    }
+
+    .subject-card-top {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .subject-card-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 13px;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .subject-card-badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 800;
+      background: color-mix(in srgb, var(--card-accent) 14%, transparent);
+      color: var(--card-accent);
+      margin-bottom: 3px;
+    }
+
+    .subject-card-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+    }
+
+    .subject-card-desc {
+      margin: 0 0 14px;
+      font-size: 12.2px;
+      line-height: 1.55;
+      color: var(--p-muted);
+      flex: 1;
+    }
+
+    .subject-card-meter {
+      height: 5px;
+      border-radius: 999px;
+      background: var(--p-surface-2);
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+
+    .subject-card-meter-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--card-accent);
+      transition: width 0.5s var(--portal-ease);
+    }
+
+    .subject-card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+    }
+
+    .subject-card-stat {
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .subject-card-go {
+      font-weight: 800;
+      color: var(--card-accent);
+      transition: transform 0.18s var(--portal-ease);
+    }
+
+    .subject-card:hover .subject-card-go {
+      transform: translateX(3px);
+    }
+
+    /* Lower 2-Col Workspace */
     .portal-lower-grid {
       display: grid;
       grid-template-columns: 1fr 1.15fr;
-      gap: 18px;
+      gap: 16px;
       align-items: start;
     }
 
-    /* Ranking Preview */
-    .ranking-card {
-      background: var(--portal-surface);
+    .glass-panel {
+      background: var(--p-surface);
       backdrop-filter: blur(18px) saturate(160%);
       -webkit-backdrop-filter: blur(18px) saturate(160%);
-      border: 1px solid rgba(255, 255, 255, 0.78);
+      border: 1px solid var(--p-border);
       border-radius: 22px;
-      padding: 20px 22px;
-      box-shadow: var(--portal-shadow-card);
+      padding: 20px;
+      box-shadow: var(--p-shadow);
     }
 
-    .ranking-head {
+    .panel-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -503,91 +842,24 @@
       margin-bottom: 14px;
     }
 
-    /* Responsive */
-    @media (max-width: 920px) {
-      .subject-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-      .kpi-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-      .portal-lower-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    @media (max-width: 600px) {
-      .portal-main {
-        padding: 16px 14px 48px;
-        gap: 18px;
-      }
-      .subject-grid {
-        grid-template-columns: 1fr;
-      }
-      .checklist-banner {
-        flex-direction: column;
-        align-items: stretch;
-      }
-      .checklist-cta {
-        justify-content: center;
-      }
-      .portal-brand-sub {
-        display: none;
-      }
-      .kpi-value {
-        font-size: 24px;
-      }
-      .chat-form-row {
-        flex-direction: column;
-      }
-      .chat-nick-input {
-        width: 100% !important;
-      }
-    }
-
-    /* Portal Chat Card */
-    .chat-card {
-      background: var(--portal-surface);
-      border: 1px solid var(--portal-border);
-      border-radius: 20px;
-      padding: 20px 22px;
-      box-shadow: var(--portal-shadow-card);
-    }
-
-    .chat-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 12px;
-      flex-wrap: wrap;
-    }
-
-    .chat-sub {
-      font-size: 12px;
-      color: var(--portal-muted);
-      margin-left: 6px;
-      font-weight: 500;
-    }
-
     .chat-messages {
-      height: 280px;
-      overflow-y: auto;
-      background: var(--portal-bg);
-      border: 1px solid var(--portal-border);
-      border-radius: 14px;
-      padding: 12px;
       display: flex;
       flex-direction: column;
       gap: 10px;
+      max-height: 290px;
+      overflow-y: auto;
+      padding: 12px;
+      border-radius: 16px;
+      background: var(--p-surface-2);
+      border: 1px solid var(--p-border);
       margin-bottom: 12px;
     }
 
     .chat-empty {
-      margin: auto;
       text-align: center;
-      font-size: 13px;
-      color: var(--portal-muted);
+      font-size: 12.5px;
+      color: var(--p-muted);
+      padding: 24px 10px;
     }
 
     .chat-msg {
@@ -596,38 +868,33 @@
       gap: 9px;
     }
 
-    .chat-msg-avatar {
-      width: 30px;
-      height: 30px;
-      border-radius: 999px;
-      background: #FFFFFF;
-      border: 1px solid var(--portal-border);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      margin-top: 2px;
-    }
-
-    .chat-msg-bubble {
-      background: #FFFFFF;
-      border: 1px solid var(--portal-border);
-      border-radius: 14px;
-      border-top-left-radius: 4px;
-      padding: 8px 12px;
-      max-width: 85%;
-      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
-    }
-
     .chat-msg.is-mine {
       flex-direction: row-reverse;
     }
 
+    .chat-msg-avatar {
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      background: var(--p-surface-solid);
+      border: 1px solid var(--p-border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .chat-msg-bubble {
+      max-width: 78%;
+      background: var(--p-surface-solid);
+      border: 1px solid var(--p-border);
+      border-radius: 14px;
+      padding: 8px 12px;
+    }
+
     .chat-msg.is-mine .chat-msg-bubble {
-      background: #EFF6FF;
-      border-color: #BFDBFE;
-      border-top-left-radius: 14px;
-      border-top-right-radius: 4px;
+      background: rgba(13, 148, 136, 0.14);
+      border-color: rgba(13, 148, 136, 0.35);
     }
 
     .chat-msg-meta {
@@ -635,47 +902,38 @@
       align-items: center;
       gap: 7px;
       font-size: 11px;
-      color: var(--portal-muted);
-      margin-bottom: 3px;
+      color: var(--p-muted);
+      margin-bottom: 2px;
     }
 
     .chat-msg-author {
       font-weight: 800;
-      color: var(--portal-text);
+      color: var(--p-text);
     }
 
     .chat-msg-text {
-      font-size: 13.5px;
+      font-size: 13px;
       line-height: 1.5;
-      color: var(--portal-text);
       word-break: break-word;
-      white-space: pre-wrap;
     }
 
     .chat-quick-row {
       display: flex;
-      flex-wrap: wrap;
       gap: 6px;
+      flex-wrap: wrap;
       margin-bottom: 10px;
     }
 
     .chat-quick-btn {
-      padding: 4px 10px;
+      padding: 5px 10px;
       border-radius: 999px;
-      border: 1px solid var(--portal-border);
-      background: var(--portal-bg);
-      color: var(--portal-text);
+      border: 1px solid var(--p-border);
+      background: var(--p-surface-solid);
+      color: var(--p-text);
       font-family: var(--portal-font);
       font-size: 11.5px;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .chat-quick-btn:hover {
-      background: #EFF6FF;
-      border-color: #93C5FD;
-      color: #1D4ED8;
     }
 
     .chat-form-row {
@@ -685,7 +943,7 @@
     }
 
     .chat-nick-input {
-      width: 140px;
+      width: 120px;
       flex-shrink: 0;
     }
 
@@ -694,181 +952,169 @@
       min-width: 0;
     }
 
-    /* Modern CSS Scroll Progress Bar */
-    .scroll-progress-bar {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 3px;
-      z-index: 60;
-      background: linear-gradient(90deg, #0D9488, #0284C7, #7C3AED);
-      transform-origin: 0 50%;
-      transform: scaleX(0);
-      pointer-events: none;
+    /* Dark mode adjustments for shared rank rows & inputs inside portal */
+    html[data-portal-theme="dark"] .sp-rank-row {
+      background: #1B1B20;
+      border-color: rgba(255, 255, 255, 0.08);
+    }
+    html[data-portal-theme="dark"] .sp-rank-name {
+      color: #F4F4F5;
+    }
+    html[data-portal-theme="dark"] .sp-rank-meta,
+    html[data-portal-theme="dark"] .sp-rank-score-unit {
+      color: #9CA3AF;
+    }
+    html[data-portal-theme="dark"] .sp-input {
+      background: #1B1B20;
+      border-color: rgba(255, 255, 255, 0.12);
+      color: #F4F4F5;
     }
 
-    @supports (animation-timeline: scroll()) {
-      @keyframes spScrollProgress {
-        to { transform: scaleX(1); }
+    /* Responsive Breakpoints */
+    @media (max-width: 1040px) {
+      .subject-grid {
+        grid-template-columns: repeat(2, 1fr);
       }
-      .scroll-progress-bar {
-        animation: spScrollProgress linear both;
-        animation-timeline: scroll(root);
-      }
-    }
-
-    /* Editorial Dashboard Layout + SVG Diagram (Archify / Diagram Design) */
-    .dashboard-overview {
-      display: grid;
-      grid-template-columns: 180px 1fr;
-      gap: 18px;
-      align-items: center;
-    }
-
-    .mastery-ring-card {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 16px 12px;
-      border-radius: 18px;
-      background: rgba(255, 255, 255, 0.72);
-      border: 1px solid rgba(15, 23, 42, 0.07);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
-      text-align: center;
-    }
-
-    .mastery-ring-svg {
-      width: 112px;
-      height: 112px;
-      transform: rotate(-90deg);
-    }
-
-    .mastery-ring-track {
-      fill: none;
-      stroke: rgba(15, 23, 42, 0.08);
-      stroke-width: 9;
-    }
-
-    .mastery-ring-fill {
-      fill: none;
-      stroke: url(#spRingGrad);
-      stroke-width: 9;
-      stroke-linecap: round;
-      transition: stroke-dashoffset 0.7s var(--portal-ease, ease-out);
-    }
-
-    .mastery-ring-wrap {
-      position: relative;
-      width: 112px;
-      height: 112px;
-      display: grid;
-      place-items: center;
-    }
-
-    .mastery-ring-center {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      pointer-events: none;
-    }
-
-    .mastery-ring-pct {
-      font-size: 22px;
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      font-variant-numeric: tabular-nums;
-      color: var(--portal-text);
-      line-height: 1.1;
-    }
-
-    .mastery-ring-sub {
-      font-size: 10.5px;
-      font-weight: 700;
-      color: var(--portal-muted);
-      margin-top: 2px;
-    }
-
-    .mastery-ring-caption {
-      margin-top: 10px;
-      font-size: 11.5px;
-      font-weight: 700;
-      color: var(--portal-muted);
-    }
-
-    .subject-card {
-      animation: portalFadeUp 0.42s var(--portal-ease, ease-out) both;
-      animation-delay: calc(var(--i, 0) * 45ms);
-    }
-
-    @media (max-width: 760px) {
-      .dashboard-overview {
+      .hero-bento {
         grid-template-columns: 1fr;
       }
-      .mastery-ring-card {
-        flex-direction: row;
-        gap: 16px;
-        justify-content: flex-start;
-        padding: 14px 16px;
-        text-align: left;
+    }
+
+    @media (max-width: 820px) {
+      .portal-lower-grid {
+        grid-template-columns: 1fr;
       }
-      .mastery-ring-caption {
-        margin-top: 0;
+    }
+
+    @media (max-width: 600px) {
+      .portal-header-wrap {
+        padding: 0 10px;
+        top: 6px;
+        margin-top: 6px;
+      }
+      .portal-header-inner {
+        padding: 9px 12px;
+      }
+      .portal-brand-sub {
+        display: none;
+      }
+      .hero-stage {
+        padding: 20px;
+        border-radius: 22px;
+      }
+      .stats-bento {
+        padding: 16px;
+        border-radius: 22px;
+      }
+      .stats-top-split {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .mastery-ring-wrap {
+        margin: 0 auto;
+      }
+      .subject-grid {
+        grid-template-columns: 1fr;
+      }
+      .checklist-banner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .checklist-cta {
+        width: 100%;
+        justify-content: center;
+      }
+      .chat-form-row {
+        flex-wrap: wrap;
+      }
+      .chat-nick-input {
+        width: 100%;
       }
     }
   </style>
 </head>
 <body>
   <div class="scroll-progress-bar" aria-hidden="true"></div>
-  <header class="portal-header">
-    <div class="portal-header-inner">
-      <div class="portal-brand" id="portal-brand-trigger" style="cursor:pointer;user-select:none;-webkit-user-select:none;">
-        <img class="portal-brand-icon" src="./shared/icons/portal.svg" alt="Study Portal" />
-        <div>
-          <div class="portal-brand-title">Study Portal</div>
-          <div class="portal-brand-sub">8教科 統合学習ポータル</div>
+
+  <div class="portal-header-wrap">
+    <header class="portal-header">
+      <div class="portal-header-inner">
+        <div class="portal-brand" id="portal-brand-trigger" style="cursor:pointer;user-select:none;-webkit-user-select:none;">
+          <img class="portal-brand-icon" src="./shared/icons/portal.svg" alt="Study Portal" />
+          <div>
+            <div class="portal-brand-title">Study Portal</div>
+            <div class="portal-brand-sub">8教科 統合学習コマンドセンター</div>
+          </div>
+        </div>
+        <div class="portal-actions">
+          <button type="button" class="p-icon-btn" id="portal-theme-btn" title="ライト／ダークテーマ切替">
+            <span id="portal-theme-icon">🌙</span>
+          </button>
+          <button type="button" class="p-icon-btn sp-notif-btn" id="home-notif-btn" title="新機能・お知らせ">
+            <span>🔔</span>
+            <span class="sp-btn-label-sm">お知らせ</span>
+            <span class="sp-notif-badge" id="home-notif-badge" style="display:none;">0</span>
+          </button>
+          <button type="button" class="p-icon-btn" id="home-ranking-btn">
+            <span>🏆</span>
+            <span class="sp-btn-label-sm">ランキング</span>
+          </button>
+          <button type="button" class="p-icon-btn p-icon-btn-accent" id="home-account-btn">
+            <span class="sp-avatar-mini" id="home-account-avatar">👤</span>
+            <span id="home-account-name">アカウント</span>
+          </button>
         </div>
       </div>
-      <div class="portal-actions">
-        <button type="button" class="sp-bar-btn sp-notif-btn" id="home-notif-btn" title="新機能・お知らせ">
-          <span>🔔</span>
-          <span class="sp-btn-label-sm">お知らせ</span>
-          <span class="sp-notif-badge" id="home-notif-badge" style="display:none;">0</span>
-        </button>
-        <button type="button" class="sp-bar-btn" id="home-ranking-btn">
-          <span>🏆</span>
-          <span>ランキング</span>
-        </button>
-        <button type="button" class="sp-bar-btn sp-bar-btn-account" id="home-account-btn">
-          <span class="sp-avatar-mini" id="home-account-avatar">👤</span>
-          <span id="home-account-name">アカウント同期</span>
-        </button>
-      </div>
-    </div>
-  </header>
+    </header>
+  </div>
 
   <main class="portal-main">
-    <!-- Dashboard -->
-    <section class="dashboard-card" aria-label="学習ダッシュボード">
-      <div class="dashboard-head">
-        <h1 class="section-title">📊 学習ダッシュボード</h1>
-        <button type="button" class="sync-pill" id="home-sync-status">
-          <span>ローカル保存中・クリックで同期設定</span>
-        </button>
+    <div id="portal-admin-banner" class="portal-admin-banner" style="display:none;">
+      <span>📢</span>
+      <span id="portal-admin-banner-text"></span>
+    </div>
+
+    <!-- Editorial Hero Bento -->
+    <section class="hero-bento" aria-label="学習コマンドセンター">
+      <div class="hero-stage">
+        <div class="hero-orb-1" aria-hidden="true"></div>
+        <div class="hero-orb-2" aria-hidden="true"></div>
+
+        <div class="hero-top-row">
+          <span class="hero-eyebrow" id="hero-greeting-pill">✨ STUDY PORTAL v2</span>
+          <button type="button" class="sync-pill" id="home-sync-status">
+            <span>ローカル保存中・タップで同期</span>
+          </button>
+        </div>
+
+        <div class="hero-headline-wrap">
+          <h1 class="hero-title">
+            8教科をひとつに。<br />
+            <span class="hero-title-accent">最短で定着させる学習拠点。</span>
+          </h1>
+          <p class="hero-desc">
+            LEAP英単語2,300語・英文法・数学・古典・公共・地理・保健・化学の演習とオンライン対戦をリアルタイム同期。
+          </p>
+        </div>
+
+        <div class="hero-cta-row">
+          <a href="./english-word/" class="hero-btn-primary">
+            <span>⚡ LEAP Vocab Arena を開く</span>
+          </a>
+          <button type="button" class="hero-btn-ghost" id="hero-random-btn">
+            <span>🎲 ランダム教科で演習</span>
+          </button>
+        </div>
       </div>
 
-      <div class="dashboard-overview">
-        <div class="mastery-ring-card" aria-label="総合正答率リング">
-          <div class="mastery-ring-wrap">
+      <div class="stats-bento" aria-label="学習ダッシュボード">
+        <div class="stats-top-split">
+          <div class="mastery-ring-wrap" aria-label="総合正答率リング">
             <svg class="mastery-ring-svg" viewBox="0 0 100 100">
               <defs>
                 <linearGradient id="spRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stop-color="#0D9488" />
-                  <stop offset="100%" stop-color="#2563EB" />
+                  <stop offset="0%" stop-color="#14B8A6" />
+                  <stop offset="100%" stop-color="#38BDF8" />
                 </linearGradient>
               </defs>
               <circle class="mastery-ring-track" cx="50" cy="50" r="41" />
@@ -884,36 +1130,38 @@
             </svg>
             <div class="mastery-ring-center">
               <div class="mastery-ring-pct" id="ring-accuracy-pct">-</div>
-              <div class="mastery-ring-sub">総合正答率</div>
+              <div class="mastery-ring-sub">正答率</div>
             </div>
           </div>
-          <div class="mastery-ring-caption" id="ring-active-subjects">0 / 8 教科記録済み</div>
+
+          <div class="kpi-grid">
+            <div class="kpi-box">
+              <div class="kpi-label">合計学習数</div>
+              <div class="kpi-value"><span id="kpi-total">0</span><span class="kpi-unit">問</span></div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-label">連続日数</div>
+              <div class="kpi-value"><span id="kpi-streak">0</span><span class="kpi-unit">日</span></div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-label">今日の学習</div>
+              <div class="kpi-value"><span id="kpi-today">0</span><span class="kpi-unit">問</span></div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-label">総合正答率</div>
+              <div class="kpi-value"><span id="kpi-accuracy">-</span><span class="kpi-unit" id="kpi-accuracy-unit"></span></div>
+            </div>
+          </div>
         </div>
 
-        <div class="kpi-grid">
-        <div class="kpi-box kpi-accent">
-          <div class="kpi-label">全教科 合計学習数</div>
-          <div class="kpi-value"><span id="kpi-total">0</span><span class="kpi-unit">問</span></div>
+        <div class="breakdown-wrap">
+          <div class="breakdown-head">
+            <span>教科別バランス</span>
+            <span id="ring-active-subjects">0 / 8 教科記録済み</span>
+          </div>
+          <div class="breakdown-bar" id="breakdown-bar"></div>
+          <div class="breakdown-legend" id="breakdown-legend"></div>
         </div>
-        <div class="kpi-box kpi-streak">
-          <div class="kpi-label">連続学習日数</div>
-          <div class="kpi-value"><span id="kpi-streak">0</span><span class="kpi-unit">日</span></div>
-        </div>
-        <div class="kpi-box">
-          <div class="kpi-label">今日の学習数</div>
-          <div class="kpi-value"><span id="kpi-today">0</span><span class="kpi-unit">問</span></div>
-        </div>
-        <div class="kpi-box">
-          <div class="kpi-label">総合正答率</div>
-          <div class="kpi-value"><span id="kpi-accuracy">-</span><span class="kpi-unit" id="kpi-accuracy-unit"></span></div>
-        </div>
-      </div>
-      </div>
-
-      <div class="breakdown-wrap">
-        <div class="breakdown-title">教科ごとの学習数内訳</div>
-        <div class="breakdown-bar" id="breakdown-bar"></div>
-        <div class="breakdown-legend" id="breakdown-legend"></div>
       </div>
     </section>
 
@@ -934,71 +1182,65 @@
       </a>
     </section>
 
-    <!-- 6 Subjects Grid -->
+    <!-- 8 Subjects Bento Grid -->
     <section aria-label="教科選択">
-      <div class="subjects-header">
+      <div class="section-head-row">
         <h2 class="section-title">📚 教科を選んで学習する</h2>
+        <span class="section-sub">全8教科 ＋ オンライン対戦対応</span>
       </div>
       <div class="subject-grid" id="subject-grid"></div>
     </section>
 
+    <!-- Lower 2-Column Workspace -->
     <div class="portal-lower-grid sp-scroll-reveal">
-    <!-- Portal-wide Ranking Preview -->
-    <section class="ranking-card" aria-label="全体ランキング">
-      <div class="ranking-head">
-        <h2 class="section-title">🏆 総合学習ランキング（TOP 5）</h2>
-        <button type="button" class="sp-btn sp-btn-secondary" id="home-ranking-more" style="padding:7px 12px;font-size:12px;">
-          教科別・すべて見る
-        </button>
-      </div>
-      <div id="home-ranking-preview">
-        <div class="sp-alert sp-alert-info" style="margin:0;">ランキングを読み込み中...</div>
-      </div>
-    </section>
+      <section class="glass-panel" aria-label="全体ランキング">
+        <div class="panel-head">
+          <h2 class="section-title">🏆 総合ランキング（TOP 5）</h2>
+          <button type="button" class="p-icon-btn" id="home-ranking-more">
+            すべて見る →
+          </button>
+        </div>
+        <div id="home-ranking-preview">
+          <div class="sp-alert sp-alert-info" style="margin:0;">ランキングを読み込み中...</div>
+        </div>
+      </section>
 
-    <!-- Portal-wide Chat -->
-    <section class="chat-card" aria-label="学習チャット">
-      <div class="chat-head">
-        <h2 class="section-title">
-          <span>💬 学習チャット</span>
-          <span class="chat-sub">学習報告や質問にどうぞ</span>
-        </h2>
-        <button type="button" class="sp-btn sp-btn-secondary" id="chat-refresh-btn" style="padding:6px 11px;font-size:12px;">
-          ↻ 更新
-        </button>
-      </div>
+      <section class="glass-panel" aria-label="学習チャット">
+        <div class="panel-head">
+          <h2 class="section-title">💬 学習チャット</h2>
+          <button type="button" class="p-icon-btn" id="chat-refresh-btn">↻ 更新</button>
+        </div>
 
-      <div class="chat-messages" id="chat-messages">
-        <div class="chat-empty">チャットを読み込み中...</div>
-      </div>
+        <div class="chat-messages" id="chat-messages">
+          <div class="chat-empty">チャットを読み込み中...</div>
+        </div>
 
-      <div class="chat-quick-row">
-        <button type="button" class="chat-quick-btn" data-chat-quick="今日も頑張ろう！💪">今日も頑張ろう！💪</button>
-        <button type="button" class="chat-quick-btn" data-chat-quick="10問クリア🔥">10問クリア🔥</button>
-        <button type="button" class="chat-quick-btn" data-chat-quick="お疲れさま！✨">お疲れさま！✨</button>
-        <button type="button" class="chat-quick-btn" data-chat-quick="テスト勉強ファイト！📚">テスト勉強ファイト！📚</button>
-      </div>
+        <div class="chat-quick-row">
+          <button type="button" class="chat-quick-btn" data-chat-quick="今日も頑張ろう！💪">今日も頑張ろう！💪</button>
+          <button type="button" class="chat-quick-btn" data-chat-quick="10問クリア🔥">10問クリア🔥</button>
+          <button type="button" class="chat-quick-btn" data-chat-quick="お疲れさま！✨">お疲れさま！✨</button>
+          <button type="button" class="chat-quick-btn" data-chat-quick="テスト勉強ファイト！📚">テスト勉強ファイト！📚</button>
+        </div>
 
-      <form class="chat-form-row" id="chat-form">
-        <input
-          type="text"
-          class="sp-input chat-nick-input"
-          id="chat-nick-input"
-          placeholder="名前（任意）"
-          maxlength="20"
-          oninput="this.dataset.edited='1'"
-        />
-        <input
-          type="text"
-          class="sp-input chat-text-input"
-          id="chat-text-input"
-          placeholder="メッセージを入力（200文字まで）"
-          maxlength="200"
-          required
-        />
-        <button type="submit" class="sp-btn sp-btn-primary" id="chat-submit-btn">送信</button>
-      </form>
-    </section>
+        <form class="chat-form-row" id="chat-form">
+          <input
+            type="text"
+            class="sp-input chat-nick-input"
+            id="chat-nick-input"
+            placeholder="名前（任意）"
+            maxlength="20"
+          />
+          <input
+            type="text"
+            class="sp-input chat-text-input"
+            id="chat-text-input"
+            placeholder="メッセージを入力（200文字まで）"
+            maxlength="200"
+            required
+          />
+          <button type="submit" class="sp-btn sp-btn-primary" id="chat-submit-btn">送信</button>
+        </form>
+      </section>
     </div>
   </main>
 
@@ -1008,6 +1250,35 @@
     (function () {
       const T = window.StudyPortalTracker;
       const M = window.D3Motion;
+      const THEME_KEY = 'study_portal_home_theme_v1';
+
+      function applyTheme(theme) {
+        const isDark = theme === 'dark';
+        document.documentElement.setAttribute('data-portal-theme', isDark ? 'dark' : 'light');
+        const iconEl = document.getElementById('portal-theme-icon');
+        if (iconEl) iconEl.textContent = isDark ? '☀️' : '🌙';
+        try {
+          localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light');
+        } catch {}
+      }
+
+      try {
+        applyTheme(localStorage.getItem(THEME_KEY) === 'dark' ? 'dark' : 'light');
+      } catch {
+        applyTheme('light');
+      }
+
+      document.getElementById('portal-theme-btn')?.addEventListener('click', () => {
+        const cur = document.documentElement.getAttribute('data-portal-theme');
+        applyTheme(cur === 'dark' ? 'light' : 'dark');
+      });
+
+      document.getElementById('hero-random-btn')?.addEventListener('click', () => {
+        const list = T.SUBJECTS || [];
+        if (!list.length) return;
+        const picked = list[Math.floor(Math.random() * list.length)];
+        window.location.href = picked.path;
+      });
 
       function updateNotifBadge() {
         const unread = T.getUnreadUpdatesCount();
@@ -1060,16 +1331,18 @@
           ringSubjEl.textContent = `${activeCount} / ${T.SUBJECTS.length} 教科記録済み`;
         }
 
-        // Account header & sync pill
+        // Account header & hero greeting
         const avatarEl = document.getElementById('home-account-avatar');
         const nameEl = document.getElementById('home-account-name');
         const syncPill = document.getElementById('home-sync-status');
+        const heroGreet = document.getElementById('hero-greeting-pill');
         const nickInput = document.getElementById('chat-nick-input');
         if (acc) {
           avatarEl.innerHTML = T.animalSvg(acc.animal, 18);
           nameEl.textContent = acc.username;
+          if (heroGreet) heroGreet.textContent = `👋 おかえり、${acc.username} さん`;
           syncPill.className = 'sync-pill is-online';
-          syncPill.innerHTML = `<span>☁️ ${acc.username} でクラウド同期中</span>`;
+          syncPill.innerHTML = `<span>☁️ クラウド同期中</span>`;
           if (nickInput) {
             nickInput.value = acc.username;
             nickInput.disabled = true;
@@ -1077,18 +1350,17 @@
           }
         } else {
           avatarEl.textContent = '👤';
-          nameEl.textContent = 'アカウント同期';
+          nameEl.textContent = 'アカウント';
+          if (heroGreet) heroGreet.textContent = '✨ STUDY PORTAL v2';
           syncPill.className = 'sync-pill';
-          syncPill.innerHTML = '<span>📱 ローカル保存中・タップで同期＆ランキング参加</span>';
+          syncPill.innerHTML = '<span>📱 ローカル保存中・同期設定</span>';
           if (nickInput) {
             nickInput.disabled = false;
             nickInput.title = '';
-            // ユーザーが空にした場合は書き戻さない（編集済みフラグで区別）
-            if (!nickInput.dataset.edited && !nickInput.value) nickInput.value = T.getChatNickname();
+            if (!nickInput.value) nickInput.value = T.getChatNickname();
           }
         }
 
-        // Checklist tag
         const clTag = document.getElementById('checklist-status-tag');
         if (checklist.hasData && checklist.doneCount > 0) {
           clTag.textContent = `完了 ${checklist.doneCount}件`;
@@ -1096,7 +1368,6 @@
           clTag.textContent = '範囲・提出物・時間割';
         }
 
-        // Breakdown bar & legend
         const barEl = document.getElementById('breakdown-bar');
         const legendEl = document.getElementById('breakdown-legend');
         const total = summary.totalAnswered;
@@ -1115,16 +1386,17 @@
             <span class="legend-item">
               <span class="legend-dot" style="background:${s.color};"></span>
               <span>${s.shortName}</span>
-              <span class="legend-num">${cnt.toLocaleString()}問</span>
+              <span class="legend-num">${cnt.toLocaleString()}</span>
             </span>
           `;
         }).join('');
 
-        // Subject cards
+        // Subject Bento Cards with per-subject accuracy meter
         const gridEl = document.getElementById('subject-grid');
         gridEl.innerHTML = T.SUBJECTS.map((s, idx) => {
           const st = summary.subjects[s.id] || { answered: 0, correct: 0 };
           const pct = st.answered > 0 ? Math.round((st.correct / st.answered) * 100) : null;
+          const meterWidth = pct !== null ? pct : 0;
           return `
             <a class="subject-card" href="${s.path}" style="--card-accent:${s.color};--card-soft:${s.soft};--i:${idx};">
               <div class="subject-card-top">
@@ -1135,11 +1407,14 @@
                 </div>
               </div>
               <p class="subject-card-desc">${s.description}</p>
+              <div class="subject-card-meter" title="${pct !== null ? `正答率 ${pct}%` : '未学習'}">
+                <div class="subject-card-meter-fill" style="width:${meterWidth}%;"></div>
+              </div>
               <div class="subject-card-footer">
                 <span class="subject-card-stat">
-                  ${st.answered.toLocaleString()}問${pct !== null ? ` ・ 正答率${pct}%` : ''}
+                  ${st.answered.toLocaleString()}問${pct !== null ? ` · ${pct}%` : ''}
                 </span>
-                <span class="subject-card-go">学習する →</span>
+                <span class="subject-card-go">開く →</span>
               </div>
             </a>
           `;
@@ -1158,7 +1433,7 @@
           if (top5.length === 0) {
             container.innerHTML = `
               <div class="sp-alert sp-alert-info" style="margin:0;">
-                まだランキングデータがありません。アカウント登録して学習を始めるとここに表示されます！
+                まだランキングデータがありません。学習を始めるとここに表示されます！
               </div>
             `;
             return;
@@ -1180,7 +1455,7 @@
                       <div style="flex-shrink:0;">${T.animalSvg(item.animal, 26)}</div>
                       <div class="sp-rank-info">
                         <div class="sp-rank-name">${item.username.replace(/[<>&"']/g, '')}${isMe ? ' (あなた)' : ''}</div>
-                        <div class="sp-rank-meta">正答率 ${accPct}% ・ 🔥 ${item.streak || 0}日連続</div>
+                        <div class="sp-rank-meta">正答率 ${accPct}% · 🔥 ${item.streak || 0}日連続</div>
                       </div>
                       <div class="sp-rank-score">
                         <div class="sp-rank-score-val">${(item.totalAnswered || 0).toLocaleString()}</div>
@@ -1258,7 +1533,7 @@
             box.scrollTop = box.scrollHeight;
           }
         } catch {
-          box.innerHTML = `<div class="chat-empty">チャットの読み込みに失敗しました（オンライン時に再試行してください）</div>`;
+          box.innerHTML = `<div class="chat-empty">チャットの読み込みに失敗しました</div>`;
         }
       }
 
@@ -1358,10 +1633,8 @@
       renderChat(true);
       T.fetchAdminConfig().then(applyAdminConfig).catch(() => {});
 
-      // Auto-refresh chat every 12 seconds
       setInterval(() => renderChat(false), 12000);
 
-      // Background sync on home load if signed in
       if (T.loadAccount()) {
         T.syncNow({ silent: true }).then(() => {
           renderDashboard();
