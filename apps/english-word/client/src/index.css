@@ -5,6 +5,7 @@
 @layer base {
   html {
     font-family: 'Inter', 'Noto Sans JP', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    font-feature-settings: "palt" 1;
     scroll-behavior: smooth;
     -webkit-tap-highlight-color: transparent;
   }
@@ -15,22 +16,23 @@
 }
 
 @layer components {
-  /* Apple-style translucent chrome & layered materials */
+  /* Apple-style translucent chrome & Atmospheric Glass layered materials */
   .apple-chrome {
-    background: rgba(255, 255, 255, 0.72);
+    background: rgba(255, 255, 255, 0.78);
     backdrop-filter: blur(20px) saturate(180%);
     -webkit-backdrop-filter: blur(20px) saturate(180%);
   }
   .dark .apple-chrome {
-    background: rgba(9, 13, 22, 0.74);
+    background: rgba(9, 13, 22, 0.76);
   }
 
   .surface-card {
-    @apply rounded-2xl border border-slate-200/80 bg-white/95 shadow-sm backdrop-blur-sm dark:border-slate-800/90 dark:bg-slate-900/90;
+    @apply rounded-2xl border border-slate-200/80 bg-white/85 shadow-sm backdrop-blur-md dark:border-slate-800/90 dark:bg-slate-900/85;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px -4px rgba(15, 23, 42, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.75);
   }
 
   .surface-subtle {
-    @apply rounded-xl border border-slate-200/70 bg-slate-50/80 dark:border-slate-800 dark:bg-slate-950/60;
+    @apply rounded-xl border border-slate-200/70 bg-slate-50/75 backdrop-blur-sm dark:border-slate-800 dark:bg-slate-950/60;
   }
 
   /* Instant pointer-down response (Apple Design §1: kill latency) */

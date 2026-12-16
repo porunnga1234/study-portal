@@ -752,9 +752,75 @@ html[data-subject="civics"] .border-sky-200 {
   border-color: #C4B5FD !important;
 }
 
-/* 5. English Word / LEAP (Royal Blue #2563EB + Unified Light Canvas) */
+/* 5. English Word / LEAP (Teal #0D9488 + Unified Atmospheric Canvas) */
 html[data-subject="english-word"]:not(.dark) body {
-  background-color: #F8FAFC !important;
+  background: var(--portal-canvas) !important;
+}
+
+/* =========================================================================
+   Global Sub-App Polish: Atmospheric Glass, Tactile Micro-Interactions,
+   Modern CSS Scroll-Reveal, & A11y (Applied to all 9 apps)
+   ========================================================================= */
+body.sp-subapp:not(.dark) {
+  background: var(--portal-canvas);
+}
+
+html[data-subject="chemistry"]:not([data-theme="dark"]) body.sp-subapp {
+  background: var(--portal-canvas) !important;
+  background-image: var(--portal-canvas) !important;
+}
+
+body.sp-subapp button,
+body.sp-subapp [role="button"],
+body.sp-subapp a.sp-home-btn {
+  transition: transform 0.16s var(--portal-ease), box-shadow 0.18s var(--portal-ease), background-color 0.16s ease, border-color 0.16s ease;
+}
+
+body.sp-subapp button:active:not(:disabled),
+body.sp-subapp [role="button"]:active:not([aria-disabled="true"]) {
+  transform: scale(0.98);
+}
+
+body.sp-subapp :focus-visible {
+  outline: 2px solid var(--portal-accent);
+  outline-offset: 2px;
+}
+
+@media (max-width: 640px) {
+  body.sp-subapp button:not(.sp-modal-close):not(.sp-gate-cycle-btn),
+  body.sp-subapp input:not([type="checkbox"]):not([type="radio"]),
+  body.sp-subapp select {
+    min-height: 42px;
+  }
+}
+
+/* Subtle glass polish on light-mode cards across sub-apps */
+html:not(.dark):not([data-theme="dark"]) body.sp-subapp .surface-card,
+html:not(.dark):not([data-theme="dark"]) body.sp-subapp .card,
+html:not(.dark):not([data-theme="dark"]) body.sp-subapp .panel {
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(14px) saturate(150%);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+  box-shadow: var(--portal-shadow-card);
+}
+
+@keyframes spScrollReveal {
+  from {
+    opacity: 0.35;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@supports (animation-timeline: view()) {
+  .sp-scroll-reveal {
+    animation: spScrollReveal linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 22%;
+  }
 }
 
 /* Notification Bell & Update Feed */

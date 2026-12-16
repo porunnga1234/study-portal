@@ -660,9 +660,137 @@
       flex: 1;
       min-width: 0;
     }
+
+    /* Modern CSS Scroll Progress Bar */
+    .scroll-progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      z-index: 60;
+      background: linear-gradient(90deg, #0D9488, #0284C7, #7C3AED);
+      transform-origin: 0 50%;
+      transform: scaleX(0);
+      pointer-events: none;
+    }
+
+    @supports (animation-timeline: scroll()) {
+      @keyframes spScrollProgress {
+        to { transform: scaleX(1); }
+      }
+      .scroll-progress-bar {
+        animation: spScrollProgress linear both;
+        animation-timeline: scroll(root);
+      }
+    }
+
+    /* Editorial Dashboard Layout + SVG Diagram (Archify / Diagram Design) */
+    .dashboard-overview {
+      display: grid;
+      grid-template-columns: 180px 1fr;
+      gap: 18px;
+      align-items: center;
+    }
+
+    .mastery-ring-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px 12px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(15, 23, 42, 0.07);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      text-align: center;
+    }
+
+    .mastery-ring-svg {
+      width: 112px;
+      height: 112px;
+      transform: rotate(-90deg);
+    }
+
+    .mastery-ring-track {
+      fill: none;
+      stroke: rgba(15, 23, 42, 0.08);
+      stroke-width: 9;
+    }
+
+    .mastery-ring-fill {
+      fill: none;
+      stroke: url(#spRingGrad);
+      stroke-width: 9;
+      stroke-linecap: round;
+      transition: stroke-dashoffset 0.7s var(--portal-ease, ease-out);
+    }
+
+    .mastery-ring-wrap {
+      position: relative;
+      width: 112px;
+      height: 112px;
+      display: grid;
+      place-items: center;
+    }
+
+    .mastery-ring-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+    }
+
+    .mastery-ring-pct {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+      color: var(--portal-text);
+      line-height: 1.1;
+    }
+
+    .mastery-ring-sub {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--portal-muted);
+      margin-top: 2px;
+    }
+
+    .mastery-ring-caption {
+      margin-top: 10px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--portal-muted);
+    }
+
+    .subject-card {
+      animation: portalFadeUp 0.42s var(--portal-ease, ease-out) both;
+      animation-delay: calc(var(--i, 0) * 45ms);
+    }
+
+    @media (max-width: 760px) {
+      .dashboard-overview {
+        grid-template-columns: 1fr;
+      }
+      .mastery-ring-card {
+        flex-direction: row;
+        gap: 16px;
+        justify-content: flex-start;
+        padding: 14px 16px;
+        text-align: left;
+      }
+      .mastery-ring-caption {
+        margin-top: 0;
+      }
+    }
   </style>
 </head>
 <body>
+  <div class="scroll-progress-bar" aria-hidden="true"></div>
   <header class="portal-header">
     <div class="portal-header-inner">
       <div class="portal-brand" id="portal-brand-trigger" style="cursor:pointer;user-select:none;-webkit-user-select:none;">
@@ -700,7 +828,36 @@
         </button>
       </div>
 
-      <div class="kpi-grid">
+      <div class="dashboard-overview">
+        <div class="mastery-ring-card" aria-label="総合正答率リング">
+          <div class="mastery-ring-wrap">
+            <svg class="mastery-ring-svg" viewBox="0 0 100 100">
+              <defs>
+                <linearGradient id="spRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#0D9488" />
+                  <stop offset="100%" stop-color="#2563EB" />
+                </linearGradient>
+              </defs>
+              <circle class="mastery-ring-track" cx="50" cy="50" r="41" />
+              <circle
+                id="portal-accuracy-ring"
+                class="mastery-ring-fill"
+                cx="50"
+                cy="50"
+                r="41"
+                stroke-dasharray="257.61"
+                stroke-dashoffset="257.61"
+              />
+            </svg>
+            <div class="mastery-ring-center">
+              <div class="mastery-ring-pct" id="ring-accuracy-pct">-</div>
+              <div class="mastery-ring-sub">総合正答率</div>
+            </div>
+          </div>
+          <div class="mastery-ring-caption" id="ring-active-subjects">0 / 8 教科記録済み</div>
+        </div>
+
+        <div class="kpi-grid">
         <div class="kpi-box kpi-accent">
           <div class="kpi-label">全教科 合計学習数</div>
           <div class="kpi-value"><span id="kpi-total">0</span><span class="kpi-unit">問</span></div>
@@ -717,6 +874,7 @@
           <div class="kpi-label">総合正答率</div>
           <div class="kpi-value"><span id="kpi-accuracy">-</span><span class="kpi-unit" id="kpi-accuracy-unit"></span></div>
         </div>
+      </div>
       </div>
 
       <div class="breakdown-wrap">
@@ -832,12 +990,27 @@
 
         const accEl = document.getElementById('kpi-accuracy');
         const accUnit = document.getElementById('kpi-accuracy-unit');
+        const ringEl = document.getElementById('portal-accuracy-ring');
+        const ringPctEl = document.getElementById('ring-accuracy-pct');
+        const ringSubjEl = document.getElementById('ring-active-subjects');
         if (summary.totalAnswered > 0) {
           accEl.textContent = summary.accuracy;
           accUnit.textContent = '%';
+          if (ringPctEl) ringPctEl.textContent = `${summary.accuracy}%`;
+          if (ringEl) {
+            const c = 257.61;
+            const offset = c - (c * Math.min(100, Math.max(0, summary.accuracy))) / 100;
+            ringEl.style.strokeDashoffset = String(offset);
+          }
         } else {
           accEl.textContent = '-';
           accUnit.textContent = '';
+          if (ringPctEl) ringPctEl.textContent = '-';
+          if (ringEl) ringEl.style.strokeDashoffset = '257.61';
+        }
+        if (ringSubjEl) {
+          const activeCount = T.SUBJECTS.filter((s) => (summary.subjects[s.id]?.answered || 0) > 0).length;
+          ringSubjEl.textContent = `${activeCount} / ${T.SUBJECTS.length} 教科記録済み`;
         }
 
         // Account header & sync pill
@@ -901,11 +1074,11 @@
 
         // Subject cards
         const gridEl = document.getElementById('subject-grid');
-        gridEl.innerHTML = T.SUBJECTS.map((s) => {
+        gridEl.innerHTML = T.SUBJECTS.map((s, idx) => {
           const st = summary.subjects[s.id] || { answered: 0, correct: 0 };
           const pct = st.answered > 0 ? Math.round((st.correct / st.answered) * 100) : null;
           return `
-            <a class="subject-card" href="${s.path}" style="--card-accent:${s.color};--card-soft:${s.soft};">
+            <a class="subject-card" href="${s.path}" style="--card-accent:${s.color};--card-soft:${s.soft};--i:${idx};">
               <div class="subject-card-top">
                 <img class="subject-card-icon" src="./shared/icons/${s.icon}" alt="${s.name}" />
                 <div>
