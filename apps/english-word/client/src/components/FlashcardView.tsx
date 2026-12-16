@@ -705,7 +705,7 @@ export const FlashcardView: React.FC<FlashcardViewProps> = ({
               transition={{ type: 'spring', bounce: 0, duration: 0.28 }}
               onClick={() => setFlipped((f) => !f)}
               id="flashcard-active-card"
-              className={`surface-card min-h-[300px] cursor-grab select-none p-6 transition hover:shadow-md active:cursor-grabbing sm:p-8 ${
+              className={`surface-card min-h-[240px] cursor-grab select-none p-5 transition hover:shadow-md active:cursor-grabbing sm:min-h-[300px] sm:p-8 ${
                 flipped
                   ? 'border-sky-300/90 dark:border-sky-800'
                   : 'border-teal-300/90 dark:border-teal-800'

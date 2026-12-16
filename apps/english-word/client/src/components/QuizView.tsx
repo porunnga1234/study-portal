@@ -894,7 +894,7 @@ export const QuizView: React.FC<QuizViewProps> = ({
             : { x: 0, opacity: 1, y: 0 }
         }
         transition={{ duration: 0.3 }}
-        className="surface-card relative overflow-hidden p-6 sm:p-8"
+        className="surface-card relative overflow-hidden p-4 sm:p-8"
       >
         {/* Subtle SVG ripple burst on correct */}
         <AnimatePresence>
@@ -935,8 +935,8 @@ export const QuizView: React.FC<QuizViewProps> = ({
           </button>
         </div>
 
-        <div className="my-5 space-y-2 text-center">
-          <div className="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-3xl">
+        <div className="my-4 space-y-2 text-center sm:my-5">
+          <div className="break-words text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-3xl">
             {currentQ.prompt}
           </div>
           {currentQ.subPrompt && (
@@ -946,7 +946,7 @@ export const QuizView: React.FC<QuizViewProps> = ({
 
         {/* 4-Choice Area */}
         {!isTypingMode && (
-          <div className="mt-6 grid gap-3 sm:grid-cols-2">
+          <div className="mt-5 grid gap-2.5 sm:mt-6 sm:grid-cols-2 sm:gap-3">
             {currentQ.choices.map((ch, idx) => {
               const isRight = ch.id === currentQ.correctChoiceId;
               const isPicked = ch.id === selectedChoiceId;
@@ -971,12 +971,12 @@ export const QuizView: React.FC<QuizViewProps> = ({
                   type="button"
                   disabled={answered}
                   onClick={() => submitResult(isRight, ch.id)}
-                  className={`flex items-center gap-3 rounded-xl border p-4 text-left transition-all ${cls}`}
+                  className={`flex min-h-[54px] items-center gap-3 rounded-xl border p-3.5 text-left transition-all active:scale-[0.985] sm:p-4 ${cls}`}
                 >
                   <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-slate-100 font-mono text-xs font-bold text-slate-600 tabular-nums dark:bg-slate-800 dark:text-slate-300">
                     {idx + 1}
                   </span>
-                  <span className="flex-1 text-sm font-semibold leading-snug">{ch.label}</span>
+                  <span className="flex-1 text-[15px] font-semibold leading-snug sm:text-sm">{ch.label}</span>
                   {answered && isRight && <CheckCircle2 className="h-5 w-5 shrink-0 text-emerald-600" />}
                   {answered && isPicked && !isRight && <XCircle className="h-5 w-5 shrink-0 text-rose-600" />}
                 </button>
@@ -1041,14 +1041,14 @@ export const QuizView: React.FC<QuizViewProps> = ({
         )}
 
         {/* Footer Controls */}
-        <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-4 dark:border-slate-800">
+        <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-4 dark:border-slate-800 sm:mt-6">
           {!answered ? (
             <>
               <button
                 id="quiz-unknown-btn"
                 type="button"
                 onClick={() => submitResult(false, '__unknown__')}
-                className="btn-secondary text-xs text-slate-600 dark:text-slate-300"
+                className="btn-secondary w-full text-xs text-slate-600 dark:text-slate-300 sm:w-auto"
               >
                 <HelpCircle className="h-4 w-4" />
                 分からない (要復習に記録) [0]
@@ -1059,7 +1059,7 @@ export const QuizView: React.FC<QuizViewProps> = ({
               </div>
             </>
           ) : (
-            <div className="flex w-full items-center justify-between gap-3">
+            <div className="flex w-full flex-col items-stretch justify-between gap-3 sm:flex-row sm:items-center">
               <div className="flex items-center gap-2 text-sm font-bold">
                 {isCorrect ? (
                   <span className="inline-flex items-center gap-1.5 text-emerald-600 dark:text-emerald-400">
@@ -1075,7 +1075,7 @@ export const QuizView: React.FC<QuizViewProps> = ({
                 id="quiz-next-btn"
                 type="button"
                 onClick={handleNext}
-                className="btn-primary px-6"
+                className="btn-primary min-h-[48px] w-full px-6 sm:min-h-[42px] sm:w-auto"
               >
                 <span>{currentIdx + 1 >= questions.length ? '結果を見る' : '次の問題へ (Enter)'}</span>
                 <ArrowRight className="h-4 w-4" />

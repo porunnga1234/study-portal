@@ -36,33 +36,36 @@ class SoundEngine {
 
   playCorrect(): void {
     this.tone(587.33, 0.14, 'triangle', 0.12, 0); // D5
-    this.tone(880.0, 0.25, 'triangle', 0.13, 0.06); // A5
+    this.tone(880.0, 0.25, 'triangle', 0.13, 0.055); // A5
     if (this.grandMode) {
-      this.tone(1174.66, 0.35, 'sine', 0.07, 0.1); // D6 shimmer
+      this.tone(1174.66, 0.36, 'sine', 0.09, 0.09); // D6 shimmer
+      this.tone(1760.0, 0.4, 'sine', 0.05, 0.14); // A6 sparkle
     }
   }
 
   playCombo(combo: number): void {
-    const semitoneShift = Math.min(combo, 8);
+    const semitoneShift = Math.min(combo, 10);
     const base = 523.25 * Math.pow(2, semitoneShift / 12);
-    this.tone(base, 0.12, 'triangle', 0.12, 0);
-    this.tone(base * 1.25, 0.15, 'triangle', 0.12, 0.055);
-    this.tone(base * 1.5, 0.25, 'sine', 0.14, 0.11);
+    this.tone(base, 0.12, 'triangle', 0.13, 0);
+    this.tone(base * 1.25, 0.15, 'triangle', 0.13, 0.05);
+    this.tone(base * 1.5, 0.26, 'sine', 0.15, 0.1);
     if (this.grandMode) {
-      this.tone(base * 2, 0.42, 'sine', 0.08, 0.15);
-      this.tone(base * 0.5, 0.35, 'triangle', 0.08, 0);
+      this.tone(base * 2, 0.44, 'sine', 0.1, 0.14);
+      this.tone(base * 2.5, 0.48, 'sine', 0.06, 0.19);
+      this.tone(base * 0.5, 0.36, 'triangle', 0.1, 0);
     }
   }
 
   playMastered(): void {
     const chord = [523.25, 659.25, 783.99, 1046.5];
     chord.forEach((f, idx) => {
-      this.tone(f, 0.35, 'triangle', 0.12, idx * 0.06);
+      this.tone(f, 0.38, 'triangle', 0.13, idx * 0.055);
     });
     if (this.grandMode) {
-      this.tone(130.81, 0.7, 'triangle', 0.11, 0); // Warm C3 bass
-      this.tone(1318.5, 0.65, 'sine', 0.08, 0.25); // E6 harmonic crown
-      this.tone(1567.98, 0.75, 'sine', 0.07, 0.32); // G6 shimmer
+      this.tone(130.81, 0.75, 'triangle', 0.13, 0); // Warm C3 bass
+      this.tone(1318.5, 0.7, 'sine', 0.09, 0.22); // E6 harmonic crown
+      this.tone(1567.98, 0.8, 'sine', 0.08, 0.28); // G6 shimmer
+      this.tone(2093.0, 0.85, 'sine', 0.06, 0.34); // C7 sparkle
     }
   }
 

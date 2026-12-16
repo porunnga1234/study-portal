@@ -23,7 +23,12 @@ import { BattleView } from './components/BattleView';
 import { DashboardView } from './components/DashboardView';
 import { DictionaryView } from './components/DictionaryView';
 import { FlashcardView } from './components/FlashcardView';
-import { GrandEffectsOverlay, type EffectLevel } from './components/GrandEffectsOverlay';
+import {
+  GrandEffectsOverlay,
+  setGlobalEffectLevel,
+  triggerGrandEffect,
+  type EffectLevel,
+} from './components/GrandEffectsOverlay';
 import { LeaderboardView } from './components/LeaderboardView';
 import { QuizView, type QuizPreset } from './components/QuizView';
 
@@ -152,28 +157,44 @@ export const App: React.FC = () => {
     api.getDashboardStats().then(setDashboardStats).catch(() => {});
   }, []);
 
-  const navItems: Array<{ id: TabId; label: string; icon: React.ComponentType<{ className?: string }> }> = [
-    { id: 'dashboard', label: 'ホーム', icon: BarChart3 },
-    { id: 'quiz', label: 'ソロ学習', icon: GraduationCap },
-    { id: 'flashcards', label: 'カード', icon: Layers },
-    { id: 'dictionary', label: '単語帳・語源', icon: BookOpen },
-    { id: 'battle', label: '対戦', icon: Swords },
-    { id: 'leaderboard', label: 'ランキング', icon: Trophy },
+  const navItems: Array<{ id: TabId; label: string; mobileLabel: string; icon: React.ComponentType<{ className?: string }> }> = [
+    { id: 'dashboard', label: 'ホーム', mobileLabel: 'ホーム', icon: BarChart3 },
+    { id: 'quiz', label: 'ソロ学習', mobileLabel: '学習', icon: GraduationCap },
+    { id: 'flashcards', label: 'カード', mobileLabel: 'カード', icon: Layers },
+    { id: 'dictionary', label: '単語帳・語源', mobileLabel: '単語帳', icon: BookOpen },
+    { id: 'battle', label: '対戦', mobileLabel: '対戦', icon: Swords },
+    { id: 'leaderboard', label: 'ランキング', mobileLabel: '順位', icon: Trophy },
   ];
 
   const cycleEffectLevel = () => {
-    setEffectLevel((cur) => (cur === 'grand' ? 'standard' : cur === 'standard' ? 'off' : 'grand'));
+    const next: EffectLevel =
+      effectLevel === 'grand' ? 'standard' : effectLevel === 'standard' ? 'off' : 'grand';
+    setEffectLevel(next);
+    setGlobalEffectLevel(next);
+    if (next === 'grand') {
+      soundEngine.grandMode = true;
+      soundEngine.playMastered();
+      window.setTimeout(() => {
+        triggerGrandEffect({ kind: 'combo', combo: 5, label: '✨ 荘厳エフェクト ON!' });
+      }, 30);
+    } else if (next === 'standard') {
+      soundEngine.grandMode = false;
+      soundEngine.playCorrect();
+      window.setTimeout(() => {
+        triggerGrandEffect({ kind: 'correct' });
+      }, 30);
+    }
   };
 
   const effectLabel = effectLevel === 'grand' ? '荘厳' : effectLevel === 'standard' ? '標準' : '軽量';
 
   return (
-    <div className="min-h-screen bg-slate-50 pb-20 text-slate-900 dark:bg-slate-950 dark:text-slate-100 md:pb-10">
+    <div className="min-h-screen bg-slate-50 pb-[calc(4.75rem+env(safe-area-inset-bottom))] text-slate-900 dark:bg-slate-950 dark:text-slate-100 md:pb-10">
       <GrandEffectsOverlay level={effectLevel} />
 
       {/* Slim Translucent Top Navigation Bar (below Study Portal fixed header) */}
       <header className="apple-chrome sticky top-0 z-40 border-b border-slate-200/70 dark:border-slate-800/80">
-        <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-4 sm:px-6">
+        <div className="mx-auto flex h-12 max-w-6xl items-center justify-between px-3 sm:h-14 sm:px-6">
           <div className="flex items-center gap-6">
             <button
               type="button"
@@ -349,7 +370,7 @@ export const App: React.FC = () => {
       {/* Mobile Fixed Bottom Navigation */}
       {user && (
         <nav
-          className="fixed bottom-0 left-0 right-0 z-40 grid grid-cols-6 border-t border-slate-200 bg-white/95 px-1 py-1.5 backdrop-blur-md dark:border-slate-800 dark:bg-slate-950/95 md:hidden"
+          className="fixed bottom-0 left-0 right-0 z-40 grid grid-cols-6 border-t border-slate-200 bg-white/95 px-1 pt-1.5 pb-[calc(0.375rem+env(safe-area-inset-bottom))] backdrop-blur-md dark:border-slate-800 dark:bg-slate-950/95 md:hidden"
           aria-label="モバイルナビゲーション"
         >
           {navItems.map((item) => {
@@ -360,14 +381,14 @@ export const App: React.FC = () => {
                 key={item.id}
                 type="button"
                 onClick={() => setActiveTab(item.id)}
-                className={`flex flex-col items-center justify-center gap-0.5 rounded-xl py-1 text-[10px] font-bold transition ${
+                className={`flex min-h-[44px] flex-col items-center justify-center gap-0.5 rounded-xl py-1 text-[10px] font-bold transition ${
                   active
                     ? 'text-teal-600 dark:text-teal-400'
                     : 'text-slate-500 dark:text-slate-400'
                 }`}
               >
                 <Icon className="h-4.5 w-4.5" />
-                <span className="truncate">{item.label}</span>
+                <span className="truncate">{item.mobileLabel}</span>
               </button>
             );
           })}
