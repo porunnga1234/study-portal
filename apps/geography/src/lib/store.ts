@@ -91,8 +91,9 @@ function repairQuestionTexts(units: Unit[]): { units: Unit[]; changed: boolean }
 }
 
 export const store = {
-  getPlayerName(): string {
-    return read<string>(KEYS.playerName, '');
+  getPlayerName(): string | null {
+    // 未保存(null)と「空文字で保存済み」を区別する
+    return read<string | null>(KEYS.playerName, null);
   },
   setPlayerName(name: string) {
     write(KEYS.playerName, name);

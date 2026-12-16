@@ -54,8 +54,9 @@ export const OnlineBattleView: React.FC<OnlineBattleViewProps> = ({
   const [userId] = useState(() => getOrCreateLocalUserId());
   const [playerName, setPlayerName] = useState(
     () =>
-      localStorage.getItem('chemlab_player_name') ||
-      getPortalAccountName() ||
+      // 空文字で保存済みの場合は復活させない（未保存のときだけ初期値を出す）
+      localStorage.getItem('chemlab_player_name') ??
+      getPortalAccountName() ??
       'ラボ生A'
   );
   const [joinCode, setJoinCode] = useState('');

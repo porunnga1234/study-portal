@@ -156,8 +156,9 @@
     // Lobby form state
     let nick = getDefaultNick();
     let formScope = scopes[0]?.id || 'all';
-    let formRangeStart = customRangeCfg ? customRangeCfg.min : 1;
-    let formRangeEnd = customRangeCfg ? Math.min(customRangeCfg.max, customRangeCfg.min + 99) : 100;
+    // 入力中は空文字を許容するため文字列で保持し、数値化はルーム作成時に行う
+    let formRangeStart = String(customRangeCfg ? customRangeCfg.min : 1);
+    let formRangeEnd = String(customRangeCfg ? Math.min(customRangeCfg.max, customRangeCfg.min + 99) : 100);
     let formFormat = formats?.[0]?.id || 'default';
     let formCount = 10;
     let formTimeLimit = 15;
@@ -363,6 +364,15 @@
           if (!exists) break;
           code = makeCode();
         }
+        const rangeMin = customRangeCfg ? customRangeCfg.min : 1;
+        const rangeMax = customRangeCfg ? customRangeCfg.max : 100;
+        const clampRange = (v, fallback) => {
+          const n = parseInt(v, 10);
+          return Number.isNaN(n) ? fallback : Math.min(rangeMax, Math.max(rangeMin, n));
+        };
+        let rangeStart = clampRange(formRangeStart, rangeMin);
+        let rangeEnd = clampRange(formRangeEnd, Math.min(rangeMax, rangeMin + 99));
+        if (rangeStart > rangeEnd) [rangeStart, rangeEnd] = [rangeEnd, rangeStart];
         const payload = {
           roomId: code,
           hostId: uid,
@@ -370,8 +380,8 @@
           isPublic: formPublic,
           settings: {
             scopeId: formScope,
-            rangeStart: formRangeStart,
-            rangeEnd: formRangeEnd,
+            rangeStart,
+            rangeEnd,
             formatId: formFormat,
             questionCount: formCount,
             timeLimitSec: formTimeLimit,
@@ -999,10 +1009,10 @@
         render();
       });
       containerEl.querySelector('#spb-range-start')?.addEventListener('input', (e) => {
-        formRangeStart = Number(e.target.value) || 1;
+        formRangeStart = e.target.value;
       });
       containerEl.querySelector('#spb-range-end')?.addEventListener('input', (e) => {
-        formRangeEnd = Number(e.target.value) || 100;
+        formRangeEnd = e.target.value;
       });
       containerEl.querySelector('#spb-format')?.addEventListener('change', (e) => {
         formFormat = e.target.value;

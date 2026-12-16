@@ -122,6 +122,15 @@ export const QuizView: React.FC<QuizViewProps> = ({
   const [meaningScope, setMeaningScope] = useState<MeaningScope>('primary');
   const [rangeStart, setRangeStart] = useState(1);
   const [rangeEnd, setRangeEnd] = useState(100);
+  // 入力中は空文字を許容するため、表示用テキストを別に保持する
+  const [rangeStartText, setRangeStartText] = useState('1');
+  const [rangeEndText, setRangeEndText] = useState('100');
+  const commitRange = (text: string, fallback: number, setNum: (n: number) => void, setText: (t: string) => void) => {
+    const n = parseInt(text, 10);
+    const clamped = Number.isNaN(n) ? fallback : Math.min(2300, Math.max(1, n));
+    setNum(clamped);
+    setText(String(clamped));
+  };
   const [selectedPart, setSelectedPart] = useState<string>('ALL');
   const [selectedCefrs, setSelectedCefrs] = useState<CefrLevel[]>([]);
   const [selectedCategory, setSelectedCategory] = useState<string>('ALL');
@@ -308,8 +317,8 @@ export const QuizView: React.FC<QuizViewProps> = ({
   // Apply external preset from Dashboard heatmap / quick review button
   useEffect(() => {
     if (!preset) return;
-    if (preset.rangeStart !== undefined) setRangeStart(preset.rangeStart);
-    if (preset.rangeEnd !== undefined) setRangeEnd(preset.rangeEnd);
+    if (preset.rangeStart !== undefined) { setRangeStart(preset.rangeStart); setRangeStartText(String(preset.rangeStart)); }
+    if (preset.rangeEnd !== undefined) { setRangeEnd(preset.rangeEnd); setRangeEndText(String(preset.rangeEnd)); }
     if (preset.targetFilter !== undefined) {
       setTargetFilter(preset.targetFilter);
       if (preset.targetFilter === 'review') {
@@ -559,8 +568,9 @@ export const QuizView: React.FC<QuizViewProps> = ({
                   type="number"
                   min={1}
                   max={2300}
-                  value={rangeStart}
-                  onChange={(e) => setRangeStart(Math.max(1, Math.min(2300, Number(e.target.value) || 1)))}
+                  value={rangeStartText}
+                  onChange={(e) => { setRangeStartText(e.target.value); const n = parseInt(e.target.value, 10); if (!Number.isNaN(n)) setRangeStart(Math.max(1, Math.min(2300, n))); }}
+                  onBlur={() => commitRange(rangeStartText, 1, setRangeStart, setRangeStartText)}
                   className="input-field w-24 py-1.5 font-mono text-xs tabular-nums"
                 />
                 <span className="text-xs text-slate-500">〜</span>
@@ -568,8 +578,9 @@ export const QuizView: React.FC<QuizViewProps> = ({
                   type="number"
                   min={1}
                   max={2300}
-                  value={rangeEnd}
-                  onChange={(e) => setRangeEnd(Math.max(1, Math.min(2300, Number(e.target.value) || 2300)))}
+                  value={rangeEndText}
+                  onChange={(e) => { setRangeEndText(e.target.value); const n = parseInt(e.target.value, 10); if (!Number.isNaN(n)) setRangeEnd(Math.max(1, Math.min(2300, n))); }}
+                  onBlur={() => commitRange(rangeEndText, 2300, setRangeEnd, setRangeEndText)}
                   className="input-field w-24 py-1.5 font-mono text-xs tabular-nums"
                 />
               </div>

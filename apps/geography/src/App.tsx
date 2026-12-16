@@ -26,7 +26,7 @@ export default function App() {
   const [units, setUnitsState] = useState<Unit[]>(() => store.getUnits());
   const [playerName, setPlayerNameState] = useState<string>(() => {
     const saved = store.getPlayerName();
-    if (saved.trim()) return saved;
+    if (saved !== null) return saved;
     const nick = (window as unknown as { StudyPortalTracker?: { getChatNickname?: () => string } })
       .StudyPortalTracker?.getChatNickname?.();
     return nick?.trim() ?? '';

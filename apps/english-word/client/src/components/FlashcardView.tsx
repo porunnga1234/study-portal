@@ -143,6 +143,15 @@ export const FlashcardView: React.FC<FlashcardViewProps> = ({
   // Deck filters
   const [rangeStart, setRangeStart] = useState(1);
   const [rangeEnd, setRangeEnd] = useState(100);
+  // 入力中は空文字を許容するため、表示用テキストを別に保持する
+  const [rangeStartText, setRangeStartText] = useState('1');
+  const [rangeEndText, setRangeEndText] = useState('100');
+  const commitRange = (text: string, fallback: number, setNum: (n: number) => void, setText: (t: string) => void) => {
+    const n = parseInt(text, 10);
+    const clamped = Number.isNaN(n) ? fallback : Math.min(2300, Math.max(1, n));
+    setNum(clamped);
+    setText(String(clamped));
+  };
   const [partFilter, setPartFilter] = useState('ALL');
   const [cefrFilter, setCefrFilter] = useState<'ALL' | CefrLevel>('ALL');
   const [targetFilter, setTargetFilter] = useState<TargetFilter>('all');
@@ -599,8 +608,9 @@ export const FlashcardView: React.FC<FlashcardViewProps> = ({
                 type="number"
                 min={1}
                 max={2300}
-                value={rangeStart}
-                onChange={(e) => setRangeStart(Math.max(1, Number(e.target.value) || 1))}
+                value={rangeStartText}
+                onChange={(e) => { setRangeStartText(e.target.value); const n = parseInt(e.target.value, 10); if (!Number.isNaN(n)) setRangeStart(Math.max(1, Math.min(2300, n))); }}
+                onBlur={() => commitRange(rangeStartText, 1, setRangeStart, setRangeStartText)}
                 className="input-field w-20 py-1.5 font-mono text-xs tabular-nums"
               />
               <span className="text-slate-400">〜</span>
@@ -608,8 +618,9 @@ export const FlashcardView: React.FC<FlashcardViewProps> = ({
                 type="number"
                 min={1}
                 max={2300}
-                value={rangeEnd}
-                onChange={(e) => setRangeEnd(Math.min(2300, Number(e.target.value) || 2300))}
+                value={rangeEndText}
+                onChange={(e) => { setRangeEndText(e.target.value); const n = parseInt(e.target.value, 10); if (!Number.isNaN(n)) setRangeEnd(Math.max(1, Math.min(2300, n))); }}
+                onBlur={() => commitRange(rangeEndText, 2300, setRangeEnd, setRangeEndText)}
                 className="input-field w-20 py-1.5 font-mono text-xs tabular-nums"
               />
             </div>

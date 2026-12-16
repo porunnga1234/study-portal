@@ -128,6 +128,9 @@ export const BattleView: React.FC<BattleViewProps> = ({
   // 対戦専用の永続ランダムID（ローカル連番IDの端末間衝突を避ける）
   const battleUserId = useMemo(() => getBattlePlayerId(), []);
   const recordedRevealRef = useRef<Set<string>>(new Set());
+  // 番号範囲は入力中に空文字を許容する（確定時にだけルーム設定へ反映）
+  const [rangeStartText, setRangeStartText] = useState<string | null>(null);
+  const [rangeEndText, setRangeEndText] = useState<string | null>(null);
 
   useEffect(() => {
     if (!socket && transport === 'socket') setTransport('firebase');
@@ -927,8 +930,9 @@ export const BattleView: React.FC<BattleViewProps> = ({
                   disabled={!isHost}
                   min={1}
                   max={2300}
-                  value={room.settings.rangeStart}
-                  onChange={(e) => handleUpdateSettings({ rangeStart: Math.max(1, Number(e.target.value) || 1) })}
+                  value={rangeStartText ?? room.settings.rangeStart}
+                  onChange={(e) => setRangeStartText(e.target.value)}
+                  onBlur={() => { const n = parseInt(rangeStartText ?? '', 10); handleUpdateSettings({ rangeStart: Number.isNaN(n) ? 1 : Math.max(1, Math.min(2300, n)) }); setRangeStartText(null); }}
                   className="input-field py-2 font-mono text-xs tabular-nums"
                 />
                 <span className="text-xs text-slate-400">〜</span>
@@ -937,8 +941,9 @@ export const BattleView: React.FC<BattleViewProps> = ({
                   disabled={!isHost}
                   min={1}
                   max={2300}
-                  value={room.settings.rangeEnd}
-                  onChange={(e) => handleUpdateSettings({ rangeEnd: Math.min(2300, Number(e.target.value) || 2300) })}
+                  value={rangeEndText ?? room.settings.rangeEnd}
+                  onChange={(e) => setRangeEndText(e.target.value)}
+                  onBlur={() => { const n = parseInt(rangeEndText ?? '', 10); handleUpdateSettings({ rangeEnd: Number.isNaN(n) ? 2300 : Math.max(1, Math.min(2300, n)) }); setRangeEndText(null); }}
                   className="input-field py-2 font-mono text-xs tabular-nums"
                 />
               </div>

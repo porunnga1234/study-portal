@@ -22,7 +22,7 @@ export function loadProgress(): UserProgressStore {
       totalAnswered: parsed.totalAnswered ?? 0,
       totalCorrect: parsed.totalCorrect ?? 0,
       bestStreak: parsed.bestStreak ?? 0,
-      nickname: parsed.nickname || 'プレイヤー',
+      nickname: typeof parsed.nickname === 'string' ? parsed.nickname : 'プレイヤー',
     };
   } catch {
     return createInitialProgress();
@@ -99,7 +99,8 @@ export function updateNickname(
   store: UserProgressStore,
   nickname: string
 ): UserProgressStore {
-  const cleaned = nickname.trim().slice(0, 16) || 'プレイヤー';
+  // 入力中は空文字を許容する（デフォルト名は送信時に適用される）
+  const cleaned = nickname.slice(0, 16);
   const next: UserProgressStore = {
     ...store,
     nickname: cleaned,

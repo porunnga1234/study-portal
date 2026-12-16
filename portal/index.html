@@ -952,6 +952,7 @@
           id="chat-nick-input"
           placeholder="名前（任意）"
           maxlength="20"
+          oninput="this.dataset.edited='1'"
         />
         <input
           type="text"
@@ -1036,7 +1037,8 @@
           if (nickInput) {
             nickInput.disabled = false;
             nickInput.title = '';
-            if (!nickInput.value) nickInput.value = T.getChatNickname();
+            // ユーザーが空にした場合は書き戻さない（編集済みフラグで区別）
+            if (!nickInput.dataset.edited && !nickInput.value) nickInput.value = T.getChatNickname();
           }
         }
 

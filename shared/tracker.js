@@ -20,6 +20,15 @@
 
   const PORTAL_UPDATES = [
     {
+      id: '2026-12-16-input-clear-fix',
+      date: '2026-12-16',
+      tag: 'update',
+      tagLabel: '更新',
+      title: '入力欄を全て消すと元に戻ってしまう不具合を全教科で修正',
+      description:
+        '範囲選択（英単語のクイズ／フラッシュカード／オンライン対戦、数学・古典などの共通対戦ロビー）で数字を全て消すと「1」や「2300」が勝手に戻ってしまう問題、保健の対戦ニックネームやポータルのチャット名を空にできない問題などを直しました。入力中は空欄のままにでき、確定したときに範囲が整えられます。アカウント画面や管理画面でも、タブ切替などで入力途中の内容が消えなくなりました。',
+    },
+    {
       id: '2026-12-16-leap-battle-fix',
       date: '2026-12-16',
       tag: 'update',
@@ -349,6 +358,26 @@
     const m = String(d.getMonth() + 1).padStart(2, '0');
     const day = String(d.getDate()).padStart(2, '0');
     return `${y}-${m}-${day}`;
+  }
+
+  // 再描画で未保存の入力（空にした状態を含む）が消えないよう、値を退避・復元する
+  function snapshotInputValues(container) {
+    const snap = {};
+    if (!container) return snap;
+    container.querySelectorAll('input[id], textarea[id], select[id]').forEach((el) => {
+      if (el.type === 'file' || el.id === 'sp-admin-pass' || el.id === 'sp-adm-new-pass') return;
+      snap[el.id] = { value: el.value, checked: el.checked };
+    });
+    return snap;
+  }
+  function restoreInputValues(container, snap) {
+    if (!container || !snap) return;
+    Object.entries(snap).forEach(([id, v]) => {
+      const el = container.querySelector('#' + CSS.escape(id));
+      if (!el) return;
+      if (el.type === 'checkbox' || el.type === 'radio') el.checked = v.checked;
+      else el.value = v.value;
+    });
   }
 
   function escapeHtml(value) {
@@ -1124,7 +1153,9 @@
       </div>
     `;
 
+    const draftInputs = snapshotInputValues(body);
     body.innerHTML = html;
+    restoreInputValues(body, draftInputs);
 
     body.querySelectorAll('[data-sp-auth-tab]').forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -1455,7 +1486,8 @@
     }
     const acc = loadAccount();
     const authorName = acc?.username || String(nickname || '').trim().slice(0, 20) || 'ゲスト';
-    if (!acc && nickname) setChatNickname(authorName);
+    // 空欄で投稿した場合は保存済みニックネームも消す（再表示で復活させない）
+    if (!acc) setChatNickname(String(nickname || '').trim().slice(0, 20));
 
     const payload = {
       userKey: acc?.userKey || null,
@@ -1781,6 +1813,7 @@
       return;
     }
 
+    const draftInputs = snapshotInputValues(body);
     body.innerHTML = `<div class="sp-alert sp-alert-info">データを読み込み中...</div>`;
 
     try {
@@ -1976,6 +2009,7 @@
       }
 
       body.innerHTML = html;
+      restoreInputValues(body, draftInputs);
 
       body.querySelectorAll('[data-sp-admin-tab]').forEach((btn) => {
         btn.addEventListener('click', () => {
@@ -2014,6 +2048,8 @@
           ...current,
         ].slice(0, 15);
         await saveAdminConfig({ customUpdates: nextUpdates });
+        body.querySelector('#sp-adm-notif-title').value = '';
+        body.querySelector('#sp-adm-notif-desc').value = '';
         renderAdminModal('新しいお知らせを配信しました！');
       });
 
@@ -2266,6 +2302,7 @@
     }
 
     const overlay = ensureGateOverlayEl();
+    const draftInputs = snapshotInputValues(overlay);
     const step1Done = gateState.secretUnlocked;
 
     const stepsHtml = `
@@ -2363,6 +2400,7 @@
         loadVaultForGate();
       });
 
+      restoreInputValues(overlay, draftInputs);
       const answerInput = overlay.querySelector('#sp-gate-answer-input');
       if (answerInput) answerInput.focus();
 
@@ -2447,6 +2485,7 @@
       </div>
     `;
 
+    restoreInputValues(overlay, draftInputs);
     overlay.querySelectorAll('[data-sp-gate-tab]').forEach((btn) => {
       btn.addEventListener('click', () => {
         gateState.authTab = btn.getAttribute('data-sp-gate-tab');
