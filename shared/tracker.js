@@ -20,6 +20,15 @@
 
   const PORTAL_UPDATES = [
     {
+      id: '2026-12-16-leap-battle-fix',
+      date: '2026-12-16',
+      tag: 'update',
+      tagLabel: '更新',
+      title: 'LEAPオンライン対戦の不具合を修正',
+      description:
+        '英単語「LEAP Vocab Arena」のオンライン対戦で、別端末同士だと参加できないことがある問題と、対戦終了後に結果画面が消えてしまう問題を直しました。判定が出るまで選択を変更できるようになり、次の問題へはホストの「次へ」ボタンで進みます。オンライン対戦の解答は学習記録・ランキングにも反映されます。',
+    },
+    {
       id: '2026-12-16-leap-vocab-arena-and-site-gate',
       date: '2026-12-16',
       tag: 'new',

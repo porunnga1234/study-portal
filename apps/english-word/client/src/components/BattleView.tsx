@@ -45,6 +45,7 @@ import { soundEngine, speakEnglish } from '../lib/audio';
 import {
   clearFirebaseConfig,
   FirebaseBattleClient,
+  getBattlePlayerId,
   getFirebaseConfig,
   LocalAiBattleSession,
   saveFirebaseConfig,
@@ -124,15 +125,19 @@ export const BattleView: React.FC<BattleViewProps> = ({
   const [typedText, setTypedText] = useState('');
   const [reviewAddedCount, setReviewAddedCount] = useState<number | null>(null);
   const prevPhaseRef = useRef<string | null>(null);
+  // 対戦専用の永続ランダムID（ローカル連番IDの端末間衝突を避ける）
+  const battleUserId = useMemo(() => getBattlePlayerId(), []);
+  const recordedRevealRef = useRef<Set<string>>(new Set());
 
   useEffect(() => {
     if (!socket && transport === 'socket') setTransport('firebase');
   }, [socket, transport]);
 
-  // Initialize Firebase & Local AI clients
+  // Initialize Firebase & Local AI clients (once; user/words refresh must not leave the room)
   useEffect(() => {
+    const battleUser = { ...user, id: battleUserId };
     fbClientRef.current = new FirebaseBattleClient(
-      user,
+      battleUser,
       words,
       (r) => {
         if (activeEngineRef.current === 'firebase') {
@@ -145,7 +150,7 @@ export const BattleView: React.FC<BattleViewProps> = ({
         if (activeEngineRef.current === 'firebase') setQuickWaiting(w);
       }
     );
-    localAiRef.current = new LocalAiBattleSession(user, words, (r) => {
+    localAiRef.current = new LocalAiBattleSession(battleUser, words, (r) => {
       if (activeEngineRef.current === 'local_ai') {
         setRoom(r);
         setError(null);
@@ -155,7 +160,15 @@ export const BattleView: React.FC<BattleViewProps> = ({
       fbClientRef.current?.leave();
       localAiRef.current?.leave();
     };
-  }, [user, words]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // 対戦終了時のユーザー再読み込み等でeffectが再実行されて退出しないよう、参照更新だけ行う
+  useEffect(() => {
+    const battleUser = { ...user, id: battleUserId };
+    fbClientRef.current?.updateIdentity(battleUser, words);
+    localAiRef.current?.updateIdentity(battleUser, words);
+  }, [user, words, battleUserId]);
 
   // Socket event bindings
   useEffect(() => {
@@ -209,6 +222,7 @@ export const BattleView: React.FC<BattleViewProps> = ({
     }
 
     if (room.phase === 'countdown') {
+      if (prevPhaseRef.current !== 'countdown') recordedRevealRef.current.clear();
       soundEngine.playTick(room.countdownSeconds === 1);
     } else if (room.phase === 'playing' && prevPhaseRef.current !== 'playing') {
       setMyPickedChoice(null);
@@ -218,7 +232,22 @@ export const BattleView: React.FC<BattleViewProps> = ({
         speakEnglish(room.currentQuestion.pronunciationWord);
       }
     } else if (room.phase === 'reveal' && prevPhaseRef.current !== 'reveal') {
-      const myRes = room.lastReveal?.playerResults.find((p) => p.userId === user.id);
+      const myRes = room.lastReveal?.playerResults.find((p) => p.userId === battleUserId);
+      // オンライン対戦の解答を学習記録・ランキングへ反映（自分の分だけ1回）
+      if (activeEngineRef.current === 'firebase' && room.lastReveal && myRes) {
+        const key = `${room.code}:${room.lastReveal.index}:${room.lastReveal.wordId}`;
+        if (!recordedRevealRef.current.has(key)) {
+          recordedRevealRef.current.add(key);
+          api
+            .recordAnswer(
+              room.lastReveal.wordId,
+              `battle_${room.settings.quizMode}`,
+              myRes.isCorrect,
+              myRes.answerMs ?? room.currentQuestion?.timeLimitMs ?? 10000
+            )
+            .catch(() => {});
+        }
+      }
       if (myRes?.isCorrect) {
         soundEngine.playCorrect();
         triggerGrandEffect({ kind: myRes.combo >= 3 ? 'combo' : 'correct', combo: myRes.combo });
@@ -227,7 +256,7 @@ export const BattleView: React.FC<BattleViewProps> = ({
       }
     } else if (room.phase === 'finished' && prevPhaseRef.current !== 'finished') {
       const winnerId = room.result?.winnerUserId;
-      if (winnerId === user.id) {
+      if (winnerId === battleUserId) {
         soundEngine.playVictory();
         triggerGrandEffect({ kind: 'victory', label: 'ARENA VICTORY' });
       } else if (winnerId !== null) soundEngine.playDefeat();
@@ -235,7 +264,7 @@ export const BattleView: React.FC<BattleViewProps> = ({
     }
 
     prevPhaseRef.current = room.phase;
-  }, [room, user.id, onBattleFinishedRefresh]);
+  }, [room, battleUserId, onBattleFinishedRefresh]);
 
   // Smooth countdown progress ticker during playing
   useEffect(() => {
@@ -348,6 +377,12 @@ export const BattleView: React.FC<BattleViewProps> = ({
     else socket?.emit('battle:rematch');
   };
 
+  const handleNextRound = () => {
+    if (activeEngineRef.current === 'firebase') fbClientRef.current?.nextRound();
+    else if (activeEngineRef.current === 'local_ai') localAiRef.current?.nextRound();
+    else socket?.emit('battle:next');
+  };
+
   const handleQuickJoin = () => {
     if (transport === 'firebase') {
       if (!fbConfig) {
@@ -382,7 +417,7 @@ export const BattleView: React.FC<BattleViewProps> = ({
   };
 
   const handleSubmitChoice = (choiceId: string) => {
-    if (myPickedChoice) return;
+    // 判定が出るまで何度でも選択を変更できる
     setMyPickedChoice(choiceId);
     if (activeEngineRef.current === 'firebase') fbClientRef.current?.submitAnswer({ choiceId });
     else if (activeEngineRef.current === 'local_ai') localAiRef.current?.submitAnswer({ choiceId });
@@ -391,7 +426,7 @@ export const BattleView: React.FC<BattleViewProps> = ({
 
   const handleSubmitTyping = (e: React.FormEvent) => {
     e.preventDefault();
-    if (myPickedChoice || !typedText.trim()) return;
+    if (!typedText.trim()) return;
     setMyPickedChoice(typedText.trim());
     if (activeEngineRef.current === 'firebase') fbClientRef.current?.submitAnswer({ typedText: typedText.trim() });
     else if (activeEngineRef.current === 'local_ai') localAiRef.current?.submitAnswer({ typedText: typedText.trim() });
@@ -401,7 +436,7 @@ export const BattleView: React.FC<BattleViewProps> = ({
   const handleAddMistakesToReview = async () => {
     if (!room?.result) return;
     const wrongIds = room.result.words
-      .filter((w) => w.resultsByUser[user.id] === false)
+      .filter((w) => w.resultsByUser[battleUserId] === false)
       .map((w) => w.wordId);
     if (wrongIds.length === 0) return;
     try {
@@ -697,8 +732,8 @@ export const BattleView: React.FC<BattleViewProps> = ({
     );
   }
 
-  const me = room.players.find((p) => p.userId === user.id) ?? room.players[0];
-  const opp = room.players.find((p) => p.userId !== user.id) ?? null;
+  const me = room.players.find((p) => p.userId === battleUserId) ?? room.players[0];
+  const opp = room.players.find((p) => p.userId !== battleUserId) ?? null;
 
   // ==================== LOBBY SCREEN ====================
   if (room.phase === 'lobby') {
@@ -989,11 +1024,11 @@ export const BattleView: React.FC<BattleViewProps> = ({
   // ==================== FINISHED / RESULT SCREEN ====================
   if (room.phase === 'finished' && room.result) {
     const res = room.result;
-    const mySummary = res.players.find((p) => p.userId === user.id);
-    const oppSummary = res.players.find((p) => p.userId !== user.id);
-    const isWin = res.winnerUserId === user.id;
+    const mySummary = res.players.find((p) => p.userId === battleUserId);
+    const oppSummary = res.players.find((p) => p.userId !== battleUserId);
+    const isWin = res.winnerUserId === battleUserId;
     const isDraw = res.winnerUserId === null;
-    const myMistakeCount = res.words.filter((w) => w.resultsByUser[user.id] === false).length;
+    const myMistakeCount = res.words.filter((w) => w.resultsByUser[battleUserId] === false).length;
 
     const chartData = useMemo(() => {
       const len = Math.max(mySummary?.scoreHistory.length ?? 0, oppSummary?.scoreHistory.length ?? 0);
@@ -1125,7 +1160,7 @@ export const BattleView: React.FC<BattleViewProps> = ({
           </h3>
           <div className="divide-y divide-slate-100 dark:divide-slate-800">
             {res.words.map((w, idx) => {
-              const ok = w.resultsByUser[user.id];
+              const ok = w.resultsByUser[battleUserId];
               return (
                 <div key={idx} className="flex items-center justify-between gap-3 py-2.5 text-sm">
                   <div className="flex items-center gap-3">
@@ -1262,6 +1297,11 @@ export const BattleView: React.FC<BattleViewProps> = ({
             {q.subPrompt && <div className="mt-1.5 text-sm text-slate-500 dark:text-slate-400">{q.subPrompt}</div>}
           </div>
 
+          {myPickedChoice && (
+            <div className="text-center text-[11px] font-semibold text-slate-400">
+              判定が出るまで選択を変更できます
+            </div>
+          )}
           {q.mode !== 'typing' ? (
             <div className="grid gap-3 sm:grid-cols-2">
               {q.choices.map((ch, idx) => {
@@ -1271,7 +1311,6 @@ export const BattleView: React.FC<BattleViewProps> = ({
                     key={ch.id}
                     id={`battle-choice-${idx + 1}`}
                     type="button"
-                    disabled={Boolean(myPickedChoice)}
                     onClick={() => handleSubmitChoice(ch.id)}
                     className={`flex items-center gap-3 rounded-xl border p-4 text-left text-sm font-semibold transition ${
                       picked
@@ -1291,15 +1330,14 @@ export const BattleView: React.FC<BattleViewProps> = ({
             <form onSubmit={handleSubmitTyping} className="mx-auto flex max-w-md gap-2">
               <input
                 type="text"
-                disabled={Boolean(myPickedChoice)}
                 value={typedText}
                 onChange={(e) => setTypedText(e.target.value)}
                 placeholder={`頭文字 "${q.firstChar}" (${q.answerLength}文字)`}
                 className="input-field text-center font-mono text-lg font-bold"
                 autoFocus
               />
-              <button type="submit" disabled={Boolean(myPickedChoice)} className="btn-primary px-5">
-                送信
+              <button type="submit" className="btn-primary px-5">
+                {myPickedChoice ? '変更する' : '送信'}
               </button>
             </form>
           )}
@@ -1358,7 +1396,13 @@ export const BattleView: React.FC<BattleViewProps> = ({
               </div>
             ))}
           </div>
-          <div className="text-[11px] text-slate-400">次の問題へ自動的に進みます...</div>
+          {me?.isHost ? (
+            <button type="button" onClick={handleNextRound} className="btn-primary px-8 py-2.5">
+              次へ
+            </button>
+          ) : (
+            <div className="text-[11px] text-slate-400">ホストが「次へ」を押すのを待っています...</div>
+          )}
         </motion.div>
       )}
     </div>

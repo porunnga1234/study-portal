@@ -35,6 +35,36 @@ export interface FirebaseConfig {
 }
 
 const FB_CONFIG_KEY = 'leap_firebase_config_v1';
+const BATTLE_PLAYER_ID_KEY = 'leap_battle_player_id_v1';
+
+/**
+ * オンライン対戦専用の永続プレイヤーID。
+ * ローカルユーザーIDは端末内localStorageの連番採番のため、別端末同士で
+ * 同じID（例: 両方1）になり、RTDBのplayers/answersキーが衝突する。
+ * 対戦ではこのランダムIDを使い、ローカルの進捗データには触れない。
+ */
+export function getBattlePlayerId(): number {
+  try {
+    const saved = Number(localStorage.getItem(BATTLE_PLAYER_ID_KEY));
+    if (Number.isInteger(saved) && saved >= 100000000) return saved;
+  } catch {
+    // ignore
+  }
+  let id = 0;
+  try {
+    const buf = new Uint32Array(1);
+    crypto.getRandomValues(buf);
+    id = 100000000 + (buf[0] % 1900000000);
+  } catch {
+    id = 100000000 + Math.floor(Math.random() * 1900000000);
+  }
+  try {
+    localStorage.setItem(BATTLE_PLAYER_ID_KEY, String(id));
+  } catch {
+    // ignore
+  }
+  return id;
+}
 const RTDB_NS = 'rooms/_leap_vocab_v1';
 
 // Study Portal 共通の Firebase Realtime Database（地理・英文法・化学と共通）
@@ -347,6 +377,10 @@ export class FirebaseBattleClient {
   private currentIndex = 0;
   private questionStartedAt = 0;
   private resolvingRound = false;
+  private graceTimer: number | null = null;
+  private graceRound = -1;
+  private pendingNext: { someoneDead: boolean; isLast: boolean } | null = null;
+  private advancing = false;
   private scoreHistoryMap = new Map<number, number[]>();
   private hpHistoryMap = new Map<number, number[]>();
   private ratingBeforeMap = new Map<number, number>();
@@ -368,6 +402,18 @@ export class FirebaseBattleClient {
   private clearTimers() {
     this.timers.forEach((t) => window.clearTimeout(t));
     this.timers = [];
+  }
+
+  private clearGrace() {
+    if (this.graceTimer !== null) window.clearTimeout(this.graceTimer);
+    this.graceTimer = null;
+    this.graceRound = -1;
+  }
+
+  /** ユーザー情報・単語データの再読み込みでルームを退出しないよう、参照だけ更新する */
+  updateIdentity(user: PublicUser, words: WordEntry[]) {
+    this.user = user;
+    this.words = words;
   }
 
   private subscribeRoom(code: string) {
@@ -405,8 +451,25 @@ export class FirebaseBattleClient {
         } else if (doc.phase === 'playing' && !this.resolvingRound) {
           const roundKey = String(this.currentIndex);
           const roundAnswers = doc.answers?.[roundKey] || {};
-          if (players.every((p) => Boolean(roundAnswers[String(p.userId)]))) {
-            this.hostResolveRound(doc);
+          if (players.length > 0 && players.every((p) => Boolean(roundAnswers[String(p.userId)]))) {
+            // 全員回答後も3秒間は選択変更を受け付けてから判定する
+            if (this.graceRound !== this.currentIndex) {
+              this.clearGrace();
+              this.graceRound = this.currentIndex;
+              const roundAtSchedule = this.currentIndex;
+              this.graceTimer = window.setTimeout(() => {
+                this.graceTimer = null;
+                const latest = this.latestDoc;
+                if (
+                  latest &&
+                  latest.phase === 'playing' &&
+                  this.currentIndex === roundAtSchedule &&
+                  !this.resolvingRound
+                ) {
+                  this.hostResolveRound(latest);
+                }
+              }, 3000);
+            }
           }
         } else if (doc.phase === 'finished' && players.length === 2 && players.every((p) => p.ready)) {
           this.hostStartMatch(doc);
@@ -449,7 +512,8 @@ export class FirebaseBattleClient {
     if (!doc) return { ok: false, error: 'ルームが見つかりません。コードを確認してください。' };
     if (doc.phase !== 'lobby') return { ok: false, error: 'このルームはすでに対戦中です。' };
     const players = Object.values(doc.players || {});
-    if (players.length >= 2) return { ok: false, error: 'このルームは満員です（最大2名）。' };
+    if (players.length >= 2 && !players.some((p) => p.userId === this.user.id))
+      return { ok: false, error: 'このルームは満員です（最大2名）。' };
 
     await this.leave();
     this.isHost = false;
@@ -554,6 +618,8 @@ export class FirebaseBattleClient {
 
   async leave() {
     this.clearTimers();
+    this.clearGrace();
+    this.pendingNext = null;
     await this.cancelQuick();
     if (this.roomUnsub) {
       this.roomUnsub();
@@ -578,6 +644,9 @@ export class FirebaseBattleClient {
     const db = getRtdb();
     if (!db || !this.currentCode) return;
     this.clearTimers();
+    this.clearGrace();
+    this.pendingNext = null;
+    this.advancing = false;
     this.resolvingRound = false;
     this.questions = buildQuestions(this.words, doc.settings);
     this.currentIndex = 0;
@@ -631,6 +700,9 @@ export class FirebaseBattleClient {
     const db = getRtdb();
     if (!db || !this.currentCode) return;
     this.clearTimers();
+    this.clearGrace();
+    this.pendingNext = null;
+    this.advancing = false;
     this.resolvingRound = false;
 
     const q = this.questions[this.currentIndex];
@@ -668,6 +740,7 @@ export class FirebaseBattleClient {
     if (!db || !this.currentCode || this.resolvingRound) return;
     this.resolvingRound = true;
     this.clearTimers();
+    this.clearGrace();
 
     const q = this.questions[this.currentIndex];
     if (!q) return;
@@ -758,7 +831,7 @@ export class FirebaseBattleClient {
     });
 
     const correctChoice = q.payload.choices.find((c) => c.id === q.correctChoiceId);
-    const revealMs = 2400;
+    const revealMs = 0; // 自動進行しない。ホストの「次へ」で進む
     const reveal: BattleRoundReveal = {
       index: this.currentIndex,
       wordId: q.word.id,
@@ -791,17 +864,23 @@ export class FirebaseBattleClient {
 
     const someoneDead = doc.settings.rule === 'survival' && players.some((p) => p.hp <= 0);
     const isLast = this.currentIndex + 1 >= this.questions.length;
+    this.pendingNext = { someoneDead, isLast };
+  }
 
-    this.timers.push(
-      window.setTimeout(() => {
-        if (someoneDead || isLast) {
-          this.hostFinishMatch();
-        } else {
-          this.currentIndex += 1;
-          this.hostStartRound();
-        }
-      }, revealMs)
-    );
+  /** ホストが「次へ」を押したときだけ次の問題（または結果）へ進む */
+  async nextRound() {
+    if (!this.isHost || this.advancing || !this.pendingNext) return;
+    if (this.latestDoc?.phase !== 'reveal') return;
+    this.advancing = true;
+    const { someoneDead, isLast } = this.pendingNext;
+    this.pendingNext = null;
+    if (someoneDead || isLast) {
+      await this.hostFinishMatch();
+    } else {
+      this.currentIndex += 1;
+      await this.hostStartRound();
+    }
+    this.advancing = false;
   }
 
   private async hostFinishMatch() {
@@ -890,6 +969,8 @@ export class LocalAiBattleSession {
   private questionStartedAt = 0;
   private aiDifficulty: AiDifficulty = 'intermediate';
   private answeredMap = new Map<number, { isCorrect: boolean; ms: number }>();
+  private graceTimer: number | null = null;
+  private pendingNext: { dead: boolean; last: boolean } | null = null;
   private scoreHist = new Map<number, number[]>();
   private hpHist = new Map<number, number[]>();
   private wordResults: Array<{ wordId: number; word: string; primaryMeaning: string; resultsByUser: Record<number, boolean> }> = [];
@@ -905,12 +986,24 @@ export class LocalAiBattleSession {
     this.timers = [];
   }
 
+  private clearGrace() {
+    if (this.graceTimer !== null) window.clearTimeout(this.graceTimer);
+    this.graceTimer = null;
+  }
+
+  updateIdentity(user: PublicUser, words: WordEntry[]) {
+    this.user = user;
+    this.words = words;
+  }
+
   private emit() {
     this.onRoom(this.room ? { ...this.room, players: this.room.players.map((p) => ({ ...p })) } : null);
   }
 
   start(difficulty: AiDifficulty, customSettings?: Partial<BattleSettings>) {
     this.clearTimers();
+    this.clearGrace();
+    this.pendingNext = null;
     this.aiDifficulty = difficulty;
     const settings: BattleSettings = { ...DEFAULT_SETTINGS, ...(customSettings || {}) };
     const prof = AI_PROFILES[difficulty];
@@ -973,6 +1066,8 @@ export class LocalAiBattleSession {
   private startRound() {
     if (!this.room) return;
     this.clearTimers();
+    this.clearGrace();
+    this.pendingNext = null;
     const q = this.questions[this.currentIndex];
     if (!q) {
       this.finish();
@@ -999,7 +1094,7 @@ export class LocalAiBattleSession {
         this.answeredMap.set(-100, { isCorrect: Math.random() < prof.accuracy, ms: aiDelay });
         const aiP = this.room.players.find((p) => p.isAi);
         if (aiP) aiP.status = 'answered';
-        if (this.answeredMap.size >= 2) this.resolveRound();
+        if (this.answeredMap.size >= 2) this.scheduleGraceResolve();
         else this.emit();
       }, aiDelay),
       window.setTimeout(() => {
@@ -1008,8 +1103,17 @@ export class LocalAiBattleSession {
     );
   }
 
+  private scheduleGraceResolve() {
+    if (this.graceTimer !== null) return;
+    // 全員回答後も2.5秒間は選択変更を受け付けてから判定する
+    this.graceTimer = window.setTimeout(() => {
+      this.graceTimer = null;
+      if (this.room?.phase === 'playing') this.resolveRound();
+    }, 2500);
+  }
+
   submitAnswer(payload: { choiceId?: string; typedText?: string }) {
-    if (!this.room || this.room.phase !== 'playing' || this.answeredMap.has(this.user.id)) return;
+    if (!this.room || this.room.phase !== 'playing') return;
     const q = this.questions[this.currentIndex];
     if (!q) return;
     const ms = Math.min(q.payload.timeLimitMs, Math.max(50, Date.now() - this.questionStartedAt));
@@ -1021,13 +1125,14 @@ export class LocalAiBattleSession {
     this.answeredMap.set(this.user.id, { isCorrect, ms });
     const me = this.room.players.find((p) => p.userId === this.user.id);
     if (me) me.status = 'answered';
-    if (this.answeredMap.size >= 2) this.resolveRound();
+    if (this.answeredMap.size >= 2) this.scheduleGraceResolve();
     else this.emit();
   }
 
   private resolveRound() {
-    if (!this.room) return;
+    if (!this.room || this.room.phase !== 'playing') return;
     this.clearTimers();
+    this.clearGrace();
     const q = this.questions[this.currentIndex];
     if (!q) return;
     const timeLimit = q.payload.timeLimitMs;
@@ -1119,21 +1224,24 @@ export class LocalAiBattleSession {
         newHp: p.hp,
         combo: p.combo,
       })),
-      nextInMs: 2400,
+      nextInMs: 0, // 自動進行しない。「次へ」で進む
     };
     this.emit();
 
     const dead = this.room.settings.rule === 'survival' && this.room.players.some((p) => p.hp <= 0);
     const last = this.currentIndex + 1 >= this.questions.length;
-    this.timers.push(
-      window.setTimeout(() => {
-        if (dead || last) this.finish();
-        else {
-          this.currentIndex += 1;
-          this.startRound();
-        }
-      }, 2400)
-    );
+    this.pendingNext = { dead, last };
+  }
+
+  nextRound() {
+    if (!this.room || this.room.phase !== 'reveal' || !this.pendingNext) return;
+    const { dead, last } = this.pendingNext;
+    this.pendingNext = null;
+    if (dead || last) this.finish();
+    else {
+      this.currentIndex += 1;
+      this.startRound();
+    }
   }
 
   private finish() {
@@ -1180,6 +1288,8 @@ export class LocalAiBattleSession {
 
   leave() {
     this.clearTimers();
+    this.clearGrace();
+    this.pendingNext = null;
     this.room = null;
     this.onRoom(null);
   }
