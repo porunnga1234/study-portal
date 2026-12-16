@@ -20,6 +20,15 @@
 
   const PORTAL_UPDATES = [
     {
+      id: '2026-12-16-leap-vocab-arena-and-site-gate',
+      date: '2026-12-16',
+      tag: 'new',
+      tagLabel: '新機能',
+      title: '英単語を「LEAP Vocab Arena」へ刷新＆サイト全体の初回認証・ログイン統合',
+      description:
+        '英単語アプリをLEAP全2,300語・語源マップ・カスタムフラッシュカード・オンライン対戦対応の「LEAP Vocab Arena」に刷新しました。また、初回起動時の秘密の質問認証と強制ログインをサイト全体で共通化し、一度認証・ログインすれば全教科をそのまま利用できます。',
+    },
+    {
       id: '2026-12-07-battle-input-fix',
       date: '2026-12-07',
       tag: 'update',
@@ -187,11 +196,11 @@
     {
       id: 'english-word',
       name: '英単語',
-      appName: 'LEAP英単語マスター',
+      appName: 'LEAP Vocab Arena',
       shortName: '英単語',
-      description: 'LEAP英単語を4択・スペル・音声で効率よく反復暗記',
-      color: '#2563EB',
-      soft: '#EFF6FF',
+      description: 'LEAP全2,300語・語源マップ・フラッシュカード・オンライン対戦で完全攻略',
+      color: '#0D9488',
+      soft: '#F0FDFA',
       path: './english-word/',
       icon: 'english-word.svg',
     },
@@ -875,6 +884,11 @@
     saveAccount(null);
     updateTopbarDisplays();
     showToast('ログアウトしました（この端末のデータは保持されます）');
+    const accModal = document.getElementById('sp-account-modal');
+    if (accModal) accModal.classList.remove('sp-open');
+    if (typeof ensureSiteGate === 'function') {
+      ensureSiteGate();
+    }
   }
 
   async function fetchRanking() {
@@ -2040,16 +2054,482 @@
     }
   });
 
+  // =========================================================================
+  // Site-Wide First-Launch Secret Auth (AES-256 Vault) & Forced Login Gate
+  // =========================================================================
+  const VAULT_DB_NAME = 'leap_vocab_vault';
+  const VAULT_STORE_NAME = 'datasets';
+  const VAULT_DATA_KEY = 'master_v1';
+  const GATE_UNLOCKED_KEY = 'leap_gate_unlocked_v1';
+
+  const currentScript = document.currentScript;
+  const resolvedSharedPath = (() => {
+    if (currentScript && currentScript.dataset.shared) {
+      return currentScript.dataset.shared.replace(/\/+$/, '');
+    }
+    if (currentScript) {
+      const src = currentScript.getAttribute('src') || '';
+      const idx = src.lastIndexOf('/');
+      if (idx >= 0) return src.slice(0, idx) || '.';
+    }
+    return './shared';
+  })();
+
+  function isGateFlagSet() {
+    try {
+      return localStorage.getItem(GATE_UNLOCKED_KEY) === 'true';
+    } catch {
+      return false;
+    }
+  }
+
+  function markGateFlagSet() {
+    try {
+      localStorage.setItem(GATE_UNLOCKED_KEY, 'true');
+    } catch {
+      // ignore
+    }
+  }
+
+  function openVaultDb() {
+    return new Promise((resolve, reject) => {
+      const req = indexedDB.open(VAULT_DB_NAME, 1);
+      req.onupgradeneeded = () => {
+        if (!req.result.objectStoreNames.contains(VAULT_STORE_NAME)) {
+          req.result.createObjectStore(VAULT_STORE_NAME);
+        }
+      };
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => reject(req.error);
+    });
+  }
+
+  async function hasVaultDataset() {
+    try {
+      const db = await openVaultDb();
+      const data = await new Promise((resolve, reject) => {
+        const tx = db.transaction(VAULT_STORE_NAME, 'readonly');
+        const req = tx.objectStore(VAULT_STORE_NAME).get(VAULT_DATA_KEY);
+        req.onsuccess = () => resolve(req.result || null);
+        req.onerror = () => reject(req.error);
+      });
+      return Boolean(data && Array.isArray(data.words) && data.words.length > 0);
+    } catch {
+      return false;
+    }
+  }
+
+  async function saveVaultDatasetToIdb(dataset) {
+    const db = await openVaultDb();
+    await new Promise((resolve, reject) => {
+      const tx = db.transaction(VAULT_STORE_NAME, 'readwrite');
+      tx.objectStore(VAULT_STORE_NAME).put(dataset, VAULT_DATA_KEY);
+      tx.oncomplete = () => resolve();
+      tx.onerror = () => reject(tx.error);
+    });
+  }
+
+  function b64ToBytes(b64) {
+    const bin = atob(b64);
+    const out = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+    return out;
+  }
+
+  async function gunzipToString(compressed) {
+    const stream = new Blob([compressed]).stream().pipeThrough(new DecompressionStream('gzip'));
+    return await new Response(stream).text();
+  }
+
+  let cachedVaultFile = null;
+  async function fetchEncryptedVaultFile() {
+    if (cachedVaultFile) return cachedVaultFile;
+    const url = `${resolvedSharedPath}/data/vault.enc.json`;
+    const res = await fetch(url);
+    if (!res.ok) {
+      throw new Error(`暗号化データの取得に失敗しました (${res.status})`);
+    }
+    cachedVaultFile = await res.json();
+    return cachedVaultFile;
+  }
+
+  async function unlockSiteVault(vault, slotId, rawAnswer) {
+    const slot = (vault.slots || []).find((s) => s.id === slotId);
+    if (!slot) throw new Error('認証スロットが見つかりません。');
+
+    const normalized = String(rawAnswer || '').trim().normalize('NFKC');
+    if (!normalized) throw new Error('回答を入力してください。');
+
+    const enc = new TextEncoder();
+    const passKey = await crypto.subtle.importKey(
+      'raw',
+      enc.encode(normalized),
+      'PBKDF2',
+      false,
+      ['deriveKey']
+    );
+
+    const kek = await crypto.subtle.deriveKey(
+      {
+        name: 'PBKDF2',
+        salt: b64ToBytes(slot.salt),
+        iterations: vault.iterations,
+        hash: 'SHA-256',
+      },
+      passKey,
+      { name: 'AES-GCM', length: 256 },
+      false,
+      ['decrypt']
+    );
+
+    let rawDek;
+    try {
+      rawDek = await crypto.subtle.decrypt(
+        { name: 'AES-GCM', iv: b64ToBytes(slot.iv) },
+        kek,
+        b64ToBytes(slot.wrappedKey)
+      );
+    } catch {
+      throw new Error('回答が正しくありません。ひらがなで正確に入力してください。');
+    }
+
+    const dek = await crypto.subtle.importKey('raw', rawDek, { name: 'AES-GCM' }, false, ['decrypt']);
+    const decryptedCompressed = await crypto.subtle.decrypt(
+      { name: 'AES-GCM', iv: b64ToBytes(vault.iv) },
+      dek,
+      b64ToBytes(vault.ciphertext)
+    );
+
+    const jsonText = await gunzipToString(decryptedCompressed);
+    const dataset = JSON.parse(jsonText);
+    await saveVaultDatasetToIdb(dataset);
+    markGateFlagSet();
+    dispatchUpdate('studyportal:gate-unlocked', {
+      wordCount: Array.isArray(dataset.words) ? dataset.words.length : 0,
+    });
+    return dataset;
+  }
+
+  let gateState = {
+    secretUnlocked: false,
+    vault: null,
+    slotIndex: 0,
+    authTab: 'register',
+    selectedAnimal: 'cat',
+    loadingVault: false,
+    vaultError: null,
+  };
+
+  function removeGateOverlay() {
+    const existing = document.getElementById('sp-site-gate-overlay');
+    if (existing) existing.remove();
+    if (document.body) {
+      document.body.classList.remove('sp-gate-locked');
+    }
+  }
+
+  function ensureGateOverlayEl() {
+    let overlay = document.getElementById('sp-site-gate-overlay');
+    if (!overlay) {
+      overlay = document.createElement('div');
+      overlay.id = 'sp-site-gate-overlay';
+      overlay.className = 'sp-gate-overlay';
+      overlay.setAttribute('role', 'dialog');
+      overlay.setAttribute('aria-modal', 'true');
+      document.body.appendChild(overlay);
+    }
+    document.body.classList.add('sp-gate-locked');
+    return overlay;
+  }
+
+  function renderSiteGate(errorMsg) {
+    const acc = loadAccount();
+    if (gateState.secretUnlocked && acc) {
+      removeGateOverlay();
+      return;
+    }
+
+    const overlay = ensureGateOverlayEl();
+    const step1Done = gateState.secretUnlocked;
+
+    const stepsHtml = `
+      <div class="sp-gate-steps">
+        <div class="sp-gate-step ${step1Done ? 'sp-step-done' : 'sp-step-active'}">
+          <span>${step1Done ? '✓' : '1'}</span>
+          <span>初回アクセス認証</span>
+        </div>
+        <div class="sp-gate-step ${step1Done ? 'sp-step-active' : ''}">
+          <span>2</span>
+          <span>アカウントログイン</span>
+        </div>
+      </div>
+    `;
+
+    if (!step1Done) {
+      const slots = gateState.vault?.slots || [];
+      const currentSlot = slots[gateState.slotIndex] || null;
+
+      let innerBody = '';
+      if (gateState.loadingVault) {
+        innerBody = `<div class="sp-gate-loading">暗号化データを確認中...</div>`;
+      } else if (currentSlot) {
+        innerBody = `
+          <form id="sp-gate-secret-form">
+            <div class="sp-gate-question-box">
+              <div class="sp-gate-question-top">
+                <span>🔑 秘密の質問</span>
+                ${
+                  slots.length > 1
+                    ? `<button type="button" class="sp-gate-cycle-btn" id="sp-gate-cycle-btn">↻ 別の質問にする</button>`
+                    : ''
+                }
+              </div>
+              <div id="sp-gate-question-text" class="sp-gate-question-text">${escapeHtml(currentSlot.prompt)}</div>
+            </div>
+            <div class="sp-field">
+              <label class="sp-label" for="sp-gate-answer-input">回答（ひらがな）</label>
+              <input
+                id="sp-gate-answer-input"
+                type="text"
+                class="sp-input"
+                placeholder="ひらがなで入力..."
+                autocomplete="off"
+                required
+                style="font-weight:700;letter-spacing:0.06em;"
+              />
+            </div>
+            ${errorMsg ? `<div class="sp-alert sp-alert-error">${escapeHtml(errorMsg)}</div>` : ''}
+            <button type="submit" class="sp-btn sp-btn-primary sp-btn-full" id="sp-gate-secret-submit" style="padding:12px 16px;font-size:14px;">
+              認証してロックを解除 →
+            </button>
+            <p class="sp-gate-footnote">
+              一度認証するとお使いのブラウザに安全に保存され、次回起動時からは認証不要で全教科をご利用いただけます。
+            </p>
+          </form>
+        `;
+      } else {
+        innerBody = `
+          <div class="sp-alert sp-alert-error">${escapeHtml(gateState.vaultError || errorMsg || '暗号化データが見つかりません。')}</div>
+          <button type="button" class="sp-btn sp-btn-secondary sp-btn-full" id="sp-gate-retry-vault">再読み込み</button>
+        `;
+      }
+
+      overlay.innerHTML = `
+        <div class="sp-gate-card">
+          <div class="sp-gate-head">
+            <div class="sp-gate-brand">
+              <div class="sp-gate-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect width="18" height="11" x="3" y="11" rx="2" ry="2"></rect>
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                </svg>
+              </div>
+              <div>
+                <h1 class="sp-gate-title">初回アクセス認証</h1>
+                <p class="sp-gate-sub">関係者限定の秘密の質問に答えてデータ復号を行います</p>
+              </div>
+            </div>
+            <span class="sp-gate-badge">🛡️ AES-256</span>
+          </div>
+          ${stepsHtml}
+          ${innerBody}
+        </div>
+      `;
+
+      overlay.querySelector('#sp-gate-cycle-btn')?.addEventListener('click', () => {
+        if (slots.length > 1) {
+          gateState.slotIndex = (gateState.slotIndex + 1) % slots.length;
+          renderSiteGate();
+        }
+      });
+
+      overlay.querySelector('#sp-gate-retry-vault')?.addEventListener('click', () => {
+        loadVaultForGate();
+      });
+
+      const answerInput = overlay.querySelector('#sp-gate-answer-input');
+      if (answerInput) answerInput.focus();
+
+      overlay.querySelector('#sp-gate-secret-form')?.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (!gateState.vault || !currentSlot) return;
+        const submitBtn = overlay.querySelector('#sp-gate-secret-submit');
+        const val = answerInput ? answerInput.value : '';
+        submitBtn.disabled = true;
+        submitBtn.textContent = '復号・認証中...';
+        try {
+          await unlockSiteVault(gateState.vault, currentSlot.id, val);
+          gateState.secretUnlocked = true;
+          showToast('初回認証が完了しました！');
+          renderSiteGate();
+        } catch (err) {
+          renderSiteGate(err?.message || '認証に失敗しました。');
+        }
+      });
+      return;
+    }
+
+    // Step 2: Forced Login
+    overlay.innerHTML = `
+      <div class="sp-gate-card">
+        <div class="sp-gate-head">
+          <div class="sp-gate-brand">
+            <div class="sp-gate-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
+                <circle cx="12" cy="7" r="4"></circle>
+              </svg>
+            </div>
+            <div>
+              <h1 class="sp-gate-title">アカウントログイン</h1>
+              <p class="sp-gate-sub">学習記録の自動同期と全教科ランキングのためにログインしてください</p>
+            </div>
+          </div>
+          <span class="sp-gate-badge">Study Portal</span>
+        </div>
+        ${stepsHtml}
+        <div class="sp-tabs">
+          <button type="button" class="sp-tab ${gateState.authTab === 'register' ? 'sp-active' : ''}" data-sp-gate-tab="register">新規登録</button>
+          <button type="button" class="sp-tab ${gateState.authTab === 'login' ? 'sp-active' : ''}" data-sp-gate-tab="login">ログイン（引き継ぎ）</button>
+        </div>
+        ${errorMsg ? `<div class="sp-alert sp-alert-error">${escapeHtml(errorMsg)}</div>` : ''}
+        <form id="sp-gate-auth-form">
+          <div class="sp-field">
+            <label class="sp-label" for="sp-gate-username">ユーザー名（2〜20文字）</label>
+            <input type="text" class="sp-input" id="sp-gate-username" placeholder="例: Taro" maxlength="20" autocomplete="username" required />
+          </div>
+          <div class="sp-field">
+            <label class="sp-label" for="sp-gate-passcode">あいことば（4文字以上）</label>
+            <input type="password" class="sp-input" id="sp-gate-passcode" placeholder="忘れないあいことばを入力" minlength="4" autocomplete="${gateState.authTab === 'register' ? 'new-password' : 'current-password'}" required />
+          </div>
+          ${
+            gateState.authTab === 'register'
+              ? `
+            <div class="sp-field">
+              <label class="sp-label">動物アイコンを選択</label>
+              <div class="sp-animal-grid">
+                ${ANIMALS.map(
+                  (a) => `
+                  <button type="button" class="sp-animal-opt ${gateState.selectedAnimal === a.id ? 'sp-selected' : ''}" data-sp-gate-animal="${a.id}">
+                    ${animalSvg(a.id, 26)}
+                    <span>${a.name}</span>
+                  </button>
+                `
+                ).join('')}
+              </div>
+            </div>
+          `
+              : ''
+          }
+          <button type="submit" class="sp-btn sp-btn-primary sp-btn-full" id="sp-gate-auth-submit" style="padding:12px 16px;font-size:14px;">
+            ${gateState.authTab === 'register' ? 'アカウントを作成してはじめる →' : 'ログインして学習を再開 →'}
+          </button>
+          <p class="sp-gate-footnote">
+            一度ログインするとブラウザに保持され、スマホ・PC間で全8教科の学習履歴を自動同期できます。
+          </p>
+        </form>
+      </div>
+    `;
+
+    overlay.querySelectorAll('[data-sp-gate-tab]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        gateState.authTab = btn.getAttribute('data-sp-gate-tab');
+        renderSiteGate();
+      });
+    });
+
+    overlay.querySelectorAll('[data-sp-gate-animal]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        gateState.selectedAnimal = btn.getAttribute('data-sp-gate-animal');
+        renderSiteGate();
+      });
+    });
+
+    const userInput = overlay.querySelector('#sp-gate-username');
+    if (userInput) userInput.focus();
+
+    overlay.querySelector('#sp-gate-auth-form')?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const username = overlay.querySelector('#sp-gate-username').value;
+      const passcode = overlay.querySelector('#sp-gate-passcode').value;
+      const submitBtn = overlay.querySelector('#sp-gate-auth-submit');
+      submitBtn.disabled = true;
+      submitBtn.textContent = '通信中...';
+      try {
+        if (gateState.authTab === 'register') {
+          await registerAccount({ username, passcode, animal: gateState.selectedAnimal });
+          showToast('アカウント登録が完了しました！');
+        } else {
+          await loginAccount({ username, passcode });
+          showToast('ログインし、学習データを同期しました！');
+        }
+        renderSiteGate();
+      } catch (err) {
+        renderSiteGate(err?.message || 'ログインに失敗しました。');
+      }
+    });
+  }
+
+  async function loadVaultForGate() {
+    gateState.loadingVault = true;
+    gateState.vaultError = null;
+    renderSiteGate();
+    try {
+      const vault = await fetchEncryptedVaultFile();
+      gateState.vault = vault;
+      if (Array.isArray(vault.slots) && vault.slots.length > 0) {
+        gateState.slotIndex = Math.floor(Math.random() * vault.slots.length);
+      }
+    } catch (err) {
+      gateState.vaultError = err?.message || '暗号化データの読み込みに失敗しました。';
+    } finally {
+      gateState.loadingVault = false;
+      renderSiteGate();
+    }
+  }
+
+  async function ensureSiteGate() {
+    const run = async () => {
+      const flagOk = isGateFlagSet();
+      const idbOk = flagOk ? await hasVaultDataset() : false;
+      gateState.secretUnlocked = flagOk && idbOk;
+
+      if (!gateState.secretUnlocked) {
+        if (!gateState.vault && !gateState.loadingVault) {
+          await loadVaultForGate();
+        } else {
+          renderSiteGate();
+        }
+        return;
+      }
+
+      if (!loadAccount()) {
+        renderSiteGate();
+        return;
+      }
+
+      removeGateOverlay();
+    };
+
+    if (document.body) {
+      await run();
+    } else {
+      document.addEventListener('DOMContentLoaded', () => {
+        run();
+      }, { once: true });
+    }
+  }
+
   // Listen to storage changes across tabs
   global.addEventListener('storage', (e) => {
-    if (e.key === STATS_KEY || e.key === ACCOUNT_KEY || e.key === READ_NOTIFS_KEY) {
+    if (e.key === STATS_KEY || e.key === ACCOUNT_KEY || e.key === READ_NOTIFS_KEY || e.key === GATE_UNLOCKED_KEY) {
       dispatchUpdate('studyportal:updated', getSummary());
       updateTopbarDisplays();
+      ensureSiteGate();
     }
   });
 
   // Auto-mount if script tag has data-subject attribute
-  const currentScript = document.currentScript;
   if (currentScript && currentScript.dataset.subject) {
     mountHeader(currentScript.dataset.subject, {
       homeHref: currentScript.dataset.home || '../index.html',
@@ -2060,6 +2540,7 @@
   startPresenceHeartbeat();
   recordVisit();
   fetchAdminConfig();
+  ensureSiteGate();
 
   global.StudyPortalTracker = {
     SUBJECTS,
@@ -2093,5 +2574,7 @@
     mountHeader,
     animalSvg,
     showToast,
+    isGateUnlocked: () => gateState.secretUnlocked,
+    ensureSiteGate,
   };
 })(window);
