@@ -67,10 +67,12 @@ html.dark{
 }
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-html,body{margin:0;padding:0}
+html{margin:0;padding:0}
 body{
+  margin:0;
   background:var(--paper);color:var(--ink);
-  font-family:"Inter",-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Helvetica Neue",Arial,sans-serif;
+  font-family:"Plus Jakarta Sans","Inter",-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;
+  font-feature-settings:"palt" 1;
   font-size:16px;line-height:1.5;letter-spacing:-0.01em;
   -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
   padding-bottom:calc(90px + env(safe-area-inset-bottom));
@@ -83,17 +85,16 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 a{color:var(--navy);text-decoration:none}
 [hidden]{display:none !important}
 svg{display:block}
-::selection{background:rgba(34,58,89,.15)}
+::selection{background:rgba(13,148,136,.18)}
 :focus-visible{outline:2px solid var(--navy);outline-offset:2px;border-radius:4px}
 .tnum{font-variant-numeric:tabular-nums}
 
 /* ---------------- sticky header ---------------- */
 .topbar{
-  position:sticky;top:0;z-index:30;
+  position:sticky;top:var(--portal-topbar-h, 56px);z-index:30;
   background:color-mix(in srgb, var(--paper) 90%, transparent);
-  background:var(--paper);
-  -webkit-backdrop-filter:blur(14px) saturate(140%);
-  backdrop-filter:blur(14px) saturate(140%);
+  -webkit-backdrop-filter:blur(16px) saturate(160%);
+  backdrop-filter:blur(16px) saturate(160%);
   border-bottom:1px solid var(--line);
 }
 @supports (background:color-mix(in srgb, #fff 50%, transparent)){

@@ -33,27 +33,27 @@
   --status-warn: hsl(32, 86%, 39%);
   --status-danger: hsl(354, 68%, 46%);
 
-  --border-subtle: hsl(36, 16%, 88%);
-  --border-strong: hsl(216, 18%, 78%);
-  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04), 0 1px 3px rgba(15, 23, 42, 0.05);
-  --shadow-md: 0 6px 18px -4px rgba(15, 23, 42, 0.07), 0 2px 6px -1px rgba(15, 23, 42, 0.04);
-  --shadow-lg: 0 14px 32px -8px rgba(15, 23, 42, 0.11);
+  --border-subtle: rgba(15, 23, 42, 0.08);
+  --border-strong: rgba(15, 23, 42, 0.16);
+  --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.03), 0 8px 20px -6px rgba(15, 23, 42, 0.06);
+  --shadow-md: 0 12px 30px -8px rgba(15, 23, 42, 0.1), 0 4px 10px -2px rgba(15, 23, 42, 0.04);
+  --shadow-lg: 0 20px 44px -12px rgba(15, 23, 42, 0.16);
 
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 16px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
   --radius-full: 9999px;
 
-  --font-sans: 'Plus Jakarta Sans', 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
-  --max-width: 920px;
-  --quiz-width: 760px;
+  --font-sans: 'Plus Jakarta Sans', 'Inter', 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
+  --max-width: 960px;
+  --quiz-width: 780px;
 }
 
 [data-theme='dark'] {
-  --bg-page: hsl(220, 26%, 9%);
-  --bg-surface: hsl(220, 22%, 13%);
-  --bg-subtle: hsl(220, 20%, 17%);
-  --bg-elevated: hsl(219, 24%, 16%);
+  --bg-page: #09090B;
+  --bg-surface: #141418;
+  --bg-subtle: #1C1C22;
+  --bg-elevated: #22222A;
   --bg-accent-soft: hsl(217, 46%, 19%);
   --bg-chart-box: hsl(352, 34%, 17%);
   --bg-success-soft: hsl(154, 35%, 16%);

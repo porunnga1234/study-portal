@@ -3312,7 +3312,7 @@ export default function App() {
       {/* ==================================================================== */}
       {/* ヘッダー：題箋風タイトル & 5作品目録タブ                             */}
       {/* ==================================================================== */}
-      <header className="sticky top-[54px] z-30 bg-[#F4EFE6]/95 backdrop-blur-sm border-b-2 border-double border-[#D5CBB7]">
+      <header className="sticky top-[var(--portal-topbar-h,56px)] z-30 bg-[#F4EFE6]/95 backdrop-blur-md border-b-2 border-double border-[#D5CBB7]">
         <div className="max-w-7xl mx-auto px-3 sm:px-6 pt-3 pb-2.5">
           <div className="flex flex-wrap items-center justify-between gap-3">
             {/* 題箋風タイトル */}

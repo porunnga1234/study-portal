@@ -1047,6 +1047,10 @@
           </div>
         </div>
         <div class="portal-actions">
+          <button type="button" class="p-icon-btn" id="portal-cmd-btn" title="クイック検索 (⌘K / Ctrl+K)">
+            <span>🔍</span>
+            <span class="sp-btn-label-sm">⌘K</span>
+          </button>
           <button type="button" class="p-icon-btn" id="portal-theme-btn" title="ライト／ダークテーマ切替">
             <span id="portal-theme-icon">🌙</span>
           </button>
@@ -1095,6 +1099,16 @@
           <p class="hero-desc">
             LEAP英単語2,300語・英文法・数学・古典・公共・地理・保健・化学の演習とオンライン対戦をリアルタイム同期。
           </p>
+        </div>
+
+        <div style="position:relative;z-index:2;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.14);border-radius:14px;padding:10px 14px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;font-size:11.5px;font-weight:700;margin-bottom:6px;color:#E2E8F0;">
+            <span>🎯 今日の学習目標（30問）</span>
+            <span id="hero-goal-label" style="font-variant-numeric:tabular-nums;color:#5EEAD4;">0 / 30 問</span>
+          </div>
+          <div style="height:6px;border-radius:999px;background:rgba(255,255,255,0.14);overflow:hidden;">
+            <div id="hero-goal-fill" style="height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,#14B8A6,#38BDF8);transition:width 0.6s cubic-bezier(0.22,1,0.36,1);"></div>
+          </div>
         </div>
 
         <div class="hero-cta-row">
@@ -1273,6 +1287,10 @@
         applyTheme(cur === 'dark' ? 'light' : 'dark');
       });
 
+      document.getElementById('portal-cmd-btn')?.addEventListener('click', () => {
+        if (T && T.openCommandPalette) T.openCommandPalette();
+      });
+
       document.getElementById('hero-random-btn')?.addEventListener('click', () => {
         const list = T.SUBJECTS || [];
         if (!list.length) return;
@@ -1292,6 +1310,18 @@
         const summary = T.getSummary();
         const acc = T.loadAccount();
         const checklist = T.getChecklistSummary();
+
+        const goalTarget = 30;
+        const goalPct = Math.min(100, Math.round((summary.todayCount / goalTarget) * 100));
+        const goalLabel = document.getElementById('hero-goal-label');
+        const goalFill = document.getElementById('hero-goal-fill');
+        if (goalLabel) {
+          goalLabel.textContent =
+            summary.todayCount >= goalTarget
+              ? `🎉 ${summary.todayCount} / ${goalTarget} 問（達成！）`
+              : `${summary.todayCount} / ${goalTarget} 問 (${goalPct}%)`;
+        }
+        if (goalFill) goalFill.style.width = `${goalPct}%`;
 
         const kpiTotal = document.getElementById('kpi-total');
         const kpiStreak = document.getElementById('kpi-streak');

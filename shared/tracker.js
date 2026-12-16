@@ -2606,6 +2606,119 @@
   fetchAdminConfig();
   ensureSiteGate();
 
+  // =========================================================================
+  // Global Command Palette (Cmd/Ctrl + K) — Instant Navigation Across Portal
+  // =========================================================================
+  function openCommandPalette() {
+    if (!document.body) return;
+    let backdrop = document.getElementById('sp-cmd-backdrop');
+    if (!backdrop) {
+      backdrop = document.createElement('div');
+      backdrop.id = 'sp-cmd-backdrop';
+      backdrop.className = 'sp-cmd-backdrop';
+      backdrop.innerHTML = `
+        <div class="sp-cmd-box" role="dialog" aria-modal="true" aria-label="クイックジャンプ">
+          <div class="sp-cmd-input-wrap">
+            <span>🔍</span>
+            <input type="text" class="sp-cmd-input" id="sp-cmd-input" placeholder="教科・機能へクイックジャンプ..." autocomplete="off" />
+            <span class="sp-cmd-kbd">ESC</span>
+          </div>
+          <div class="sp-cmd-list" id="sp-cmd-list"></div>
+        </div>
+      `;
+      backdrop.addEventListener('click', (e) => {
+        if (e.target === backdrop) backdrop.classList.remove('sp-open');
+      });
+      document.body.appendChild(backdrop);
+    }
+
+    const isSub = Boolean(mountedSubjectId);
+    const prefix = isSub ? '../' : './';
+    const items = [
+      { label: 'ホーム（Study Portal）', sub: 'ダッシュボード・チャット', keywords: 'home portal ホーム', run: () => { window.location.href = isSub ? '../index.html' : './index.html'; } },
+      ...SUBJECTS.map((s) => ({
+        label: `${s.name} · ${s.appName}`,
+        sub: s.description,
+        keywords: `${s.id} ${s.name} ${s.appName} ${s.shortName}`,
+        run: () => { window.location.href = `${prefix}${s.id}/`; },
+      })),
+      { label: '試験チェックリスト', sub: '範囲・提出物・時間割', keywords: 'checklist チェックリスト 提出物', run: () => { window.location.href = `${prefix}checklist/`; } },
+      { label: '🏆 総合ランキングを開く', sub: '全8教科＆連続日数ランキング', keywords: 'ranking ランキング', run: () => { backdrop.classList.remove('sp-open'); openRankingModal('all'); } },
+      { label: '🔔 お知らせ・更新履歴', sub: '最新アップデートの確認', keywords: 'notif お知らせ 更新', run: () => { backdrop.classList.remove('sp-open'); openNotificationsModal(); } },
+      { label: '👤 アカウント・同期設定', sub: 'クラウド同期・アイコン変更', keywords: 'account アカウント 同期', run: () => { backdrop.classList.remove('sp-open'); openAccountModal(); } },
+    ];
+
+    const input = backdrop.querySelector('#sp-cmd-input');
+    const listEl = backdrop.querySelector('#sp-cmd-list');
+    let activeIdx = 0;
+    let filtered = items;
+
+    const renderList = () => {
+      const q = (input.value || '').trim().toLowerCase();
+      filtered = q
+        ? items.filter((it) => `${it.label} ${it.sub} ${it.keywords}`.toLowerCase().includes(q))
+        : items;
+      activeIdx = Math.min(activeIdx, Math.max(0, filtered.length - 1));
+      if (!filtered.length) {
+        listEl.innerHTML = `<div class="sp-cmd-empty">該当する教科・機能が見つかりません</div>`;
+        return;
+      }
+      listEl.innerHTML = filtered
+        .map(
+          (it, idx) => `
+          <button type="button" class="sp-cmd-item ${idx === activeIdx ? 'sp-cmd-active' : ''}" data-sp-cmd-idx="${idx}">
+            <div class="sp-cmd-item-left">
+              <span>${escapeHtml(it.label)}</span>
+            </div>
+            <span class="sp-cmd-item-sub">${escapeHtml(it.sub.slice(0, 22))}${it.sub.length > 22 ? '…' : ''}</span>
+          </button>
+        `
+        )
+        .join('');
+      listEl.querySelectorAll('[data-sp-cmd-idx]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const i = Number(btn.getAttribute('data-sp-cmd-idx'));
+          if (filtered[i]) filtered[i].run();
+        });
+      });
+    };
+
+    input.value = '';
+    activeIdx = 0;
+    backdrop.classList.add('sp-open');
+    renderList();
+    setTimeout(() => input.focus(), 10);
+
+    input.oninput = () => {
+      activeIdx = 0;
+      renderList();
+    };
+    input.onkeydown = (e) => {
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        activeIdx = filtered.length ? (activeIdx + 1) % filtered.length : 0;
+        renderList();
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        activeIdx = filtered.length ? (activeIdx - 1 + filtered.length) % filtered.length : 0;
+        renderList();
+      } else if (e.key === 'Enter' && filtered[activeIdx]) {
+        e.preventDefault();
+        filtered[activeIdx].run();
+      } else if (e.key === 'Escape') {
+        e.preventDefault();
+        backdrop.classList.remove('sp-open');
+      }
+    };
+  }
+
+  global.addEventListener('keydown', (e) => {
+    if ((e.metaKey || e.ctrlKey) && (e.key === 'k' || e.key === 'K')) {
+      e.preventDefault();
+      openCommandPalette();
+    }
+  });
+
   // Lightweight MagicUI-style cursor spotlight tracking across all apps
   if (typeof document !== 'undefined' && !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
     document.addEventListener(
@@ -2645,6 +2758,7 @@
     markAllUpdatesRead,
     openNotificationsModal,
     openAdminModal,
+    openCommandPalette,
     fetchAdminConfig,
     exportBackupJson,
     importBackupJson,
