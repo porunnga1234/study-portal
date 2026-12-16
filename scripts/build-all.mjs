@@ -8,6 +8,7 @@ const rootDir = path.resolve(__dirname, '..');
 const distDir = path.join(rootDir, 'dist');
 
 const viteApps = [
+  'english-word',
   'english-grammar',
   'math',
   'classics',
@@ -18,7 +19,6 @@ const viteApps = [
 ];
 
 const staticApps = [
-  'english-word',
   'checklist',
 ];
 

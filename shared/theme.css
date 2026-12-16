@@ -813,4 +813,203 @@ html[data-subject="english-word"]:not(.dark) body {
   color: #475569;
 }
 
+/* =========================================================================
+   Site-Wide First-Launch Secret Auth & Forced Login Gate
+   ========================================================================= */
+body.sp-gate-locked {
+  overflow: hidden !important;
+}
+
+.sp-gate-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 200000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 16px;
+  overflow-y: auto;
+  background: radial-gradient(circle at top, #F0FDFA 0%, #F8FAFC 52%, #EFF6FF 100%);
+  font-family: var(--portal-font);
+  color: #0F172A;
+  box-sizing: border-box;
+}
+
+.sp-gate-overlay * {
+  box-sizing: border-box;
+}
+
+.sp-gate-card {
+  width: 100%;
+  max-width: 480px;
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 24px;
+  padding: 28px 24px;
+  box-shadow: 0 24px 64px rgba(15, 23, 42, 0.14), 0 4px 16px rgba(15, 23, 42, 0.06);
+  animation: spGateFadeIn 0.25s ease-out;
+}
+
+@keyframes spGateFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.sp-gate-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.sp-gate-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.sp-gate-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #0D9488 0%, #2563EB 100%);
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 6px 18px rgba(13, 148, 136, 0.28);
+}
+
+.sp-gate-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #0F172A;
+}
+
+.sp-gate-sub {
+  margin: 3px 0 0;
+  font-size: 12px;
+  color: #64748B;
+  line-height: 1.45;
+}
+
+.sp-gate-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #F1F5F9;
+  color: #475569;
+  font-size: 10.5px;
+  font-weight: 800;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.sp-gate-steps {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.sp-gate-step {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 10px;
+  border-radius: 10px;
+  font-size: 11.5px;
+  font-weight: 700;
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  color: #94A3B8;
+}
+
+.sp-gate-step.sp-step-active {
+  background: #F0FDFA;
+  border-color: #99F6E4;
+  color: #0F766E;
+}
+
+.sp-gate-step.sp-step-done {
+  background: #ECFDF5;
+  border-color: #A7F3D0;
+  color: #047857;
+}
+
+.sp-gate-question-box {
+  border-radius: 16px;
+  border: 1px solid #99F6E4;
+  background: #F0FDFA;
+  padding: 15px 16px;
+  margin-bottom: 16px;
+}
+
+.sp-gate-question-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+  font-size: 11.5px;
+  font-weight: 800;
+  color: #0F766E;
+}
+
+.sp-gate-cycle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: 8px;
+  border: 1px solid #99F6E4;
+  background: #FFFFFF;
+  color: #0F766E;
+  font-family: var(--portal-font);
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.sp-gate-cycle-btn:hover {
+  background: #CCFBF1;
+}
+
+.sp-gate-question-text {
+  font-size: 15.5px;
+  font-weight: 800;
+  line-height: 1.5;
+  color: #0F172A;
+}
+
+.sp-gate-footnote {
+  margin: 14px 0 0;
+  text-align: center;
+  font-size: 11px;
+  line-height: 1.55;
+  color: #64748B;
+}
+
+.sp-gate-loading {
+  padding: 32px 12px;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 600;
+  color: #64748B;
+}
+
 
