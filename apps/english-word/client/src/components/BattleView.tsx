@@ -479,11 +479,11 @@ export const BattleView: React.FC<BattleViewProps> = ({
                 type="button"
                 onClick={() => {
                   clearFirebaseConfig();
-                  setFbConfig(null);
+                  setFbConfig(getFirebaseConfig());
                 }}
                 className="btn-ghost px-2 py-1.5 text-xs text-rose-600"
               >
-                解除
+                既定に戻す
               </button>
             )}
           </div>

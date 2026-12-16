@@ -35,6 +35,16 @@ export interface FirebaseConfig {
 }
 
 const FB_CONFIG_KEY = 'leap_firebase_config_v1';
+const RTDB_NS = 'rooms/_leap_vocab_v1';
+
+// Study Portal 共通の Firebase Realtime Database（地理・英文法・化学と共通）
+const DEFAULT_FIREBASE_CONFIG: FirebaseConfig = {
+  apiKey: 'AIzaSyB1jtYewZmcvmQsWToC38qyf4IbPGZCIbg',
+  authDomain: 'chirimaster-8170e.firebaseapp.com',
+  databaseURL: 'https://chirimaster-8170e-default-rtdb.asia-southeast1.firebasedatabase.app',
+  projectId: 'chirimaster-8170e',
+  appId: '1:503602349557:web:f96446cd52e88a4aa0ccbc',
+};
 
 export function getFirebaseConfig(): FirebaseConfig | null {
   const envUrl = import.meta.env.VITE_FIREBASE_DATABASE_URL as string | undefined;
@@ -51,15 +61,16 @@ export function getFirebaseConfig(): FirebaseConfig | null {
   }
   try {
     const raw = localStorage.getItem(FB_CONFIG_KEY);
-    if (!raw) return null;
-    const parsed = JSON.parse(raw) as FirebaseConfig;
-    if (parsed.databaseURL && parsed.apiKey && parsed.projectId) {
-      return parsed;
+    if (raw) {
+      const parsed = JSON.parse(raw) as FirebaseConfig;
+      if (parsed.databaseURL && parsed.apiKey && parsed.projectId) {
+        return parsed;
+      }
     }
   } catch {
     // ignore
   }
-  return null;
+  return DEFAULT_FIREBASE_CONFIG;
 }
 
 export function saveFirebaseConfig(cfg: FirebaseConfig): void {
@@ -364,7 +375,7 @@ export class FirebaseBattleClient {
     if (!db) return;
     if (this.roomUnsub) this.roomUnsub();
     this.currentCode = code;
-    const roomRef = ref(db, `rooms/${code}`);
+    const roomRef = ref(db, `${RTDB_NS}/rooms/${code}`);
 
     this.roomUnsub = onValue(roomRef, (snap) => {
       const doc = snap.val() as RtdbRoomDoc | null;
@@ -421,7 +432,7 @@ export class FirebaseBattleClient {
       },
     };
 
-    const roomRef = ref(db, `rooms/${code}`);
+    const roomRef = ref(db, `${RTDB_NS}/rooms/${code}`);
     await set(roomRef, doc);
     onDisconnect(roomRef).remove().catch(() => {});
     this.subscribeRoom(code);
@@ -432,7 +443,7 @@ export class FirebaseBattleClient {
     const db = getRtdb();
     if (!db) return { ok: false, error: 'Firebase設定が未構成です。' };
     const code = rawCode.trim().toUpperCase();
-    const roomRef = ref(db, `rooms/${code}`);
+    const roomRef = ref(db, `${RTDB_NS}/rooms/${code}`);
     const snap = await get(roomRef);
     const doc = snap.val() as RtdbRoomDoc | null;
     if (!doc) return { ok: false, error: 'ルームが見つかりません。コードを確認してください。' };
@@ -442,7 +453,7 @@ export class FirebaseBattleClient {
 
     await this.leave();
     this.isHost = false;
-    const pRef = ref(db, `rooms/${code}/players/${this.user.id}`);
+    const pRef = ref(db, `${RTDB_NS}/rooms/${code}/players/${this.user.id}`);
     await set(pRef, makePlayer(this.user, false));
     onDisconnect(pRef).remove().catch(() => {});
     this.subscribeRoom(code);
@@ -452,7 +463,7 @@ export class FirebaseBattleClient {
   async updateSettings(partial: Partial<BattleSettings>) {
     const db = getRtdb();
     if (!db || !this.currentCode || !this.isHost) return;
-    await update(ref(db, `rooms/${this.currentCode}/settings`), partial);
+    await update(ref(db, `${RTDB_NS}/rooms/${this.currentCode}/settings`), partial);
   }
 
   async toggleReady() {
@@ -460,7 +471,7 @@ export class FirebaseBattleClient {
     if (!db || !this.currentCode || !this.latestDoc) return;
     const me = this.latestDoc.players?.[String(this.user.id)];
     if (!me) return;
-    await update(ref(db, `rooms/${this.currentCode}/players/${this.user.id}`), { ready: !me.ready });
+    await update(ref(db, `${RTDB_NS}/rooms/${this.currentCode}/players/${this.user.id}`), { ready: !me.ready });
   }
 
   async forceStart() {
@@ -474,19 +485,19 @@ export class FirebaseBattleClient {
     const db = getRtdb();
     if (!db || !this.currentCode || !this.latestDoc || this.latestDoc.phase !== 'playing') return;
     const roundKey = String(this.latestDoc.currentIndex ?? 0);
-    const ansRef = ref(db, `rooms/${this.currentCode}/answers/${roundKey}/${this.user.id}`);
+    const ansRef = ref(db, `${RTDB_NS}/rooms/${this.currentCode}/answers/${roundKey}/${this.user.id}`);
     await set(ansRef, {
       userId: this.user.id,
       ...payload,
       answeredAt: Date.now(),
     });
-    await update(ref(db, `rooms/${this.currentCode}/players/${this.user.id}`), { status: 'answered' });
+    await update(ref(db, `${RTDB_NS}/rooms/${this.currentCode}/players/${this.user.id}`), { status: 'answered' });
   }
 
   async rematch() {
     const db = getRtdb();
     if (!db || !this.currentCode) return;
-    await update(ref(db, `rooms/${this.currentCode}/players/${this.user.id}`), { ready: true });
+    await update(ref(db, `${RTDB_NS}/rooms/${this.currentCode}/players/${this.user.id}`), { ready: true });
   }
 
   async quickJoin(rule: BattleRule, quizMode: BattleQuizMode) {
@@ -495,27 +506,27 @@ export class FirebaseBattleClient {
     await this.leave();
     this.onQuickWaiting(true);
 
-    const queueRef = ref(db, 'quickQueue');
+    const queueRef = ref(db, `${RTDB_NS}/quickQueue`);
     const snap = await get(queueRef);
     const entries = (snap.val() || {}) as Record<string, { user: PublicUser; rule: BattleRule; quizMode: BattleQuizMode; createdAt: number }>;
     const match = Object.values(entries).find((e) => e.user.id !== this.user.id);
 
     if (match) {
-      await remove(ref(db, `quickQueue/${match.user.id}`));
+      await remove(ref(db, `${RTDB_NS}/quickQueue/${match.user.id}`));
       const res = await this.createRoom({ rule: match.rule, quizMode: match.quizMode });
       if (res.ok && res.code) {
-        await set(ref(db, `quickMatches/${match.user.id}`), res.code);
-        await update(ref(db, `rooms/${res.code}/players/${this.user.id}`), { ready: true });
+        await set(ref(db, `${RTDB_NS}/quickMatches/${match.user.id}`), res.code);
+        await update(ref(db, `${RTDB_NS}/rooms/${res.code}/players/${this.user.id}`), { ready: true });
       }
       this.onQuickWaiting(false);
       return;
     }
 
-    const myQRef = ref(db, `quickQueue/${this.user.id}`);
+    const myQRef = ref(db, `${RTDB_NS}/quickQueue/${this.user.id}`);
     await set(myQRef, { user: this.user, rule, quizMode, createdAt: Date.now() });
     onDisconnect(myQRef).remove().catch(() => {});
 
-    const matchRef = ref(db, `quickMatches/${this.user.id}`);
+    const matchRef = ref(db, `${RTDB_NS}/quickMatches/${this.user.id}`);
     this.queueUnsub = onValue(matchRef, async (s) => {
       const code = s.val() as string | null;
       if (code) {
@@ -524,7 +535,7 @@ export class FirebaseBattleClient {
         this.queueUnsub = null;
         this.onQuickWaiting(false);
         await this.joinRoom(code);
-        await update(ref(db, `rooms/${code}/players/${this.user.id}`), { ready: true });
+        await update(ref(db, `${RTDB_NS}/rooms/${code}/players/${this.user.id}`), { ready: true });
       }
     });
   }
@@ -536,7 +547,7 @@ export class FirebaseBattleClient {
       this.queueUnsub = null;
     }
     if (db) {
-      await remove(ref(db, `quickQueue/${this.user.id}`)).catch(() => {});
+      await remove(ref(db, `${RTDB_NS}/quickQueue/${this.user.id}`)).catch(() => {});
     }
     this.onQuickWaiting(false);
   }
@@ -551,9 +562,9 @@ export class FirebaseBattleClient {
     const db = getRtdb();
     if (db && this.currentCode) {
       if (this.isHost) {
-        await remove(ref(db, `rooms/${this.currentCode}`)).catch(() => {});
+        await remove(ref(db, `${RTDB_NS}/rooms/${this.currentCode}`)).catch(() => {});
       } else {
-        await remove(ref(db, `rooms/${this.currentCode}/players/${this.user.id}`)).catch(() => {});
+        await remove(ref(db, `${RTDB_NS}/rooms/${this.currentCode}/players/${this.user.id}`)).catch(() => {});
       }
     }
     this.currentCode = null;
@@ -594,7 +605,7 @@ export class FirebaseBattleClient {
       };
     }
 
-    await update(ref(db, `rooms/${this.currentCode}`), {
+    await update(ref(db, `${RTDB_NS}/rooms/${this.currentCode}`), {
       phase: 'countdown',
       countdownSeconds: 3,
       players: resetPlayers,
@@ -605,10 +616,10 @@ export class FirebaseBattleClient {
 
     this.timers.push(
       window.setTimeout(() => {
-        update(ref(db, `rooms/${this.currentCode}`), { countdownSeconds: 2 });
+        update(ref(db, `${RTDB_NS}/rooms/${this.currentCode}`), { countdownSeconds: 2 });
       }, 900),
       window.setTimeout(() => {
-        update(ref(db, `rooms/${this.currentCode}`), { countdownSeconds: 1 });
+        update(ref(db, `${RTDB_NS}/rooms/${this.currentCode}`), { countdownSeconds: 1 });
       }, 1800),
       window.setTimeout(() => {
         this.hostStartRound();
@@ -635,7 +646,7 @@ export class FirebaseBattleClient {
       playersUpdate[`players/${k}/status`] = 'answering';
     }
 
-    await update(ref(db, `rooms/${this.currentCode}`), {
+    await update(ref(db, `${RTDB_NS}/rooms/${this.currentCode}`), {
       phase: 'playing',
       currentIndex: this.currentIndex,
       currentQuestion: payload,
@@ -772,7 +783,7 @@ export class FirebaseBattleClient {
       nextInMs: revealMs,
     };
 
-    await update(ref(db, `rooms/${this.currentCode}`), {
+    await update(ref(db, `${RTDB_NS}/rooms/${this.currentCode}`), {
       phase: 'reveal',
       players: updatedPlayers,
       lastReveal: reveal,
@@ -859,7 +870,7 @@ export class FirebaseBattleClient {
       };
     }
 
-    await update(ref(db, `rooms/${this.currentCode}`), {
+    await update(ref(db, `${RTDB_NS}/rooms/${this.currentCode}`), {
       phase: 'finished',
       players: nextPlayers,
       result,
