@@ -2597,6 +2597,21 @@
   fetchAdminConfig();
   ensureSiteGate();
 
+  // Lightweight MagicUI-style cursor spotlight tracking across all apps
+  if (typeof document !== 'undefined' && !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+    document.addEventListener(
+      'pointermove',
+      (e) => {
+        const card = e.target && e.target.closest ? e.target.closest('.subject-card, .bento-tile, .surface-card, .card') : null;
+        if (!card) return;
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+        card.style.setProperty('--my', `${e.clientY - rect.top}px`);
+      },
+      { passive: true }
+    );
+  }
+
   global.StudyPortalTracker = {
     SUBJECTS,
     CHECKLIST_META,

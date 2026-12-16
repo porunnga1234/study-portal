@@ -1,33 +1,34 @@
 # Study Portal Design System (`DESIGN.md`)
 
-> Aesthetic Direction: **Atmospheric Glass × Editorial Academic**
-> Inspired by Google Atmospheric Glass `DESIGN.md`, `gemini-frontend-design`, `modern-web-guidance`, `a11y-debugging`, `ui-ux-pro-max`, `taste-skill`, and `jakubkrehel/skills`.
+> Aesthetic Direction: **Editorial Bento × D3 Motion Physics × Atmospheric Glass**
+> Synthesized from: `anthropics/skills` (`frontend-design`), `ui-ux-pro-max`, `VoltAgent/awesome-design-md`, `Leonxlnx/taste-skill`, `pbakaus/impeccable`, `vercel-labs/agent-skills`, `magicui`, `google-labs-code/stitch-skills`, and `d3motion-pro`.
 
-## 1. Design Philosophy
-- **Quiet Craft, Zero Clutter**: Every surface, border, and shadow earns its place. Avoid generic dashboard clutter, neon glows, or decorative grid overlays.
-- **Atmospheric Depth**: Translucent frosted glass layers (`rgba(255, 255, 255, 0.78)` + `backdrop-filter: blur(18px) saturate(180%)`) over a soft, diffused radial light canvas (`#F7F9FC` with subtle cool-mint and sky ambient washes).
-- **Precision Typography**: `Inter` + `Noto Sans JP` + `JetBrains Mono` with `font-feature-settings: "palt"` for Japanese optical kerning, `tabular-nums` on all scores/counters/ranks, and tight display tracking (`-0.025em`).
-- **Tactile Micro-Interactions**: Spring-eased transitions (`cubic-bezier(0.22, 1, 0.36, 1)`), subtle `1px` specular inner top-edge highlights (`inset 0 1px 0 rgba(255,255,255,0.75)`), and crisp active press feedback (`scale(0.985)`).
-- **Accessible by Default**: `44px` minimum touch targets on interactive controls, WCAG AA+ text contrast, clear `:focus-visible` outlines, and full `@media (prefers-reduced-motion: reduce)` support.
+## 1. Visual Foundation & Anti-Slop Principles
+- **Warm Neutral Canvas**: `--portal-bg: #F7F7F5` (editorial paper ivory) with crisp `#FFFFFF` elevated surfaces and zero muddy blue-gray tint.
+- **Concentric Radii Rule**: `innerRadius = max(4px, outerRadius - padding)`.
+  - `--r-card: 24px` (outer bento/stage cards)
+  - `--r-sheet: 20px` (modals, banners)
+  - `--r-panel: 16px` (inner tiles, KPI boxes)
+  - `--r-row: 12px` (list items, subject badges)
+  - `--r-sm: 10px` (buttons, inputs)
+- **Typography & Numeric Discipline**:
+  - Display & UI: `'Plus Jakarta Sans', 'Inter', 'Noto Sans JP', sans-serif` with `font-feature-settings: "palt" 1`.
+  - Tracking: `-0.025em` to `-0.03em` on display headings.
+  - Numerals: `font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1, "cv11" 1;` on all counters, timers, percentages, and rankings.
+- **Motion Language (D3 Motion Spring Physics)**:
+  - Tactile spring easing: `cubic-bezier(0.22, 1, 0.36, 1)` + active press feedback (`scale(0.98)`).
+  - MagicUI-inspired cursor spotlight (`--mx`, `--my`) on interactive cards.
+  - Full `@media (prefers-reduced-motion: reduce)` compliance.
 
-## 2. Color Tokens
-| Token | Value | Usage |
+## 2. Subject Accent Palette
+| Subject | Accent | Soft Surface |
 | :--- | :--- | :--- |
-| `--portal-bg` | `#F4F7FB` | Ambient canvas background |
-| `--portal-surface` | `rgba(255, 255, 255, 0.84)` | Primary glass card surface |
-| `--portal-surface-solid` | `#FFFFFF` | High-contrast input/modal surface |
-| `--portal-border` | `rgba(15, 23, 42, 0.08)` | Hairline structural border |
-| `--portal-text` | `#0F172A` | Primary ink |
-| `--portal-muted` | `#475569` | Secondary ink (AA+ contrast) |
-| `--portal-accent` | Subject-specific | Active focus, primary actions, topbar accent |
-
-### Subject Accent Palette
-- **英単語 (`english-word`)**: `#0D9488` (Teal)
-- **英文法 (`english-grammar`)**: `#0284C7` (Sky)
-- **数学 (`math`)**: `#EA580C` (Amber-Orange)
-- **古典 (`classics`)**: `#B83B2A` (Vermilion)
-- **公共 (`civics`)**: `#7C3AED` (Indigo-Violet)
-- **地理 (`geography`)**: `#059669` (Emerald)
-- **保健 (`health`)**: `#E11D48` (Rose)
-- **化学 (`chemistry`)**: `#0891B2` (Cyan)
-- **チェックリスト (`checklist`)**: `#0D9488` (Teal)
+| 英単語 (`english-word`) | `#0D9488` | `#F0FDFA` |
+| 英文法 (`english-grammar`) | `#0284C7` | `#F0F9FF` |
+| 数学 (`math`) | `#EA580C` | `#FFF7ED` |
+| 古典 (`classics`) | `#B83B2A` | `#FDF4F2` |
+| 公共 (`civics`) | `#7C3AED` | `#F5F3FF` |
+| 地理 (`geography`) | `#059669` | `#ECFDF5` |
+| 保健 (`health`) | `#E11D48` | `#FFF1F2` |
+| 化学 (`chemistry`) | `#0891B2` | `#ECFEFF` |
+| チェックリスト (`checklist`) | `#0D9488` | `#F0FDFA` |

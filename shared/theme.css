@@ -1,26 +1,35 @@
-/* Study Portal - Unified Theme & Shared Components */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;600;700;800&display=swap');
+/* Study Portal - Unified Theme, D3 Motion Concentric Radii & Editorial Bento */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap');
 
 :root {
-  --portal-font: 'Inter', 'Noto Sans JP', -apple-system, BlinkMacSystemFont, 'Hiragino Sans', sans-serif;
-  --portal-bg: #F4F7FB;
-  --portal-canvas: radial-gradient(900px 480px at 12% -6%, rgba(13, 148, 136, 0.08), transparent 60%),
-    radial-gradient(840px 440px at 88% 0%, rgba(37, 99, 235, 0.07), transparent 62%),
-    #F4F7FB;
-  --portal-surface: rgba(255, 255, 255, 0.84);
+  --portal-font: 'Plus Jakarta Sans', 'Inter', 'Noto Sans JP', -apple-system, BlinkMacSystemFont, 'Hiragino Sans', sans-serif;
+  --portal-bg: #F7F7F5;
+  --portal-canvas: radial-gradient(880px 440px at 8% -4%, rgba(13, 148, 136, 0.055), transparent 58%),
+    radial-gradient(760px 420px at 92% 2%, rgba(37, 99, 235, 0.045), transparent 60%),
+    #F7F7F5;
+  --portal-surface: rgba(255, 255, 255, 0.9);
   --portal-surface-solid: #FFFFFF;
-  --portal-surface-subtle: rgba(241, 245, 249, 0.88);
-  --portal-border: rgba(15, 23, 42, 0.09);
-  --portal-text: #0F172A;
-  --portal-muted: #475569;
-  --portal-radius-card: 18px;
-  --portal-radius-btn: 11px;
-  --portal-shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px -4px rgba(15, 23, 42, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.78);
-  --portal-shadow-hover: 0 12px 32px -6px rgba(15, 23, 42, 0.11), 0 4px 10px -2px rgba(15, 23, 42, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  --portal-surface-subtle: #EEEEEA;
+  --portal-border: rgba(15, 23, 42, 0.08);
+  --portal-text: #141416;
+  --portal-muted: #5C5C58;
+
+  /* D3 Motion Concentric Radii */
+  --r-card: 24px;
+  --r-sheet: 20px;
+  --r-panel: 16px;
+  --r-tile: 14px;
+  --r-row: 12px;
+  --r-sm: 10px;
+  --portal-radius-card: var(--r-sheet);
+  --portal-radius-btn: var(--r-sm);
+
+  --portal-shadow-card: 0 1px 2px rgba(0, 0, 0, 0.04), 0 8px 24px -4px rgba(0, 0, 0, 0.055), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  --portal-shadow-hover: 0 14px 34px -8px rgba(0, 0, 0, 0.1), 0 4px 12px -2px rgba(0, 0, 0, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.95);
   --portal-ease: cubic-bezier(0.22, 1, 0.36, 1);
   --portal-topbar-h: 56px;
 
-  /* Default Accent (Portal Teal/Indigo) */
+  /* Default Accent (Portal Teal) */
   --portal-accent: #0D9488;
   --portal-accent-dark: #0F766E;
   --portal-accent-soft: #F0FDFA;
@@ -794,14 +803,27 @@ body.sp-subapp :focus-visible {
   }
 }
 
-/* Subtle glass polish on light-mode cards across sub-apps */
+/* Subtle glass polish & MagicUI spotlight on light-mode cards across sub-apps */
 html:not(.dark):not([data-theme="dark"]) body.sp-subapp .surface-card,
 html:not(.dark):not([data-theme="dark"]) body.sp-subapp .card,
 html:not(.dark):not([data-theme="dark"]) body.sp-subapp .panel {
-  background: rgba(255, 255, 255, 0.86);
+  position: relative;
+  background: rgba(255, 255, 255, 0.9);
+  border-color: var(--portal-border);
+  border-radius: var(--r-sheet);
   backdrop-filter: blur(14px) saturate(150%);
   -webkit-backdrop-filter: blur(14px) saturate(150%);
   box-shadow: var(--portal-shadow-card);
+}
+
+/* Tabular numeral discipline across sub-apps (D3 Motion) */
+body.sp-subapp .sp-bar-stat,
+body.sp-subapp .sp-rank-score-val,
+body.sp-subapp [class*="tabular-nums"],
+body.sp-subapp .stat-value,
+body.sp-subapp .score-value {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1, "cv11" 1;
 }
 
 @keyframes spScrollReveal {

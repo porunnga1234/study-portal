@@ -454,6 +454,36 @@
       transform: translateX(3px);
     }
 
+    .subject-card {
+      overflow: hidden;
+    }
+
+    .subject-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      background: radial-gradient(
+        260px circle at var(--mx, 50%) var(--my, 50%),
+        color-mix(in srgb, var(--card-accent) 11%, transparent),
+        transparent 68%
+      );
+    }
+
+    .subject-card:hover::after {
+      opacity: 1;
+    }
+
+    /* Ranking & Chat 2-Column Editorial Bento Lower Grid */
+    .portal-lower-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 18px;
+      align-items: start;
+    }
+
     /* Ranking Preview */
     .ranking-card {
       background: var(--portal-surface);
@@ -480,6 +510,9 @@
       }
       .kpi-grid {
         grid-template-columns: repeat(2, 1fr);
+      }
+      .portal-lower-grid {
+        grid-template-columns: 1fr;
       }
     }
 
@@ -909,6 +942,7 @@
       <div class="subject-grid" id="subject-grid"></div>
     </section>
 
+    <div class="portal-lower-grid sp-scroll-reveal">
     <!-- Portal-wide Ranking Preview -->
     <section class="ranking-card" aria-label="全体ランキング">
       <div class="ranking-head">
@@ -965,12 +999,15 @@
         <button type="submit" class="sp-btn sp-btn-primary" id="chat-submit-btn">送信</button>
       </form>
     </section>
+    </div>
   </main>
 
+  <script src="./shared/d3motion.js"></script>
   <script src="./shared/tracker.js"></script>
   <script>
     (function () {
       const T = window.StudyPortalTracker;
+      const M = window.D3Motion;
 
       function updateNotifBadge() {
         const unread = T.getUnreadUpdatesCount();
@@ -985,9 +1022,18 @@
         const acc = T.loadAccount();
         const checklist = T.getChecklistSummary();
 
-        document.getElementById('kpi-total').textContent = summary.totalAnswered.toLocaleString();
-        document.getElementById('kpi-streak').textContent = summary.streak.toLocaleString();
-        document.getElementById('kpi-today').textContent = summary.todayCount.toLocaleString();
+        const kpiTotal = document.getElementById('kpi-total');
+        const kpiStreak = document.getElementById('kpi-streak');
+        const kpiToday = document.getElementById('kpi-today');
+        if (M && M.animateNumber) {
+          M.animateNumber(kpiTotal, summary.totalAnswered);
+          M.animateNumber(kpiStreak, summary.streak);
+          M.animateNumber(kpiToday, summary.todayCount);
+        } else {
+          kpiTotal.textContent = summary.totalAnswered.toLocaleString();
+          kpiStreak.textContent = summary.streak.toLocaleString();
+          kpiToday.textContent = summary.todayCount.toLocaleString();
+        }
 
         const accEl = document.getElementById('kpi-accuracy');
         const accUnit = document.getElementById('kpi-accuracy-unit');
