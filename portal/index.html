@@ -15,21 +15,39 @@
     body {
       margin: 0;
       min-height: 100vh;
-      background: var(--portal-bg);
+      background: var(--portal-canvas, var(--portal-bg));
       color: var(--portal-text);
       font-family: var(--portal-font);
+      font-feature-settings: "palt" 1;
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Portal Header */
+    :focus-visible {
+      outline: 2px solid var(--portal-accent);
+      outline-offset: 2px;
+    }
+
+    @keyframes portalFadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Portal Header (Atmospheric Glass) */
     .portal-header {
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--portal-border);
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.03);
     }
 
     .portal-header-inner {
@@ -54,13 +72,13 @@
       width: 38px;
       height: 38px;
       border-radius: 11px;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.12);
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.14);
     }
 
     .portal-brand-title {
       font-size: 18px;
       font-weight: 800;
-      letter-spacing: -0.02em;
+      letter-spacing: -0.025em;
       line-height: 1.15;
     }
 
@@ -80,19 +98,22 @@
     .portal-main {
       max-width: 1120px;
       margin: 0 auto;
-      padding: 24px 18px 64px;
+      padding: 26px 18px 72px;
       display: flex;
       flex-direction: column;
       gap: 24px;
     }
 
-    /* Dashboard Card */
+    /* Dashboard Card (Atmospheric Glass) */
     .dashboard-card {
       background: var(--portal-surface);
-      border: 1px solid var(--portal-border);
-      border-radius: 20px;
+      backdrop-filter: blur(18px) saturate(160%);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
+      border: 1px solid rgba(255, 255, 255, 0.78);
+      border-radius: 22px;
       padding: 22px;
       box-shadow: var(--portal-shadow-card);
+      animation: portalFadeUp 0.4s var(--portal-ease, ease-out) both;
     }
 
     .dashboard-head {
@@ -108,7 +129,7 @@
       margin: 0;
       font-size: 16px;
       font-weight: 800;
-      letter-spacing: -0.01em;
+      letter-spacing: -0.015em;
       display: flex;
       align-items: center;
       gap: 8px;
@@ -121,15 +142,22 @@
       font-size: 12px;
       font-weight: 600;
       color: var(--portal-muted);
-      background: var(--portal-surface-subtle);
-      padding: 5px 11px;
+      background: rgba(255, 255, 255, 0.8);
+      padding: 6px 12px;
+      min-height: 34px;
       border-radius: 999px;
       cursor: pointer;
       border: 1px solid var(--portal-border);
+      transition: transform 0.16s var(--portal-ease, ease), background 0.16s ease;
+    }
+
+    .sync-pill:hover {
+      background: #FFFFFF;
+      transform: translateY(-1px);
     }
 
     .sync-pill.is-online {
-      background: #ECFDF5;
+      background: rgba(236, 253, 245, 0.9);
       color: #047857;
       border-color: #A7F3D0;
     }
@@ -141,10 +169,11 @@
     }
 
     .kpi-box {
-      background: var(--portal-bg);
-      border: 1px solid var(--portal-border);
-      border-radius: 14px;
-      padding: 14px 16px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(15, 23, 42, 0.07);
+      border-radius: 16px;
+      padding: 15px 16px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
     }
 
     .kpi-label {
@@ -158,6 +187,7 @@
       font-size: 28px;
       font-weight: 800;
       letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
       line-height: 1.1;
       color: var(--portal-text);
     }
@@ -330,20 +360,27 @@
       display: flex;
       flex-direction: column;
       background: var(--portal-surface);
-      border: 1px solid var(--portal-border);
+      backdrop-filter: blur(16px) saturate(160%);
+      -webkit-backdrop-filter: blur(16px) saturate(160%);
+      border: 1px solid rgba(255, 255, 255, 0.78);
       border-top: 4px solid var(--card-accent);
       border-radius: var(--portal-radius-card);
-      padding: 18px;
+      padding: 19px;
       text-decoration: none;
       color: inherit;
       box-shadow: var(--portal-shadow-card);
-      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+      transition: transform 0.22s var(--portal-ease, ease), box-shadow 0.22s var(--portal-ease, ease), border-color 0.2s ease, background 0.2s ease;
     }
 
     .subject-card:hover {
-      transform: translateY(-3px);
+      transform: translateY(-4px);
+      background: rgba(255, 255, 255, 0.96);
       box-shadow: var(--portal-shadow-hover);
       border-color: var(--card-accent);
+    }
+
+    .subject-card:active {
+      transform: translateY(-1px) scale(0.99);
     }
 
     .subject-card-top {
@@ -376,6 +413,7 @@
       margin: 0;
       font-size: 16px;
       font-weight: 800;
+      letter-spacing: -0.015em;
       color: var(--portal-text);
       line-height: 1.25;
     }
@@ -399,6 +437,7 @@
 
     .subject-card-stat {
       font-weight: 700;
+      font-variant-numeric: tabular-nums;
       color: var(--portal-text);
     }
 
@@ -408,13 +447,20 @@
       display: inline-flex;
       align-items: center;
       gap: 4px;
+      transition: transform 0.18s var(--portal-ease, ease);
+    }
+
+    .subject-card:hover .subject-card-go {
+      transform: translateX(3px);
     }
 
     /* Ranking Preview */
     .ranking-card {
       background: var(--portal-surface);
-      border: 1px solid var(--portal-border);
-      border-radius: 20px;
+      backdrop-filter: blur(18px) saturate(160%);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
+      border: 1px solid rgba(255, 255, 255, 0.78);
+      border-radius: 22px;
       padding: 20px 22px;
       box-shadow: var(--portal-shadow-card);
     }

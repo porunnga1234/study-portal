@@ -2060,10 +2060,17 @@
   const VAULT_DB_NAME = 'leap_vocab_vault';
   const VAULT_STORE_NAME = 'datasets';
   const VAULT_DATA_KEY = 'master_v1';
-  const GATE_UNLOCKED_KEY = 'leap_gate_unlocked_v1';
+  const GATE_UNLOCKED_KEY = 'sp_site_gate_unlocked_v1';
 
   const currentScript = document.currentScript;
   const resolvedSharedPath = (() => {
+    if (currentScript && currentScript.src) {
+      try {
+        return new URL('.', currentScript.src).href.replace(/\/+$/, '');
+      } catch {
+        // fallback below
+      }
+    }
     if (currentScript && currentScript.dataset.shared) {
       return currentScript.dataset.shared.replace(/\/+$/, '');
     }
