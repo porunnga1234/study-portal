@@ -20,6 +20,15 @@
 
   const PORTAL_UPDATES = [
     {
+      id: '2026-12-17-design-refresh',
+      date: '2026-12-17',
+      tag: 'new',
+      tagLabel: '新機能',
+      title: 'ポータルのデザインを刷新＆Cmd+Kクイックジャンプを追加',
+      description:
+        'Study Portalのホームを新しいデザイン（Hero Bento・ダーク／ライト切替・教科スイッチャー）に刷新し、全教科のトップバーの重なりを解消しました。Cmd+K（Ctrl+K）で教科・機能へすぐ移動できるクイックジャンプも使えます。あわせて、クイックジャンプで日本語変換の確定Enterで誤って移動しないようにし、チャット名を空欄にできるように、スマホでも連続日数が見えるようにしました。',
+    },
+    {
       id: '2026-12-16-input-clear-fix',
       date: '2026-12-16',
       tag: 'update',
@@ -2609,8 +2618,18 @@
   // =========================================================================
   // Global Command Palette (Cmd/Ctrl + K) — Instant Navigation Across Portal
   // =========================================================================
+  let cmdPaletteReturnFocus = null;
+  function closeCommandPalette(restoreFocus = true) {
+    const backdrop = document.getElementById('sp-cmd-backdrop');
+    if (backdrop) backdrop.classList.remove('sp-open');
+    if (restoreFocus && cmdPaletteReturnFocus && document.contains(cmdPaletteReturnFocus)) {
+      cmdPaletteReturnFocus.focus();
+    }
+    cmdPaletteReturnFocus = null;
+  }
   function openCommandPalette() {
     if (!document.body) return;
+    if (!cmdPaletteReturnFocus) cmdPaletteReturnFocus = document.activeElement;
     let backdrop = document.getElementById('sp-cmd-backdrop');
     if (!backdrop) {
       backdrop = document.createElement('div');
@@ -2627,7 +2646,7 @@
         </div>
       `;
       backdrop.addEventListener('click', (e) => {
-        if (e.target === backdrop) backdrop.classList.remove('sp-open');
+        if (e.target === backdrop) closeCommandPalette();
       });
       document.body.appendChild(backdrop);
     }
@@ -2643,9 +2662,9 @@
         run: () => { window.location.href = `${prefix}${s.id}/`; },
       })),
       { label: '試験チェックリスト', sub: '範囲・提出物・時間割', keywords: 'checklist チェックリスト 提出物', run: () => { window.location.href = `${prefix}checklist/`; } },
-      { label: '🏆 総合ランキングを開く', sub: '全8教科＆連続日数ランキング', keywords: 'ranking ランキング', run: () => { backdrop.classList.remove('sp-open'); openRankingModal('all'); } },
-      { label: '🔔 お知らせ・更新履歴', sub: '最新アップデートの確認', keywords: 'notif お知らせ 更新', run: () => { backdrop.classList.remove('sp-open'); openNotificationsModal(); } },
-      { label: '👤 アカウント・同期設定', sub: 'クラウド同期・アイコン変更', keywords: 'account アカウント 同期', run: () => { backdrop.classList.remove('sp-open'); openAccountModal(); } },
+      { label: '🏆 総合ランキングを開く', sub: '全8教科＆連続日数ランキング', keywords: 'ranking ランキング', run: () => { closeCommandPalette(false); openRankingModal('all'); } },
+      { label: '🔔 お知らせ・更新履歴', sub: '最新アップデートの確認', keywords: 'notif お知らせ 更新', run: () => { closeCommandPalette(false); openNotificationsModal(); } },
+      { label: '👤 アカウント・同期設定', sub: 'クラウド同期・アイコン変更', keywords: 'account アカウント 同期', run: () => { closeCommandPalette(false); openAccountModal(); } },
     ];
 
     const input = backdrop.querySelector('#sp-cmd-input');
@@ -2694,6 +2713,7 @@
       renderList();
     };
     input.onkeydown = (e) => {
+      if (e.isComposing || e.keyCode === 229) return;
       if (e.key === 'ArrowDown') {
         e.preventDefault();
         activeIdx = filtered.length ? (activeIdx + 1) % filtered.length : 0;
@@ -2707,7 +2727,7 @@
         filtered[activeIdx].run();
       } else if (e.key === 'Escape') {
         e.preventDefault();
-        backdrop.classList.remove('sp-open');
+        closeCommandPalette();
       }
     };
   }
@@ -2715,7 +2735,18 @@
   global.addEventListener('keydown', (e) => {
     if ((e.metaKey || e.ctrlKey) && (e.key === 'k' || e.key === 'K')) {
       e.preventDefault();
-      openCommandPalette();
+      const backdrop = document.getElementById('sp-cmd-backdrop');
+      if (backdrop && backdrop.classList.contains('sp-open')) {
+        closeCommandPalette();
+      } else {
+        openCommandPalette();
+      }
+    } else if (e.key === 'Escape' && !e.isComposing && e.keyCode !== 229) {
+      const backdrop = document.getElementById('sp-cmd-backdrop');
+      if (backdrop && backdrop.classList.contains('sp-open')) {
+        e.preventDefault();
+        closeCommandPalette();
+      }
     }
   });
 

@@ -319,7 +319,12 @@ body.sp-subapp {
 }
 
 @media (max-width: 720px) {
+  /* 連続日数バッジはスマホでも見せる（縮小表示）。今日◯問だけ隠して重なりを避ける */
   .sp-bar-stat {
+    padding: 3px 7px;
+    font-size: 11px;
+  }
+  .sp-bar-stat-hide-sm {
     display: none !important;
   }
 }

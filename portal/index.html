@@ -1387,7 +1387,16 @@
           if (nickInput) {
             nickInput.disabled = false;
             nickInput.title = '';
-            if (!nickInput.value) nickInput.value = T.getChatNickname();
+            if (!nickInput.dataset.nickBound) {
+              nickInput.dataset.nickBound = '1';
+              nickInput.addEventListener('input', () => {
+                nickInput.dataset.nickEdited = '1';
+              });
+            }
+            // 全消しした名前を再描画で書き戻さない（未編集のときだけ初期値を入れる）
+            if (!nickInput.value && !nickInput.dataset.nickEdited) {
+              nickInput.value = T.getChatNickname();
+            }
           }
         }
 
