@@ -338,8 +338,6 @@ export async function createBattleRoom(params: {
       };
 
       await withTimeout(set(roomRef, room), 8000, 'ルーム作成');
-      // Auto-remove waiting room if host closes tab or disconnects
-      void onDisconnect(roomRef).remove();
       return { roomCode, uid };
     }
   } catch (err) {

@@ -110,15 +110,61 @@ function getPortalTracker(): PortalTrackerApi | undefined {
   return (window as unknown as { StudyPortalTracker?: PortalTrackerApi }).StudyPortalTracker;
 }
 
+function generateUniqueUserId(existingIds: Set<number>): number {
+  for (let tries = 0; tries < 10; tries++) {
+    let id = 0;
+    try {
+      const buf = new Uint32Array(1);
+      crypto.getRandomValues(buf);
+      id = 100000000 + (buf[0] % 1900000000);
+    } catch {
+      id = 100000000 + Math.floor(Math.random() * 1900000000);
+    }
+    if (!existingIds.has(id)) return id;
+  }
+  return Date.now() % 2000000000;
+}
+
+function migrateUserIdIfNeeded(user: StoredLocalUser, users: StoredLocalUser[]): StoredLocalUser {
+  if (user.id >= 100000000) return user;
+  const oldId = user.id;
+  const newId = generateUniqueUserId(new Set(users.map((u) => u.id)));
+  const updated: StoredLocalUser = { ...user, id: newId };
+  const idx = users.findIndex((u) => u.id === oldId);
+  if (idx >= 0) {
+    users[idx] = updated;
+    writeLocalUsers(users);
+  }
+  // Migrate local progress & answer logs seamlessly
+  const allProg = readAllProgress();
+  if (allProg[oldId] && !allProg[newId]) {
+    allProg[newId] = allProg[oldId];
+    delete allProg[oldId];
+    writeAllProgress(allProg);
+  }
+  const logs = readLocalLogs();
+  let logsChanged = false;
+  for (const l of logs) {
+    if (l.userId === oldId) {
+      l.userId = newId;
+      logsChanged = true;
+    }
+  }
+  if (logsChanged) writeLocalLogs(logs);
+  setStoredToken(`local_${newId}`);
+  return updated;
+}
+
 function ensureLocalUserForName(rawName: string): StoredLocalUser {
   const name = rawName.trim() || 'ゲスト';
   const users = readLocalUsers();
   const existing = users.find((u) => u.username.toLowerCase() === name.toLowerCase());
   if (existing) {
-    setStoredToken(`local_${existing.id}`);
-    return existing;
+    const migrated = migrateUserIdIfNeeded(existing, users);
+    setStoredToken(`local_${migrated.id}`);
+    return migrated;
   }
-  const newId = users.reduce((m, u) => Math.max(m, u.id), 0) + 1;
+  const newId = generateUniqueUserId(new Set(users.map((u) => u.id)));
   const created: StoredLocalUser = {
     id: newId,
     username: name,
@@ -148,8 +194,9 @@ function getLocalCurrentUser(): StoredLocalUser | null {
   const token = getStoredToken();
   if (token) {
     const uid = Number(token.replace('local_', ''));
-    const found = readLocalUsers().find((u) => u.id === uid);
-    if (found) return found;
+    const users = readLocalUsers();
+    const found = users.find((u) => u.id === uid);
+    if (found) return migrateUserIdIfNeeded(found, users);
   }
   return ensureLocalUserForName('ゲスト');
 }
@@ -242,7 +289,7 @@ export const api = {
       }
       return { token: `local_${existing.id}`, user: toPublic(existing), isNewUser: false };
     }
-    const newId = users.reduce((m, u) => Math.max(m, u.id), 0) + 1;
+    const newId = generateUniqueUserId(new Set(users.map((u) => u.id)));
     const created: StoredLocalUser = {
       id: newId,
       username: name,

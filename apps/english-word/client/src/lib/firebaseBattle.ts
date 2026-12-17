@@ -497,7 +497,6 @@ export class FirebaseBattleClient {
 
     const roomRef = ref(db, `${RTDB_NS}/rooms/${code}`);
     await set(roomRef, doc);
-    onDisconnect(roomRef).remove().catch(() => {});
     this.subscribeRoom(code);
     return { ok: true, code };
   }
@@ -519,7 +518,6 @@ export class FirebaseBattleClient {
     this.isHost = false;
     const pRef = ref(db, `${RTDB_NS}/rooms/${code}/players/${this.user.id}`);
     await set(pRef, makePlayer(this.user, false));
-    onDisconnect(pRef).remove().catch(() => {});
     this.subscribeRoom(code);
     return { ok: true };
   }
