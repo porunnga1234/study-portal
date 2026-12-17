@@ -1,5 +1,5 @@
 import React, { useEffect, useState, useRef } from 'react';
-import { Flame, Heart, Clock, Zap, CheckCircle2, XCircle, Send } from 'lucide-react';
+import { Flame, Heart, Clock, Zap, CheckCircle2, XCircle, Send, LogOut } from 'lucide-react';
 import type { BattlePlayer, BattleRoom, Question } from '../types/chemistry';
 import { QUESTION_MAP, UNIT_META, checkInputAnswer } from '../data/dataLoader';
 import { calculatePoints, submitBattleAnswer, advanceBattleQuestion } from '../services/roomService';
@@ -10,11 +10,13 @@ import { ChemMiniKeyboard } from './ChemMiniKeyboard';
 interface BattleArenaProps {
   room: BattleRoom;
   currentUserId: string;
+  onLeave?: () => void;
 }
 
 export const BattleArena: React.FC<BattleArenaProps> = ({
   room,
   currentUserId,
+  onLeave,
 }) => {
   const { meta, players, questionIds, currentQIndex } = room;
   const rules = meta.rules;
@@ -298,6 +300,18 @@ export const BattleArena: React.FC<BattleArenaProps> = ({
 
   return (
     <div className="battle-arena">
+      {onLeave && (
+        <div style={{ display: 'flex', justifyContent: 'flex-end', marginBottom: '0.5rem' }}>
+          <button
+            type="button"
+            className="btn-ghost-sm"
+            onClick={onLeave}
+          >
+            <LogOut size={15} />
+            <span>対戦を中断する</span>
+          </button>
+        </div>
+      )}
       {/* Live Scoreboard */}
       <div className="battle-scoreboard">
         <div className={`player-hud mine ${flash?.type === 'correct' ? 'pulse-good' : ''}`}>

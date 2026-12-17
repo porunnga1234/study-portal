@@ -495,6 +495,19 @@ export default function CpuLobby({ units, playerName, onBack }: Props) {
     const isOrdering = currentQ.type === 'ordering';
     return (
       <div>
+        <div className="mb-3 flex justify-end">
+          <button
+            type="button"
+            onClick={() => {
+              timeoutsRef.current.forEach((id) => window.clearTimeout(id));
+              timeoutsRef.current = [];
+              setPhase('lobby');
+            }}
+            className="btn-ghost inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold text-accent"
+          >
+            対戦を中断する
+          </button>
+        </div>
         <div className="card mb-4 p-4">
           <div className="mb-2 flex items-center justify-between font-mono text-sm">
             <span className="font-bold">

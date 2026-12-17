@@ -776,6 +776,15 @@ export default function OnlineLobby({ units, playerName, uid, onBack }: Props) {
     const myResult = myResults[currentQ.id];
     return (
       <div>
+        <div className="mb-3 flex justify-end">
+          <button
+            type="button"
+            onClick={() => void leaveRoom()}
+            className="btn-ghost inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold text-accent"
+          >
+            対戦を中断して退出
+          </button>
+        </div>
         <div className="card mb-4 p-4">
           <div className="mb-2 flex items-center justify-between font-mono text-xs text-sub">
             <span className="inline-flex items-center gap-1 font-bold text-ink">

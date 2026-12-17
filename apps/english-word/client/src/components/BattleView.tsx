@@ -8,6 +8,7 @@ import {
   Copy,
   Flame,
   Heart,
+  ImagePlus,
   Link2,
   LogOut,
   Play,
@@ -153,6 +154,42 @@ export const BattleView: React.FC<BattleViewProps> = ({
     try {
       localStorage.setItem(BATTLE_AVATAR_KEY, JSON.stringify({ icon, color }));
     } catch {}
+  };
+
+  const handleAvatarImageUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    e.target.value = '';
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      const img = new Image();
+      img.onload = () => {
+        const size = 96;
+        const canvas = document.createElement('canvas');
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return;
+        const minSide = Math.min(img.width, img.height);
+        const sx = (img.width - minSide) / 2;
+        const sy = (img.height - minSide) / 2;
+        ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
+        let dataUrl = canvas.toDataURL('image/jpeg', 0.78);
+        if (dataUrl.length > 24000) {
+          dataUrl = canvas.toDataURL('image/jpeg', 0.55);
+        }
+        saveBattleAvatar(dataUrl, battleColor);
+      };
+      if (typeof reader.result === 'string') img.src = reader.result;
+    };
+    reader.readAsDataURL(file);
+  };
+
+  const renderAvatarContent = (initials?: string) => {
+    if (initials && initials.startsWith('data:image/')) {
+      return <img src={initials} alt="" className="h-full w-full rounded-full object-cover" />;
+    }
+    return initials ?? '?';
   };
 
   const recordedRevealRef = useRef<Set<string>>(new Set());
@@ -588,17 +625,17 @@ export const BattleView: React.FC<BattleViewProps> = ({
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-3">
               <div
-                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-lg font-extrabold text-white shadow-sm"
+                className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-full text-lg font-extrabold text-white shadow-sm"
                 style={{ backgroundColor: battleColor }}
               >
-                {battleIcon}
+                {renderAvatarContent(battleIcon)}
               </div>
               <div>
                 <div className="text-sm font-bold text-slate-900 dark:text-white">
                   対戦アイコン設定（相手にも表示されます）
                 </div>
                 <div className="text-xs text-slate-500 dark:text-slate-400">
-                  好きな絵文字・文字・背景色を自由に選べます
+                  好きな絵文字・文字・ローカル画像・背景色を自由に選べます
                 </div>
               </div>
             </div>
@@ -615,7 +652,7 @@ export const BattleView: React.FC<BattleViewProps> = ({
             <div className="mt-4 space-y-3 border-t border-slate-100 pt-4 dark:border-slate-800">
               <div>
                 <div className="mb-1.5 text-xs font-semibold text-slate-600 dark:text-slate-400">アイコンを選ぶ</div>
-                <div className="flex flex-wrap gap-1.5">
+                <div className="flex flex-wrap items-center gap-1.5">
                   {BATTLE_ICON_PRESETS.map((ic) => (
                     <button
                       key={ic}
@@ -633,7 +670,7 @@ export const BattleView: React.FC<BattleViewProps> = ({
                   <input
                     type="text"
                     maxLength={2}
-                    value={battleIcon}
+                    value={battleIcon.startsWith('data:image/') ? '' : battleIcon}
                     onChange={(e) => {
                       const v = e.target.value.trim();
                       if (v) saveBattleAvatar(v, battleColor);
@@ -642,6 +679,16 @@ export const BattleView: React.FC<BattleViewProps> = ({
                     aria-label="好きな絵文字や文字を入力"
                     className="input-field h-10 w-20 px-2 text-center text-base font-bold"
                   />
+                  <label className="btn-secondary inline-flex h-10 cursor-pointer items-center gap-1.5 px-3 text-xs font-bold">
+                    <ImagePlus className="h-4 w-4" />
+                    <span>画像を選ぶ</span>
+                    <input
+                      type="file"
+                      accept="image/*"
+                      onChange={handleAvatarImageUpload}
+                      className="hidden"
+                    />
+                  </label>
                 </div>
               </div>
               <div>
@@ -897,10 +944,10 @@ export const BattleView: React.FC<BattleViewProps> = ({
                   <>
                     <div className="flex items-center gap-3">
                       <div
-                        className="flex h-11 w-11 items-center justify-center rounded-full text-sm font-extrabold text-white"
+                        className="flex h-11 w-11 items-center justify-center overflow-hidden rounded-full text-sm font-extrabold text-white"
                         style={{ backgroundColor: p.avatarColor }}
                       >
-                        {p.avatarInitials}
+                        {renderAvatarContent(p.avatarInitials)}
                       </div>
                       <div>
                         <div className="flex items-center gap-2">
@@ -1095,10 +1142,10 @@ export const BattleView: React.FC<BattleViewProps> = ({
         <div className="grid w-full grid-cols-3 items-center gap-4">
           <motion.div initial={{ x: -30, opacity: 0 }} animate={{ x: 0, opacity: 1 }} className="surface-card p-5">
             <div
-              className="mx-auto flex h-14 w-14 items-center justify-center rounded-full text-lg font-extrabold text-white"
+              className="mx-auto flex h-14 w-14 items-center justify-center overflow-hidden rounded-full text-lg font-extrabold text-white"
               style={{ backgroundColor: me?.avatarColor }}
             >
-              {me?.avatarInitials}
+              {renderAvatarContent(me?.avatarInitials)}
             </div>
             <div className="mt-2 font-bold text-slate-900 dark:text-white">{me?.username}</div>
             <div className="font-mono text-xs text-slate-500 tabular-nums">Rating {me?.rating}</div>
@@ -1111,10 +1158,10 @@ export const BattleView: React.FC<BattleViewProps> = ({
 
           <motion.div initial={{ x: 30, opacity: 0 }} animate={{ x: 0, opacity: 1 }} className="surface-card p-5">
             <div
-              className="mx-auto flex h-14 w-14 items-center justify-center rounded-full text-lg font-extrabold text-white"
+              className="mx-auto flex h-14 w-14 items-center justify-center overflow-hidden rounded-full text-lg font-extrabold text-white"
               style={{ backgroundColor: opp?.avatarColor ?? '#64748b' }}
             >
-              {opp?.avatarInitials ?? '?'}
+              {renderAvatarContent(opp?.avatarInitials)}
             </div>
             <div className="mt-2 font-bold text-slate-900 dark:text-white">{opp?.username ?? 'Opponent'}</div>
             <div className="font-mono text-xs text-slate-500 tabular-nums">Rating {opp?.rating ?? 1500}</div>
@@ -1132,6 +1179,10 @@ export const BattleView: React.FC<BattleViewProps> = ({
         <div className="text-xs font-bold uppercase tracking-widest text-slate-500">
           {RULE_LABELS[room.settings.rule]} / {MODE_LABELS[room.settings.quizMode]}
         </div>
+        <button type="button" onClick={handleLeave} className="btn-secondary px-4 py-2 text-xs">
+          <LogOut className="h-3.5 w-3.5" />
+          対戦を中断して退出
+        </button>
       </div>
     );
   }
@@ -1193,10 +1244,10 @@ export const BattleView: React.FC<BattleViewProps> = ({
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2.5">
                     <div
-                      className="flex h-9 w-9 items-center justify-center rounded-full text-xs font-extrabold text-white"
+                      className="flex h-9 w-9 items-center justify-center overflow-hidden rounded-full text-xs font-extrabold text-white"
                       style={{ backgroundColor: p.avatarColor }}
                     >
-                      {p.avatarInitials}
+                      {renderAvatarContent(p.avatarInitials)}
                     </div>
                     <div>
                       <div className="text-sm font-bold text-slate-900 dark:text-white">{p.username}</div>
@@ -1315,6 +1366,12 @@ export const BattleView: React.FC<BattleViewProps> = ({
 
   return (
     <div className="mx-auto max-w-4xl space-y-5">
+      <div className="flex justify-end">
+        <button type="button" onClick={handleLeave} className="btn-secondary px-3 py-1.5 text-xs">
+          <LogOut className="h-3.5 w-3.5" />
+          対戦を中断して退出
+        </button>
+      </div>
       {/* Dual Player HUD */}
       <div className="grid gap-3 sm:grid-cols-2">
         {[me, opp].map((p, idx) => {
@@ -1325,10 +1382,10 @@ export const BattleView: React.FC<BattleViewProps> = ({
               <div className="flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2.5">
                   <div
-                    className="flex h-9 w-9 items-center justify-center rounded-full text-xs font-extrabold text-white"
+                    className="flex h-9 w-9 items-center justify-center overflow-hidden rounded-full text-xs font-extrabold text-white"
                     style={{ backgroundColor: p.avatarColor }}
                   >
-                    {p.avatarInitials}
+                    {renderAvatarContent(p.avatarInitials)}
                   </div>
                   <div>
                     <div className="flex items-center gap-1.5">
