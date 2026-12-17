@@ -127,6 +127,34 @@ export const BattleView: React.FC<BattleViewProps> = ({
   const prevPhaseRef = useRef<string | null>(null);
   // 対戦専用の永続ランダムID（ローカル連番IDの端末間衝突を避ける）
   const battleUserId = useMemo(() => getBattlePlayerId(), []);
+  const BATTLE_AVATAR_KEY = 'leap_battle_avatar_v1';
+  const BATTLE_ICON_PRESETS = ['🦉', '🦊', '🐻', '🐱', '🐧', '🐶', '🐉', '⚡', '🔥', '👑', '🚀', '🎯', '🌸', '💎'];
+  const BATTLE_COLOR_PRESETS = ['#0D9488', '#0284C7', '#7C3AED', '#E11D48', '#EA580C', '#D97706', '#059669', '#1E293B'];
+
+  const [battleIcon, setBattleIcon] = useState<string>(() => {
+    try {
+      const saved = JSON.parse(localStorage.getItem(BATTLE_AVATAR_KEY) || '{}') as { icon?: string };
+      if (saved.icon) return saved.icon;
+    } catch {}
+    return user.avatarInitials;
+  });
+  const [battleColor, setBattleColor] = useState<string>(() => {
+    try {
+      const saved = JSON.parse(localStorage.getItem(BATTLE_AVATAR_KEY) || '{}') as { color?: string };
+      if (saved.color) return saved.color;
+    } catch {}
+    return user.avatarColor;
+  });
+  const [showAvatarPicker, setShowAvatarPicker] = useState(false);
+
+  const saveBattleAvatar = (icon: string, color: string) => {
+    setBattleIcon(icon);
+    setBattleColor(color);
+    try {
+      localStorage.setItem(BATTLE_AVATAR_KEY, JSON.stringify({ icon, color }));
+    } catch {}
+  };
+
   const recordedRevealRef = useRef<Set<string>>(new Set());
   // 番号範囲は入力中に空文字を許容する（確定時にだけルーム設定へ反映）
   const [rangeStartText, setRangeStartText] = useState<string | null>(null);
@@ -138,7 +166,7 @@ export const BattleView: React.FC<BattleViewProps> = ({
 
   // Initialize Firebase & Local AI clients (once; user/words refresh must not leave the room)
   useEffect(() => {
-    const battleUser = { ...user, id: battleUserId };
+    const battleUser = { ...user, id: battleUserId, avatarInitials: battleIcon, avatarColor: battleColor };
     fbClientRef.current = new FirebaseBattleClient(
       battleUser,
       words,
@@ -168,10 +196,10 @@ export const BattleView: React.FC<BattleViewProps> = ({
 
   // 対戦終了時のユーザー再読み込み等でeffectが再実行されて退出しないよう、参照更新だけ行う
   useEffect(() => {
-    const battleUser = { ...user, id: battleUserId };
+    const battleUser = { ...user, id: battleUserId, avatarInitials: battleIcon, avatarColor: battleColor };
     fbClientRef.current?.updateIdentity(battleUser, words);
     localAiRef.current?.updateIdentity(battleUser, words);
-  }, [user, words, battleUserId]);
+  }, [user, words, battleUserId, battleIcon, battleColor]);
 
   // Socket event bindings
   useEffect(() => {
@@ -554,6 +582,88 @@ export const BattleView: React.FC<BattleViewProps> = ({
             </div>
           </form>
         )}
+
+        {/* Battle Avatar Customizer */}
+        <div className="surface-card p-4 sm:p-5">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex items-center gap-3">
+              <div
+                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-lg font-extrabold text-white shadow-sm"
+                style={{ backgroundColor: battleColor }}
+              >
+                {battleIcon}
+              </div>
+              <div>
+                <div className="text-sm font-bold text-slate-900 dark:text-white">
+                  対戦アイコン設定（相手にも表示されます）
+                </div>
+                <div className="text-xs text-slate-500 dark:text-slate-400">
+                  好きな絵文字・文字・背景色を自由に選べます
+                </div>
+              </div>
+            </div>
+            <button
+              type="button"
+              onClick={() => setShowAvatarPicker((s) => !s)}
+              className="btn-secondary px-3 py-1.5 text-xs"
+            >
+              {showAvatarPicker ? '閉じる' : 'アイコンを変更'}
+            </button>
+          </div>
+
+          {showAvatarPicker && (
+            <div className="mt-4 space-y-3 border-t border-slate-100 pt-4 dark:border-slate-800">
+              <div>
+                <div className="mb-1.5 text-xs font-semibold text-slate-600 dark:text-slate-400">アイコンを選ぶ</div>
+                <div className="flex flex-wrap gap-1.5">
+                  {BATTLE_ICON_PRESETS.map((ic) => (
+                    <button
+                      key={ic}
+                      type="button"
+                      onClick={() => saveBattleAvatar(ic, battleColor)}
+                      className={`flex h-10 w-10 items-center justify-center rounded-xl border text-lg transition ${
+                        battleIcon === ic
+                          ? 'border-teal-500 bg-teal-50 ring-2 ring-teal-500/30 dark:bg-teal-950/60'
+                          : 'border-slate-200 bg-white hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900'
+                      }`}
+                    >
+                      {ic}
+                    </button>
+                  ))}
+                  <input
+                    type="text"
+                    maxLength={2}
+                    value={battleIcon}
+                    onChange={(e) => {
+                      const v = e.target.value.trim();
+                      if (v) saveBattleAvatar(v, battleColor);
+                    }}
+                    placeholder="絵文字"
+                    aria-label="好きな絵文字や文字を入力"
+                    className="input-field h-10 w-20 px-2 text-center text-base font-bold"
+                  />
+                </div>
+              </div>
+              <div>
+                <div className="mb-1.5 text-xs font-semibold text-slate-600 dark:text-slate-400">背景カラー</div>
+                <div className="flex flex-wrap gap-2">
+                  {BATTLE_COLOR_PRESETS.map((col) => (
+                    <button
+                      key={col}
+                      type="button"
+                      onClick={() => saveBattleAvatar(battleIcon, col)}
+                      className={`h-7 w-7 rounded-full border-2 transition ${
+                        battleColor === col ? 'scale-110 border-slate-900 dark:border-white' : 'border-transparent'
+                      }`}
+                      style={{ backgroundColor: col }}
+                      aria-label={`背景色 ${col}`}
+                    />
+                  ))}
+                </div>
+              </div>
+            </div>
+          )}
+        </div>
 
         {error && (
           <div className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-xs font-semibold text-rose-700 dark:border-rose-900 dark:bg-rose-950/50 dark:text-rose-300">
