@@ -263,14 +263,32 @@ export const BattleView: React.FC<BattleViewProps> = ({
 
   // Auto-join from invite URL `?room=XXXXXX`
   useEffect(() => {
-    if (initialRoomCode && socket && !room) {
+    if (!initialRoomCode || room) return;
+    if (transport === 'firebase') {
       setJoinCode(initialRoomCode);
+      if (!fbConfig) {
+        setShowFbSetup(true);
+        setError('Firebase対戦を使うには先にFirebase Realtime Database設定を登録してください。');
+        onInitialRoomCodeConsumed();
+        return;
+      }
+      if (!fbClientRef.current) return;
+      activeEngineRef.current = 'firebase';
+      fbClientRef.current.joinRoom(initialRoomCode).then((res) => {
+        if (!res.ok && res.error) setError(res.error);
+      });
+      onInitialRoomCodeConsumed();
+      return;
+    }
+    if (socket) {
+      setJoinCode(initialRoomCode);
+      activeEngineRef.current = 'socket';
       socket.emit('battle:join_room', initialRoomCode, (res: { ok: boolean; error?: string }) => {
         if (!res.ok && res.error) setError(res.error);
       });
       onInitialRoomCodeConsumed();
     }
-  }, [initialRoomCode, socket, room, onInitialRoomCodeConsumed]);
+  }, [initialRoomCode, socket, room, transport, fbConfig, onInitialRoomCodeConsumed]);
 
   // Quick match wait counter
   useEffect(() => {

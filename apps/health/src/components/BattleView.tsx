@@ -117,8 +117,16 @@ export function BattleView({
   const [nowMs, setNowMs] = useState(Date.now());
   const [copiedCode, setCopiedCode] = useState(false);
   const cpuTimerRef = useRef<number | null>(null);
+  const autoJoinedRef = useRef(false);
 
   const roomTimeLimitMs = (room?.timeLimitSec ?? 15) * 1000;
+
+  useEffect(() => {
+    if (!initialRoomCode || !firebaseReady || activeRoomCode || autoJoinedRef.current) return;
+    autoJoinedRef.current = true;
+    void handleJoinRoom(initialRoomCode);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [initialRoomCode, firebaseReady, activeRoomCode]);
 
   useEffect(() => {
     if (activeRoomCode || !firebaseReady) return;
