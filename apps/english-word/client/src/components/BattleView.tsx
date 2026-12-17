@@ -463,6 +463,20 @@ export const BattleView: React.FC<BattleViewProps> = ({
     else socket?.emit('battle:rematch');
   };
 
+  const handleAbortToLobby = () => {
+    if (activeEngineRef.current === 'firebase') {
+      void fbClientRef.current?.abortToLobby();
+    } else if (activeEngineRef.current === 'local_ai') {
+      localAiRef.current?.abortToLobby();
+      setRoom(null);
+    } else {
+      socket?.emit('battle:leave');
+      setRoom(null);
+    }
+    setQuickWaiting(false);
+    setReviewAddedCount(null);
+  };
+
   const handleNextRound = () => {
     if (activeEngineRef.current === 'firebase') fbClientRef.current?.nextRound();
     else if (activeEngineRef.current === 'local_ai') localAiRef.current?.nextRound();
@@ -1197,9 +1211,9 @@ export const BattleView: React.FC<BattleViewProps> = ({
         <div className="text-xs font-bold uppercase tracking-widest text-slate-500">
           {RULE_LABELS[room.settings.rule]} / {MODE_LABELS[room.settings.quizMode]}
         </div>
-        <button type="button" onClick={handleLeave} className="btn-secondary px-4 py-2 text-xs">
+        <button type="button" onClick={handleAbortToLobby} className="btn-secondary px-4 py-2 text-xs">
           <LogOut className="h-3.5 w-3.5" />
-          対戦を中断して退出
+          対戦を中断してロビーへ戻る
         </button>
       </div>
     );
@@ -1385,9 +1399,9 @@ export const BattleView: React.FC<BattleViewProps> = ({
   return (
     <div className="mx-auto max-w-4xl space-y-5">
       <div className="flex justify-end">
-        <button type="button" onClick={handleLeave} className="btn-secondary px-3 py-1.5 text-xs">
+        <button type="button" onClick={handleAbortToLobby} className="btn-secondary px-3 py-1.5 text-xs">
           <LogOut className="h-3.5 w-3.5" />
-          対戦を中断して退出
+          対戦を中断してロビーへ戻る
         </button>
       </div>
       {/* Dual Player HUD */}

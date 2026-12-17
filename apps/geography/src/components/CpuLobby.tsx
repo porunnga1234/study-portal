@@ -505,7 +505,7 @@ export default function CpuLobby({ units, playerName, onBack }: Props) {
             }}
             className="btn-ghost inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold text-accent"
           >
-            対戦を中断する
+            対戦を中断してロビーへ戻る
           </button>
         </div>
         <div className="card mb-4 p-4">

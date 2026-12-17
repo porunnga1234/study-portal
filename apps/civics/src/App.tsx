@@ -98,6 +98,7 @@ export default function App() {
               onCloseUnanswered={online.closeUnanswered}
               onNextRound={online.nextRound}
               onSendChat={online.sendChat}
+              onBackToLobby={online.backToLobby}
               onLeave={online.leave}
             />
           ) : (

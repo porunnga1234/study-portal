@@ -10,13 +10,13 @@ import { ChemMiniKeyboard } from './ChemMiniKeyboard';
 interface BattleArenaProps {
   room: BattleRoom;
   currentUserId: string;
-  onLeave?: () => void;
+  onReturnToLobby?: () => void;
 }
 
 export const BattleArena: React.FC<BattleArenaProps> = ({
   room,
   currentUserId,
-  onLeave,
+  onReturnToLobby,
 }) => {
   const { meta, players, questionIds, currentQIndex } = room;
   const rules = meta.rules;
@@ -300,15 +300,15 @@ export const BattleArena: React.FC<BattleArenaProps> = ({
 
   return (
     <div className="battle-arena">
-      {onLeave && (
+      {onReturnToLobby && (
         <div style={{ display: 'flex', justifyContent: 'flex-end', marginBottom: '0.5rem' }}>
           <button
             type="button"
             className="btn-ghost-sm"
-            onClick={onLeave}
+            onClick={onReturnToLobby}
           >
             <LogOut size={15} />
-            <span>対戦を中断する</span>
+            <span>対戦を中断してロビーへ戻る</span>
           </button>
         </div>
       )}

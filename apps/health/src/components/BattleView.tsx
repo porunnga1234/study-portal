@@ -25,6 +25,7 @@ import {
   getOrCreateClientUid,
   joinBattleRoom,
   leaveBattleRoomAsGuest,
+  resetBattleRoomToWaiting,
   startBattleRoom,
   subscribeBattleRoom,
   subscribePublicRooms,
@@ -477,6 +478,17 @@ export function BattleView({
     setErrorMsg(null);
   };
 
+  const handleReturnToLobby = async () => {
+    if (isCpuMatch || !activeRoomCode) {
+      setActiveRoomCode(null);
+      setRoom(null);
+      setIsCpuMatch(false);
+      setErrorMsg(null);
+      return;
+    }
+    await resetBattleRoomToWaiting(activeRoomCode);
+  };
+
   const handleCopyInvite = async (code: string) => {
     const url = `${window.location.origin}${window.location.pathname}?room=${code}`;
     try {
@@ -784,8 +796,8 @@ export function BattleView({
               <span className="vs-badge" style={{ color: remainingSec <= 4 && !isReview ? 'var(--danger)' : undefined }}>
                 {isReview ? '解説タイム' : roomTimeLimitMs <= 0 ? '無制限 ∞' : `残り ${remainingSec}s`}
               </span>
-              <button type="button" className="btn btn-outline btn-sm" onClick={handleLeaveRoom}>
-                退出
+              <button type="button" className="btn btn-outline btn-sm" onClick={handleReturnToLobby}>
+                ロビーへ戻る
               </button>
             </div>
           </div>

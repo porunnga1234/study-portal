@@ -39,6 +39,7 @@ interface BattleArenaProps {
   onCloseUnanswered: (roundIndex: number) => Promise<void>;
   onNextRound: (currentRoundIndex: number) => Promise<void>;
   onSendChat: (text: string) => Promise<void>;
+  onBackToLobby?: () => Promise<void>;
   onLeave: () => Promise<void>;
 }
 
@@ -50,6 +51,7 @@ export function BattleArena({
   onCloseUnanswered,
   onNextRound,
   onSendChat,
+  onBackToLobby,
   onLeave,
 }: BattleArenaProps) {
   const round = room.round;
@@ -367,11 +369,11 @@ export function BattleArena({
 
         <button
           type="button"
-          onClick={() => void onLeave()}
+          onClick={() => void (onBackToLobby ? onBackToLobby() : onLeave())}
           className="inline-flex items-center gap-1 font-medium text-slate-500 transition hover:text-rose-600 dark:text-slate-400 dark:hover:text-rose-300"
         >
           <LogOut className="h-3.5 w-3.5" />
-          <span>退出</span>
+          <span>{onBackToLobby ? 'ロビーへ戻る' : '退出'}</span>
         </button>
       </div>
 

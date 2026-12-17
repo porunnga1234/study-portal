@@ -779,10 +779,10 @@ export default function OnlineLobby({ units, playerName, uid, onBack }: Props) {
         <div className="mb-3 flex justify-end">
           <button
             type="button"
-            onClick={() => void leaveRoom()}
+            onClick={() => void backToLobby()}
             className="btn-ghost inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold text-accent"
           >
-            対戦を中断して退出
+            対戦を中断してロビーへ戻る
           </button>
         </div>
         <div className="card mb-4 p-4">

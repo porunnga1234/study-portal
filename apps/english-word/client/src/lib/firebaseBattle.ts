@@ -562,6 +562,41 @@ export class FirebaseBattleClient {
     await update(ref(db, `${RTDB_NS}/rooms/${this.currentCode}/players/${this.user.id}`), { ready: true });
   }
 
+  async abortToLobby() {
+    const db = getRtdb();
+    if (!db || !this.currentCode) return;
+    this.clearTimers();
+    const snap = await get(ref(db, `${RTDB_NS}/rooms/${this.currentCode}`));
+    const doc = snap.val() as { players?: Record<string, BattlePlayerPublic> } | null;
+    if (!doc) return;
+    const resetPlayers: Record<string, BattlePlayerPublic> = {};
+    for (const [k, p] of Object.entries(doc.players || {})) {
+      resetPlayers[k] = {
+        ...p,
+        ready: false,
+        score: 0,
+        hp: 100,
+        combo: 0,
+        maxCombo: 0,
+        correctCount: 0,
+        totalTimeMs: 0,
+        status: 'waiting',
+        lastAnswerMs: null,
+      };
+    }
+    await update(ref(db, `${RTDB_NS}/rooms/${this.currentCode}`), {
+      phase: 'waiting',
+      countdownSeconds: null,
+      questionIndex: 0,
+      questionIds: [],
+      currentQuestion: null,
+      players: resetPlayers,
+      answers: null,
+      lastReveal: null,
+      result: null,
+    });
+  }
+
   async quickJoin(rule: BattleRule, quizMode: BattleQuizMode) {
     const db = getRtdb();
     if (!db) return;
@@ -1282,6 +1317,10 @@ export class LocalAiBattleSession {
   rematch() {
     if (!this.room) return;
     this.start(this.aiDifficulty, this.room.settings);
+  }
+
+  abortToLobby() {
+    this.leave();
   }
 
   leave() {

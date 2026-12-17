@@ -424,6 +424,20 @@ export default function OnlineBattle({
     revealHandledRef.current = -1;
   };
 
+  const backToLobby = async () => {
+    if (!db || !roomId || !room) return;
+    const updates = { status: 'waiting', phase: 'question', currentQuestionIndex: 0, questionIds: [], questionStartedAt: null };
+    Object.keys(room.players || {}).forEach((pid) => {
+      updates[`players/${pid}/score`] = 0;
+      updates[`players/${pid}/combo`] = 0;
+      updates[`players/${pid}/currentAnswer`] = null;
+    });
+    setMyResults({});
+    recordedRef.current = {};
+    revealHandledRef.current = -1;
+    await update(ref(db, `rooms/${roomId}`), updates).catch(() => {});
+  };
+
   const startGame = async () => {
     if (!db || !room || !roomId || !isHost) return;
     const pool = room.settings.dataset === 'scramble' ? scrambleQuestions : visionQuestions;
@@ -995,13 +1009,13 @@ export default function OnlineBattle({
     <div className="max-w-3xl mx-auto space-y-5 pb-12 animate-fadeIn">
       <div className="flex items-center justify-between gap-3">
         <button
-          onClick={leaveRoom}
+          onClick={backToLobby}
           className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-bold transition ${
             dm ? 'bg-slate-800 hover:bg-slate-700 text-slate-300' : 'bg-slate-100 hover:bg-slate-200 text-slate-700'
           }`}
         >
           <ChevronLeft className="w-4 h-4" />
-          退出
+          ロビーへ戻る
         </button>
         <span
           className={`inline-flex items-center gap-1 text-xs font-mono font-bold px-2.5 py-1 rounded-lg ${

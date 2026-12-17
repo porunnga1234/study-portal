@@ -742,3 +742,31 @@ export async function advanceFromReview(params: {
     };
   });
 }
+
+export async function resetBattleRoomToWaiting(roomCode: string): Promise<void> {
+  const db = ensureDatabase();
+  const roomRef = ref(db, `battle_rooms/${roomCode}`);
+
+  await runTransaction(roomRef, (currentRaw) => {
+    const room = normalizeRoom(currentRaw);
+    if (!room) return currentRaw;
+    const resetPlayers: Record<string, BattlePlayer> = {};
+    for (const [uid, p] of Object.entries(room.players)) {
+      resetPlayers[uid] = {
+        ...p,
+        score: 0,
+        correctCount: 0,
+        answeredUpTo: -1,
+        answers: {},
+      };
+    }
+    return {
+      ...room,
+      status: 'waiting' as RoomStatus,
+      questionPhase: 'answering' as QuestionPhase,
+      currentQuestionIndex: 0,
+      players: resetPlayers,
+      updatedAt: Date.now(),
+    };
+  });
+}

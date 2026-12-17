@@ -231,7 +231,13 @@ export const OnlineBattleView: React.FC<OnlineBattleViewProps> = ({
   // 2. Active Battle Screen
   // ==========================================
   if (room.meta.status === 'playing') {
-    return <BattleArena room={room} currentUserId={userId} onLeave={() => setActiveRoomId(null)} />;
+    return (
+      <BattleArena
+        room={room}
+        currentUserId={userId}
+        onReturnToLobby={() => resetRoomToWaiting(room.roomId)}
+      />
+    );
   }
 
   // ==========================================

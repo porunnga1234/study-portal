@@ -580,7 +580,7 @@
     }
 
     async function backToLobby() {
-      if (!room || !roomId || room.hostId !== uid) return;
+      if (!room || !roomId) return;
       const nextPlayers = {};
       for (const [pid, p] of Object.entries(room.players)) {
         nextPlayers[pid] = { name: p.name, score: 0, combo: 0, misses: 0, isAlive: true };
@@ -889,7 +889,7 @@
         html += `
           <div class="spb-room-bar">
             <span style="font-weight:800;font-size:15px;">第 ${idx + 1} / ${room.questions.length} 問</span>
-            <button type="button" class="spb-btn spb-btn-ghost" id="spb-leave-btn" style="padding:6px 12px;font-size:12px;">退出</button>
+            <button type="button" class="spb-btn spb-btn-ghost" id="spb-back-lobby-btn" style="padding:6px 12px;font-size:12px;">ロビーへ戻る</button>
           </div>
 
           <div class="spb-card" style="margin-bottom:14px;">
