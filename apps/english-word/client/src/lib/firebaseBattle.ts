@@ -566,6 +566,11 @@ export class FirebaseBattleClient {
     const db = getRtdb();
     if (!db || !this.currentCode) return;
     this.clearTimers();
+    this.clearGrace();
+    this.resolvingRound = false;
+    this.pendingNext = null;
+    this.advancing = false;
+    this.currentIndex = 0;
     const snap = await get(ref(db, `${RTDB_NS}/rooms/${this.currentCode}`));
     const doc = snap.val() as { players?: Record<string, BattlePlayerPublic> } | null;
     if (!doc) return;
@@ -585,10 +590,11 @@ export class FirebaseBattleClient {
       };
     }
     await update(ref(db, `${RTDB_NS}/rooms/${this.currentCode}`), {
-      phase: 'waiting',
+      // LEAPのphaseに'waiting'は無い（ロビーは'lobby'）。'waiting'だと
+      // どの画面にも一致せず空の対戦画面になり、再戦も再参加もできない
+      phase: 'lobby',
       countdownSeconds: null,
-      questionIndex: 0,
-      questionIds: [],
+      currentIndex: 0,
       currentQuestion: null,
       players: resetPlayers,
       answers: null,

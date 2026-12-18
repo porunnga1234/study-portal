@@ -147,6 +147,9 @@ export const BattleView: React.FC<BattleViewProps> = ({
     return user.avatarColor;
   });
   const [showAvatarPicker, setShowAvatarPicker] = useState(false);
+  // アイコン文字入力は入力中に空文字を許容する（null=未編集で保存済みアイコンを表示。
+  // 空のまま確定したら保存済みアイコンに戻す。全消しで旧値が即座に戻らないように）
+  const [avatarIconText, setAvatarIconText] = useState<string | null>(null);
 
   const saveBattleAvatar = (icon: string, color: string) => {
     setBattleIcon(icon);
@@ -178,6 +181,7 @@ export const BattleView: React.FC<BattleViewProps> = ({
         if (dataUrl.length > 24000) {
           dataUrl = canvas.toDataURL('image/jpeg', 0.55);
         }
+        setAvatarIconText(null);
         saveBattleAvatar(dataUrl, battleColor);
       };
       if (typeof reader.result === 'string') img.src = reader.result;
@@ -689,7 +693,7 @@ export const BattleView: React.FC<BattleViewProps> = ({
                     <button
                       key={ic}
                       type="button"
-                      onClick={() => saveBattleAvatar(ic, battleColor)}
+                      onClick={() => { setAvatarIconText(null); saveBattleAvatar(ic, battleColor); }}
                       className={`flex h-10 w-10 items-center justify-center rounded-xl border text-lg transition ${
                         battleIcon === ic
                           ? 'border-teal-500 bg-teal-50 ring-2 ring-teal-500/30 dark:bg-teal-950/60'
@@ -702,10 +706,15 @@ export const BattleView: React.FC<BattleViewProps> = ({
                   <input
                     type="text"
                     maxLength={2}
-                    value={battleIcon.startsWith('data:image/') ? '' : battleIcon}
+                    value={avatarIconText ?? (battleIcon.startsWith('data:image/') ? '' : battleIcon)}
                     onChange={(e) => {
+                      setAvatarIconText(e.target.value);
                       const v = e.target.value.trim();
                       if (v) saveBattleAvatar(v, battleColor);
+                    }}
+                    onBlur={() => {
+                      // 空のまま確定したら保存済みアイコン表示に戻す
+                      if (!(avatarIconText ?? '').trim()) setAvatarIconText(null);
                     }}
                     placeholder="絵文字"
                     aria-label="好きな絵文字や文字を入力"
